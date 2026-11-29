@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { GSE } from "@/lib/exam-brand";
 import { BRAND_BG_DEEP, BRAND_NAVY } from "@/components/brand/Logo";
 
 // Manifest metadata is not rendered in the app, so it cannot read the
@@ -27,7 +28,7 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     // Installed-PWA quick actions (long-press / right-click the launcher icon).
     shortcuts: [
-      { name: "GPE papers", short_name: "GPE", url: "/highschool/exams", icons: [{ src: "/icon.svg", sizes: "any" }] },
+      { name: `${GSE} papers`, short_name: GSE, url: "/highschool/exams", icons: [{ src: "/icon.svg", sizes: "any" }] },
       { name: "Timed CBT", short_name: "CBT", url: "/cbt", icons: [{ src: "/icon.svg", sizes: "any" }] },
       { name: "AI Studio", short_name: "AI", url: "/university/ai", icons: [{ src: "/icon.svg", sizes: "any" }] },
       { name: "Progress", short_name: "Progress", url: "/progress", icons: [{ src: "/icon.svg", sizes: "any" }] },

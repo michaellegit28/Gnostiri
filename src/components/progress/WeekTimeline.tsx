@@ -17,7 +17,7 @@ interface WeekDay {
  * "what now" only; the calendar strip is analytics). Reads /api/battle-plan,
  * so it stays a client component with no DB access (AGENTS.md rule 4).
  *
- * Lane-separated: the battle plan is a High School surface, so a University
+ * Lane-separated: the study plan is a High School surface, so a University
  * session never fetches or renders the HS strip — it gets an honest pointer
  * to its own revision schedule instead.
  */
