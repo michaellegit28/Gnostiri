@@ -11,6 +11,9 @@ const nextConfig = {
       // in-page redirect()) so old links and bookmarks get a real HTTP
       // redirect, including direct hits and non-JS clients.
       { source: "/study-plan", destination: "/battle-plan", permanent: true },
+      // One door per destination: the middle High School hub collapsed into the
+      // Examination Centre.
+      { source: "/highschool", destination: "/highschool/exams", permanent: true },
     ];
   },
 };

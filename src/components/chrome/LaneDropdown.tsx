@@ -59,7 +59,7 @@ export default function LaneDropdown() {
       {open && (
         <ul
           role="listbox"
-          aria-label="Choose your learning lane"
+          aria-label="Choose High School or University"
           className="absolute inset-x-0 top-[calc(100%+0.25rem)] z-10 overflow-hidden rounded-lg border border-line bg-bg py-1 shadow-2xl"
         >
           {LEARNING_DOMAINS.map((domain) => {

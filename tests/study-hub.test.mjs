@@ -16,7 +16,7 @@ const GRID = "src/components/study/StudyGrid.tsx";
 
 test("the hub groups its grid into labelled sections, not one flat list of identical cards", () => {
   const page = q(PAGE);
-  assert.match(page, /id: "lane"/, "the lane's own surfaces form one section");
+  assert.match(page, /id: "school"/, "the school type's surfaces form one section");
   assert.match(page, /id: "tools"/, "the shared tools form their own section");
   const grid = q(GRID);
   assert.match(grid, /sections\.map\(/, "the grid renders by section");
