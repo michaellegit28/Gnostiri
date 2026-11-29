@@ -111,6 +111,25 @@ test("TodaysPath encourages a cold streak instead of showing a bare zero", { ski
   assert.match(src, /start your streak/, "zero-streak users get encouraging microcopy");
 });
 
+// ─── High School Home: no dead ends in the empty states ─────────────────────
+
+test("the High School Home's empty states are never dead ends", { skip: !has(TODAYS_PATH) }, () => {
+  const src = read(TODAYS_PATH);
+  // No plan yet: two-step guidance plus real quick actions.
+  assert.match(src, /Two steps: pick your exam date/, "the no-plan state says exactly what to do");
+  assert.match(src, /GSE exam halls/, "and offers a real action, not just a dead card");
+  assert.match(src, /Timed CBT/, "a second action");
+  assert.match(src, /Streaks & badges/, "and a pointer to the rewards that live on Progress");
+  // No stop today: quick sessions keep the streak alive.
+  assert.match(src, /Practice a topic/, "the no-stop state offers a quick session");
+});
+
+test("TodaysPath no longer promises a week strip it does not render", { skip: !has(TODAYS_PATH) }, () => {
+  const src = read(TODAYS_PATH);
+  assert.doesNotMatch(src, /full week is shown below/, "the week strip moved to Progress — no stale promise");
+  assert.match(src, /the week view lives on your progress page/, "it points at where the week actually lives");
+});
+
 // ─── FocusTimer: client component invariants ──────────────────────────────────
 
 test("FocusTimer is a client component that never touches the database", { skip: !has(FOCUS_TIMER) }, () => {
