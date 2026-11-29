@@ -6,6 +6,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useDomain } from "@/context/DomainContext";
 import { DEFAULT_LEARNING_DOMAIN, type LearningDomain } from "@/lib/learning-domain";
 import { SectionMark } from "@/components/logo/GnostiriLogo";
+import ManualPlanForm from "@/components/study-plan/ManualPlanForm";
 import {
   Swords,
   CalendarDays,
@@ -357,6 +358,10 @@ export default function BattlePlanPage() {
             </button>
           </div>
         )}
+
+        {/* The manual builder, folded in — one plan page, not two. Lane-scoped
+            by the session, so it carries no domain selector. */}
+        <ManualPlanForm />
       </div>
     </main>
   );

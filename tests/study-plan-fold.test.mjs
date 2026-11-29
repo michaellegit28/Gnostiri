@@ -1,0 +1,48 @@
+// Contract tests for the study-plan fold.
+//
+// There is one plan page now: the manual builder folded into the canonical
+// Study plan surface (/battle-plan), /study-plan redirects there, and the
+// folded form is lane-scoped by the session (no domain selector — lane
+// switches live only in the menu and Settings).
+
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+const q = (p) => readFileSync(ROOT + p, "utf8");
+
+test("/study-plan redirects to the canonical Study plan surface", () => {
+  const page = q("src/app/study-plan/page.tsx");
+  assert.match(page, /redirect\("\/battle-plan"\)/, "old links and bookmarks land on the one plan page");
+  assert.doesNotMatch(page, /^["']use client["']/m, "the redirect is server-side");
+});
+
+test("the canonical Study plan page carries the folded manual builder", () => {
+  const page = q("src/app/battle-plan/page.tsx");
+  assert.match(page, /<ManualPlanForm \/>/, "the manual builder lives on the one plan page");
+});
+
+test("the folded form is lane-scoped by the session — no domain selector", () => {
+  const src = q("src/components/study-plan/ManualPlanForm.tsx");
+  assert.match(src, /^["']use client["']/m, "the interactive form is a client component");
+  assert.match(src, /useDomain\(\)/, "it reads the session lane");
+  assert.match(src, /const lane = learningDomain \?\? DEFAULT_LEARNING_DOMAIN/, "and falls back to the default lane");
+  assert.doesNotMatch(src, /<select[\s\S]{0,200}university/, "no domain picker — no second lane switch");
+  assert.match(src, /domain: lane/, "the plan is written for the session's lane");
+  assert.match(src, /\/api\/study-plans/, "through the same plan API");
+});
+
+test("Progress points at the canonical plan route, not the old one", () => {
+  const dash = q("src/components/progress/ProgressDashboard.tsx");
+  assert.doesNotMatch(dash, /href="\/study-plan"/, "no links to the folded route remain");
+  assert.match(dash, /href="\/battle-plan"/, "Progress edits the plan on the canonical surface");
+});
+
+test("the folded form meets the a11y floor (labelled controls, 44px targets, visible focus, live states)", () => {
+  const src = q("src/components/study-plan/ManualPlanForm.tsx");
+  assert.match(src, /min-h-\[44px\]/, "interactive targets clear the 44px floor");
+  assert.match(src, /focus-visible:ring/, "keyboard focus is always visible");
+  assert.match(src, /role="alert"/, "failures are announced");
+  assert.match(src, /role="status"/, "and so is the save confirmation");
+});
