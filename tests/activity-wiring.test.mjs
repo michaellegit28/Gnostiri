@@ -44,6 +44,7 @@ const NOT_LEARNING = [
   "ai/notes",                      // study-note capture, not a completion
   "ai/assessments",               // assessment container (create/list), not a completion
   "ai/assessments/[id]/items",    // authoring an item, not completing learning
+  "ai/assessments/[id]/generate", // generating items with AI, not completing learning
   "cbt/session",                   // start a sitting
   "competitions/[id]/streak",      // streak claim, not learning
   "competitions",                  // create a cup
