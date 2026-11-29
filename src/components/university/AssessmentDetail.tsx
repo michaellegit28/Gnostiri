@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, Check, ClipboardList, Plus, X } from "lucide-react";
+import { ArrowLeft, Check, ClipboardList, Plus, Sparkles, X } from "lucide-react";
 
 /**
  * One assessment: author its items, take it, and read the graded result.
@@ -65,6 +65,13 @@ export default function AssessmentDetail({ assessmentId }: { assessmentId: strin
   const [correctIndex, setCorrectIndex] = useState(0);
   const [explanation, setExplanation] = useState("");
 
+  // Generation state (the model authors; the key is still stored server-side)
+  const [notes, setNotes] = useState<{ id: string; title: string }[]>([]);
+  const [noteId, setNoteId] = useState("");
+  const [pasted, setPasted] = useState("");
+  const [generating, setGenerating] = useState(false);
+  const [generateNote, setGenerateNote] = useState("");
+
   const load = useCallback(async () => {
     setError("");
     try {
@@ -92,6 +99,22 @@ export default function AssessmentDetail({ assessmentId }: { assessmentId: strin
   useEffect(() => {
     void load();
   }, [load]);
+
+  // The learner's own notes are the honest generation source.
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/ai/notes", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : { notes: [] }))
+      .then((data: { notes?: { id: string; title: string }[] }) => {
+        if (!cancelled) setNotes(Array.isArray(data.notes) ? data.notes.map((n) => ({ id: n.id, title: n.title })) : []);
+      })
+      .catch(() => {
+        if (!cancelled) setNotes([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function addItem() {
     if (!prompt.trim()) {
@@ -170,6 +193,37 @@ export default function AssessmentDetail({ assessmentId }: { assessmentId: strin
       setError(e instanceof Error ? e.message : "Could not grade this attempt");
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function generate() {
+    const body = noteId ? { noteId } : pasted.trim() ? { text: pasted } : null;
+    if (!body) {
+      setError("Pick one of your notes, or paste source text.");
+      return;
+    }
+    setGenerating(true);
+    setError("");
+    setGenerateNote("");
+    try {
+      const res = await fetch(`/api/ai/assessments/${assessmentId}/generate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Could not generate items");
+      const added = typeof data.added === "number" ? data.added : 0;
+      const skipped = typeof data.skipped === "number" ? data.skipped : 0;
+      setGenerateNote(
+        skipped > 0 ? `${added} item${added === 1 ? "" : "s"} added · ${skipped} dropped for failing the invariants` : `${added} item${added === 1 ? "" : "s"} added`
+      );
+      setPasted("");
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not generate items");
+    } finally {
+      setGenerating(false);
     }
   }
 
@@ -323,6 +377,56 @@ export default function AssessmentDetail({ assessmentId }: { assessmentId: strin
       ) : (
         <p className="text-sm text-muted">No items yet — add your first question below.</p>
       )}
+
+      <div className="space-y-3 border-t border-line pt-4">
+        <p className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
+          <Sparkles className="h-4 w-4 text-electric-text" aria-hidden />
+          Generate items with AI
+        </p>
+        {generateNote && (
+          <p role="status" className="text-sm text-success">
+            {generateNote}
+          </p>
+        )}
+        <label className="block text-sm text-muted">
+          From one of your notes
+          <select
+            value={noteId}
+            onChange={(e) => setNoteId(e.target.value)}
+            className="mt-1.5 block min-h-[44px] w-full rounded-lg border border-line bg-bg px-3 text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <option value="">Pick a note…</option>
+            {notes.map((note) => (
+              <option key={note.id} value={note.id}>
+                {note.title}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block text-sm text-muted">
+          …or paste source text
+          <textarea
+            value={pasted}
+            onChange={(e) => setPasted(e.target.value)}
+            rows={3}
+            placeholder="Paste lecture notes or a summary to generate from"
+            className="mt-1.5 block min-h-[44px] w-full rounded-lg border border-line bg-bg px-3 py-2 text-ink placeholder:text-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          />
+        </label>
+        <button
+          type="button"
+          onClick={() => void generate()}
+          disabled={generating}
+          className="gn-motion inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line-strong px-5 text-sm font-semibold text-ink transition-colors hover:border-primary/60 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <Sparkles className="h-4 w-4" aria-hidden />
+          {generating ? "Generating…" : "Generate items"}
+        </button>
+        <p className="text-xs text-subtle">
+          The model writes the questions; the answer key is stored server-side and every item still has to pass the
+          invariants before it lands.
+        </p>
+      </div>
 
       <div className="space-y-3 border-t border-line pt-4">
         <label className="block text-sm text-muted">
