@@ -90,7 +90,7 @@ export default async function ExamHubPage({ params }: ExamHubPageProps) {
           </p>
         </div>
 
-        {/* Battle Plan CTA */}
+        {/* Study plan CTA */}
         <Link
           href="/battle-plan"
           className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-electric/30 bg-gradient-to-r from-electric/30 via-slate-900 to-slate-900 p-5 hover:border-electric/60 transition-colors group gn-motion gn-shadow"
