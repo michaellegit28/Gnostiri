@@ -30,9 +30,6 @@ export function learningDomainFromPathname(pathname: string): LearningDomain | n
   return normalizeLearningDomain(segment);
 }
 
-export function isDiscoveryPath(pathname: string): boolean {
-  return pathname === "/discovery" || pathname.startsWith("/discovery/");
-}
 
 export function domainHome(domain: LearningDomain): string {
   return domain === "highschool" ? "/highschool" : "/university";
@@ -58,8 +55,3 @@ export function isVisibleForAudience(audience: NavAudience, domain: LearningDoma
   return audience === "shared" || audience === domain;
 }
 
-/** Applies to both lanes — discovery and personal workspace, but never a lane's own content. */
-export function isSharedLearningPath(pathname: string): boolean {
-  if (isDiscoveryPath(pathname)) return true;
-  return !learningDomainFromPathname(pathname);
-}
