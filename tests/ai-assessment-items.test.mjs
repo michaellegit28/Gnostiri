@@ -1,0 +1,70 @@
+// Contract tests for the AI-lane assessment items + deterministic scoring.
+//
+// The University AI Studio's assessments can now hold real items and be
+// graded deterministically — no model scores a quiz of known answers, so a
+// score is reproducible, cheap and honest. Scoring is server-side only: the
+// client sends option picks, never a score.
+
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+const q = (p) => readFileSync(ROOT + p, "utf8");
+
+const LIB = "src/lib/ai-assessment-items.ts";
+const ITEMS_ROUTE = "src/app/api/ai/assessments/[id]/items/route.ts";
+const ATTEMPT_ROUTE = "src/app/api/ai/assessments/[id]/attempt/route.ts";
+
+test("items are stored inside the assessment config (no new AI-lane migration)", () => {
+  const lib = q(LIB);
+  assert.match(lib, /parseItems\(config: unknown\)/, "the stored item set is parsed defensively");
+  assert.match(lib, /type: "mcq"/, "items are multiple-choice — deterministically gradeable");
+  const route = q(ITEMS_ROUTE);
+  assert.match(route, /config: \{ items: next \}/, "items append into the assessment's config");
+});
+
+test("option ids are minted server-side — a client cannot forge a key", () => {
+  const route = q(ITEMS_ROUTE);
+  assert.match(route, /correctIndex/, "the authoring body marks the correct option by index");
+  assert.doesNotMatch(route, /correctOptionId/, "no client-supplied option id is ever stored");
+  const lib = q(LIB);
+  assert.match(lib, /const correct = options\[input\.correctIndex\]/, "the key is resolved from server-minted ids");
+});
+
+test("the items route validates hard (prompt, 2–5 options, an index, ownership)", () => {
+  const route = q(ITEMS_ROUTE);
+  assert.match(route, /A question is required/, "a prompt is mandatory");
+  assert.match(route, /Add \$\{MIN_OPTIONS\}–\$\{MAX_OPTIONS\} options/, "option count is bounded");
+  assert.match(route, /Mark which option is correct/, "the correct index is mandatory");
+  assert.match(route, /where: \{ id, userId: user\.id \}/, "ownership is enforced in the query");
+  assert.match(route, /An assessment holds at most \$\{MAX_ITEMS\} items/, "the item count is bounded");
+});
+
+test("scoring is deterministic and server-side — the client never sends a score", () => {
+  const lib = q(LIB);
+  assert.match(lib, /export function scoreAttempt/, "one scoring function owns the grade");
+  assert.match(lib, /score: items\.length > 0 \? correctCount \/ items\.length : 0/, "the score is the exact fraction correct");
+  assert.match(lib, /byItem\.get\(item\.id\)/, "the correct key is read from the stored item, not the request");
+
+  const route = q(ATTEMPT_ROUTE);
+  assert.doesNotMatch(route, /p\.score|payload\.score|body\.score/, "no client-supplied score is accepted anywhere");
+  assert.match(route, /const result = scoreAttempt\(items, responses\)/, "the route grades via the shared function");
+  assert.match(route, /score: result\.score/, "and persists the computed score, not the client's");
+  assert.match(route, /responses: responses as unknown as object/, "the raw picks are persisted too (auditable history)");
+});
+
+test("unanswered items count as incorrect and the feedback carries the key", () => {
+  const lib = q(LIB);
+  assert.match(lib, /byItem\.get\(item\.id\) \?\? null/, "an unanswered item is a null pick → incorrect");
+  assert.match(lib, /correctOptionId: item\.correctOptionId/, "feedback reveals the key only after submission");
+  assert.match(lib, /explanation: item\.explanation/, "the explanation lands with the feedback");
+});
+
+test("the attempt route degrades gracefully like the rest of the AI lane", () => {
+  const route = q(ATTEMPT_ROUTE);
+  assert.match(route, /migrations pending/, "a missing migration is an honest 503, not a crash");
+  assert.match(route, /This assessment has no items yet/, "an empty assessment refuses an attempt");
+  assert.match(route, /Answer at least one item/, "and so does a blank submission");
+  assert.match(route, /where: \{ id, userId: user\.id \}/, "ownership enforced");
+});
