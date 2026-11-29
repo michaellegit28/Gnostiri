@@ -65,7 +65,7 @@ export const EXAM_BANK: ExamBankBoard[] = [
     formats: ["Pure CBT", "100% multiple choice", "4 subjects · one sitting"],
     paperTypes: [],
     status: "live",
-    note: "The gold standard for CBT practice — shuffling engine, board-standard timer, 400-mark scoring.",
+    note: "Full CBT simulation. 100% multiple choice. 400-mark scoring.",
     cbtReady: true,
   },
 ];
