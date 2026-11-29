@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
+import { hasPremiumAccess } from "@/lib/entitlements";
 import { generateDocumentQuiz, isAiConfigured, QUIZ_TEXT_CAP } from "@/lib/desk-ai";
 import { validateQuizItem } from "@/lib/desk-pipeline";
 import { MAX_ITEMS, buildItem, parseItems } from "@/lib/ai-assessment-items";
+import { generationAllowance, getDailyCount, incrementDaily } from "@/lib/ai-usage";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +26,21 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Sign in to generate items" }, { status: 401 });
   const { id } = await params;
+
+  // Cost guard: a daily generation cap per user (fail-open when the limiter is
+  // not configured, like the middleware and tutor patterns). AI calls cost
+  // money — this is the endpoint's budget.
+  const premium = await hasPremiumAccess(user.id, "university");
+  const cap = await generationAllowance(premium);
+  if (cap !== null) {
+    const used = await getDailyCount(user.id, "assessment-generate");
+    if (used >= cap) {
+      return NextResponse.json(
+        { error: `Daily generation limit reached (${cap}). Try again tomorrow, or add items by hand.`, upgrade: !premium },
+        { status: 429 }
+      );
+    }
+  }
 
   let payload: unknown;
   try {
@@ -119,6 +136,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       where: { id },
       data: { config: { items: next } as unknown as object },
     });
+    // Count the successful generation against the daily budget (fail-open).
+    await incrementDaily(user.id, "assessment-generate");
     return NextResponse.json({ added, skipped, count: next.length }, { status: 201 });
   } catch {
     return NextResponse.json({ error: SETUP_PENDING }, { status: 503 });

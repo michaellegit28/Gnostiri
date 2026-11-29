@@ -103,3 +103,16 @@ test("generation respects the item cap and stays deterministic afterwards", () =
   const attempt = q(ATTEMPT_ROUTE);
   assert.match(attempt, /scoreAttempt\(items, responses\)/, "grading stays deterministic — the model never grades");
 });
+
+test("generation carries a daily cost guard (fail-open when unconfigured)", () => {
+  const route = q(GENERATE_ROUTE);
+  assert.match(route, /generationAllowance\(premium\)/, "the cap is resolved from the shared limiter");
+  assert.match(route, /getDailyCount\(user\.id, "assessment-generate"\)/, "and the day's usage is read before the model call");
+  assert.match(route, /status: 429/, "an over-budget user gets a 429, not a model call");
+  assert.match(route, /incrementDaily\(user\.id, "assessment-generate"\)/, "successful generations are counted");
+
+  const usage = q("src/lib/ai-usage.ts");
+  assert.match(usage, /UPSTASH_REDIS_REST_URL/, "the limiter uses the same store as the tutor");
+  assert.match(usage, /if \(!url \|\| !token\) return 0;/, "and fails open when unconfigured — never breaks the feature");
+  assert.match(usage, /EXPIRE/, "counters expire so yesterday's budget is gone");
+});
