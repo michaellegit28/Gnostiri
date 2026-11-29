@@ -177,7 +177,7 @@ export default async function TodaysPath({ userId }: { userId: string }) {
                 : completedToday
                   ? "Every mission scheduled for today is done — rest, or pull tomorrow forward."
                   : noStopScheduled
-                    ? "Your next recorded stop is on a later day. The full week is shown below."
+                    ? "Your next recorded stop is on a later day — the week view lives on your progress page."
                     : plan && withStatus.length > 0 && !hasFuture
                       ? "Every recorded stop on your path is complete."
                       : plan
@@ -226,6 +226,27 @@ export default async function TodaysPath({ userId }: { userId: string }) {
           <MapPin className="mx-auto h-6 w-6 text-electric-text" aria-hidden />
           <p className="mt-3 font-semibold text-ink">Your path starts with a study plan</p>
           <p className="mt-1 text-sm text-muted">No schedule is shown until real exam dates and syllabus topics are available.</p>
+          <p className="mt-1 text-sm text-muted">Two steps: pick your exam date, then the syllabus becomes your day-by-day path.</p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link
+              href="/highschool/exams"
+              className="gn-motion inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-electric-text underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              GSE exam halls →
+            </Link>
+            <Link
+              href="/cbt"
+              className="gn-motion inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-electric-text underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              Timed CBT →
+            </Link>
+            <Link
+              href="/progress"
+              className="gn-motion inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-electric-text underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              Streaks & badges →
+            </Link>
+          </div>
         </div>
       ) : (
         <>
@@ -293,10 +314,33 @@ export default async function TodaysPath({ userId }: { userId: string }) {
                 })}
               </ol>
             ) : (
+              <>
               <p className="mt-3 rounded-xl border border-line bg-bg px-4 py-4 text-sm text-muted">
-                No stop is recorded for today. Check your study plan for the next scheduled session.
+                No stop is recorded for today. Check your study plan for the next scheduled session — or keep the streak alive with a
+                quick session below.
               </p>
-            )}
+              <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                <Link
+                  href="/highschool/practice/jamb"
+                  className="gn-motion inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-electric-text underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  Practice a topic →
+                </Link>
+                <Link
+                  href="/cbt"
+                  className="gn-motion inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-electric-text underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  Timed CBT →
+                </Link>
+                <Link
+                  href="/progress"
+                  className="gn-motion inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-electric-text underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  Streaks & badges →
+                </Link>
+              </div>
+            </>
+          )}
           </div>
         </>
       )}
