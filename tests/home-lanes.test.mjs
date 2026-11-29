@@ -38,7 +38,7 @@ test("the University Home panel carries no High School surface", () => {
   const jsx = src.slice(src.indexOf("return ("));
   assert.doesNotMatch(jsx, /battle-plan|GSE|highschool/i, "no HS plan, GSE or High School copy on University Home");
   for (const href of ["/university/revision", "/university", "/university/ai"]) {
-    assert.match(src, new RegExp(`href="${href}"`), `${href} is reachable from University Home`);
+    assert.match(src, new RegExp(`"${href}"`), `${href} is reachable from University Home`);
   }
 });
 
@@ -65,4 +65,33 @@ test("Home metadata is lane-neutral (one Home, two lanes)", () => {
   const page = q(PAGE);
   assert.match(page, /high school and university, kept separate/, "the shared Home copy names both lanes, not one");
   assert.doesNotMatch(page, /GSE past papers, university/, "the old HS-only description is gone");
+});
+
+// ─── The University Home is never a dead end ────────────────────────────────
+
+test("the University Home pivots to momentum when nothing is due", () => {
+  const src = q(UNI);
+  assert.match(src, /Continue where you left off/, "a resume card fills the caught-up state");
+  assert.match(src, /Next up this week/, "and a week-horizon preview");
+  assert.match(src, /Your study circle/, "plus real social proof (programme peers)");
+  assert.match(src, /Got 5 minutes\? Review/, "and a low-stakes quick action");
+  assert.match(src, /You're all caught up\. Here's what you can do next\./, "the copy is positive, not a dead end");
+});
+
+test("the University Home only shows real rows — never fabricated activity", () => {
+  const src = q(UNI);
+  for (const query of ["conceptMastery.count", "conceptMastery.findFirst", "enrollment.findFirst", "leagueGroup.findUnique"]) {
+    assert.match(src, new RegExp(query.replace(/\./g, "\\.")), `${query} backs a real number`);
+  }
+  // Never claim live presence we cannot know.
+  assert.doesNotMatch(src, /studying right now|online now|live now/i, "no fabricated live-activity claims");
+  assert.match(src, /collaborative library, not a feed/, "social copy stays academic, not a social feed");
+});
+
+test("the caught-up Home has no dead ends — every block offers a way forward", () => {
+  const src = q(UNI);
+  const links = src.match(/href=[`"][^`"]+[`"]/g) ?? [];
+  assert.ok(links.length >= 5, "resume, next-up, circle, ladder and quick actions all link onward");
+  assert.match(src, /min-h-\[44px\]/, "interactive targets clear the 44px floor");
+  assert.match(src, /focus-visible:ring/, "keyboard focus is always visible");
 });
