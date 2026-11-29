@@ -182,12 +182,12 @@ export default function ProgressDashboard() {
                     <span className="block font-sans text-sm font-semibold text-slate-100">
                       {dashboardData.studyPlan.items.length} study items
                     </span>
-                    <Link href="/study-plan" className="text-sm text-slate-400 underline">
+                    <Link href="/battle-plan" className="text-sm text-slate-400 underline">
                       Edit plan
                     </Link>
                   </span>
                 ) : (
-                  <Link href="/study-plan" className="mt-1 inline-block text-sm text-slate-400 underline">
+                  <Link href="/battle-plan" className="mt-1 inline-block text-sm text-slate-400 underline">
                     Create a study plan
                   </Link>
                 )}
