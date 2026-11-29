@@ -55,3 +55,27 @@ test("the list wires the detail panel per assessment", () => {
   const list = q(LIST);
   assert.match(list, /<AssessmentDetail assessmentId=\{row\.id\} title=\{row\.title\} \/>/, "each row opens its own detail panel");
 });
+
+// ─── Generation UI: the model authors, the key stays server-side ─────────────
+
+test("the generate UI offers only honest sources (own notes or pasted text)", () => {
+  const src = q(DETAIL);
+  assert.match(src, /fetch\("\/api\/ai\/notes"/, "the note list comes from the learner's own notes");
+  assert.match(src, /Pick one of your notes, or paste source text\./, "and never a bodiless request");
+  assert.match(src, /api\/ai\/assessments\/\$\{assessmentId\}\/generate/, "generation goes through the server route");
+});
+
+test("the generate UI never trusts the model — it reloads the stored items and reports skips", () => {
+  const src = q(DETAIL);
+  assert.match(src, /await load\(\)/, "the list is re-read from the server after generation");
+  assert.match(src, /dropped for failing the invariants/, "dropped items are reported honestly, not hidden");
+  assert.match(src, /the answer key is stored server-side/, "the copy states the guarantee");
+  assert.doesNotMatch(src, /correctAnswer|correctAnswer:/, "no client-side key handling from generated output");
+});
+
+test("the generate UI meets the a11y floor (labelled controls, busy state, live note)", () => {
+  const src = q(DETAIL);
+  assert.match(src, /Pick a note…/, "the note picker has a labelled default");
+  assert.match(src, /disabled=\{generating\}/, "the button disables while generating");
+  assert.match(src, /role="status"/, "the added-items note is announced politely");
+});
