@@ -13,9 +13,14 @@ const ROOT = new URL("..", import.meta.url).pathname;
 const q = (p) => readFileSync(ROOT + p, "utf8");
 
 test("/study-plan redirects to the canonical Study plan surface", () => {
+  // A route-level redirect: an in-page redirect() renders inside the streaming
+  // shell and never emits the HTTP status, so non-JS clients and direct hits
+  // would get a blank 200. next.config is the mechanism that actually 308s.
+  const config = q("next.config.mjs");
+  assert.match(config, /source: "\/study-plan", destination: "\/battle-plan", permanent: true/, "the config redirects old links to the one plan page");
   const page = q("src/app/study-plan/page.tsx");
-  assert.match(page, /redirect\("\/battle-plan"\)/, "old links and bookmarks land on the one plan page");
-  assert.doesNotMatch(page, /^["']use client["']/m, "the redirect is server-side");
+  assert.match(page, /redirect\("\/battle-plan"\)/, "and the page itself still redirects as a fallback");
+  assert.doesNotMatch(page, /^["']use client["']/m, "the fallback is server-side");
 });
 
 test("the canonical Study plan page carries the folded manual builder", () => {
