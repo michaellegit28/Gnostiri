@@ -12,6 +12,7 @@ import {
   tierInfo,
 } from "@/lib/ranking";
 import { activeSeason, groupLeaderboard } from "@/lib/ranking-pool";
+import { resolveLearningDomain } from "@/lib/learning-domain-server";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,9 @@ export async function GET(_req: NextRequest) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
 
+  // The member's lane scopes which season/group they sit in.
+  const learningDomain = await resolveLearningDomain(user.id);
+
   const rankState =
     (await prisma.rankState.findUnique({ where: { userId: user.id } })) ??
     (await prisma.rankState.create({ data: { userId: user.id, stars: 0, tier: 1 } }));
@@ -46,7 +50,7 @@ export async function GET(_req: NextRequest) {
 
   // The member's seat in the season group assigned by the queue — scoped to
   // the running season, so a group from a closed season never resurfaces.
-  const season = await activeSeason();
+  const season = await activeSeason(learningDomain);
   const membership = await prisma.leagueGroupMember.findFirst({
     where: { userId: user.id, group: { seasonSlug: season.slug } },
     orderBy: { joinedAt: "desc" },

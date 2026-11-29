@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { AppDomain, Prisma } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import { randomUUID } from "crypto";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
+import { resolveLearningDomain } from "@/lib/learning-domain-server";
 import { hasPremiumAccess } from "@/lib/entitlements";
 import { PdfExtractionError, extractPdfText } from "@/lib/pdf";
 import {
@@ -177,6 +178,10 @@ export async function POST(req: NextRequest) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
 
+  // The Desk is lane-scoped: uploads are tagged with the uploader's lane so
+  // the Public Library browse and the dedupe cohort never cross lanes.
+  const domain = await resolveLearningDomain(user.id);
+
   let upload: ParsedUpload;
   try {
     const parsed = await parseUpload(req);
@@ -215,6 +220,7 @@ export async function POST(req: NextRequest) {
         userId: user.id,
         title: upload.filename.slice(0, 120),
         contentHash: `failed:${randomUUID()}`,
+        domain,
         status: "failed",
         pageCount: 0,
         errorNote: note,
@@ -229,6 +235,7 @@ export async function POST(req: NextRequest) {
         userId: user.id,
         title: upload.filename.slice(0, 120),
         contentHash: `failed:${randomUUID()}`,
+        domain,
         status: "failed",
         pageCount: extracted.pageCount,
         errorNote: `exceeds the ${MAX_PAGES}-page limit (${extracted.pageCount} pages)`,
@@ -246,7 +253,22 @@ export async function POST(req: NextRequest) {
   // still dedupe, while different scans never collide.
   const hash = normalised ? dedupeKey(normalised) : `scanned:${contentHashOf(upload.buffer.toString("base64"))}`;
 
-  const existing = await prisma.studyDocument.findUnique({ where: { contentHash: hash } });
+  // Lane-scoped dedupe: identical texts reuse the artifact only within the
+  // same lane, so the cohort never crosses lanes. The catch is pre-migration
+  // compatibility only (the lane column isn't live yet) — an empty result
+  // never falls back across lanes.
+  let existing: { id: string; userId: string; title: string } | null = null;
+  try {
+    existing = await prisma.studyDocument.findFirst({
+      where: { contentHash: hash, domain },
+      select: { id: true, userId: true, title: true },
+    });
+  } catch {
+    existing = await prisma.studyDocument.findUnique({
+      where: { contentHash: hash },
+      select: { id: true, userId: true, title: true },
+    });
+  }
   if (existing) {
     // Already on this user's own desk? A repeat upload must not duplicate
     // their quiz items or stack a second copy of the same plan.
@@ -303,7 +325,7 @@ export async function POST(req: NextRequest) {
       userId: user.id,
       title: upload.filename.slice(0, 120),
       contentHash: hash,
-      domain: "highschool" as AppDomain,
+      domain,
       subjectSlug: upload.subjectSlug,
       status: "processing",
       pageCount: extracted.pageCount,

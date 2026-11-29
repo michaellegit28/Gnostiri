@@ -1124,6 +1124,7 @@ model StudyTask {
 model Season {
   slug     String   @id
   name     String
+  domain   AppDomain @default(highschool) // lane-scoped: a season belongs to one lane
   startsAt DateTime
   endsAt   DateTime
   status   String   @default("active") // active | closed
@@ -1131,6 +1132,8 @@ model Season {
   groups  LeagueGroup[]      @relation("SeasonGroups")
   matches PodMatch[]         @relation("SeasonMatches")
   hall    HallOfFameEntry[]  @relation("SeasonHall")
+
+  @@index([domain, status])
 }
 
 // The single ledger. Every star a member earns or burns is one row, with the

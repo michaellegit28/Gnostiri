@@ -5,6 +5,7 @@ import {
   groupName,
   seasonDates,
 } from "@/lib/ranking";
+import { domainLabel, type LearningDomain } from "@/lib/learning-domain";
 
 /**
  * src/lib/ranking-pool.ts — the ladder's store: pools, seasons, groups (Phase 7).
@@ -298,21 +299,44 @@ export const CURRENT_SEASON_SLUG = "s3-2026";
 /**
  * The season the ladder runs in: the row flagged active, or the soft-launch
  * season if none is flagged yet. Idempotent, so the first queue call after a
- * deploy creates the season row rather than failing.
+ * deploy creates the season row rather than failing. Lane-scoped: each lane
+ * runs its own season, so a High School member never queues into a
+ * University season (or vice versa).
  */
-export async function activeSeason() {
-  const existing = await prisma.season.findFirst({
-    where: { status: "active" },
-    orderBy: { startsAt: "desc" },
-  });
+export async function activeSeason(domain: LearningDomain = "highschool") {
+  const existing = await activeSeasonFor(domain);
   if (existing) return existing;
 
   const dates = seasonDates(CURRENT_SEASON_SLUG);
   return prisma.season.upsert({
-    where: { slug: dates.slug },
-    create: { ...dates, status: "active" },
+    where: { slug: seasonSlugFor(dates.slug, domain) },
+    create: { ...dates, slug: seasonSlugFor(dates.slug, domain), name: `${dates.name} · ${domainLabel(domain)}`, status: "active", domain },
     update: {},
   });
+}
+
+/** Per-lane season slug: one season id per lane, never shared. */
+export function seasonSlugFor(slug: string, domain: LearningDomain): string {
+  return `${slug}-${domain}`;
+}
+
+/**
+ * The active season for a lane. Falls back to the unfiltered lookup only when
+ * the lane column is not live yet (pre-migration compatibility); once the
+ * owner-applied migration lands, every read is lane-scoped.
+ */
+export async function activeSeasonFor(domain: LearningDomain) {
+  try {
+    return await prisma.season.findFirst({
+      where: { status: "active", domain },
+      orderBy: { startsAt: "desc" },
+    });
+  } catch {
+    return prisma.season.findFirst({
+      where: { status: "active" },
+      orderBy: { startsAt: "desc" },
+    });
+  }
 }
 
 /** Every group of a season and tier, with its live member count. */

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
+import { resolveLearningDomain } from "@/lib/learning-domain-server";
 
 /**
  * /api/library — the Public Library (ROADMAP.md Phase 4).
@@ -59,35 +60,66 @@ export async function GET(req: NextRequest) {
   const take = Number.isFinite(parsedTake) ? Math.min(Math.max(parsedTake, 1), TAKE_CAP) : DEFAULT_TAKE;
   const skip = Number.isFinite(parsedSkip) ? Math.max(parsedSkip, 0) : 0;
 
-  const where = {
-    visibility: "public",
-    status: "ready",
+  // The Public Library is lane-scoped: a High School session browses High
+  // School artifacts, a University session browses University ones.
+  const user = await getCurrentUser();
+  const domain = await resolveLearningDomain(user?.id);
+  const filters = {
     ...(q ? { title: { contains: q, mode: "insensitive" as const } } : {}),
     ...(subject ? { subjectSlug: subject } : {}),
   };
+  const where = { visibility: "public", status: "ready", domain, ...filters };
 
-  const [rows, total] = await Promise.all([
-    prisma.studyDocument.findMany({
-      where,
-      orderBy: [{ reuseCount: "desc" }, { createdAt: "desc" }],
-      // No quiz item rows are selected here — only a count. Stems and answers
-      // stay off the public list; a preview is the notes' headings.
-      select: {
-        id: true,
-        title: true,
-        subjectSlug: true,
-        pageCount: true,
-        reuseCount: true,
-        createdAt: true,
-        notes: true,
-        user: { select: { name: true } },
-        _count: { select: { quizItems: true } },
-      },
-      skip,
-      take,
-    }),
-    prisma.studyDocument.count({ where }),
-  ]);
+  let rows;
+  let total;
+  try {
+    [rows, total] = await Promise.all([
+      prisma.studyDocument.findMany({
+        where,
+        orderBy: [{ reuseCount: "desc" }, { createdAt: "desc" }],
+        // No quiz item rows are selected here — only a count. Stems and answers
+        // stay off the public list; a preview is the notes' headings.
+        select: {
+          id: true,
+          title: true,
+          subjectSlug: true,
+          pageCount: true,
+          reuseCount: true,
+          createdAt: true,
+          notes: true,
+          user: { select: { name: true } },
+          _count: { select: { quizItems: true } },
+        },
+        skip,
+        take,
+      }),
+      prisma.studyDocument.count({ where }),
+    ]);
+  } catch {
+    // Pre-migration compatibility: the lane column is added by an owner-applied
+    // migration; until it lands, browse unfiltered rather than erroring.
+    const legacyWhere = { visibility: "public", status: "ready", ...filters };
+    [rows, total] = await Promise.all([
+      prisma.studyDocument.findMany({
+        where: legacyWhere,
+        orderBy: [{ reuseCount: "desc" }, { createdAt: "desc" }],
+        select: {
+          id: true,
+          title: true,
+          subjectSlug: true,
+          pageCount: true,
+          reuseCount: true,
+          createdAt: true,
+          notes: true,
+          user: { select: { name: true } },
+          _count: { select: { quizItems: true } },
+        },
+        skip,
+        take,
+      }),
+      prisma.studyDocument.count({ where: legacyWhere }),
+    ]);
+  }
 
   return NextResponse.json({
     items: rows.map((doc) => ({

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CalendarDays, FileBadge, History, Trophy } from "lucide-react";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
+import { resolveLearningDomain } from "@/lib/learning-domain-server";
 import { tierInfo } from "@/lib/ranking";
 
 export const dynamic = "force-dynamic";
@@ -48,8 +49,12 @@ function lifecycleStyle(label: string) {
 export default async function SeasonsPage() {
   const user = await getCurrentUser();
   const now = Date.now();
+  // The season list is lane-scoped: a High School session never sees
+  // University seasons (or vice versa).
+  const learningDomain = await resolveLearningDomain(user?.id);
   const [seasons, memberships] = await Promise.all([
     prisma.season.findMany({
+      where: { domain: learningDomain },
       orderBy: [{ startsAt: "desc" }, { slug: "desc" }],
       select: {
         slug: true,
