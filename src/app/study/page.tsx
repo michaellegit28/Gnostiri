@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Study — Gnostiri",
-  description: "Your study lane, open research trails, and your own uploaded material.",
+  description: "Everything you can study: exam halls, courses, your tutor and the trails in between.",
 };
 
 /**
@@ -65,7 +65,7 @@ export default async function StudyPage() {
             label: "AI Studio",
             icon: "Sparkles",
             line: "Lecture capture, notes and AI-generated assessments",
-            count: "Advanced lane",
+            count: "Advanced",
             audience: "university" as const,
           },
           {
@@ -86,14 +86,6 @@ export default async function StudyPage() {
           },
         ]
       : [
-          {
-            href: "/highschool",
-            label: "High School",
-            icon: "BookOpen",
-            line: "GSE past papers and the syllabuses behind them",
-            count: `${jambQuestions.toLocaleString("en-NG")} questions · ${jambSubjects} subjects`,
-            audience: "highschool" as const,
-          },
           {
             href: "/highschool/exams",
             label: "GSE exam halls",
@@ -148,21 +140,21 @@ export default async function StudyPage() {
   ];
 
   const sections = [
-    { id: "lane", label: `Your lane — ${domainLabel(domain)}`, cards: laneCards },
+    { id: "school", label: domainLabel(domain), cards: laneCards },
     { id: "tools", label: "Tools", cards: toolCards },
   ].map((section) => ({ ...section, cards: section.cards.filter((card) => isVisibleForAudience(card.audience, domain)) }));
 
   return (
     <main className="mx-auto max-w-4xl px-5 py-8 md:py-12">
       <p className="text-[11px] uppercase tracking-[0.3em] text-primary">Study</p>
-      <h1 className="gn-title-gradient mt-3 font-serif text-3xl font-bold tracking-tight md:text-4xl">Your study lane</h1>
+      <h1 className="gn-title-gradient mt-3 font-serif text-3xl font-bold tracking-tight md:text-4xl">Study</h1>
       <p className="mt-3 max-w-2xl text-sm text-muted">
-        Everything in your current lane, plus the tools that follow you everywhere.{" "}
+        Everything for {domainLabel(domain)}, plus the tools that follow you everywhere.{" "}
         <Link
           href="/settings#learning-domain-settings"
           className="font-semibold text-electric-text underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          Lane settings
+          Switch school type
         </Link>{" "}
         live in Settings.
       </p>

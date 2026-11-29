@@ -209,7 +209,7 @@ export default async function UniversityToday({ userId }: { userId: string }) {
             <p className="mt-2 text-sm font-semibold text-ink">
               You and {peers - 1} other student{peers - 1 === 1 ? "" : "s"} share {programme.name}
             </p>
-            <p className="mt-0.5 text-xs text-muted">Same programme, same lane — a collaborative library, not a feed.</p>
+            <p className="mt-0.5 text-xs text-muted">Same programme, same school — a collaborative library, not a feed.</p>
           </div>
         ) : null}
 

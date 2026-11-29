@@ -33,10 +33,10 @@ export default function LearningDomainControls() {
   return (
     <section aria-labelledby="learning-domain" className="gn-card rounded-2xl p-5">
       <h2 id="learning-domain" className="font-serif text-xl font-bold text-ink">
-        Your learning lane
+        High School or University
       </h2>
       <p className="mt-1 text-sm text-muted">
-        Gnostiri is split by lane so you only see the content and features you study for. Discovery stays open to
+        Gnostiri keeps High School and University separate so you only see the content and features you study for. Discovery stays open to
         both. You can change this at any time.
       </p>
 

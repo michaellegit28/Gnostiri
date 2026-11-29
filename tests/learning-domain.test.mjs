@@ -53,9 +53,12 @@ test("the shell renders a lane-filtered navigation, not the mixed global list", 
 test("the study hub only serves the lane card, and always serves shared surfaces", () => {
   assert.match(STUDY_GRID, /isVisibleForAudience\(card\.audience, domain\)/);
   assert.match(STUDY_GRID, /"use client"/);
-  for (const card of ["/highschool", "/university", "/discovery", "/desk"]) {
+  // One door per destination: the hub links the lane's real surfaces, not a
+  // second High School hub that duplicates them.
+  for (const card of ["/highschool/exams", "/highschool/study", "/cbt", "/university", "/discovery", "/desk"]) {
     assert.match(STUDY_PAGE, new RegExp(`href:\\s*"${card}"`), `the study page carries the ${card} spec in the source`);
   }
+  assert.doesNotMatch(STUDY_PAGE, /href: "\/highschool"/, "no duplicate High School hub card");
   assert.match(STUDY_PAGE, /audience: "highschool"/);
   assert.match(STUDY_PAGE, /audience: "university"/);
   assert.match(STUDY_PAGE, /audience: "shared"/);

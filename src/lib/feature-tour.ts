@@ -9,9 +9,9 @@ export interface FeatureTourSlide {
 
 export const FEATURE_TOUR_SLIDES: FeatureTourSlide[] = [
   {
-    id: "lanes",
-    title: "Two lanes",
-    body: "University and High School stay separate. Use the lane tabs on Today, or the lane switch in the menu, to switch.",
+    id: "schools",
+    title: "High School & University",
+    body: "University and High School stay separate. Switch any time from the menu or Settings.",
   },
   {
     id: "study",
@@ -26,12 +26,12 @@ export const FEATURE_TOUR_SLIDES: FeatureTourSlide[] = [
   {
     id: "shared",
     title: "Shared",
-    body: "Discovery, League, Library and My Learning are available in both lanes.",
+    body: "Discovery, League, Library and My Learning are available in both.",
   },
   {
     id: "settings",
     title: "Settings",
-    body: "Change lane, appearance, themes, accessibility and replay this tour from Settings.",
+    body: "Switch school type, appearance, themes, accessibility and replay this tour from Settings.",
   },
 ];
 
