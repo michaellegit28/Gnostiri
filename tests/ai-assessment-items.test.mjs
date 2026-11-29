@@ -68,3 +68,38 @@ test("the attempt route degrades gracefully like the rest of the AI lane", () =>
   assert.match(route, /Answer at least one item/, "and so does a blank submission");
   assert.match(route, /where: \{ id, userId: user\.id \}/, "ownership enforced");
 });
+
+// ─── Generation: the model authors, the key is still stored server-side ──────
+
+const GENERATE_ROUTE = "src/app/api/ai/assessments/[id]/generate/route.ts";
+
+test("generation turns a real source into items and never fabricates one", () => {
+  const route = q(GENERATE_ROUTE);
+  assert.match(route, /noteId/, "a source is one of the learner's own notes");
+  assert.match(route, /pasted/, "or pasted text");
+  assert.match(route, /Pick one of your notes, or paste source text/, "and never a bodiless request");
+  assert.match(route, /where: \{ id: noteId, userId: user\.id \}/, "notes are ownership-scoped");
+  assert.match(route, /pasted\.slice\(0, QUIZ_TEXT_CAP\)/, "pasted text is capped for cost");
+});
+
+test("every generated item still passes the house invariants", () => {
+  const route = q(GENERATE_ROUTE);
+  assert.match(route, /validateQuizItem\(draft\)/, "the same invariant checker the Desk pipeline uses");
+  assert.match(route, /No generated item passed the house invariants/, "a fully-invalid batch is refused, not stored");
+  assert.match(route, /correctIndex: draft\.options\.indexOf\(draft\.correctAnswer\)/, "the key is resolved verbatim from the options");
+});
+
+test("generation is env-gated and degrades honestly", () => {
+  const route = q(GENERATE_ROUTE);
+  assert.match(route, /isAiConfigured\(\)/, "the generator is env-gated like the rest of the AI lane");
+  assert.match(route, /AI generation isn't configured on this deployment yet/, "an unconfigured deploy gets an honest 503");
+  assert.match(route, /model returned no items/, "and so does an empty model response");
+});
+
+test("generation respects the item cap and stays deterministic afterwards", () => {
+  const route = q(GENERATE_ROUTE);
+  assert.match(route, /MAX_ITEMS - items\.length/, "the remaining room caps the batch");
+  assert.match(route, /buildItem\(\{/, "generated items go through the same server-minted builder");
+  const attempt = q(ATTEMPT_ROUTE);
+  assert.match(attempt, /scoreAttempt\(items, responses\)/, "grading stays deterministic — the model never grades");
+});
