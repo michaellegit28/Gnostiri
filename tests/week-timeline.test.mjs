@@ -15,11 +15,11 @@ const TIMELINE = "src/components/progress/WeekTimeline.tsx";
 const PROGRESS_PAGE = "src/app/progress/page.tsx";
 const API = "src/app/api/battle-plan/route.ts";
 
-test("the week strip renders on /progress, not Home", () => {
-  const page = q(PROGRESS_PAGE);
-  assert.match(page, /WeekTimeline/, "Progress renders the seven-day timeline");
+test("the week strip lives with today's plan on Home (High School only)", () => {
   const home = q("src/app/page.tsx");
-  assert.doesNotMatch(home, /WeekTimeline|Seven-day path/, "Home carries no calendar strip");
+  assert.match(home, /<WeekTimeline domain={domain} \/>/, "Home renders the seven-day strip for the High School lane");
+  const progress = q(PROGRESS_PAGE);
+  assert.doesNotMatch(progress, /WeekTimeline/, "and Progress no longer carries it");
 });
 
 test("the battle-plan API feeds the timeline a seven-day week array", () => {

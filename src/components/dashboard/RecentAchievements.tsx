@@ -79,14 +79,16 @@ export default async function RecentAchievements({ userId }: { userId: string })
           live pod and it lands here.
         </p>
       ) : (
-        <ul className="mt-4 space-y-3">
+        // A horizontal scrolling row of badges (Apple-Fitness style) — the
+        // demoted gamification strip at the bottom of Progress.
+        <ul className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2">
           {badges.map((b) => (
             <li
               key={b.id}
-              className="gn-badge is-new flex items-center gap-3 rounded-xl border border-line bg-surface/40 p-3"
+              className="gn-badge is-new flex w-40 shrink-0 snap-start flex-col items-center gap-2 rounded-xl border border-line bg-surface/40 p-4 text-center"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">
-                <Award className="h-5 w-5" aria-hidden />
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 text-gold">
+                <Award className="h-6 w-6" aria-hidden />
               </span>
               <span className="min-w-0">
                 <span className="block text-sm font-semibold text-slate-100">{b.label}</span>
@@ -97,12 +99,12 @@ export default async function RecentAchievements({ userId }: { userId: string })
             </li>
           ))}
           {certs.map((c) => (
-            <li key={c.id} className="flex items-center gap-3 rounded-xl border border-line bg-surface/40 p-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mod-uni-a/15 text-electric-text">
-                <GraduationCap className="h-5 w-5" aria-hidden />
+            <li key={c.id} className="flex w-40 shrink-0 snap-start flex-col items-center gap-2 rounded-xl border border-line bg-surface/40 p-4 text-center">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-mod-uni-a/15 text-electric-text">
+                <GraduationCap className="h-6 w-6" aria-hidden />
               </span>
               <span className="min-w-0">
-                <span className="block truncate text-sm font-semibold text-slate-100">{c.courseTitle}</span>
+                <span className="block text-sm font-semibold text-slate-100">{c.courseTitle}</span>
                 <span className="block text-xs text-muted">Course completed · {c.issuedAt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
               </span>
             </li>

@@ -27,7 +27,7 @@ test("the analytics live on Progress, not Home", () => {
   const progress = q("src/app/progress/page.tsx");
   assert.match(progress, /LeagueStatusWidget/, "league status is on Progress");
   assert.match(progress, /RecentAchievements/, "achievements are on Progress");
-  assert.match(progress, /<StatsRow /, "the stat chips are on Progress");
+  assert.match(progress, /<ProgressDashboard /, "the analytics dashboard is on Progress");
 });
 
 test("the signed-out landing is numbers-first and category-free", () => {
