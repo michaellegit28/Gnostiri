@@ -60,11 +60,11 @@ export const MAX_ITEMS = 100;
 export const MIN_OPTIONS = 2;
 export const MAX_OPTIONS = 5;
 
-export function newItemId(): string {
+function newItemId(): string {
   return `itm_${randomUUID().replace(/-/g, "").slice(0, 16)}`;
 }
 
-export function newOptionId(): string {
+function newOptionId(): string {
   return `opt_${randomUUID().replace(/-/g, "").slice(0, 12)}`;
 }
 
