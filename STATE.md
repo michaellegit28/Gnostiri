@@ -944,3 +944,48 @@ shared study surface**, and raise the UI to a premium/tactile standard. Payments
 - **Gates** — tsc · next lint · node --test → **448 pass / 0 fail**; prod verified (/, /study, /progress,
   /practice, /battle-plan all 200; HS practice payload carries no "Course exam halls"; no "Battle Plan"
   copy remains).
+
+## 2026-11-29/30 — IA overhaul completion, lane separation, AI assessments, perfection sweep (#105–#129)
+
+All merged to `main`, deployed and verified (prod sweep: every route 200 except the two intentional
+308s — `/study-plan`→`/battle-plan`, `/highschool`→`/highschool/exams`).
+
+- **Menu** — anchored top-left, **extended vertically** to the bottom inset; Account (Gnostiri Prime /
+  Profile / Settings) pinned at the panel bottom. No duplicate Settings; Study/Discover/My Learning are
+  menu accordions.
+- **Home** — action-only (greeting + the lane's own "what now" + View full plan) and **explicitly split
+  per lane**: HS = study-plan path (+ the week strip, moved back per the latest directive); University =
+  `UniversityToday` (SM-2 due count, resume, next-up, real programme peers + ranking circle, quick
+  actions). Overdue collapses to one banner. HS empty states are action-rich (never dead ends).
+- **Lane separation (owner directive)** — the lane toggle exists ONLY in the menu and Settings, enforced
+  by a full-`src` contract; the switch is **live** (`router.refresh()` — no manual reload). Payloads are
+  lane-scoped server-side on `/study` AND `/practice`; Progress, the week strip and the stat chips are
+  lane-scoped; `/battle-plan` API is HS-only; the tutor API is domain-scoped.
+- **Naming** — every user-visible "Battle Plan" → **"Study plan"**; "lane" vocabulary removed from all
+  rendered copy (High School / University instead); the PWA shortcut's mislabelled "GPE papers" (pointing
+  at the GSE Examination Centre) fixed; `/practice` metadata GPE→GSE. One door per destination: the
+  duplicate `/highschool` hub redirects to the Examination Centre.
+- **Progress** — a full animated analytics dashboard: donut rings, weekly activity bars (ghost-bar empty
+  state), self-drawing accuracy trend, scroll-fill mastery bars, first-quiz + weak-spot CTAs; the
+  school-type toggle and Today's Plan removed; ranking/achievements demoted to the bottom with a
+  horizontal badge row. Motion collapses under `prefers-reduced-motion`.
+- **Examination Centre** — developer-docs section deleted, empty format classes never render, Continue on
+  top, punchy board copy, flattened cards.
+- **AI Studio assessments** — full lifecycle: create → author items → **generate from own notes/pasted
+  text** (invariant-checked, key stored server-side) → take → **deterministic server-side score** →
+  attempt history; a finished attempt advances the streak; a **daily generation cost guard** (fail-open
+  Upstash counter) protects the model spend.
+- **Store packaging** — `docs/store-packaging.md` runbook (Play TWA flow, the F-Droid reality, the Apple
+  reality, listing checklist); env names `TWA_PACKAGE_NAME` + `TWA_SHA256_CERT_FINGERPRINTS`; the
+  Digital Asset Links route is env-driven and 404s honestly until configured.
+- **Perfection sweep** — dead components/exports deleted, link integrity verified (no broken static
+  links), no console debris, a11y labels present on all new controls, `/cbt/setup?board=` deep link
+  confirmed working.
+- **Gates** — `prisma generate` · `tsc` · `next lint` · `node --test` → **513 pass / 0 fail**.
+
+**Owner actions pending** (owner-side only):
+1. Apply `prisma/migrations/20261128140000_lane_scope_compete/migration.sql` (Season.domain) in the
+   Supabase SQL editor — Library/Compete content filters activate on apply (fallbacks keep it working).
+2. Set `TWA_PACKAGE_NAME` + `TWA_SHA256_CERT_FINGERPRINTS` (upload key AND Play App Signing key) before
+   a Play build.
+3. Rotate `VERCEL_TOKEN` + `UPSTASH_REDIS_REST_TOKEN` post-session (standing).
