@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ClipboardList, Plus, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronRight, ClipboardList, Plus, Trash2 } from "lucide-react";
+import AssessmentDetail from "@/components/university/AssessmentDetail";
 
 interface AiAssessment {
   id: string;
@@ -10,14 +11,15 @@ interface AiAssessment {
   createdAt: string;
 }
 
-/** University AI Studio — assessments. A titled assessment container; adding
- * items and the deterministic scoring attempt land next. */
+/** University AI Studio — assessments. Create a container, author its items,
+ * take it, and read the deterministic score (graded server-side). */
 export default function AiAssessments() {
   const [rows, setRows] = useState<AiAssessment[] | null>(null);
   const [title, setTitle] = useState("");
   const [busy, setBusy] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setError("");
@@ -126,20 +128,38 @@ export default function AiAssessments() {
           <p className="text-sm text-muted">No assessments yet — create your first above.</p>
         ) : (
           <ul className="space-y-2">
-            {rows.map((row) => (
-              <li key={row.id} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface/40 p-4">
-                <div className="font-semibold text-ink">{row.title}</div>
-                <button
-                  type="button"
-                  onClick={() => void remove(row.id)}
-                  disabled={deletingId === row.id}
-                  aria-label={`Delete assessment: ${row.title}`}
-                  className="gn-motion flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-subtle transition-colors hover:text-danger focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50"
-                >
-                  <Trash2 className="h-4 w-4" aria-hidden />
-                </button>
-              </li>
-            ))}
+            {rows.map((row) => {
+              const open = openId === row.id;
+              return (
+                <li key={row.id} className="rounded-xl border border-line bg-surface/40 p-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setOpenId(open ? null : row.id)}
+                      aria-expanded={open}
+                      className="gn-motion flex min-h-[44px] flex-1 items-center gap-2 text-left font-semibold text-ink transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      {open ? (
+                        <ChevronDown className="h-4 w-4 shrink-0" aria-hidden />
+                      ) : (
+                        <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
+                      )}
+                      {row.title}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void remove(row.id)}
+                      disabled={deletingId === row.id}
+                      aria-label={`Delete assessment: ${row.title}`}
+                      className="gn-motion flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-subtle transition-colors hover:text-danger focus:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50"
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden />
+                    </button>
+                  </div>
+                  {open ? <AssessmentDetail assessmentId={row.id} title={row.title} /> : null}
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>
