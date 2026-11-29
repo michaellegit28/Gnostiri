@@ -14,7 +14,7 @@ const q = (p) => readFileSync(ROOT + p, "utf8");
 
 const PAGE = "src/app/progress/page.tsx";
 const CLIENT = "src/components/progress/ProgressDashboard.tsx";
-const STATS = "src/components/dashboard/StatsRow.tsx";
+const RINGS = "src/components/progress/StatRings.tsx";
 const HOME = "src/app/page.tsx";
 
 test("Progress is a server component that gates auth server-side", () => {
@@ -25,40 +25,37 @@ test("Progress is a server component that gates auth server-side", () => {
   assert.match(page, /Sign in required/, "an anonymous visitor gets the sign-in card");
 });
 
-test("Progress carries the relocated analytics surfaces", () => {
+test("Progress carries the analytics surfaces, with gamification demoted to the bottom", () => {
   const page = q(PAGE);
-  assert.match(page, /<StatsRow /, "stat chips (streak / accuracy / minutes)");
-  assert.match(page, /<WeekTimeline /, "the seven-day plan timeline");
+  assert.match(page, /<ProgressDashboard domain={domain} \/>/, "the analytics dashboard gets the server-resolved lane");
   assert.match(page, /<LeagueStatusWidget \/>/, "the global ranking");
   assert.match(page, /<RecentAchievements /, "recent achievements");
-  assert.match(page, /<ProgressDashboard \/>/, "the lane-filtered tables (client half)");
+  assert.ok(page.indexOf("Ranking & achievements") > page.indexOf("<ProgressDashboard"), "ranking + achievements render BELOW the analytics dashboard");
   const home = q(HOME);
   for (const banned of [/StatsRow/, /LeagueStatusWidget/, /RecentAchievements/]) {
     assert.doesNotMatch(home, banned, "Home carries no analytics");
   }
 });
 
-test("the lane-filtered tables are the client half and fetch by lane", () => {
+test("the analytics dashboard is the client half, server-scoped to one lane", () => {
   const src = q(CLIENT);
-  assert.match(src, /^["']use client["']/m, "tabs and retries need a client component");
-  assert.match(src, /api\/progress\/dashboard\?domain=\$\{activeTab\}/, "the lane tab drives the fetch");
+  assert.match(src, /^["']use client["']/m, "the interactive dashboard is a client component");
+  assert.match(src, /api\/progress\/dashboard\?domain=\$\{domain\}/, "the server-resolved lane drives the fetch");
   assert.doesNotMatch(src, /@\/lib\/db|from ["']@prisma\/client["']/, "no DB client in the client bundle");
-  for (const tab of ["highschool", "university", "extras"]) {
-    assert.match(src, new RegExp(`setActiveTab\\("${tab}"\\)`), `the ${tab} lane tab exists`);
-  }
+  assert.doesNotMatch(src, /setActiveTab/, "no school-type toggle on Progress — it lives in the menu and Settings");
+  assert.doesNotMatch(src, /studyPlan/, "no Today's plan card — that is Home's job");
 });
 
-test("the stat chips are lane-scoped — a High School session never sees University numbers", () => {
-  const src = q(STATS);
-  assert.match(src, /domain\?: LearningDomain/, "StatsRow accepts the active lane");
-  assert.match(src, /quizAttempt\.aggregate\(\{[\s\S]{0,120}domain/, "quiz rows are filtered by lane");
-  assert.match(src, /uniOnly/, "university-only surfaces (course sessions, desk tasks) are excluded for High School");
-  assert.match(src, /all scored \$\{domainLabel\(domain\)\} sessions/, "the accuracy hint names the lane");
+test("the headline stats are animated rings, not rectangular cards", () => {
+  const src = q(RINGS);
+  assert.match(src, /^["']use client["']/m, "the rings animate on mount");
+  assert.match(src, /strokeDasharray/, "each stat is an SVG donut");
+  assert.match(src, /strokeDashoffset=\{circumference \* \(1 - progress\)\}/, "the ring fills, not just a number");
+  assert.match(src, /aria-label="Your headline stats"/, "the trio is one labelled group");
 });
 
-test("the stat chips do not self-link when rendered on Progress", () => {
-  const src = q(STATS);
-  assert.match(src, /linkTo = "\/progress"/, "the chips link out by default");
-  assert.match(src, /linkTo \?/, "and degrade to a non-link when already on that page");
-  assert.match(q(PAGE), /<StatsRow userId=\{user\.id\} domain=\{domain\} linkTo=\{null\} \/>/, "Progress passes no self-link");
+test("the ring numbers stay honest while the ring shows the goal", () => {
+  const src = q(RINGS);
+  assert.match(src, /Math\.max\(0, Math\.min\(1, goal > 0 \? value \/ goal : 0\)\)/, "the ring caps at its goal");
+  assert.match(src, /display: streak > 0 \? `\$\{streak\}` : "—"/, "but the displayed number is the real value");
 });

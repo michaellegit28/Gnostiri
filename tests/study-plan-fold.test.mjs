@@ -38,10 +38,12 @@ test("the folded form is lane-scoped by the session — no domain selector", () 
   assert.match(src, /\/api\/study-plans/, "through the same plan API");
 });
 
-test("Progress points at the canonical plan route, not the old one", () => {
+test("no links to the folded plan route remain anywhere", () => {
+  const home = q("src/app/page.tsx");
+  assert.doesNotMatch(home, /href="\/study-plan"/, "Home points at the canonical plan surface");
+  assert.match(home, /href="\/battle-plan"/, "via the View full plan link");
   const dash = q("src/components/progress/ProgressDashboard.tsx");
-  assert.doesNotMatch(dash, /href="\/study-plan"/, "no links to the folded route remain");
-  assert.match(dash, /href="\/battle-plan"/, "Progress edits the plan on the canonical surface");
+  assert.doesNotMatch(dash, /study-plan/, "and Progress carries no plan card at all");
 });
 
 test("the folded form meets the a11y floor (labelled controls, 44px targets, visible focus, live states)", () => {

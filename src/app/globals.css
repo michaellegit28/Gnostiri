@@ -154,6 +154,37 @@ html.lite img, html.lite video, html.lite canvas, html.lite .heavy-widget { disp
   }
 }
 
+/* ── Progress charts ───────────────────────────────────────────────────────
+   The analytics dashboard's motion: bars rise, the trend line draws itself,
+   content fades in. All of it collapses under the reduced-motion block above
+   (durations forced to ~0), so reduced-motion users see the final state.    */
+@keyframes gn-bar-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes gn-line-draw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes gn-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* ── Design tokens ───────────────────────────────────────────────────────
    Zinc + one gold accent. Tokens are RGB CHANNEL triples so Tailwind opacity
    modifiers (bg-white/5, bg-slate-950/60) work. Light mode is a data-theme

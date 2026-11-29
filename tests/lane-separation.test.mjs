@@ -92,12 +92,13 @@ test("Discovery is the ONLY shared study surface; everything else is per-lane", 
   assert.deepEqual(certAudiences, ["university"], "certificates belong to University only");
 });
 
-test("the progress week strip never ships the High School plan to a University session", () => {
+test("the week strip never ships the High School plan to a University session", () => {
   const src = q("src/components/progress/WeekTimeline.tsx");
   assert.match(src, /if \(!isHighSchool\) return;/, "a University session never fetches the HS battle plan");
   assert.match(src, /domain: LearningDomain/, "the timeline takes the active lane");
   assert.match(src, /University revision follows your courses/, "and gets an honest University pointer instead");
-  assert.match(q("src/app/progress/page.tsx"), /<WeekTimeline domain=\{domain\} \/>/, "Progress passes the resolved lane");
+  assert.match(q("src/app/page.tsx"), /<WeekTimeline domain=\{domain\} \/>/, "Home passes the resolved lane");
+  assert.doesNotMatch(q("src/app/progress/page.tsx"), /WeekTimeline/, "and Progress no longer carries it");
 });
 
 test("the battle plan API is High School only (University revision is the SM-2 schedule)", () => {

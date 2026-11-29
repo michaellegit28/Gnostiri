@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Greeting from "@/components/dashboard/Greeting";
 import BattlePlanHero from "@/components/dashboard/TodaysPath";
 import UniversityToday from "@/components/dashboard/UniversityToday";
+import WeekTimeline from "@/components/progress/WeekTimeline";
 import Landing from "@/components/landing/Landing";
 import { LogoMark } from "@/components/brand/Logo";
 import AnalyticsBeacon from "@/components/dashboard/AnalyticsBeacon";
@@ -75,6 +76,8 @@ export default async function Home() {
             >
               View full plan →
             </Link>
+            {/* The week strip lives with today's plan (High School surface). */}
+            <WeekTimeline domain={domain} />
           </>
         )}
       </section>
