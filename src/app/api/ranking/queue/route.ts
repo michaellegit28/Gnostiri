@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
+import { resolveLearningDomain } from "@/lib/learning-domain-server";
 import { POD_WINDOW_SECONDS, tierFor, tierInfo } from "@/lib/ranking";
 import { activeSeason, findOrCreateGroup, groupLeaderboard } from "@/lib/ranking-pool";
 
@@ -23,7 +24,8 @@ export async function POST(_req: NextRequest) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
 
-  const season = await activeSeason();
+  // Lane-scoped queue: the member joins their own lane's season.
+  const season = await activeSeason(await resolveLearningDomain(user.id));
 
   // First visit: 0 stars, tier 1, no group. Never trusting a client-supplied
   // — stars only ever change on the server (see /pods/[matchId]/submit).

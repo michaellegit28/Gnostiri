@@ -2,6 +2,8 @@ import Link from "next/link";
 import { CalendarRange, Crown, Flame, PlusCircle, Sparkles, Trophy } from "lucide-react";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
+import { resolveLearningDomain } from "@/lib/learning-domain-server";
+import { activeSeasonFor } from "@/lib/ranking-pool";
 import {
   COMPETITION_FORMATS,
   FORMAT_META,
@@ -209,6 +211,9 @@ function CupSection({
 export default async function LeagueLobby() {
   const user = await getCurrentUser();
 
+  // The viewer's lane scopes which ranking season the lobby names.
+  const learningDomain = await resolveLearningDomain(user?.id);
+
   // Public cups plus everything the signed-in viewer hosts or has joined.
   const where = user
     ? { OR: [{ visibility: "public" }, { hostId: user.id }, { members: { some: { userId: user.id } } }] }
@@ -224,11 +229,9 @@ export default async function LeagueLobby() {
         _count: { select: { members: true } },
       },
     }),
-    prisma.season.findFirst({
-      where: { status: "active" },
-      orderBy: { startsAt: "desc" },
-      select: { name: true, status: true, endsAt: true },
-    }),
+    activeSeasonFor(learningDomain).then((season) =>
+      season ? { name: season.name, status: season.status, endsAt: season.endsAt } : null,
+    ),
   ]);
   const cups = cupRows as CupRow[];
 

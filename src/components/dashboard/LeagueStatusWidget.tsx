@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Trophy } from "lucide-react";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
+import { resolveLearningDomain } from "@/lib/learning-domain-server";
+import { activeSeasonFor } from "@/lib/ranking-pool";
 import { tierFor } from "@/lib/ranking";
 
 const TIERS = ["Initiate", "Scholar", "Adept", "Vanguard", "Luminary", "Paragon"] as const;
@@ -13,18 +15,15 @@ export default async function LeagueStatusWidget() {
   try {
     const user = await getCurrentUser();
     if (user) {
+      // Lane-scoped: the widget names the viewer's own lane's season.
       const [seasonRow, rankRow] = await Promise.all([
-        prisma.season.findFirst({
-          where: { status: "active" },
-          orderBy: { startsAt: "desc" },
-          select: { name: true, status: true },
-        }),
+        activeSeasonFor(await resolveLearningDomain(user.id)),
         prisma.rankState.findUnique({
           where: { userId: user.id },
           select: { stars: true },
         }),
       ]);
-      season = seasonRow;
+      season = seasonRow ? { name: seasonRow.name, status: seasonRow.status } : null;
       rank = rankRow;
     }
   } catch {
