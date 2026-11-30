@@ -4,6 +4,7 @@ import prisma from "@/lib/db";
 import { buildRenderManifest } from "@/lib/exam-manifest";
 import { SUBJECTS, topicBySlug } from "@/lib/curriculum";
 import { ChevronRight, Download } from "lucide-react";
+import QuestionFigure from "@/components/exam/QuestionFigure";
 import PrintButton from "./PrintButton";
 
 export const dynamic = "force-dynamic";
@@ -99,6 +100,11 @@ export default async function PracticePrintPage({ params, searchParams }: Practi
                   <p className="text-sm font-semibold text-slate-100">
                     {index + 1}. {question.questionText}
                   </p>
+                  <QuestionFigure
+                    imageUrl={(question as { imageUrl?: string | null }).imageUrl}
+                    alt={question.questionText}
+                    className="mt-2"
+                  />
                   {question.options.length > 0 ? (
                     <ul className="ml-5 space-y-1 text-sm text-slate-300">
                       {question.options.map((option, optionIndex) => (

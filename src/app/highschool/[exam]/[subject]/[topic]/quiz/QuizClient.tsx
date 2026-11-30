@@ -1,5 +1,6 @@
 "use client";
 
+import QuestionFigure from "@/components/exam/QuestionFigure";
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
@@ -24,6 +25,7 @@ import {
 export interface QuestionItem {
   id: string;
   questionText: string;
+  imageUrl?: string | null;
   options: string[];
   correctAnswer?: string;
   explanation?: string;
@@ -513,6 +515,7 @@ export default function QuizClient({
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-6 shadow-lg">
           <h2 className="text-xl md:text-2xl font-serif font-semibold text-slate-100 leading-relaxed">
             {currentQuestion.questionText}
+            <QuestionFigure imageUrl={currentQuestion.imageUrl} alt={currentQuestion.questionText} />
           </h2>
 
           {/* Options Vertical Stack */}

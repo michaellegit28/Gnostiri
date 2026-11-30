@@ -27,6 +27,7 @@ export interface ManifestQuestion {
   questionText: string;
   options: string[];
   hint: string | null;
+  imageUrl: string | null;
 }
 
 export interface ManifestSection {
@@ -128,27 +129,40 @@ async function questionsForPaper(
   paper: PaperConfig,
   examinationId: string
 ): Promise<ManifestQuestion[]> {
-  const rows = await prisma.question.findMany({
-    where: {
-      topicId,
-      type: { in: paper.questionTypes.map((t) => t.toLowerCase()) },
-      boardTags: {
-        some: {
-          examinationId,
-          tier: { not: "NOT_EXAMINED" },
-          paperIds: { array_contains: [paper.paperId] },
-        },
+  const where = {
+    topicId,
+    type: { in: paper.questionTypes.map((t) => t.toLowerCase()) },
+    boardTags: {
+      some: {
+        examinationId,
+        tier: { not: "NOT_EXAMINED" },
+        paperIds: { array_contains: [paper.paperId] },
       },
     },
-    orderBy: { id: "asc" },
-    select: { id: true, questionText: true, options: true, hint: true },
-  });
+  };
+  // The image column is added by an owner-applied migration; until it lands,
+  // fall back to the text-only select so practice pages never 500.
+  let rows: { id: string; questionText: string; options: unknown; hint: string | null; imageUrl?: string | null }[];
+  try {
+    rows = await prisma.question.findMany({
+      where,
+      orderBy: { id: "asc" },
+      select: { id: true, questionText: true, options: true, hint: true, imageUrl: true },
+    });
+  } catch {
+    rows = await prisma.question.findMany({
+      where,
+      orderBy: { id: "asc" },
+      select: { id: true, questionText: true, options: true, hint: true },
+    });
+  }
   return rows.map((row) => ({
     id: row.id,
     type: paper.questionTypes[0],
     questionText: row.questionText,
     options: Array.isArray(row.options) ? row.options.map(String) : [],
     hint: row.hint,
+    imageUrl: row.imageUrl ?? null,
   }));
 }
 
