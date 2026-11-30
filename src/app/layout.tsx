@@ -83,6 +83,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-theme="midnight-scholar" className={`${display.variable} ${body.variable} ${reading.variable} ${mono.variable}`}>
+      <head>
+        {/* The client talks to Supabase on first paint — warm the connection. */}
+        {process.env.NEXT_PUBLIC_SUPABASE_URL ? (
+          <>
+            <link rel="preconnect" href={process.env.NEXT_PUBLIC_SUPABASE_URL} />
+            <link rel="dns-prefetch" href={process.env.NEXT_PUBLIC_SUPABASE_URL} />
+          </>
+        ) : null}
+      </head>
       <body className="font-sans antialiased">
         <script
           dangerouslySetInnerHTML={{

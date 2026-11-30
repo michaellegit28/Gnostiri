@@ -30,9 +30,9 @@ const QUIZ = read("src/app/highschool/[exam]/[subject]/[topic]/quiz/page.tsx");
 
 test("the bank definition exists and is tree-based", () => {
   assert.match(BOARD_BANK, /interface TopicTypeCounts/, "the shared count shape must exist");
-  assert.match(BOARD_BANK, /export async function boardTreeTopicIds/, "the tree walk must be shared");
-  assert.match(BOARD_BANK, /export async function boardTopicQuestionCounts/, "per-topic counts must be shared");
-  assert.match(BOARD_BANK, /export async function countBoardQuestions/, "the total must be shared");
+  assert.match(BOARD_BANK, /export const boardTreeTopicIds = unstable_cache\(/, "the tree walk must be shared");
+  assert.match(BOARD_BANK, /export const boardTopicQuestionCounts = unstable_cache\(/, "per-topic counts must be shared");
+  assert.match(BOARD_BANK, /export const countBoardQuestions = unstable_cache\(/, "the total must be shared");
   // the tree is the board's own {code}-* namespace, resolved by parent edges
   assert.match(BOARD_BANK, /where: \{ domain: "highschool", id: code \}/, "the tree root is the board code");
   assert.match(BOARD_BANK, /parentId: root\.id/, "subjects hang off the root");

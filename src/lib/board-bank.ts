@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import prisma from "@/lib/db";
 
 /**
@@ -40,7 +41,16 @@ export function totalOf(counts: TopicTypeCounts): number {
  * Every topic id inside the board's own tree, via the parent edges
  * (root -> subjects -> topics). Returns null when the board has no tree.
  */
-export async function boardTreeTopicIds(boardCode: string): Promise<string[] | null> {
+/**
+ * Cached for 5 minutes: a board's topic tree changes on transcription, not per request.
+ */
+export const boardTreeTopicIds = unstable_cache(
+  boardTreeTopicIds_raw as typeof boardTreeTopicIds_raw,
+  ["boardTreeTopicIds"],
+  { revalidate: 300, tags: ["board-bank"] }
+);
+
+async function boardTreeTopicIds_raw(boardCode: string): Promise<string[] | null> {
   const code = boardCode.toLowerCase();
   const root = await prisma.topic.findFirst({
     where: { domain: "highschool", id: code },
@@ -70,7 +80,16 @@ export async function boardTreeTopicIds(boardCode: string): Promise<string[] | n
  * Topics whose count is zero are absent from the map — callers read a
  * missing entry as zero. Returns null when the board has no tree.
  */
-export async function boardTopicQuestionCounts(
+/**
+ * Cached for 5 minutes — the heaviest read on the public surfaces.
+ */
+export const boardTopicQuestionCounts = unstable_cache(
+  boardTopicQuestionCounts_raw as typeof boardTopicQuestionCounts_raw,
+  ["boardTopicQuestionCounts"],
+  { revalidate: 300, tags: ["board-bank"] }
+);
+
+async function boardTopicQuestionCounts_raw(
   boardCode: string,
   examinationId: string
 ): Promise<Map<string, TopicTypeCounts> | null> {
@@ -105,7 +124,16 @@ export async function boardTopicQuestionCounts(
  * contains, so practice sessions inherit the board's shape rather than a
  * platform default.
  */
-export async function boardDifficultyMix(
+/**
+ * Cached for 5 minutes: the measured mix follows the bank.
+ */
+export const boardDifficultyMix = unstable_cache(
+  boardDifficultyMix_raw as typeof boardDifficultyMix_raw,
+  ["boardDifficultyMix"],
+  { revalidate: 300, tags: ["board-bank"] }
+);
+
+async function boardDifficultyMix_raw(
   boardCode: string,
   examinationId: string
 ): Promise<{ easy: number; medium: number; hard: number; total: number } | null> {
@@ -138,7 +166,16 @@ export async function boardDifficultyMix(
  * The board's total bank size — ONE number, computed the same way everywhere.
  * A board with no topic tree has no bank (0), which is the honest answer.
  */
-export async function countBoardQuestions(
+/**
+ * Cached for 5 minutes: the bank size is the same everywhere, so one cache serves all of them.
+ */
+export const countBoardQuestions = unstable_cache(
+  countBoardQuestions_raw as typeof countBoardQuestions_raw,
+  ["countBoardQuestions"],
+  { revalidate: 300, tags: ["board-bank"] }
+);
+
+async function countBoardQuestions_raw(
   boardCode: string,
   examinationId: string
 ): Promise<number> {

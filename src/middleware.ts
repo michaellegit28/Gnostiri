@@ -11,6 +11,13 @@ import { carrySessionCookies, updateSession } from "@/lib/supabase/middleware";
 // Supabase session refresh runs FIRST (updateSession) so the auth cookies it
 // rotates are carried onto every response, including gate redirects.
 
+/**
+ * Per-IP navigation budget per minute. An App Router page costs its document +
+ * RSC payload + prefetched links, and campuses share one NAT IP — so the
+ * ceiling counts real navigations/API calls only (assets are excluded below).
+ */
+const IP_LIMIT_PER_MINUTE = 600;
+
 function isLaunchAllowlisted(pathname: string): boolean {
   return (
     pathname === "/" ||
@@ -116,9 +123,16 @@ export async function middleware(request: NextRequest) {
   // is protection, not a dependency. Only a LIVE over-limit count (429) blocks.
   // (This is exactly what made the whole site 503 when the Redis token was
   // rotated out: a bad token shouldn't be able to take production offline.)
+  //
+  // Assets do not consume the budget: an App Router page fires its document +
+  // RSC payload + prefetches + icons, so counting them blocked whole campuses
+  // sharing one NAT IP (a school is exactly this product's audience). Only
+  // real navigation/API traffic counts, and the ceiling reflects that.
+  const ASSET_EXTENSIONS = /\.(?:svg|png|jpe?g|webp|avif|ico|json|webmanifest|js|css|woff2?|ttf|txt|xml)$/i;
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (url && token) {
+  const isAsset = ASSET_EXTENSIONS.test(request.nextUrl.pathname) || isLaunchAllowlisted(request.nextUrl.pathname);
+  if (url && token && !isAsset) {
     const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
     const ip = request.ip || forwarded || "unknown";
     const minute = Math.floor(Date.now() / 60000);
@@ -129,7 +143,7 @@ export async function middleware(request: NextRequest) {
         const result = await response.json();
         const count = Number(result.result || 0);
         if (count === 1) await fetch(`${url}/expire/${encodeURIComponent(key)}/70`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
-        if (count > 100) {
+        if (count > IP_LIMIT_PER_MINUTE) {
           const tooMany = NextResponse.json({ error: "Too many requests" }, { status: 429 });
           carrySessionCookies(sessionResponse, tooMany);
           return tooMany;
