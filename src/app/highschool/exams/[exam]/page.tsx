@@ -4,7 +4,14 @@ import prisma from "@/lib/db";
 import { SectionMark } from "@/components/logo/GnostiriLogo";
 import { BookOpen, ChevronRight, Clock, FileText, HelpCircle, MonitorPlay, Target } from "lucide-react";
 import { boardBySlug, EXAM_CLASSES } from "@/lib/exam-bank";
-import { boardDifficultyMix, boardTopicQuestionCounts, totalOf } from "@/lib/board-bank";
+import {
+  boardDifficultyMix,
+  boardDifficultyMixDirect,
+  boardTopicQuestionCounts,
+  boardTopicQuestionCountsDirect,
+  totalOf,
+  type TopicTypeCounts,
+} from "@/lib/board-bank";
 import { presetFor, scoringExplainer } from "@/lib/cbt/config";
 import { paperUrl, subjectSlugOf } from "@/lib/papers";
 import { topicSlugOf } from "./topic-slug";
@@ -145,7 +152,13 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
   // the shared tree helper, RULE 4 applied. The hero count, every subject and
   // topic card, the practice-engine sentence and the practice picker all read
   // this same map, so no two surfaces can print different numbers again.
-  const treeCounts = await boardTopicQuestionCounts(boardCode, examination.id);
+  let treeCounts: Map<string, TopicTypeCounts> | null;
+  try {
+    treeCounts = await boardTopicQuestionCounts(boardCode, examination.id);
+  } catch {
+    // The data cache is an optimization — a cache failure must never blank the page.
+    treeCounts = await boardTopicQuestionCountsDirect(boardCode, examination.id);
+  }
   const countsByTopic = new Map<string, number>();
   if (treeCounts) {
     treeCounts.forEach((counts, topicId) => countsByTopic.set(topicId, totalOf(counts)));
@@ -171,7 +184,12 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
   const treeTopicCount = coverage.reduce((sum, s) => sum + s.topics.length, 0);
 
   // The board's ACTUAL difficulty distribution, measured from its own bank.
-  const difficulty = await boardDifficultyMix(boardCode, examination.id);
+  let difficulty: Awaited<ReturnType<typeof boardDifficultyMixDirect>>;
+  try {
+    difficulty = await boardDifficultyMix(boardCode, examination.id);
+  } catch {
+    difficulty = await boardDifficultyMixDirect(boardCode, examination.id);
+  }
   const difficultyMix = difficulty && difficulty.total > 0
     ? {
         easy: Math.round((difficulty.easy / difficulty.total) * 100),
