@@ -74,9 +74,41 @@ function examSegmentOf(pathname: string): string | null {
   return seg[1];
 }
 
+/**
+ * Public content paths that must stay cacheable (ISR / prerendered). The
+ * Supabase session refresh writes auth cookies on the response — and ANY
+ * cookie write makes Next mark the route private/uncacheable, which silently
+ * defeated the ISR pass. These surfaces are anonymous-first (the signed-in
+ * extras are client fetches), so they skip the refresh: the server still
+ * READS existing cookies, and the client AuthProvider refreshes tokens when
+ * they actually expire.
+ */
+const PUBLIC_CACHEABLE = [
+  /^\/highschool\/exams/,
+  /^\/highschool\/practice/,
+  /^\/cbt(\/|$)/,
+  /^\/discovery(\/|$)/,
+  /^\/verify\/?$/,
+  /^\/pricing\/?$/,
+  /^\/login\/?$/,
+  /^\/launch(\/|$)/,
+  /^\/offline\/?$/,
+];
+
+function isPublicCacheable(pathname: string): boolean {
+  return PUBLIC_CACHEABLE.some((pattern) => pattern.test(pathname));
+}
+
 export async function middleware(request: NextRequest) {
-  // ---- Supabase Auth session refresh (runs for every matched request) ----
-  const sessionResponse = await updateSession(request);
+  const pathname = request.nextUrl.pathname;
+  const ASSET_EXTENSIONS = /\.(?:svg|png|jpe?g|webp|avif|ico|json|webmanifest|js|css|woff2?|ttf|txt|xml)$/i;
+
+  // ---- Supabase Auth session refresh ----
+  // Runs for authenticated surfaces; public cacheable pages skip it so their
+  // ISR/prerendered responses survive (a cookie write would make them private).
+  const sessionResponse = ASSET_EXTENSIONS.test(pathname) || isPublicCacheable(pathname)
+    ? NextResponse.next()
+    : await updateSession(request);
 
   // ---- 1st-launch token gate ----
   if (LAUNCH_GATE && launchStillActive() && !isLaunchAllowlisted(request.nextUrl.pathname)) {
@@ -128,7 +160,6 @@ export async function middleware(request: NextRequest) {
   // RSC payload + prefetches + icons, so counting them blocked whole campuses
   // sharing one NAT IP (a school is exactly this product's audience). Only
   // real navigation/API traffic counts, and the ceiling reflects that.
-  const ASSET_EXTENSIONS = /\.(?:svg|png|jpe?g|webp|avif|ico|json|webmanifest|js|css|woff2?|ttf|txt|xml)$/i;
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   const isAsset = ASSET_EXTENSIONS.test(request.nextUrl.pathname) || isLaunchAllowlisted(request.nextUrl.pathname);
