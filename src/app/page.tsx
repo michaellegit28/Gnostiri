@@ -70,13 +70,9 @@ export default async function Home() {
         ) : (
           <>
             <BattlePlanHero userId={user.id} />
-            <Link
-              href="/study-plan"
-              className="gn-motion inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-electric-text underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              View full plan →
-            </Link>
-            {/* The week strip lives with today's plan (High School surface). */}
+            {/* The week strip lives with today's plan (High School surface). Its
+                own header link reaches the plan — Home carries no orphan
+                duplicate of it (one door per destination, one door per screen). */}
             <WeekTimeline domain={domain} />
           </>
         )}

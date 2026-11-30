@@ -40,8 +40,10 @@ test("the folded form is lane-scoped by the session — no domain selector", () 
 
 test("no links to the folded plan route remain anywhere", () => {
   const home = q("src/app/page.tsx");
-  assert.doesNotMatch(home, /href="\/battle-plan"/, "Home points at the canonical plan surface");
-  assert.match(home, /href="\/study-plan"/, "via the View full plan link");
+  assert.doesNotMatch(home, /href="\/battle-plan"/, "Home points at no legacy plan route");
+  // Home's plan access lives in the hero and the week strip (which each carry
+  // their own link) — Home itself adds no third door to the same destination.
+  assert.doesNotMatch(home, /href="\/study-plan"/, "and no orphan duplicate either");
   const dash = q("src/components/progress/ProgressDashboard.tsx");
   assert.doesNotMatch(dash, /study-plan/, "and Progress carries no plan card at all");
 });

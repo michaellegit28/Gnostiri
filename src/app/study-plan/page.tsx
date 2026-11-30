@@ -41,6 +41,21 @@ interface UpcomingDay {
   items: MissionItem[];
 }
 
+function formatDay(iso: string): string {
+  // The plan stores date-only keys ("YYYY-MM-DD"). Parsed as a local Date they
+  // shift a day in negative-offset timezones, so build the date in UTC and
+  // format it in UTC — the heading then never disagrees with the plan's day.
+  const parts = iso.split("-").map(Number);
+  if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) return iso;
+  const [y, m, d] = parts;
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(undefined, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+}
+
 const EXAMS = [{ code: "jamb", name: "JAMB" }];
 
 const priorityStyle: Record<string, string> = {
@@ -249,7 +264,7 @@ export default function StudyPlanPage() {
                     </div>
                     <div className="text-sm text-slate-400">
                       to {examName}
-                      {examDate ? ` • ${examDate}` : ""}
+                      {examDate ? ` • ${formatDay(examDate)}` : ""}
                     </div>
                   </div>
                 </div>
@@ -330,7 +345,7 @@ export default function StudyPlanPage() {
                 <h2 className="text-xl font-bold">Coming up</h2>
                 {upcoming.map((day) => (
                   <div key={day.date} className="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
-                    <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{day.date}</div>
+                    <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{formatDay(day.date)}</div>
                     <ul className="space-y-2">
                       {day.items.map((item) => (
                         <li key={`${item.topicId}-${item.kind}`} className="flex items-center justify-between gap-3 text-sm text-slate-300">
