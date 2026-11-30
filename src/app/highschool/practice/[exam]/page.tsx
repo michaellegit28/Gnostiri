@@ -9,6 +9,9 @@ import { boardBySlug } from "@/lib/exam-bank";
 // Public content: revalidated every 5 minutes (banks change on
 // transcription, not per request) — the bank-bank data cache holds the
 // heavy reads, this caches the rendered page.
+// force-static: a dynamic-segment route must opt in for runtime ISR
+// (otherwise every unlisted path re-renders per request).
+export const dynamic = "force-static";
 export const revalidate = 300;
 
 interface PickerPageProps {
