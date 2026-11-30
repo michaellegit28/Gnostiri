@@ -98,18 +98,35 @@ if (!examination) {
 const cbtPreset = presetFor(examination.code);
 const sectionBase = `/highschool/${examination.code.toLowerCase()}`;
 
-const blueprintPapers = await prisma.examinationPaper.findMany({
-  where: { examinationId: examination.id },
-  orderBy: { sequence: "asc" },
-  select: { paperId: true, paperName: true, questionTypes: true, durationMinutes: true, marks: true },
-});
-
 // The board's topic tree: {code} -> {code}-{subject} -> {code}-{subject}-{topic}.
 const boardCode = examination.code.toLowerCase();
-const rootTopic = await prisma.topic.findFirst({
-  where: { domain: "highschool", id: boardCode },
-  select: { id: true },
-});
+
+// One parallel batch: the blueprint, the tree root and the two bank reads
+// all depend on the examination row and nothing else, so they go together —
+// this page used to make seven sequential round-trips and paid four of them
+// in latency. A bank read that fails degrades on its own (the guard below
+// still renders honestly); the blueprint read fails into the page guard.
+const degrade = async <T,>(read: () => Promise<T>): Promise<T | null> => {
+  try {
+    return await read();
+  } catch {
+    return null;
+  }
+};
+
+const [blueprintPapers, rootTopic, treeCounts, difficulty] = await Promise.all([
+  prisma.examinationPaper.findMany({
+    where: { examinationId: examination.id },
+    orderBy: { sequence: "asc" },
+    select: { paperId: true, paperName: true, questionTypes: true, durationMinutes: true, marks: true },
+  }),
+  prisma.topic.findFirst({
+    where: { domain: "highschool", id: boardCode },
+    select: { id: true },
+  }),
+  degrade(() => boardTopicQuestionCountsDirect(boardCode, examination.id)),
+  degrade(() => boardDifficultyMixDirect(boardCode, examination.id)),
+]);
 const subjectTopics = rootTopic
   ? await prisma.topic.findMany({
       where: { domain: "highschool", parentId: rootTopic.id },
@@ -143,13 +160,7 @@ for (const child of childTopics) {
 // the shared tree helper, RULE 4 applied. The hero count, every subject and
 // topic card, the practice-engine sentence and the practice picker all read
 // this same map, so no two surfaces can print different numbers again.
-let treeCounts: Map<string, TopicTypeCounts> | null;
-try {
-  treeCounts = await boardTopicQuestionCountsDirect(boardCode, examination.id);
-} catch {
-  // The data cache is an optimization — a cache failure must never blank the page.
-  treeCounts = await boardTopicQuestionCountsDirect(boardCode, examination.id);
-}
+// treeCounts arrives from the parallel batch above (null when the read degraded).
 const countsByTopic = new Map<string, number>();
 if (treeCounts) {
   treeCounts.forEach((counts, topicId) => countsByTopic.set(topicId, totalOf(counts)));
@@ -175,12 +186,6 @@ const treeQuestionCount = coverage.reduce((sum, s) => sum + s.questionCount, 0);
 const treeTopicCount = coverage.reduce((sum, s) => sum + s.topics.length, 0);
 
 // The board's ACTUAL difficulty distribution, measured from its own bank.
-let difficulty: Awaited<ReturnType<typeof boardDifficultyMixDirect>>;
-try {
-  difficulty = await boardDifficultyMixDirect(boardCode, examination.id);
-} catch {
-  difficulty = await boardDifficultyMixDirect(boardCode, examination.id);
-}
 const difficultyMix = difficulty && difficulty.total > 0
   ? {
       easy: Math.round((difficulty.easy / difficulty.total) * 100),
