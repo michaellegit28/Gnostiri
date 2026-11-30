@@ -30,7 +30,8 @@ test("the board page shows the board's marking, timing and difficulty", () => {
   assert.match(page, /boardDifficultyMix\(boardCode, examination\.id\)/, "the page measures the board's own bank");
   assert.match(page, /scoringExplainer\(cbtPreset\.scoring\)/, "marking comes from the board's scoring preset");
   assert.match(page, /paper\.durationMinutes/, "timing comes from the board's papers");
-  assert.match(page, /How this board actually examines/, "and it is labelled as the board's rules, not ours");
+  assert.match(page, /How this board examines/, "and it is labelled as the board's rules, not ours");
+  assert.match(page, /<h2[^>]*>\s*How this board examines/, "the label is a visible heading, not a comment");
   assert.match(page, /measured across \{difficultyMix\.total\.toLocaleString\(\)\} questions/, "the mix shows its sample size");
 });
 
