@@ -77,6 +77,156 @@ function formatDuration(minutes: number): string {
 // board's own {code}-* topic tree (the same tree /cbt serves), so this page can
 // never disagree with the practice bank. Published past papers — when they
 // exist — are listed below the practice bank, never instead of it.
+async function loadBoardData(examSlug: string) {
+const examination = await prisma.examination.findFirst({
+  where: {
+    domain: "highschool",
+    slug: {
+      equals: examSlug,
+      mode: "insensitive",
+    },
+  },
+  include: {
+    papers: {
+      where: { isPublished: true },
+      orderBy: [{ subject: "asc" }, { year: "desc" }, { paperNumber: "asc" }],
+    },
+  },
+});
+
+if (!examination) {
+  notFound();
+}
+const cbtPreset = presetFor(examination.code);
+const sectionBase = `/highschool/${examination.code.toLowerCase()}`;
+
+const blueprintPapers = await prisma.examinationPaper.findMany({
+  where: { examinationId: examination.id },
+  orderBy: { sequence: "asc" },
+  select: { paperId: true, paperName: true, questionTypes: true, durationMinutes: true, marks: true },
+});
+
+// The board's topic tree: {code} -> {code}-{subject} -> {code}-{subject}-{topic}.
+const boardCode = examination.code.toLowerCase();
+const rootTopic = await prisma.topic.findFirst({
+  where: { domain: "highschool", id: boardCode },
+  select: { id: true },
+});
+const subjectTopics = rootTopic
+  ? await prisma.topic.findMany({
+      where: { domain: "highschool", parentId: rootTopic.id },
+      orderBy: { orderIndex: "asc" },
+      select: { id: true, title: true },
+    })
+  : [];
+
+const childTopics = subjectTopics.length
+  ? await prisma.topic.findMany({
+      where: { parentId: { in: subjectTopics.map((s) => s.id) } },
+      orderBy: { orderIndex: "asc" },
+      select: { id: true, title: true, parentId: true },
+    })
+  : [];
+
+const childrenByParent = new Map<string, TopicCount[]>();
+for (const child of childTopics) {
+  if (!child.parentId) continue;
+  const list = childrenByParent.get(child.parentId) ?? [];
+  list.push({
+    id: child.id,
+    title: child.title,
+    topicSlug: topicSlugOf(child.id, child.parentId),
+    questionCount: 0,
+  });
+  childrenByParent.set(child.parentId, list);
+}
+
+// ONE bank definition (src/lib/board-bank.ts): per-topic counts straight from
+// the shared tree helper, RULE 4 applied. The hero count, every subject and
+// topic card, the practice-engine sentence and the practice picker all read
+// this same map, so no two surfaces can print different numbers again.
+let treeCounts: Map<string, TopicTypeCounts> | null;
+try {
+  treeCounts = await boardTopicQuestionCounts(boardCode, examination.id);
+} catch {
+  // The data cache is an optimization — a cache failure must never blank the page.
+  treeCounts = await boardTopicQuestionCountsDirect(boardCode, examination.id);
+}
+const countsByTopic = new Map<string, number>();
+if (treeCounts) {
+  treeCounts.forEach((counts, topicId) => countsByTopic.set(topicId, totalOf(counts)));
+}
+
+const coverage: SubjectCoverage[] = subjectTopics.map((subject) => {
+  const topics = childrenByParent.get(subject.id) ?? [];
+  let questionCount = countsByTopic.get(subject.id) ?? 0;
+  for (const topic of topics) {
+    topic.questionCount = countsByTopic.get(topic.id) ?? 0;
+    questionCount += topic.questionCount;
+  }
+  return {
+    slug: subject.id.slice(boardCode.length + 1),
+    title: subject.title,
+    href: `${sectionBase}/${subject.id.slice(boardCode.length + 1)}`,
+    topics,
+    questionCount,
+  };
+});
+
+const treeQuestionCount = coverage.reduce((sum, s) => sum + s.questionCount, 0);
+const treeTopicCount = coverage.reduce((sum, s) => sum + s.topics.length, 0);
+
+// The board's ACTUAL difficulty distribution, measured from its own bank.
+let difficulty: Awaited<ReturnType<typeof boardDifficultyMixDirect>>;
+try {
+  difficulty = await boardDifficultyMix(boardCode, examination.id);
+} catch {
+  difficulty = await boardDifficultyMixDirect(boardCode, examination.id);
+}
+const difficultyMix = difficulty && difficulty.total > 0
+  ? {
+      easy: Math.round((difficulty.easy / difficulty.total) * 100),
+      medium: Math.round((difficulty.medium / difficulty.total) * 100),
+      hard: Math.round((difficulty.hard / difficulty.total) * 100),
+      total: difficulty.total,
+    }
+  : null;
+// The board's own marking and timing rules, as the platform prescribes them.
+const markingRules = cbtPreset ? scoringExplainer(cbtPreset.scoring) : ["Marking rules land with this board's CBT format."];
+
+// The board-format practice engine's bank IS the topic tree (the blueprint
+// manifest serves it paper by paper). The practice card therefore prints the
+// SAME number as the hero — that agreement is the unification.
+const practiceCount = treeQuestionCount;
+
+// Group published papers by subject, newest year first.
+const bySubject = new Map<string, PaperSummary[]>();
+for (const paper of examination.papers) {
+  const summary: PaperSummary = {
+    id: paper.id,
+    subject: paper.subject,
+    year: paper.year,
+    paperNumber: paper.paperNumber,
+    durationMinutes: paper.durationMinutes,
+    totalMarks: paper.totalMarks,
+  };
+  if (!bySubject.has(paper.subject)) bySubject.set(paper.subject, []);
+  bySubject.get(paper.subject)!.push(summary);
+}
+const groups: SubjectGroup[] = Array.from(bySubject, ([subject, papers]) => ({
+  subject,
+  papers,
+}));
+
+
+  const cbtReady = treeQuestionCount > 0;
+  const hasPractice = practiceCount > 0 || treeQuestionCount > 0;
+
+  return { examination, cbtPreset, sectionBase, blueprintPapers, boardCode, subjectTopics,
+    childTopics, childrenByParent, treeCounts, countsByTopic, coverage, treeQuestionCount,
+    treeTopicCount, difficultyMix, markingRules, practiceCount, bySubject, groups, cbtReady, hasPractice };
+}
+
 export default async function ExamBoardPage({ params }: BoardPageProps) {
   const examSlug = params.exam.toLowerCase();
 
@@ -88,149 +238,31 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
     notFound();
   }
 
-  const examination = await prisma.examination.findFirst({
-    where: {
-      domain: "highschool",
-      slug: {
-        equals: examSlug,
-        mode: "insensitive",
-      },
-    },
-    include: {
-      papers: {
-        where: { isPublished: true },
-        orderBy: [{ subject: "asc" }, { year: "desc" }, { paperNumber: "asc" }],
-      },
-    },
-  });
-
-  if (!examination) {
-    notFound();
-  }
-  const cbtPreset = presetFor(examination.code);
-  const sectionBase = `/highschool/${examination.code.toLowerCase()}`;
-
-  const blueprintPapers = await prisma.examinationPaper.findMany({
-    where: { examinationId: examination.id },
-    orderBy: { sequence: "asc" },
-    select: { paperId: true, paperName: true, questionTypes: true, durationMinutes: true, marks: true },
-  });
-
-  // The board's topic tree: {code} -> {code}-{subject} -> {code}-{subject}-{topic}.
-  const boardCode = examination.code.toLowerCase();
-  const rootTopic = await prisma.topic.findFirst({
-    where: { domain: "highschool", id: boardCode },
-    select: { id: true },
-  });
-  const subjectTopics = rootTopic
-    ? await prisma.topic.findMany({
-        where: { domain: "highschool", parentId: rootTopic.id },
-        orderBy: { orderIndex: "asc" },
-        select: { id: true, title: true },
-      })
-    : [];
-
-  const childTopics = subjectTopics.length
-    ? await prisma.topic.findMany({
-        where: { parentId: { in: subjectTopics.map((s) => s.id) } },
-        orderBy: { orderIndex: "asc" },
-        select: { id: true, title: true, parentId: true },
-      })
-    : [];
-
-  const childrenByParent = new Map<string, TopicCount[]>();
-  for (const child of childTopics) {
-    if (!child.parentId) continue;
-    const list = childrenByParent.get(child.parentId) ?? [];
-    list.push({
-      id: child.id,
-      title: child.title,
-      topicSlug: topicSlugOf(child.id, child.parentId),
-      questionCount: 0,
-    });
-    childrenByParent.set(child.parentId, list);
-  }
-
-  // ONE bank definition (src/lib/board-bank.ts): per-topic counts straight from
-  // the shared tree helper, RULE 4 applied. The hero count, every subject and
-  // topic card, the practice-engine sentence and the practice picker all read
-  // this same map, so no two surfaces can print different numbers again.
-  let treeCounts: Map<string, TopicTypeCounts> | null;
+  let data: Awaited<ReturnType<typeof loadBoardData>> | null = null;
   try {
-    treeCounts = await boardTopicQuestionCounts(boardCode, examination.id);
+    data = await loadBoardData(examSlug);
   } catch {
-    // The data cache is an optimization — a cache failure must never blank the page.
-    treeCounts = await boardTopicQuestionCountsDirect(boardCode, examination.id);
-  }
-  const countsByTopic = new Map<string, number>();
-  if (treeCounts) {
-    treeCounts.forEach((counts, topicId) => countsByTopic.set(topicId, totalOf(counts)));
+    // A DB read failed on this render — degrade honestly, never crater the route.
+    data = null;
   }
 
-  const coverage: SubjectCoverage[] = subjectTopics.map((subject) => {
-    const topics = childrenByParent.get(subject.id) ?? [];
-    let questionCount = countsByTopic.get(subject.id) ?? 0;
-    for (const topic of topics) {
-      topic.questionCount = countsByTopic.get(topic.id) ?? 0;
-      questionCount += topic.questionCount;
-    }
-    return {
-      slug: subject.id.slice(boardCode.length + 1),
-      title: subject.title,
-      href: `${sectionBase}/${subject.id.slice(boardCode.length + 1)}`,
-      topics,
-      questionCount,
-    };
-  });
-
-  const treeQuestionCount = coverage.reduce((sum, s) => sum + s.questionCount, 0);
-  const treeTopicCount = coverage.reduce((sum, s) => sum + s.topics.length, 0);
-
-  // The board's ACTUAL difficulty distribution, measured from its own bank.
-  let difficulty: Awaited<ReturnType<typeof boardDifficultyMixDirect>>;
-  try {
-    difficulty = await boardDifficultyMix(boardCode, examination.id);
-  } catch {
-    difficulty = await boardDifficultyMixDirect(boardCode, examination.id);
+  if (!data) {
+    return (
+      <main className="min-h-screen bg-transparent text-slate-100 px-5 py-8 md:p-10">
+        <div className="mx-auto max-w-3xl">
+          <div role="status" className="rounded-2xl border border-line bg-surface px-6 py-10 text-center">
+            <h1 className="font-serif text-2xl font-bold text-ink">{registryBoard.name} is temporarily unavailable</h1>
+            <p className="mt-2 text-sm text-muted">We could not load this board&apos;s bank just now. Nothing here is inferred — try again in a moment.</p>
+            <Link href="/highschool/exams" className="gn-motion mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Back to the Examination Centre</Link>
+          </div>
+        </div>
+      </main>
+    );
   }
-  const difficultyMix = difficulty && difficulty.total > 0
-    ? {
-        easy: Math.round((difficulty.easy / difficulty.total) * 100),
-        medium: Math.round((difficulty.medium / difficulty.total) * 100),
-        hard: Math.round((difficulty.hard / difficulty.total) * 100),
-        total: difficulty.total,
-      }
-    : null;
-  // The board's own marking and timing rules, as the platform prescribes them.
-  const markingRules = cbtPreset ? scoringExplainer(cbtPreset.scoring) : ["Marking rules land with this board's CBT format."];
 
-  // The board-format practice engine's bank IS the topic tree (the blueprint
-  // manifest serves it paper by paper). The practice card therefore prints the
-  // SAME number as the hero — that agreement is the unification.
-  const practiceCount = treeQuestionCount;
-
-  // Group published papers by subject, newest year first.
-  const bySubject = new Map<string, PaperSummary[]>();
-  for (const paper of examination.papers) {
-    const summary: PaperSummary = {
-      id: paper.id,
-      subject: paper.subject,
-      year: paper.year,
-      paperNumber: paper.paperNumber,
-      durationMinutes: paper.durationMinutes,
-      totalMarks: paper.totalMarks,
-    };
-    if (!bySubject.has(paper.subject)) bySubject.set(paper.subject, []);
-    bySubject.get(paper.subject)!.push(summary);
-  }
-  const groups: SubjectGroup[] = Array.from(bySubject, ([subject, papers]) => ({
-    subject,
-    papers,
-  }));
-
-  const cbtReady = treeQuestionCount > 0;
-  const hasPractice = practiceCount > 0 || treeQuestionCount > 0;
-
+  const { examination, cbtPreset, sectionBase, blueprintPapers, boardCode, subjectTopics, childTopics,
+    childrenByParent, treeCounts, countsByTopic, coverage, treeQuestionCount, treeTopicCount,
+    difficultyMix, markingRules, practiceCount, bySubject, groups, cbtReady, hasPractice } = data;
   return (
     <div className="min-h-screen bg-transparent text-slate-100 p-6 md:p-12">
       <div className="max-w-6xl mx-auto space-y-10">
