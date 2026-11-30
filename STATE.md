@@ -1016,3 +1016,23 @@ All merged to `main`, deployed and verified (prod sweep: every route 200 except 
 2. Apply `prisma/migrations/20261128140000_lane_scope_compete/migration.sql` (Season.domain).
 3. Set `TWA_PACKAGE_NAME` + `TWA_SHA256_CERT_FINGERPRINTS` before a Play build.
 4. Rotate `VERCEL_TOKEN` + `UPSTASH_REDIS_REST_TOKEN` post-session (standing).
+
+## 2026-11-30 — speed pass + premium unlock (#137–#142, merged & measured live)
+
+**Migrations applied (owner-confirmed):** `Question.imageUrl` + `Season.domain` verified live in production.
+
+- **Too many requests (fixed)** — the IP limiter counted every request except `_next`: document + RSC payloads +
+  prefetches + every PWA icon + manifest + sw, against 100/min per IP. On a school NAT that blocked whole
+  campuses. Assets are now excluded and the ceiling is 600 real navigations/minute; the limiter still fails open.
+- **Speed, in order of discovery** — (1) the board-bank reads data-cached (5-min window, `board-bank` tag);
+  (2) nine public pages converted to ISR; (3) **the Supabase session refresh was writing cookies on every
+  public response, silently defeating ISR** — now scoped to authenticated surfaces only; (4) dynamic-segment
+  pages needed `dynamic = "force-static"` to opt into runtime ISR (confirmed against the Next docs);
+  (5) the board page's five structural reads extracted into one cached snapshot (`boardPageSnapshot`) so a
+  stale-revalidation render is a cache read. Measured warm: `/` ~0.8–1.1s · exam hub/practice/discovery/cbt
+  0.7–1.1s edge-cached (HIT) · board page ~0.8s.
+- **Premium unlock (pre-payments)** — `THEMES_ALL_FREE` (default on) makes every palette selectable;
+  `PREMIUM_EMAILS` (env, documented in `.env.example`) grants the full premium experience (prime plan + all
+  features + productivity pack) to listed addresses, honoured in `getEntitlements`/`hasPremiumAccess` and every
+  API call site. **Owner action:** set `PREMIUM_EMAILS` in the Vercel project.
+- **Gates** — tsc · next lint · node --test → **537 pass / 0 fail**.
