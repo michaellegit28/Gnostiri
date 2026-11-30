@@ -1036,3 +1036,26 @@ All merged to `main`, deployed and verified (prod sweep: every route 200 except 
   features + productivity pack) to listed addresses, honoured in `getEntitlements`/`hasPremiumAccess` and every
   API call site. **Owner action:** set `PREMIUM_EMAILS` in the Vercel project.
 - **Gates** — tsc · next lint · node --test → **537 pass / 0 fail**.
+
+## 2026-11-30 (late) — board-page P0 root-caused and fixed (#149–#153)
+
+The Examination Centre board page (and the subject page) were returning 500 / an empty skeleton in
+production. Six PRs bisected it; the diagnosis chain:
+
+1. **#149–#151** — cache-fallback attempts; the subject page's failures traced to importing
+   `@/lib/papers`, so #151 split the async `resolvePaper` out into `papers-resolve.ts` (the pure
+   helpers stayed in `papers.ts`). That fixed the subject page.
+2. **#152** — the board page still degraded; the error digest changed on every request (the
+   signature of an intermittent failure), so the page's loading moved into `loadBoardData()` behind
+   a try/catch that renders an honest "temporarily unavailable" panel. That removed the 500s.
+3. **#153 — ROOT CAUSE** — `unstable_cache` wrapped reads throw when called from a
+   `force-dynamic` route in the Vercel serverless runtime. The board page now calls the
+   **Direct twins** (`boardTopicQuestionCountsDirect`, `boardDifficultyMixDirect`) — the same
+   queries, measured at ~7ms against production — with the degrade guard kept as a second layer.
+
+Verified live: the board page renders its full content (78KB RSC, zero digests, 3/3 × 200) and every
+route in the sweep is 200. **Rule recorded: do not call `unstable_cache` from a force-dynamic route
+in this deployment.**
+
+**Vercel env set by the owner this session:** `PREMIUM_EMAILS` (the premium allowlist) — set for
+Production and redeployed; the premium unlock is live for that address.
