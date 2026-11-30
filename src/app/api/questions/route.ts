@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
-import { boardTreeTopicIds } from "@/lib/board-bank";
+import { boardTreeTopicIdsDirect } from "@/lib/board-bank";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
   // adopted — is not this board's syllabus content and answers 404. There is no
   // tag-admission path in either direction; a tag may only REMOVE a question.
   // RULE 4 applies here: NOT_EXAMINED never reaches the client.
-  const treeTopicIds = await boardTreeTopicIds(examination.code.toLowerCase());
+  const treeTopicIds = await boardTreeTopicIdsDirect(examination.code.toLowerCase());
   const topic = await prisma.topic.findFirst({ where: { OR: [{ id: topicId }, { slug: topicId }] } });
   if (!topic) return NextResponse.json({ error: "Topic not found" }, { status: 404 });
   if (treeTopicIds && !treeTopicIds.includes(topic.id)) {

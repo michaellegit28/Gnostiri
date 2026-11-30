@@ -28,6 +28,14 @@ function formatDuration(minutes: number): string {
   return `${m}m`;
 }
 
+/** A subject URL slug (e.g. "chemistry") reads best back as its real title. */
+function titleCase(slug: string): string {
+  return slug
+    .split("-")
+    .map((part) => (part.length > 2 ? part[0].toUpperCase() + part.slice(1) : part))
+    .join(" ");
+}
+
 // All published papers for one subject of one board, newest year first.
 export default async function ExamSubjectPage({ params }: SubjectPageProps) {
   const examSlug = params.exam.toLowerCase();
@@ -46,12 +54,72 @@ export default async function ExamSubjectPage({ params }: SubjectPageProps) {
   });
   if (!examination) notFound();
 
+  const boardCode = examination.code.toLowerCase();
+
   const papers = await prisma.examPaper.findMany({
     where: { examinationId: examination.id, isPublished: true },
     orderBy: [{ year: "desc" }, { paperNumber: "asc" }],
   });
   const subjectPapers = papers.filter((p) => subjectSlugOf(p.subject) === params.subject.toLowerCase());
-  if (subjectPapers.length === 0) notFound();
+
+  // No transcribed papers for this subject yet. A bare notFound() here read as
+  // a broken page (a 404 shell on a URL the board itself can produce), so the
+  // route stays alive and says the truth: papers land here as the board's
+  // official papers are transcribed, and the topic-level practice that DOES
+  // exist today is one tap away. No dead end, no invented content.
+  if (subjectPapers.length === 0) {
+    // The board's own tree names the subject — fall back to the URL slug.
+    const subjectTopic = await prisma.topic.findFirst({
+      where: { domain: "highschool", id: `${boardCode}-${params.subject.toLowerCase()}` },
+      select: { title: true },
+    });
+    const subjectTitle = subjectTopic?.title ?? titleCase(params.subject);
+    return (
+      <div className="min-h-screen bg-transparent text-slate-100 p-6 md:p-12">
+        <div className="max-w-3xl mx-auto space-y-8">
+          <nav className="flex items-center gap-2 text-sm text-slate-400">
+            <Link href="/highschool/exams" className="hover:text-electric-text transition-colors">Exams</Link>
+            <ChevronRight className="w-4 h-4 text-slate-600" />
+            <Link href={`/highschool/exams/${examination.slug}`} className="hover:text-electric-text transition-colors">
+              {examination.name.toUpperCase()}
+            </Link>
+            <ChevronRight className="w-4 h-4 text-slate-600" />
+            <span className="text-slate-100 font-medium">{subjectTitle}</span>
+          </nav>
+
+          <div className="gn-card space-y-5 p-6 md:p-8">
+            <div className="flex items-center gap-3">
+              <FileText className="w-6 h-6 text-teal-300" aria-hidden />
+              <h1 className="font-serif text-2xl font-bold md:text-3xl">{subjectTitle}</h1>
+            </div>
+            <p className="text-sm text-muted">
+              No {examination.name.toUpperCase()} {subjectTitle} papers are transcribed yet. They appear here
+              year by year as the board&apos;s official papers are added.
+            </p>
+            <p className="text-sm text-muted">
+              Until then, every {subjectTitle} topic in the board&apos;s syllabus is available as practice
+              questions right now.
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Link
+                href={`/highschool/practice/${examination.slug}`}
+                className="gn-btn-gold inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors"
+              >
+                Practice {subjectTitle} topics
+                <ArrowRight className="w-4 h-4" aria-hidden />
+              </Link>
+              <Link
+                href={`/highschool/exams/${examination.slug}`}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-line px-5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-electric/50"
+              >
+                All {examination.name.toUpperCase()} subjects
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
   const subjectTitle = subjectPapers[0].subject;
 
   return (

@@ -1,5 +1,5 @@
 import prisma from "@/lib/db";
-import { boardTreeTopicIds } from "@/lib/board-bank";
+import { boardTreeTopicIdsDirect } from "@/lib/board-bank";
 
 // Exam Blueprint Engine — the manifest is the single source of truth.
 // The frontend renders what the manifest says: nothing more, nothing less.
@@ -191,7 +191,7 @@ export async function buildRenderManifest(
   // manifest returns null and the practice page 404s, instead of building a
   // paper from master-* content a hand-typed URL smuggled in. boardTreeTopicIds
   // returns null for a board with no tree — that board keeps serving every topic.
-  const treeTopicIds = await boardTreeTopicIds(examination.code.toLowerCase());
+  const treeTopicIds = await boardTreeTopicIdsDirect(examination.code.toLowerCase());
 
   const topic = await prisma.topic.findFirst({
     where: {

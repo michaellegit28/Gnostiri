@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, History, MonitorPlay } from "lucide-react";
 import { GSE, GSE_NAME } from "@/lib/exam-brand";
 import ResumeBanner from "@/components/exam/ResumeBanner";
 import { EXAM_BANK, EXAM_CLASSES, EXAM_CLASS_ORDER, type ExamBankBoard } from "@/lib/exam-bank";
-import { countBoardQuestions } from "@/lib/board-bank";
+import { countBoardQuestionsDirect } from "@/lib/board-bank";
 
 // Public board picker: the shell is revalidated every 5 minutes; the signed-in
 // "Continue" banner is a client fetch (ResumeBanner), so the page itself stays
@@ -44,7 +44,7 @@ export default async function HighSchoolHubPage() {
       prisma.examPaper.count({ where: { examinationId: exam.id, isPublished: true } }),
       // The board's bank is its own topic tree — the same helper the board page
       // and the practice picker use, so no two surfaces can disagree.
-      countBoardQuestions(board.code.toLowerCase(), exam.id),
+      countBoardQuestionsDirect(board.code.toLowerCase(), exam.id),
     ]);
     coverage.set(board.slug, { subjects, papers, questions });
   }

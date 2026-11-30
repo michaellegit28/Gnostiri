@@ -3,7 +3,7 @@ import Link from "next/link";
 import prisma from "@/lib/db";
 import { SUBJECTS, topicBySlug } from "@/lib/curriculum";
 import { ChevronRight, ClipboardCheck, HelpCircle, FlaskConical } from "lucide-react";
-import { boardTopicQuestionCounts, totalOf, type TopicTypeCounts } from "@/lib/board-bank";
+import { boardTopicQuestionCountsDirect, totalOf, type TopicTypeCounts } from "@/lib/board-bank";
 import { boardBySlug } from "@/lib/exam-bank";
 
 // Public content: revalidated every 5 minutes (banks change on
@@ -83,7 +83,7 @@ export default async function BoardPracticePickerPage({ params }: PickerPageProp
   // read, the same tree /cbt serves. Board tags are no longer the bank source:
   // before the unification this picker served only the ~340 tag-tagged subset
   // and hid the other 5,661 tree questions from JAMB practice.
-  const countsByTopic = await boardTopicQuestionCounts(boardCode, examination.id);
+  const countsByTopic = await boardTopicQuestionCountsDirect(boardCode, examination.id);
 
   const countedTopicIds = countsByTopic ? Array.from(countsByTopic.keys()) : [];
   const topics = countedTopicIds.length
