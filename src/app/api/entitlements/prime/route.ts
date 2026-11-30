@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ premium: false, months: 0 }, { status: 200 });
-  const premium = await hasPremiumAccess(user.id, "highschool");
+  const premium = await hasPremiumAccess({ id: user.id, email: user.email }, "highschool");
   let months = 0;
   if (premium) {
     const first = await prisma.subscription.findFirst({

@@ -55,7 +55,7 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
   // "canViewerJoin" — a hint for the UI; the join route is the only enforcer.
   let canJoin = !!user && !callerMembership && !started && !full && competition.status !== "finished" && competition.status !== "cancelled";
   if (canJoin && blockedByPrime && user) {
-    canJoin = await hasPremiumAccess(user.id, competition.domain);
+    canJoin = await hasPremiumAccess({ id: user.id, email: user.email }, competition.domain);
   }
 
   return NextResponse.json({

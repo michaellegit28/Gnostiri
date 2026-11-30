@@ -1,6 +1,7 @@
 import Link from "next/link";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
+import { THEMES_ALL_FREE } from "@/lib/access";
 import { getEntitlements } from "@/lib/entitlements";
 import AppearanceControls from "@/components/settings/AppearanceControls";
 import LearningPreferences from "@/components/settings/LearningPreferences";
@@ -40,11 +41,13 @@ export default async function SettingsPage() {
       preferencesAvailable = false;
     }
     try {
-      const entitlements = await getEntitlements(user.id);
+      const entitlements = await getEntitlements({ id: user.id, email: user.email });
       premium = entitlements.plan !== "free";
     } catch {
       premium = false;
     }
+    // Launch period: every palette is selectable while payments are unwired.
+    if (THEMES_ALL_FREE) premium = true;
   }
 
   return (

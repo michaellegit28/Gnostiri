@@ -15,7 +15,7 @@ export default async function ProfilePage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 
-  const premium = await hasPremiumAccess(user.id, "highschool");
+  const premium = await hasPremiumAccess({ id: user.id, email: user.email }, "highschool");
   const [credits, badges, profile] = await Promise.all([
     prisma.leagueCredit.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" }, take: 20 }),
     prisma.leagueBadge.findMany({ where: { userId: user.id }, orderBy: { awardedAt: "desc" } }),

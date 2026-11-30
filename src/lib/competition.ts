@@ -65,10 +65,13 @@ export interface LeagueEligibility {
  * reports in the last 90 days. All four conditions are checked server-side
  * at creation time — a client flag is never trusted.
  */
-export async function evaluateLeagueEligibility(userId: string): Promise<LeagueEligibility> {
+export async function evaluateLeagueEligibility(
+  userId: string,
+  email?: string | null
+): Promise<LeagueEligibility> {
   const reasons: string[] = [];
 
-  const premium = await hasPremiumAccess(userId, "highschool");
+  const premium = await hasPremiumAccess({ id: userId, email }, "highschool");
   const firstPremium = premium
     ? await prisma.subscription.findFirst({
         where: { userId, tier: "premium", status: "active" },
