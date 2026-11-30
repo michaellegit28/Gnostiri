@@ -28,7 +28,7 @@ test("the cache keeps each board separate (arguments are part of the key)", () =
   // wrappers must still take their arguments, never a closure over them.
   const src = q("src/lib/board-bank.ts");
   for (const fn of ["boardTreeTopicIds", "boardTopicQuestionCounts", "countBoardQuestions", "boardDifficultyMix"]) {
-    const block = src.slice(src.indexOf(`async function ${fn}_raw(`), src.indexOf("\n}", src.indexOf(`async function ${fn}_raw(`)));
+    const block = src.slice(src.indexOf(`export async function ${fn}Direct(`), src.indexOf("\n}", src.indexOf(`export async function ${fn}Direct(`)));
     assert.match(block, /\(boardCode|\{ boardCode|\{ boardCode, examinationId/, `${fn} takes its arguments explicitly`);
   }
   assert.doesNotMatch(src, /unstable_cache\(\s*async \(\)/, "no zero-arg cache that would collapse every board into one entry");
