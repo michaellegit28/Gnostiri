@@ -8,7 +8,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const q = (p) => readFileSync(ROOT + p, "utf8");
@@ -45,4 +45,30 @@ test("the personalized reads stay uncached (auth data never goes in the data cac
   const src = q("src/lib/board-bank.ts");
   const cached = src.slice(0, src.indexOf("async function boardTreeTopicIds_raw"));
   assert.doesNotMatch(cached, /userId|getCurrentUser/, "no user identity anywhere near the cache");
+});
+test("POLICY (P0 regression guard): no code calls the cached wrappers — the serverless runtime throws on them", () => {
+  // The P0 root cause: unstable_cache reads throw when called from a rendered
+  // route in the Vercel serverless runtime (the board page digested for six
+  // PRs because of it). The wrappers stay in board-bank.ts for the tag-busting
+  // API, but every read path uses the Direct twin — the identical query,
+  // measured at ~7ms, uncached. Re-adding a cached call re-breaks a page.
+  const files = readdirSync(ROOT + "src", { recursive: true })
+    .map((f) => String(f))
+    .filter((f) => /\.tsx?$/.test(f));
+  const CACHED = ["boardTreeTopicIds", "boardTopicQuestionCounts", "countBoardQuestions", "boardDifficultyMix", "boardPageSnapshot"];
+  const offenders = [];
+  for (const file of files) {
+    const src = q(`src/${file}`);
+    for (const fn of CACHED) {
+      // a call is `fn(` that is NOT `fnDirect(`
+      const re = new RegExp(`\\b${fn}\\(`, "g");
+      const hits = [...src.matchAll(re)];
+      for (const hit of hits) {
+        const next = src.slice(hit.index + fn.length, hit.index + fn.length + 7);
+        if (next.startsWith("Direct(")) continue;
+        offenders.push(`${file} → ${fn}()`);
+      }
+    }
+  }
+  assert.deepEqual(offenders, [], `cached wrappers called from: ${offenders.join(", ")}`);
 });

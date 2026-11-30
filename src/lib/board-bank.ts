@@ -93,7 +93,7 @@ export async function boardTopicQuestionCountsDirect(
   boardCode: string,
   examinationId: string
 ): Promise<Map<string, TopicTypeCounts> | null> {
-  const topicIds = await boardTreeTopicIds(boardCode);
+  const topicIds = await boardTreeTopicIdsDirect(boardCode);
   if (!topicIds) return null;
 
   const rows = await prisma.question.groupBy({
@@ -137,7 +137,7 @@ export async function boardDifficultyMixDirect(
   boardCode: string,
   examinationId: string
 ): Promise<{ easy: number; medium: number; hard: number; total: number } | null> {
-  const topicIds = await boardTreeTopicIds(boardCode);
+  const topicIds = await boardTreeTopicIdsDirect(boardCode);
   if (!topicIds) return null;
 
   const rows = await prisma.question.groupBy({
@@ -179,7 +179,7 @@ export async function countBoardQuestionsDirect(
   boardCode: string,
   examinationId: string
 ): Promise<number> {
-  const counts = await boardTopicQuestionCounts(boardCode, examinationId);
+  const counts = await boardTopicQuestionCountsDirect(boardCode, examinationId);
   if (!counts) return 0;
   let total = 0;
   counts.forEach((entry) => {

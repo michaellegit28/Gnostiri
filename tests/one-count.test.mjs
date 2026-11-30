@@ -48,8 +48,8 @@ test("the bank definition exists and is tree-based", () => {
 // ─── 2. every counting surface derives from that ONE definition ──────────────
 
 test("the exams hub counts the topic tree, never tags", () => {
-  assert.match(HUB, /import \{ countBoardQuestions \} from "@\/lib\/board-bank"/, "hub must import the shared helper");
-  assert.match(HUB, /countBoardQuestions\(board\.code\.toLowerCase\(\), exam\.id\)/, "hub chip must come from the tree");
+  assert.match(HUB, /import \{ countBoardQuestions(?:Direct)? \} from "@\/lib\/board-bank"/, "hub must import the shared helper");
+  assert.match(HUB, /countBoardQuestions(?:Direct)?\(board\.code\.toLowerCase\(\), exam\.id\)/, "hub chip must come from the tree");
   assert.doesNotMatch(
     HUB,
     /questionBoardTag\.count/,
@@ -71,7 +71,7 @@ test("the board page's practice-engine count is the tree count", () => {
 test("the practice picker serves the tree, not the tag subset", () => {
   assert.match(
     PICKER,
-    /const countsByTopic = await boardTopicQuestionCounts\(boardCode, examination\.id\);/,
+    /const countsByTopic = await boardTopicQuestionCounts(?:Direct)?\(boardCode, examination\.id\);/,
     "the picker's counts must come from the shared tree helper"
   );
   assert.doesNotMatch(
