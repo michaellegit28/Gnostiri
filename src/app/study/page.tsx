@@ -86,28 +86,14 @@ export default async function StudyPage() {
           },
         ]
       : [
-          {
-            href: "/highschool/exams",
-            label: "GSE exam halls",
-            icon: "ClipboardList",
-            line: "Full papers by subject, timed or untimed",
-            count: `${jambSubjects} subjects`,
-            audience: "highschool" as const,
-          },
+          // Study is STUDY: reading and learning the material. Exam halls and
+          // timed CBT live on /practice — one door per destination.
           {
             href: "/highschool/study",
             label: "Textbook study",
             icon: "BookOpen",
             line: "Read a topic, then quiz yourself on it",
             count: `${jambSubjects} subjects`,
-            audience: "highschool" as const,
-          },
-          {
-            href: "/cbt",
-            label: "Timed CBT",
-            icon: "MonitorPlay",
-            line: "Exam conditions, question by question",
-            count: "Timed mode",
             audience: "highschool" as const,
           },
         ];

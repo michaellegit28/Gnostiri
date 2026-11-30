@@ -2,6 +2,7 @@ import Link from "next/link";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
 import { ArrowRight, BookOpen, History, MonitorPlay } from "lucide-react";
+import { GSE, GSE_NAME } from "@/lib/exam-brand";
 import { EXAM_BANK, EXAM_CLASSES, EXAM_CLASS_ORDER, type ExamBankBoard } from "@/lib/exam-bank";
 import { countBoardQuestions } from "@/lib/board-bank";
 
@@ -97,6 +98,9 @@ export default async function HighSchoolHubPage() {
           <span className="inline-flex items-center gap-2 rounded-full border border-electric/30 bg-electric/10 px-3 py-1 text-xs font-semibold text-electric-text">
             <BookOpen className="h-3.5 w-3.5" aria-hidden /> High School · Examination Centre
           </span>
+          <p className="text-sm font-semibold text-muted">
+            <span className="text-ink">{GSE}</span> — {GSE_NAME}. Boards appear as {GSE}-&#123;board&#125; (e.g. {GSE}-JAMB).
+          </p>
           <h1 className="text-3xl md:text-5xl font-serif font-bold tracking-tight">
             The examination centre, <span className="text-electric-text">board by board</span>
           </h1>

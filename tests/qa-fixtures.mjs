@@ -140,7 +140,7 @@ export function hubPageHtml(boards) {
     .join("");
   return page(
     `<h2>Computer-Based Test boards</h2><p>Open board</p>${cards}` +
-      `<span>JAMB (UTME)</span>`,
+      `<span>GSE-JAMB</span>`,
   );
 }
 
@@ -155,7 +155,7 @@ export function quizPageHtml(board, topic) {
 
 const STATIC_PAGES = {
   "/": "High School · University",
-  "/highschool": "Textbooks and exams · Open textbooks",
+  "/highschool": { status: 307, contentType: "text/html", body: "", headers: { location: "/highschool/exams" } },
   "/login": "Password · Continue with Google",
   "/cbt/results": "Your result",
   "/cbt/review": "Review every question",
@@ -163,22 +163,22 @@ const STATIC_PAGES = {
   "/university/gross-anatomy-i": "Human Anatomy · module",
   "/university/physiology-cell-and-general": "Human Physiology · module",
   "/discovery": "Discovery · deeper",
-  "/cbt/setup?board=jamb": "Session setup · JAMB (UTME)",
-  "/cbt/session?board=jamb&mode=simulation": "Mark for review · JAMB (UTME)",
+  "/cbt/setup?board=jamb": "Session setup · GSE-JAMB",
+  "/cbt/session?board=jamb&mode=simulation": "Mark for review · GSE-JAMB",
   "/auth/callback?code=bogus": { status: 307, contentType: "text/html", body: "", headers: { location: "/login?error=auth_failed" } },
   "/api/health/auth": json({ healthy: true, checks: { env: "configured", supabaseKey: "accepted", userColumn: "supabaseUid" } }),
   // app-shell surfaces (smoke catalogue probes them; green fixture must serve them)
   "/league": "Cup · league", "/library": "cohort studied", "/notifications": "Enter Gnostiri first",
   "/profile": { status: 200, contentType: "text/html", body: "NEXT_REDIRECT /login" },
   "/settings": "Appearance", "/offline": "Saved submissions · offline",
-  "/study": "lane", "/tutor": "tutor", "/pricing": "Premium", "/battle-plan": "plan",
+  "/study": "Study · Switch school type", "/tutor": "tutor", "/pricing": "Premium", "/battle-plan": "plan",
   "/progress": "progress", "/desk": "desk", "/certificates": "certificates",
   "/library/credits": "credits", "/university/revision": "revision",
 };
 
 export const DEFAULT_BOARDS = [
   {
-    slug: "jamb", code: "jamb", name: "JAMB (UTME)", country: "Nigeria", class: "CBT", status: "live",
+    slug: "jamb", code: "jamb", name: "GSE-JAMB", country: "Nigeria", class: "CBT", status: "live",
     cbtReady: true, tagTotal: 600, hubTagTotal: 600,
     tree: { total: 600, subjects: 1, topics: 3 },
     subjects: [{ slug: "physics", title: "Physics" }],
@@ -229,7 +229,7 @@ export function buildSite(boards = DEFAULT_BOARDS) {
   });
   routes["/api/cbt/session"] = json({
     boardCode: "jamb",
-    boardName: "JAMB (UTME)",
+    boardName: "GSE-JAMB",
     mode: "practice",
     durationSec: 750,
     subjects: [{ topicId: "jamb-physics", title: "Physics", questions: Array.from({ length: 10 }, (_, i) => ({ id: `c-${i}` })) }],

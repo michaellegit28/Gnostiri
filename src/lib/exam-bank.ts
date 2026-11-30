@@ -60,7 +60,7 @@ export interface ExamBankBoard {
 
 export const EXAM_BANK: ExamBankBoard[] = [
   {
-    slug: "jamb", code: "jamb", name: "JAMB (UTME)", country: "Nigeria",
+    slug: "jamb", code: "jamb", name: "GSE-JAMB", country: "Nigeria",
     examClass: "cbt",
     formats: ["Pure CBT", "100% multiple choice", "4 subjects · one sitting"],
     paperTypes: [],
