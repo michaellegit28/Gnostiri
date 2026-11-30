@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
+import QuestionSearch from "@/components/study/QuestionSearch";
 import StudyGrid, { type StudyCardSpec } from "@/components/study/StudyGrid";
 import {
   DEFAULT_LEARNING_DOMAIN,
@@ -144,6 +145,9 @@ export default async function StudyPage() {
         </Link>{" "}
         live in Settings.
       </p>
+      <div className="mt-6">
+        <QuestionSearch domain={domain} />
+      </div>
       <div className="mt-8">
         <StudyGrid sections={sections} />
       </div>
