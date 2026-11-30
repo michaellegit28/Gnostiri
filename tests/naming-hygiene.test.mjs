@@ -36,7 +36,7 @@ test("dead dashboard components are deleted, not left imported", () => {
 });
 
 test("no stale Battle Plan wording survives in user-visible copy", () => {
-  for (const file of ["src/app/battle-plan/page.tsx", "src/app/battle-plan/layout.tsx", "src/components/dashboard/TodaysPath.tsx"]) {
+  for (const file of ["src/app/study-plan/page.tsx", "src/app/study-plan/layout.tsx", "src/components/dashboard/TodaysPath.tsx"]) {
     const src = q(file);
     assert.doesNotMatch(src, /Battle Plan/, `${file} carries no 'Battle Plan' copy`);
   }

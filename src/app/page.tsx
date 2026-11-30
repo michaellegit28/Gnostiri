@@ -71,7 +71,7 @@ export default async function Home() {
           <>
             <BattlePlanHero userId={user.id} />
             <Link
-              href="/battle-plan"
+              href="/study-plan"
               className="gn-motion inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-electric-text underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               View full plan →

@@ -18,7 +18,6 @@ export default function robots(): MetadataRoute.Robots {
           "/progress",
           "/notifications",
           "/tutor",
-          "/battle-plan",
           "/study-plan",
           "/library/credits",
           "/offline",

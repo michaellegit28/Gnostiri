@@ -171,7 +171,7 @@ const STATIC_PAGES = {
   "/league": "Cup · league", "/library": "cohort studied", "/notifications": "Enter Gnostiri first",
   "/profile": { status: 200, contentType: "text/html", body: "NEXT_REDIRECT /login" },
   "/settings": "Appearance", "/offline": "Saved submissions · offline",
-  "/study": "Study · Switch school type", "/tutor": "tutor", "/pricing": "Premium", "/battle-plan": "plan",
+  "/study": "Study · Switch school type", "/tutor": "tutor", "/pricing": "Premium", "/study-plan": "plan",
   "/progress": "progress", "/desk": "desk", "/certificates": "certificates",
   "/library/credits": "credits", "/university/revision": "revision",
 };

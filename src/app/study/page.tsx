@@ -117,7 +117,7 @@ export default async function StudyPage() {
       audience: "shared" as const,
     },
     {
-      href: "/battle-plan",
+      href: "/study-plan",
       label: "Study plan",
       icon: "ListChecks",
       line: "Your week-by-week path to exam day",

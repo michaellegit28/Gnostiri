@@ -209,7 +209,7 @@ const CATALOGUE = [
   { path: "/study", name: "surface-study", markers: [/Study/i] },
   { path: "/tutor", name: "surface-tutor", markers: [/tutor/i] },
   { path: "/pricing", name: "surface-pricing", markers: [/Premium/i] },
-  { path: "/battle-plan", name: "surface-battle-plan" },
+  { path: "/study-plan", name: "surface-study-plan" },
   { path: "/progress", name: "surface-progress" },
   { path: "/desk", name: "surface-desk" },
   { path: "/certificates", name: "surface-certificates" },

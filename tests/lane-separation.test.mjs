@@ -82,7 +82,7 @@ test("Discovery is the ONLY shared study surface; everything else is per-lane", 
     "only Discovery crosses lanes among study surfaces — the rest are entry points or account utilities",
   );
   // Per-lane surfaces appear once per lane (zone + bottom tab), never shared.
-  for (const href of ["/tutor", "/battle-plan", "/progress", "/league", "/library"]) {
+  for (const href of ["/tutor", "/study-plan", "/progress", "/league", "/library"]) {
     const audiences = rawNavItems().filter((i) => i.href === href).map((i) => i.audience);
     assert.ok(!audiences.includes("shared"), `${href} is never a shared entry`);
     assert.ok(audiences.includes("highschool") && audiences.includes("university"), `${href} carries an entry for each lane`);

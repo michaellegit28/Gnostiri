@@ -42,7 +42,6 @@ const METADATA_PAGES = [
   "src/app/pricing/layout.tsx",
   "src/app/cbt/page.tsx",
   "src/app/progress/layout.tsx",
-  "src/app/battle-plan/layout.tsx",
   "src/app/study-plan/layout.tsx",
   "src/app/manifest.ts",
 ];
