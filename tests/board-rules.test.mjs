@@ -17,7 +17,7 @@ const PAGE = "src/app/highschool/exams/[exam]/page.tsx";
 
 test("the difficulty mix is measured from the bank, never an invented target", () => {
   const src = q(BANK);
-  assert.match(src, /export async function boardDifficultyMix/, "one shared measurement");
+  assert.match(src, /export const boardDifficultyMix = unstable_cache\(/, "one shared measurement");
   assert.match(src, /prisma\.question\.groupBy\(\{[\s\S]{0,200}by: \["difficulty"\]/, "grouped by the questions' own difficulty");
   assert.match(src, /NOT: \{ boardTags: \{ some: \{ examinationId, tier: "NOT_EXAMINED" \} \} \}/, "RULE 4 — excluded questions never count");
   // No hardcoded target distribution anywhere (comments may discuss the rule).

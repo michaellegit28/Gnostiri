@@ -19,6 +19,6 @@ test("the rate limiter fails open — no 503-on-Redis-outage path remains", () =
 
 test("the limiter still enforces a live over-limit (429)", () => {
   assert.match(MW, /ip-limit:/, "the per-IP window key is intact");
-  assert.match(MW, /count > 100/, "the over-limit threshold stays");
+  assert.match(MW, /count > IP_LIMIT_PER_MINUTE/, "the over-limit threshold stays");
   assert.match(MW, /status: 429/, "a live over-limit still returns 429");
 });
