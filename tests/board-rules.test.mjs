@@ -27,7 +27,7 @@ test("the difficulty mix is measured from the bank, never an invented target", (
 
 test("the board page shows the board's marking, timing and difficulty", () => {
   const page = q(PAGE);
-  assert.match(page, /boardDifficultyMix\(boardCode, examination\.id\)/, "the page measures the board's own bank");
+  assert.match(page, /boardDifficultyMix(?:Direct)?\(boardCode, examination\.id\)/, "the page measures the board's own bank (direct or cached read)");
   assert.match(page, /scoringExplainer\(cbtPreset\.scoring\)/, "marking comes from the board's scoring preset");
   assert.match(page, /paper\.durationMinutes/, "timing comes from the board's papers");
   assert.match(page, /How this board examines/, "and it is labelled as the board's rules, not ours");
