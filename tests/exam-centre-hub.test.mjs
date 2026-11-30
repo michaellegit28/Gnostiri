@@ -43,13 +43,15 @@ test("empty format classes are never shown — only classes with boards", () => 
   const src = q(PAGE);
   assert.match(src, /populatedClasses = EXAM_CLASS_ORDER\.filter\(\(classId\) => EXAM_BANK\.some\(\(b\) => b\.examClass === classId\)\)/, "only populated classes render");
   assert.doesNotMatch(src, /No board is classified under this format yet/, "the empty dashed card is gone");
-  assert.match(src, /More exam formats coming soon\./, "replaced by one quiet line");
+  assert.doesNotMatch(src, /coming soon/i, "no bare promise line — the classified-yet banner below carries it, with a next step");
 });
 
 test("the classified-yet CTA is a quiet banner at the very end", () => {
   const src = q(PAGE);
   assert.match(src, /Your board isn't classified yet\?|Your board isn&apos;t classified yet\?/, "the CTA text stays");
-  const boardsEnd = src.indexOf("More exam formats coming soon.");
+  // the board list is rendered by populatedClasses.map inside the page; BoardCard
+  // (same file, below) is not the page, so "Open board" is not the marker.
+  const boardsEnd = src.indexOf("populatedClasses.map");
   const banner = src.indexOf("Get notified");
   assert.ok(banner > boardsEnd, "and it sits after the board list");
   assert.doesNotMatch(src, /border-dashed border-line bg-surface\/40 p-8 text-center/, "no massive dashed card");
