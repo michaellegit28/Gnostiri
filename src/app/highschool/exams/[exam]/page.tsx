@@ -13,11 +13,17 @@ import {
 import { presetFor, scoringExplainer } from "@/lib/cbt/config";
 import { topicSlugOf } from "./topic-slug";
 
-// Diagnosis: this dynamic-segment route throws during on-demand ISR renders
-// (an unexplained digest in the streamed boundary), so it stays force-dynamic —
-// the state that ran in production for months. The heavy reads are still
-// data-cached (board-bank), so this costs the page shell, not the queries.
-export const dynamic = "force-dynamic";
+// Public content, revalidated every 5 minutes (a bank changes on
+// transcription, not per request). This route sat force-dynamic for months
+// because on-demand ISR renders threw an unexplained digest — that digest was
+// the cached bank-bank reads, root-caused and removed in the P0 series; every
+// read here is now a Direct query. With the cause gone, ISR is safe and it is
+// what makes the slowest High School page fast: force-dynamic made every
+// visitor pay 6-17s for identical public content. The registry check runs
+// BEFORE any DB query, so retired boards still 404 properly, and a failed
+// read still degrades into the honest panel instead of cratering the route.
+export const dynamic = "force-static";
+export const revalidate = 300;
 
 interface PaperSummary {
   id: string;
