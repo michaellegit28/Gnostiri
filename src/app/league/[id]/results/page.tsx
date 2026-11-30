@@ -38,6 +38,14 @@ const STATUS_STYLES: Record<string, string> = {
   cancelled: "border-rose-500/60 bg-rose-500/20 text-slate-100",
 };
 
+// The badge shows words, not the stored enum — same vocabulary as the cup page.
+const STATUS_LABELS: Record<string, string> = {
+  scheduled: "Scheduled",
+  live: "Live now",
+  finished: "Finished",
+  cancelled: "Cancelled",
+};
+
 const FORMAT_TEXT: Record<CompetitionFormat, string> = {
   speed: "text-cup-speed",
   endurance: "text-gold",
@@ -75,7 +83,7 @@ export default async function ResultsPage({ params }: { params: { id: string } }
               STATUS_STYLES[statusKey] ?? STATUS_STYLES.scheduled
             }`}
           >
-            {competition.status}
+            {STATUS_LABELS[statusKey]}
           </span>
         </div>
         <p className="mt-3 max-w-2xl text-sm text-slate-400">

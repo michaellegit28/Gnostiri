@@ -6,6 +6,13 @@ import { resolveLearningDomain } from "@/lib/learning-domain-server";
 import { activeSeasonFor } from "@/lib/ranking-pool";
 import { tierFor } from "@/lib/ranking";
 
+
+// Season status is stored as 'active' | 'closed' — show the phrase, not the value.
+const SEASON_STATUS_LABELS: Record<string, string> = {
+  active: "open now",
+  closed: "closed",
+};
+
 const TIERS = ["Initiate", "Scholar", "Adept", "Vanguard", "Luminary", "Paragon"] as const;
 
 export default async function LeagueStatusWidget() {
@@ -45,7 +52,7 @@ export default async function LeagueStatusWidget() {
           <h2 className="text-[11px] font-semibold uppercase tracking-[0.3em] text-muted">Global Ranking</h2>
         </div>
         <p className="mt-4 font-serif text-2xl font-bold text-ink">
-          {season ? `${season.name} · ${season.status}` : "No ranking season is open"}
+          {season ? `${season.name} · ${SEASON_STATUS_LABELS[season.status] ?? season.status}` : "No ranking season is open"}
         </p>
         <p className="mt-2 text-sm text-muted">
           {rank

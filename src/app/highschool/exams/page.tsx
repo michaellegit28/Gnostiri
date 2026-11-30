@@ -119,8 +119,6 @@ export default async function HighSchoolHubPage() {
           );
         })}
 
-        <p className="text-sm text-muted">More exam formats coming soon.</p>
-
         {/* Your system isn't here yet — a quiet banner, not a billboard. */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-line bg-surface/40 p-4">
           <p className="text-sm text-muted">
