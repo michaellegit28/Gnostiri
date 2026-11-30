@@ -197,7 +197,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Daily cap: 3 uploads free / 20 Prime (ROADMAP.md gating).
-  const premium = await hasPremiumAccess(user.id, "highschool");
+  const premium = await hasPremiumAccess({ id: user.id, email: user.email }, "highschool");
   const dailyCap = premium ? PRIME_DAILY_UPLOADS : FREE_DAILY_UPLOADS;
   const uploadedToday = await prisma.studyDocument.count({
     where: { userId: user.id, createdAt: { gte: startOfUtcDay(new Date()) } },

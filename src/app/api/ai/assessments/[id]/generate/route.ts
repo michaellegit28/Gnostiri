@@ -30,7 +30,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   // Cost guard: a daily generation cap per user (fail-open when the limiter is
   // not configured, like the middleware and tutor patterns). AI calls cost
   // money — this is the endpoint's budget.
-  const premium = await hasPremiumAccess(user.id, "university");
+  const premium = await hasPremiumAccess({ id: user.id, email: user.email }, "university");
   const cap = await generationAllowance(premium);
   if (cap !== null) {
     const used = await getDailyCount(user.id, "assessment-generate");

@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
   if (!["highschool", "university", "extras"].includes(domain)) return NextResponse.json({ error: "Domain not found" }, { status: 404 });
   if (!Array.isArray(body.items) || body.items.length > 100) return NextResponse.json({ error: "Plan items must be an array with at most 100 entries" }, { status: 400 });
   const generatedBy = body.generatedBy === "ai" ? "ai" : "manual";
-  if (generatedBy === "ai" && !(await hasPremiumAccess(user.id, domain))) return NextResponse.json({ error: "Premium required for adaptive plans" }, { status: 403 });
+  if (generatedBy === "ai" && !(await hasPremiumAccess({ id: user.id, email: user.email }, domain))) return NextResponse.json({ error: "Premium required for adaptive plans" }, { status: 403 });
   const items = body.items.map((item: any) => ({ subject: String(item.subject || "").slice(0, 120), topic: String(item.topic || "").slice(0, 160), duration: Math.max(5, Math.min(240, Number(item.duration) || 30)), priority: ["high", "medium", "low"].includes(item.priority) ? item.priority : "medium" }));
   const examDate = body.examDate ? new Date(body.examDate) : null;
   if (examDate && Number.isNaN(examDate.getTime())) return NextResponse.json({ error: "Invalid exam date" }, { status: 400 });

@@ -42,7 +42,7 @@ export async function GET(req: NextRequest) {
   const domain = req.nextUrl.searchParams.get("domain");
   if (!domains.includes(domain as AppDomain)) return NextResponse.json({ error: "Domain not found" }, { status: 404 });
   const topicId = req.nextUrl.searchParams.get("topicId");
-  const premium = await hasPremiumAccess(user.id, domain as AppDomain);
+  const premium = await hasPremiumAccess({ id: user.id, email: user.email }, domain as AppDomain);
   if (domain === "university" && !premium) return NextResponse.json({ error: "Premium subscription required" }, { status: 403 });
   const session = await prisma.tutorSession.findFirst({ where: { userId: user.id, domain: domain as AppDomain, ...(topicId ? { topicId } : {}) }, orderBy: { createdAt: "desc" } });
   const count = await getDailyCount(user.id, domain as AppDomain);
@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
     const domain = domains.includes(body.domain) ? body.domain as AppDomain : null;
     const action = ["ask", "why_wrong", "similar_question", "study_plan"].includes(body.action) ? body.action : "ask";
     if (!domain) return NextResponse.json({ error: "Domain required" }, { status: 404 });
-    const premium = await hasPremiumAccess(user.id, domain);
+    const premium = await hasPremiumAccess({ id: user.id, email: user.email }, domain);
     if (action === "study_plan" && !premium) return NextResponse.json({ error: "Premium required for adaptive plans" }, { status: 403 });
     if (domain === "university" && !premium) return NextResponse.json({ error: "Premium subscription required" }, { status: 403 });
     let dailyCount = 0;

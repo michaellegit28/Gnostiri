@@ -53,7 +53,7 @@ export async function GET(req: NextRequest) {
   else if (started || finished) reason = "started";
   else if (full) reason = "full";
   else if (competition.entryRule === "prime" && !callerMembership) {
-    const premium = await hasPremiumAccess(user.id, competition.domain);
+    const premium = await hasPremiumAccess({ id: user.id, email: user.email }, competition.domain);
     if (!premium) {
       canJoin = false;
       reason = "premium";
@@ -139,7 +139,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "This cup is full" }, { status: 409 });
   }
   if (competition.entryRule === "prime") {
-    const premium = await hasPremiumAccess(user.id, competition.domain);
+    const premium = await hasPremiumAccess({ id: user.id, email: user.email }, competition.domain);
     if (!premium) {
       return NextResponse.json({ error: "This is a Prime-entry cup — upgrade to join", reason: "prime" }, { status: 403 });
     }
