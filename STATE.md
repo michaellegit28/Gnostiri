@@ -1153,3 +1153,32 @@ honest empty states take over (they already exist and are tested).
 A grep printed the DB password into a tool output this session (a regex failed to strip it). The
 password should be treated as compromised and rotated — together with the standing
 VERCEL_TOKEN / UPSTASH_REDIS_REST_TOKEN rotation.
+
+## 2026-12-01 (late) — the ISR round (#163–#164): High School is fast now
+
+The sweep found the real reason the site "still loads slowly" and it is not the device: the two most
+important High School surfaces were **force-dynamic**, so every visitor paid the full render for
+identical public content — the board page measured **6–7s on every warm hit with a 17s outlier**, and
+the topic-level practice drill (the surface a student actually practices on) measured **10–15s**.
+
+- **#163** — the board page joins its siblings on `force-static` + `revalidate = 300`. It sat
+  force-dynamic for months because on-demand ISR renders threw an unexplained digest; that digest was
+  the cached bank-bank reads, root-caused in the P0 series. The registry check still runs before any DB
+  query (retired boards still 404) and the honest degrade guard is unchanged.
+- **#164** — the practice drill page is ISR too, and its render is now a pure function of the path: it
+  read `?subject=` from the query string, which would have made a path-keyed cache serve whichever
+  subject cached first. The subject is derived from the topic's own identity (registry slug, then the
+  id-prefix convention — the same chain the picker uses). The study topic pages stay force-dynamic on
+  purpose: they read the student's progress server-side.
+
+**Verified live after both deploys** (same bytes, zero digests, all content markers):
+
+| Surface | Before | After |
+|---|---|---|
+| Board page `/highschool/exams/jamb` | 6–7s every hit (17s outlier) | **0.95s** |
+| Practice drill `/highschool/practice/{board}/{topic}` | 10–15s every hit | **0.70s** |
+| Practice picker, exams hub, subject page | 500 / 404 / slow | 1s, 1s, 0.8s |
+
+The remaining lever is the pooler (owner-side, one line — see the recipe above): serverless cold
+starts still open direct Postgres connections. First-hit renders also still pay the full render once
+per path per 5-minute window; ISR serves the rest.
