@@ -9,10 +9,11 @@ import { presetFor, scoringExplainer } from "@/lib/cbt/config";
 import { paperUrl, subjectSlugOf } from "@/lib/papers";
 import { topicSlugOf } from "./topic-slug";
 
-// Public content: revalidated every 5 minutes (banks change on
-// transcription, not per request) — the bank-bank data cache holds the
-// heavy reads, this caches the rendered page.
-export const revalidate = 300;
+// Diagnosis: this dynamic-segment route throws during on-demand ISR renders
+// (an unexplained digest in the streamed boundary), so it stays force-dynamic —
+// the state that ran in production for months. The heavy reads are still
+// data-cached (board-bank), so this costs the page shell, not the queries.
+export const dynamic = "force-dynamic";
 
 interface PaperSummary {
   id: string;
