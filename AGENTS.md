@@ -21,6 +21,11 @@ multi-agent workflow.
 7. **Pooler rules**: scripted DB access carries `?pgbouncer=true&connection_limit=1`; no per-row upserts at scale; production migrations via Supabase SQL editor in file order.
 8. **DB access goes through the Prisma CLI, not a Postgres MCP server.** Use `npx prisma ...` (`migrate`, `db push`, `db execute`, `generate`) and `prisma/seed-*` scripts for all schema, migration, seed and data work. Do **not** configure, rely on, or ask for a `postgres` MCP server — it is not a supported DB path in this setup. Read-only investigation may use the Supabase MCP (`execute_sql`); writes go through Prisma or the Supabase SQL editor per rule 7.
 9. **Gate before "done"**: prisma generate → tsc → next lint → all node --test → build (+ smoke for dynamic routes). Paste real output.
+10. **No `unstable_cache` from a rendered route** (the P0 rule): the cached bank-bank wrappers throw
+   intermittently in the serverless runtime. Every read path uses the `*Direct` twins — genuinely
+   uncached, never chaining back through a cached function. Enforced by a contract test
+   (`tests/perf-caching.test.mjs`: "POLICY — no code calls the cached wrappers"); the wrappers exist only
+   for the tag-busting API and must not be called.
 
 ## Agent roster (subagents, `.opencode/agent/`)
 | Agent | Lane |
@@ -36,17 +41,23 @@ multi-agent workflow.
 | reviewer-lane | read-only PR review + CI gate verdicts |
 | scribe-lane | STATE.md/README/reports, mailbox digest, commit hygiene |
 
-## MCP servers (opencode.json)
-`github` (PRs, CI, issues) · `vercel` (deploys, logs, env vars — **OAuth only**, run
-`opencode mcp auth vercel` once; PATs are rejected) · `context7` (Next/Prisma/React docs) ·
-`supabase` (read-only SQL/logs via `execute_sql` — the sanctioned read path; writes still go through
-Prisma or the SQL editor, rule 8) · `playwright` (browser flows) ·
-`sequential-thinking` (planning) · `memory` (cross-session knowledge) · `markitdown` (PDF/DOCX → markdown for
-official-paper transcription — **disabled**: PyPI is unreachable from this box; enable after
-`/root/mcp-venvs/markitdown/bin/pip install markitdown-mcp` succeeds).
+## MCP servers (opencode.json) — verified live 2026-11-30
+| Server | State | Use it for |
+|---|---|---|
+| `github` | **works** | PRs, CI status, merges |
+| `vercel` | **works** | deploys, build logs, env vars |
+| `supabase` | **works** — the sanctioned read path | `execute_sql` reads (schema, counts, data-quality audits) |
+| `context7` | **works** | current Next/Prisma/React docs |
+| `memory` | **works** (graph starts empty) | cross-session knowledge |
+| `sequential-thinking` | works | planning |
+| `postgres` | **configured but UNUSABLE from the Termux box** — `ENOTFOUND db.<ref>.supabase.co`: this network cannot resolve Supabase's direct DB host | nothing — reads stay on Supabase MCP (rule 8). It may work from another machine; if it ever does, it is still **read-only-in-practice**: writes go through Prisma or the SQL editor |
+| `playwright` | configured, **not exposed to sessions**; no browsers installed (`npx playwright install chromium` first) | once browsers exist: browser flows. Until then, E2E is `tools/smoke.mjs` + `curl` RSC-digest checks |
+| `chrome-devtools` | configured, **not exposed to sessions** | — |
+| `markitdown` | **disabled**: PyPI unreachable from this box | official-paper transcription once reachable |
 
 There is deliberately **no Postgres MCP server** — DB access is the Prisma CLI plus the Supabase MCP for
-reads (rule 8). Do not add one back.
+reads (rule 8). Do not add one back. A `postgres` entry exists in `opencode.json` but is DNS-dead here;
+it is not a DB path.
 
 Requirements: local MCP servers source their secrets from `./.env` at launch (see the `sh -c` wrappers in
 `opencode.json`), so `.env` is the only place env vars need to live. Note that `~/.zshrc` / `~/.profile`
