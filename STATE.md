@@ -1059,3 +1059,34 @@ in this deployment.**
 
 **Vercel env set by the owner this session:** `PREMIUM_EMAILS` (the premium allowlist) — set for
 Production and redeployed; the premium unlock is live for that address.
+
+## 2026-11-30 (final rounds) — Battle Plan renamed everywhere; copy sweep (#155–#157)
+
+The rename from the earlier fold had landed in labels only: `/study-plan` was a 7-line redirect **into**
+the legacy `/battle-plan` page, so the URL bar, `robots.ts` and every entry link still said "battle".
+
+- **#155** — `/study-plan` now serves the plan page (moved, renamed `StudyPlanPage`); `/battle-plan`
+  308s to it in `next.config.mjs` (a real redirect for direct hits and non-JS clients) with a page-level
+  `permanentRedirect` fallback. Nav (both lanes), Home's what-now panel, the week strip, the Study hub and
+  the legacy HS hub all point at `/study-plan`. Battle iconography off the page: the Swords button icon is
+  `ListChecks` (the nav's own mark) and `SectionMark`'s `variant="battle"` — a value outside the
+  `MarkVariant` union — is the school mark. Junk text: the "Coming up" list printed the raw `item.kind`
+  enum. Dead code: `BattlePlanHero.tsx` (a duplicate Home panel nothing imported) deleted, ending the
+  `BattlePlanHero`/`TodaysPath` shadowing. The internal `/api/battle-plan` endpoint stays (plumbing, not a
+  destination — `WeekTimeline` reads it).
+- **#156** — copy sweep part 1: `/league/[id]/results` rendered `{competition.status}` raw in its badge
+  (the sibling cup page already labelled the same vocabulary — now reused), and the Global Ranking widget
+  printed the stored `active` value after the season name (now "open now"). The Examination Centre hub
+  carried two notes doing one job ("More exam formats coming soon." sat directly above the classified-yet
+  banner, which says the same thing with a next step) — the bare promise line is gone and the tests now pin
+  the single-message design.
+- **#157** — copy sweep part 2: Home carried three doors to `/study-plan` on one screen (hero CTA + orphan
+  "View full plan →" + the week strip's own link, two identically labelled); the orphan is gone. The plan
+  page showed raw date-only keys (`2026-12-03`) as day headings and the exam date; both now read as
+  "Wed 3 Dec" via a UTC-stable formatter (a date-only key parsed as a local Date shifts a day in
+  negative-offset timezones).
+
+**Still owner-side:** `CRON_SECRET` in Vercel (the reminders cron refuses to run without it); standing
+secret rotation (VERCEL_TOKEN, UPSTASH_REDIS_REST_TOKEN) post-session. **Flagged for removal:** a `postgres`
+MCP server appeared in the tool catalog — AGENTS.md rule 8 says there is deliberately no Postgres MCP
+server (DB access is the Prisma CLI + Supabase MCP for reads); it went unused.
