@@ -3,7 +3,7 @@ import Link from "next/link";
 import prisma from "@/lib/db";
 import { buildRenderManifest } from "@/lib/exam-manifest";
 import { SUBJECTS, topicBySlug } from "@/lib/curriculum";
-import { ChevronRight, Clock, Target, BadgeCheck, ExternalLink } from "lucide-react";
+import { ChevronRight, Clock, Target, BadgeCheck, Download } from "lucide-react";
 import PracticeRunner from "./PracticeRunner";
 
 export const dynamic = "force-dynamic";
@@ -80,6 +80,13 @@ export default async function BoardPracticePage({ params, searchParams }: Practi
             {manifest.topic} <span className="text-electric-text">— {manifest.board} format</span>
           </h1>
           {manifest.notes && <p className="text-slate-400 text-sm">{manifest.notes}</p>}
+          <Link
+            href={`/highschool/practice/${manifest.boardId}/${manifest.topicId}/print`}
+            className="gn-motion inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-line px-4 text-sm font-semibold text-ink transition-colors hover:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <Download className="h-4 w-4" aria-hidden />
+            Download questions
+          </Link>
         </header>
 
         {manifest.sections.length === 0 ? (

@@ -920,3 +920,19 @@ html.reduce-motion .gn-flame, html.lite-mode .gn-flame, html.lite .gn-flame { an
    selects the active one, so there is no server/client identity mismatch. */
 [data-lane="university"] .lane-highschool { display: none; }
 [data-lane="highschool"] .lane-university { display: none; }
+
+/* ── Print: the downloadable question set ───────────────────────────────────
+   The practice print view is meant to become paper (print-to-PDF), so the app
+   chrome disappears and the questions get clean ink. */
+@media print {
+  .print\:hidden {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  a[href]::after {
+    content: "";
+  }
+}
