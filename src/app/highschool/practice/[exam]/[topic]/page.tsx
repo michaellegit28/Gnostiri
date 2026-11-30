@@ -6,11 +6,14 @@ import { SUBJECTS, topicBySlug } from "@/lib/curriculum";
 import { ChevronRight, Clock, Target, BadgeCheck, Download } from "lucide-react";
 import PracticeRunner from "./PracticeRunner";
 
-export const dynamic = "force-dynamic";
+// Public content, revalidated every 5 minutes. This drill surface was
+// force-dynamic and paid 10-15s on every hit; its siblings (the board page,
+// the picker, the subject pages) are ISR and answer in ~1s.
+export const dynamic = "force-static";
+export const revalidate = 300;
 
 interface PracticePageProps {
   params: { exam: string; topic: string };
-  searchParams?: { subject?: string };
 }
 
 const EXAM_CODE_PREFIXES = ["jamb"];
@@ -27,7 +30,7 @@ function fallbackSubject(topicId: string): string | null {
 // Practice session page: the manifest is the single source of truth. The
 // server renders the section overview + verification badge (RULE 5); the
 // client runner walks sections in sequence order behind the bridge lock.
-export default async function BoardPracticePage({ params, searchParams }: PracticePageProps) {
+export default async function BoardPracticePage({ params }: PracticePageProps) {
   const boardSlug = params.exam.toLowerCase();
   const topicParam = params.topic;
 
@@ -37,8 +40,12 @@ export default async function BoardPracticePage({ params, searchParams }: Practi
   });
   if (!topicRow) notFound();
 
+  // The subject is derived from the topic's OWN identity, never the query
+  // string — the picker's ?subject= is a link convenience, and a cached render
+  // must be a pure function of the path or two different subjects could share
+  // one entry. The topic registry slug is authoritative; the id-prefix
+  // convention is the fallback (same chain the picker itself uses).
   const subjectSlug =
-    searchParams?.subject?.toLowerCase() ??
     (topicRow.slug ? topicBySlug(topicRow.slug)?.subject.slug ?? null : null) ??
     fallbackSubject(topicRow.id);
 
