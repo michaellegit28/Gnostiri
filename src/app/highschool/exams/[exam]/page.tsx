@@ -4,17 +4,7 @@ import prisma from "@/lib/db";
 import { SectionMark } from "@/components/logo/GnostiriLogo";
 import { BookOpen, ChevronRight, Clock, FileText, HelpCircle, MonitorPlay, Target } from "lucide-react";
 import { boardBySlug, EXAM_CLASSES } from "@/lib/exam-bank";
-import {
-  boardDifficultyMix,
-  boardDifficultyMixDirect,
-  boardPageFallback,
-  boardPageSnapshot,
-  boardTopicQuestionCounts,
-  boardTopicQuestionCountsDirect,
-  totalOf,
-  type BoardPageSnapshot,
-  type TopicTypeCounts,
-} from "@/lib/board-bank";
+import { boardDifficultyMix, boardTopicQuestionCounts, totalOf } from "@/lib/board-bank";
 import { presetFor, scoringExplainer } from "@/lib/cbt/config";
 import { paperUrl, subjectSlugOf } from "@/lib/papers";
 import { topicSlugOf } from "./topic-slug";
@@ -22,9 +12,6 @@ import { topicSlugOf } from "./topic-slug";
 // Public content: revalidated every 5 minutes (banks change on
 // transcription, not per request) — the bank-bank data cache holds the
 // heavy reads, this caches the rendered page.
-// force-static: a dynamic-segment route must opt in for runtime ISR
-// (otherwise every unlisted path re-renders per request).
-export const dynamic = "force-static";
 export const revalidate = 300;
 
 interface PaperSummary {
@@ -90,27 +77,55 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
     notFound();
   }
 
-  // The cache is an optimization: a cache failure must never 500 the page.
-  let snapshot: BoardPageSnapshot;
-  try {
-    snapshot = await boardPageSnapshot(examSlug);
-  } catch {
-    snapshot = await boardPageFallback(examSlug);
-  }
-  const examination = snapshot.examination;
+  const examination = await prisma.examination.findFirst({
+    where: {
+      domain: "highschool",
+      slug: {
+        equals: examSlug,
+        mode: "insensitive",
+      },
+    },
+    include: {
+      papers: {
+        where: { isPublished: true },
+        orderBy: [{ subject: "asc" }, { year: "desc" }, { paperNumber: "asc" }],
+      },
+    },
+  });
+
   if (!examination) {
     notFound();
   }
   const cbtPreset = presetFor(examination.code);
   const sectionBase = `/highschool/${examination.code.toLowerCase()}`;
 
-  const blueprintPapers = snapshot.blueprintPapers;
+  const blueprintPapers = await prisma.examinationPaper.findMany({
+    where: { examinationId: examination.id },
+    orderBy: { sequence: "asc" },
+    select: { paperId: true, paperName: true, questionTypes: true, durationMinutes: true, marks: true },
+  });
 
   // The board's topic tree: {code} -> {code}-{subject} -> {code}-{subject}-{topic}.
-  // (Read inside boardPageSnapshot — one cached unit with the other structural reads.)
   const boardCode = examination.code.toLowerCase();
-  const subjectTopics = snapshot.subjectTopics;
-  const childTopics = snapshot.childTopics;
+  const rootTopic = await prisma.topic.findFirst({
+    where: { domain: "highschool", id: boardCode },
+    select: { id: true },
+  });
+  const subjectTopics = rootTopic
+    ? await prisma.topic.findMany({
+        where: { domain: "highschool", parentId: rootTopic.id },
+        orderBy: { orderIndex: "asc" },
+        select: { id: true, title: true },
+      })
+    : [];
+
+  const childTopics = subjectTopics.length
+    ? await prisma.topic.findMany({
+        where: { parentId: { in: subjectTopics.map((s) => s.id) } },
+        orderBy: { orderIndex: "asc" },
+        select: { id: true, title: true, parentId: true },
+      })
+    : [];
 
   const childrenByParent = new Map<string, TopicCount[]>();
   for (const child of childTopics) {
@@ -129,12 +144,7 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
   // the shared tree helper, RULE 4 applied. The hero count, every subject and
   // topic card, the practice-engine sentence and the practice picker all read
   // this same map, so no two surfaces can print different numbers again.
-  let treeCounts: Map<string, TopicTypeCounts> | null;
-  try {
-    treeCounts = await boardTopicQuestionCounts(boardCode, examination.id);
-  } catch {
-    treeCounts = await boardTopicQuestionCountsDirect(boardCode, examination.id);
-  }
+  const treeCounts = await boardTopicQuestionCounts(boardCode, examination.id);
   const countsByTopic = new Map<string, number>();
   if (treeCounts) {
     treeCounts.forEach((counts, topicId) => countsByTopic.set(topicId, totalOf(counts)));
@@ -160,12 +170,7 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
   const treeTopicCount = coverage.reduce((sum, s) => sum + s.topics.length, 0);
 
   // The board's ACTUAL difficulty distribution, measured from its own bank.
-  let difficulty: Awaited<ReturnType<typeof boardDifficultyMixDirect>>;
-  try {
-    difficulty = await boardDifficultyMix(boardCode, examination.id);
-  } catch {
-    difficulty = await boardDifficultyMixDirect(boardCode, examination.id);
-  }
+  const difficulty = await boardDifficultyMix(boardCode, examination.id);
   const difficultyMix = difficulty && difficulty.total > 0
     ? {
         easy: Math.round((difficulty.easy / difficulty.total) * 100),
