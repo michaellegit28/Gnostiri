@@ -99,6 +99,42 @@ export async function boardTopicQuestionCounts(
 }
 
 /**
+ * The board's ACTUAL difficulty distribution — measured from its own bank
+ * (Questions tagged with this board's tiers), never an invented target. Boards
+ * examine at their own difficulty; the honest answer is what the bank really
+ * contains, so practice sessions inherit the board's shape rather than a
+ * platform default.
+ */
+export async function boardDifficultyMix(
+  boardCode: string,
+  examinationId: string
+): Promise<{ easy: number; medium: number; hard: number; total: number } | null> {
+  const topicIds = await boardTreeTopicIds(boardCode);
+  if (!topicIds) return null;
+
+  const rows = await prisma.question.groupBy({
+    by: ["difficulty"],
+    where: {
+      topicId: { in: topicIds },
+      // RULE 4 — an excluded question never counts as bank content.
+      NOT: { boardTags: { some: { examinationId, tier: "NOT_EXAMINED" } } },
+    },
+    _count: { _all: true },
+  });
+
+  let easy = 0;
+  let medium = 0;
+  let hard = 0;
+  for (const row of rows) {
+    if (row.difficulty === "easy") easy += row._count._all;
+    else if (row.difficulty === "hard") hard += row._count._all;
+    else medium += row._count._all;
+  }
+  const total = easy + medium + hard;
+  return { easy, medium, hard, total };
+}
+
+/**
  * The board's total bank size — ONE number, computed the same way everywhere.
  * A board with no topic tree has no bank (0), which is the honest answer.
  */

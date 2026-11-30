@@ -4,8 +4,8 @@ import prisma from "@/lib/db";
 import { SectionMark } from "@/components/logo/GnostiriLogo";
 import { BookOpen, ChevronRight, Clock, FileText, HelpCircle, MonitorPlay, Target } from "lucide-react";
 import { boardBySlug, EXAM_CLASSES } from "@/lib/exam-bank";
-import { boardTopicQuestionCounts, totalOf } from "@/lib/board-bank";
-import { presetFor } from "@/lib/cbt/config";
+import { boardDifficultyMix, boardTopicQuestionCounts, totalOf } from "@/lib/board-bank";
+import { presetFor, scoringExplainer } from "@/lib/cbt/config";
 import { paperUrl, subjectSlugOf } from "@/lib/papers";
 import { topicSlugOf } from "./topic-slug";
 
@@ -166,6 +166,19 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
   const treeQuestionCount = coverage.reduce((sum, s) => sum + s.questionCount, 0);
   const treeTopicCount = coverage.reduce((sum, s) => sum + s.topics.length, 0);
 
+  // The board's ACTUAL difficulty distribution, measured from its own bank.
+  const difficulty = await boardDifficultyMix(boardCode, examination.id);
+  const difficultyMix = difficulty && difficulty.total > 0
+    ? {
+        easy: Math.round((difficulty.easy / difficulty.total) * 100),
+        medium: Math.round((difficulty.medium / difficulty.total) * 100),
+        hard: Math.round((difficulty.hard / difficulty.total) * 100),
+        total: difficulty.total,
+      }
+    : null;
+  // The board's own marking and timing rules, as the platform prescribes them.
+  const markingRules = cbtPreset ? scoringExplainer(cbtPreset.scoring) : ["Marking rules land with this board's CBT format."];
+
   // The board-format practice engine's bank IS the topic tree (the blueprint
   // manifest serves it paper by paper). The practice card therefore prints the
   // SAME number as the hero — that agreement is the unification.
@@ -219,6 +232,50 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
             {treeQuestionCount.toLocaleString()} practice question{treeQuestionCount === 1 ? "" : "s"}
             {coverage.length > 0 && <> across {coverage.length} subject{coverage.length === 1 ? "" : "s"} and {treeTopicCount} topic{treeTopicCount === 1 ? "" : "s"}</>}.
           </p>
+
+          {/* How this board actually examines — its own numbers, not ours. */}
+          <div className="mx-auto grid max-w-3xl gap-3 pt-2 sm:grid-cols-3">
+            <div className="rounded-xl border border-line bg-surface/50 p-3 text-left">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Marking</p>
+              <ul className="mt-1 space-y-0.5 text-xs text-slate-300">
+                {markingRules.map((rule) => (
+                  <li key={rule}>{rule}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-xl border border-line bg-surface/50 p-3 text-left">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Timing</p>
+              <ul className="mt-1 space-y-0.5 text-xs text-slate-300">
+                {blueprintPapers.length > 0 ? (
+                  blueprintPapers.map((paper) => (
+                    <li key={paper.paperId}>
+                      {paper.paperName}: {formatDuration(paper.durationMinutes)}
+                    </li>
+                  ))
+                ) : (
+                  <li>Per-paper timing lands with the first published paper.</li>
+                )}
+              </ul>
+            </div>
+            <div className="rounded-xl border border-line bg-surface/50 p-3 text-left">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Difficulty in the bank</p>
+              {difficultyMix ? (
+                <>
+                  <p className="mt-1 text-xs text-slate-300">
+                    {difficultyMix.easy}% easy · {difficultyMix.medium}% medium · {difficultyMix.hard}% hard
+                  </p>
+                  <div className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-surface-2">
+                    <span className="bg-success" style={{ width: `${difficultyMix.easy}%` }} />
+                    <span className="bg-primary" style={{ width: `${difficultyMix.medium}%` }} />
+                    <span className="bg-warning" style={{ width: `${difficultyMix.hard}%` }} />
+                  </div>
+                  <p className="mt-1 text-[10px] text-subtle">measured across {difficultyMix.total.toLocaleString()} questions</p>
+                </>
+              ) : (
+                <p className="mt-1 text-xs text-slate-400">No tagged questions yet — the mix appears as the bank fills.</p>
+              )}
+            </div>
+          </div>
           {registryBoard && (
             <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
               <span className="text-[11px] font-semibold text-slate-300 bg-white/5 px-2 py-0.5 rounded-md border border-white/10">
