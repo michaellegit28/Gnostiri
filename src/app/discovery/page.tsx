@@ -4,7 +4,10 @@ import { SectionMark } from "@/components/logo/GnostiriLogo";
 import StatCard from "@/components/ui/StatCard";
 import TopicCard from "@/components/ui/TopicCard";
 
-export const dynamic = "force-dynamic";
+// Public content: revalidated every 5 minutes (banks change on
+// transcription, not per request) — the bank-bank data cache holds the
+// heavy reads, this caches the rendered page.
+export const revalidate = 300;
 
 const DEPTHS = ["Understand", "Explore", "Go Deeper", "Research"];
 

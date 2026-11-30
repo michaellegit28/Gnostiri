@@ -1,12 +1,15 @@
 import Link from "next/link";
 import prisma from "@/lib/db";
-import { getCurrentUser } from "@/lib/server-auth";
 import { ArrowRight, BookOpen, History, MonitorPlay } from "lucide-react";
 import { GSE, GSE_NAME } from "@/lib/exam-brand";
+import ResumeBanner from "@/components/exam/ResumeBanner";
 import { EXAM_BANK, EXAM_CLASSES, EXAM_CLASS_ORDER, type ExamBankBoard } from "@/lib/exam-bank";
 import { countBoardQuestions } from "@/lib/board-bank";
 
-export const dynamic = "force-dynamic";
+// Public board picker: the shell is revalidated every 5 minutes; the signed-in
+// "Continue" banner is a client fetch (ResumeBanner), so the page itself stays
+// cacheable for anonymous visitors and crawlers.
+export const revalidate = 300;
 
 /**
  * Examination Centre — an action-oriented board picker, not a sitemap.
@@ -44,40 +47,6 @@ export default async function HighSchoolHubPage() {
       countBoardQuestions(board.code.toLowerCase(), exam.id),
     ]);
     coverage.set(board.slug, { subjects, papers, questions });
-  }
-
-  // Resume banner for returning learners — the likeliest intent, so it sits
-  // directly under the hero.
-  let recentActivity: { link: string; label: string } | null = null;
-  const user = await getCurrentUser();
-  if (user) {
-    const lastProgress = await prisma.progress.findFirst({
-      where: { userId: user.id, domain: "highschool" },
-      orderBy: { lastStudied: "desc" },
-    });
-    if (lastProgress) {
-      const topic: {
-        id: string;
-        title: string;
-        parentId: string | null;
-        parent?: { id: string; title: string; parentId: string | null; parent?: { title: string } | null } | null;
-      } | null = await prisma.topic.findFirst({
-        where: { id: lastProgress.entityId, domain: "highschool" },
-        include: { parent: { include: { parent: true } } },
-      });
-      if (topic?.parent) {
-        const subjectTopic = topic.parent;
-        const examCode = subjectTopic.parentId || "";
-        const subjectSlug = subjectTopic.id.replace(`${examCode}-`, "");
-        const topicSlug = topic.id.replace(`${subjectTopic.id}-`, "");
-        if (examCode && subjectSlug && topicSlug) {
-          recentActivity = {
-            link: `/highschool/${examCode.toLowerCase()}/${subjectSlug.toLowerCase()}/${topicSlug.toLowerCase()}/study`,
-            label: `Continue: ${subjectTopic.parent?.title || examCode.toUpperCase()} ${subjectTopic.title} — ${topic.title}`,
-          };
-        }
-      }
-    }
   }
 
   // Only classes with at least one classified board are shown — an empty
@@ -121,21 +90,7 @@ export default async function HighSchoolHubPage() {
         </header>
 
         {/* Continue — resuming is the likeliest intent, so it sits at the top. */}
-        {recentActivity && (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-electric/30 bg-electric/10 p-4">
-            <span className="flex items-center gap-3 text-sm font-medium text-electric-text">
-              <History className="w-5 h-5 shrink-0" aria-hidden />
-              {recentActivity.label}
-            </span>
-            <Link
-              href={recentActivity.link}
-              className="gn-motion inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-lg bg-primary px-4 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:self-auto"
-            >
-              Resume
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden />
-            </Link>
-          </div>
-        )}
+        <ResumeBanner />
 
         {/* Boards — only classes that actually have boards. */}
         {populatedClasses.map((classId) => {

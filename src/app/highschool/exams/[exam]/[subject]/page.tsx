@@ -5,7 +5,10 @@ import { ChevronRight, Clock, Target, FileText, ArrowRight } from "lucide-react"
 import { subjectSlugOf, paperSlugOf, paperUrl } from "@/lib/papers";
 import { boardBySlug } from "@/lib/exam-bank";
 
-export const dynamic = "force-dynamic";
+// Public content: revalidated every 5 minutes (banks change on
+// transcription, not per request) — the bank-bank data cache holds the
+// heavy reads, this caches the rendered page.
+export const revalidate = 300;
 
 interface SubjectPageProps {
   params: {
