@@ -234,6 +234,9 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
           </p>
 
           {/* How this board actually examines — its own numbers, not ours. */}
+          <h2 className="pt-2 text-sm font-semibold uppercase tracking-[0.2em] text-muted">
+            How this board examines
+          </h2>
           <div className="mx-auto grid max-w-3xl gap-3 pt-2 sm:grid-cols-3">
             <div className="rounded-xl border border-line bg-surface/50 p-3 text-left">
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Marking</p>
