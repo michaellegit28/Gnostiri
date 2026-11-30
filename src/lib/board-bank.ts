@@ -45,12 +45,12 @@ export function totalOf(counts: TopicTypeCounts): number {
  * Cached for 5 minutes: a board's topic tree changes on transcription, not per request.
  */
 export const boardTreeTopicIds = unstable_cache(
-  boardTreeTopicIds_raw as typeof boardTreeTopicIds_raw,
+  boardTreeTopicIdsDirect as typeof boardTreeTopicIdsDirect,
   ["boardTreeTopicIds"],
   { revalidate: 300, tags: ["board-bank"] }
 );
 
-async function boardTreeTopicIds_raw(boardCode: string): Promise<string[] | null> {
+export async function boardTreeTopicIdsDirect(boardCode: string): Promise<string[] | null> {
   const code = boardCode.toLowerCase();
   const root = await prisma.topic.findFirst({
     where: { domain: "highschool", id: code },
@@ -84,12 +84,12 @@ async function boardTreeTopicIds_raw(boardCode: string): Promise<string[] | null
  * Cached for 5 minutes — the heaviest read on the public surfaces.
  */
 export const boardTopicQuestionCounts = unstable_cache(
-  boardTopicQuestionCounts_raw as typeof boardTopicQuestionCounts_raw,
+  boardTopicQuestionCountsDirect as typeof boardTopicQuestionCountsDirect,
   ["boardTopicQuestionCounts"],
   { revalidate: 300, tags: ["board-bank"] }
 );
 
-async function boardTopicQuestionCounts_raw(
+export async function boardTopicQuestionCountsDirect(
   boardCode: string,
   examinationId: string
 ): Promise<Map<string, TopicTypeCounts> | null> {
@@ -128,12 +128,12 @@ async function boardTopicQuestionCounts_raw(
  * Cached for 5 minutes: the measured mix follows the bank.
  */
 export const boardDifficultyMix = unstable_cache(
-  boardDifficultyMix_raw as typeof boardDifficultyMix_raw,
+  boardDifficultyMixDirect as typeof boardDifficultyMixDirect,
   ["boardDifficultyMix"],
   { revalidate: 300, tags: ["board-bank"] }
 );
 
-async function boardDifficultyMix_raw(
+export async function boardDifficultyMixDirect(
   boardCode: string,
   examinationId: string
 ): Promise<{ easy: number; medium: number; hard: number; total: number } | null> {
@@ -170,12 +170,12 @@ async function boardDifficultyMix_raw(
  * Cached for 5 minutes: the bank size is the same everywhere, so one cache serves all of them.
  */
 export const countBoardQuestions = unstable_cache(
-  countBoardQuestions_raw as typeof countBoardQuestions_raw,
+  countBoardQuestionsDirect as typeof countBoardQuestionsDirect,
   ["countBoardQuestions"],
   { revalidate: 300, tags: ["board-bank"] }
 );
 
-async function countBoardQuestions_raw(
+export async function countBoardQuestionsDirect(
   boardCode: string,
   examinationId: string
 ): Promise<number> {
@@ -226,8 +226,7 @@ export interface BoardPageSnapshot {
  * render is a cache read, not five round trips. Returns a null examination
  * when the slug isn't a live board.
  */
-export const boardPageSnapshot = unstable_cache(
-  async (examSlug: string): Promise<BoardPageSnapshot> => {
+export async function boardPageFallback(examSlug: string): Promise<BoardPageSnapshot> {
     const examination = await prisma.examination.findFirst({
       where: {
         domain: "highschool",
@@ -286,7 +285,11 @@ export const boardPageSnapshot = unstable_cache(
       subjectTopics,
       childTopics,
     };
-  },
+  }
+
+/** Cached read of the same snapshot — the page falls back to the uncached twin on any cache failure. */
+export const boardPageSnapshot = unstable_cache(
+  boardPageFallback as typeof boardPageFallback,
   ["board-page-snapshot"],
   { revalidate: 300, tags: ["board-bank"] }
 );
