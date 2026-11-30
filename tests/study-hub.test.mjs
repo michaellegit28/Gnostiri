@@ -25,8 +25,10 @@ test("the hub groups its grid into labelled sections, not one flat list of ident
 
 test("the hub carries each lane's full surface set", () => {
   const page = q(PAGE);
-  for (const href of ["/highschool/exams", "/highschool/study", "/cbt"]) {
-    assert.match(page, new RegExp(`href: "${href}"`), `${href} is a High School hub card`);
+  // Study is study: the High School hub card is the textbook-study surface.
+  assert.match(page, /href: "\/highschool\/study"/, "textbook study is the High School hub card");
+  for (const href of ["/highschool/exams", "/cbt"]) {
+    assert.doesNotMatch(page, new RegExp(`href: "${href}"`), `${href} is a practice surface, not a study card`);
   }
   for (const href of ["/university", "/university/ai", "/desk", "/university/revision"]) {
     assert.match(page, new RegExp(`href: "${href}"`), `${href} is a University hub card`);

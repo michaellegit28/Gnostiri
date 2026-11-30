@@ -158,10 +158,10 @@ test("cbt payload: the boards array is lifted intact", () => {
 
 test("hub: a board name is paired with its own 'practice Qs' chip", () => {
   const routes = buildSite();
-  const hub = parseExamHub(routes["/highschool/exams"], ["JAMB (UTME)"]);
+  const hub = parseExamHub(routes["/highschool/exams"], ["GSE-JAMB"]);
   assert.deepEqual(
     hub.map((h) => [h.name, h.practiceQs]),
-    [["JAMB (UTME)", 600]],
+    [["GSE-JAMB", 600]],
   );
 });
 

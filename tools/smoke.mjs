@@ -76,15 +76,15 @@ const CATALOGUE = [
     name: "home",
     markers: [/High School/i, /University/i],
   },
-  {
+  { // the middle hub collapsed into the Examination Centre — one door per destination
     path: "/highschool",
-    name: "highschool-hub",
-    markers: [/Open textbooks/i, /exams/i],
+    name: "highschool-hub-redirect",
+    expectRedirect: "/highschool/exams",
   },
   {
     path: "/highschool/exams",
     name: "exams-hub",
-    markers: [/Computer-Based Test boards/i, /JAMB \(UTME\)/i, /Open board/i],
+    markers: [/Computer-Based Test boards/i, /GSE-JAMB/i, /Open board/i],
   },
   {
     path: "/highschool/exams/waec",
@@ -106,7 +106,7 @@ const CATALOGUE = [
   {
     path: "/highschool/practice/jamb",
     name: "practice-jamb",
-    markers: [/Board-format practice/i, /Practice JAMB/i],
+    markers: [/Board-format practice/i, /Practice GSE-JAMB/i],
     expectContent: true,
   },
 
@@ -128,12 +128,12 @@ const CATALOGUE = [
   {
     path: "/cbt",
     name: "cbt-select",
-    markers: [/JAMB \(UTME\)/i, /Sit the exam/i],
+    markers: [/GSE-JAMB/i, /Sit the exam/i],
   },
   {
     path: "/cbt/setup?board=jamb",
     name: "cbt-setup-jamb",
-    markers: [/Session setup/i, /JAMB \(UTME\)/i],
+    markers: [/Session setup/i, /GSE-JAMB/i],
   },
   {
     // No sessionStorage on the server — this is a fresh sitting, so the
@@ -141,7 +141,7 @@ const CATALOGUE = [
     // review" renders on every question; "Submit Exam" only on the last one.
     path: "/cbt/session?board=jamb&mode=simulation",
     name: "cbt-session-sim",
-    markers: [/Mark for review/i, /JAMB \(UTME\)/i],
+    markers: [/Mark for review/i, /GSE-JAMB/i],
   },
   {
     path: "/cbt/results",
@@ -206,7 +206,7 @@ const CATALOGUE = [
   },
   { path: "/settings", name: "surface-settings", markers: [/Appearance/i] },
   { path: "/offline", name: "surface-offline", markers: [/Saved submissions|offline/i] },
-  { path: "/study", name: "surface-study", markers: [/lane/i] },
+  { path: "/study", name: "surface-study", markers: [/Study/i] },
   { path: "/tutor", name: "surface-tutor", markers: [/tutor/i] },
   { path: "/pricing", name: "surface-pricing", markers: [/Premium/i] },
   { path: "/battle-plan", name: "surface-battle-plan" },

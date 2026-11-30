@@ -87,7 +87,7 @@ const BOARD_REGISTRY = [
   {
     slug: "jamb",
     code: "jamb",
-    name: "JAMB (UTME)",
+    name: "GSE-JAMB",
     country: "Nigeria",
     class: "cbt",
     formats: ["Pure CBT", "100% multiple choice", "4 subjects · one sitting"],

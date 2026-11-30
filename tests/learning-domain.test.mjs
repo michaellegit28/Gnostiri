@@ -55,7 +55,7 @@ test("the study hub only serves the lane card, and always serves shared surfaces
   assert.match(STUDY_GRID, /"use client"/);
   // One door per destination: the hub links the lane's real surfaces, not a
   // second High School hub that duplicates them.
-  for (const card of ["/highschool/exams", "/highschool/study", "/cbt", "/university", "/discovery", "/desk"]) {
+  for (const card of ["/highschool/study", "/university", "/discovery", "/desk"]) {
     assert.match(STUDY_PAGE, new RegExp(`href:\\s*"${card}"`), `the study page carries the ${card} spec in the source`);
   }
   assert.doesNotMatch(STUDY_PAGE, /href: "\/highschool"/, "no duplicate High School hub card");

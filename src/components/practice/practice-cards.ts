@@ -1,4 +1,4 @@
-import { CalendarCheck, ClipboardList, FolderDown, GraduationCap, MonitorPlay, type LucideIcon } from "lucide-react";
+import { ClipboardList, GraduationCap, MonitorPlay, type LucideIcon } from "lucide-react";
 import { GSE } from "@/lib/exam-brand";
 import type { NavAudience } from "@/lib/learning-domain";
 
@@ -33,17 +33,5 @@ export const PRACTICE_CARDS: PracticeCardSpec[] = [
     title: "Course exam halls",
     Icon: GraduationCap,
     audience: "university",
-  },
-  {
-    href: "/battle-plan",
-    title: "Study Plan",
-    Icon: CalendarCheck,
-    audience: "highschool",
-  },
-  {
-    href: "/library",
-    title: "Library",
-    Icon: FolderDown,
-    audience: "shared",
   },
 ];

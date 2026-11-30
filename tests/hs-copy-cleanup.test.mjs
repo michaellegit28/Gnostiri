@@ -21,9 +21,14 @@ test("/highschool collapses into the Examination Centre (route-level redirect)",
 test("the Study hub carries no duplicate High School door", () => {
   const page = q("src/app/study/page.tsx");
   assert.doesNotMatch(page, /href: "\/highschool"/, "no second hub card");
-  for (const href of ["/highschool/exams", "/highschool/study", "/cbt"]) {
-    assert.match(page, new RegExp(`href: "${href}"`), `${href} stays — it is the real surface`);
+  assert.match(page, /href: "\/highschool\/study"/, "textbook study stays — it IS the study surface");
+  // Exam halls and Timed CBT are PRACTICE surfaces — they live on /practice now.
+  for (const href of ["/highschool/exams", "/cbt"]) {
+    assert.doesNotMatch(page, new RegExp(`href: "${href}"`), `${href} moved to the practice hub`);
   }
+  const practice = q("src/components/practice/practice-cards.ts");
+  assert.match(practice, /href: "\/highschool\/exams"/, "the exam halls live on Practice");
+  assert.match(practice, /href: "\/cbt"/, "and so does Timed CBT");
 });
 
 test("no 'lane' vocabulary in user-visible copy", () => {

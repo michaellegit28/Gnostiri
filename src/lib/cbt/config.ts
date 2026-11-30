@@ -29,7 +29,7 @@ export const CBT_BOARDS: Record<string, CbtBoardPreset> = {
   jamb: {
     code: "jamb",
     slug: "jamb",
-    name: "JAMB (UTME)",
+    name: "GSE-JAMB",
     tagline: "Nigeria's university entrance exam — 4 subjects, one sitting.",
     maxSubjectSlots: 4,
     lockedFirstSubject: { slug: "english", title: "Use of English" },
