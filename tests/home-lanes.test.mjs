@@ -47,7 +47,11 @@ test("the High School Home panel carries no University surface", () => {
   const render = page.slice(page.indexOf("<main"));
   const hsBranch = render.slice(render.indexOf("<BattlePlanHero"), render.indexOf("<BattlePlanHero") + 400);
   assert.doesNotMatch(hsBranch, /university|AI Studio/i, "no University copy in the High School Home branch");
-  assert.match(render, /View full plan/, "its secondary action stays 'View full plan'");
+  // The week strip moved to Home and carries its own "View full plan" header
+  // link under the hero's CTA — Home itself must not add a third door to the
+  // same destination (one door per destination, one door per screen).
+  assert.doesNotMatch(render, /View full plan/, "no orphan plan link on Home itself");
+  assert.match(render, /<WeekTimeline domain=\{domain\} \/>/, "the week strip — with its own plan link — renders on Home");
 });
 
 test("UniversityToday is a server component reading real rows, degrading honestly", () => {
