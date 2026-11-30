@@ -58,7 +58,7 @@ test("the exams hub counts the topic tree, never tags", () => {
 });
 
 test("the board page's practice-engine count is the tree count", () => {
-  assert.match(BOARD_PAGE, /boardTopicQuestionCounts\(boardCode, examination\.id\)/, "board page reads the shared per-topic map");
+  assert.match(BOARD_PAGE, /boardTopicQuestionCounts(?:Direct)?\(boardCode, examination\.id\)/, "board page reads the shared per-topic map (direct or cached)");
   // the hero count and the practice card print the SAME variable
   assert.match(BOARD_PAGE, /const practiceCount = treeQuestionCount;/, "the practice-engine sentence must print the tree total");
   assert.doesNotMatch(
