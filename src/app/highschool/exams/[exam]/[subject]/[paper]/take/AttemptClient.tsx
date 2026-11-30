@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import QuestionFigure from "@/components/exam/QuestionFigure";
 
 type Mode = "timed" | "open";
-type Question = { id: string; questionText: string; options: string[] };
+type Question = { id: string; questionText: string; options: string[]; imageUrl?: string | null };
 type Result = {
   questionId: string;
   selectedAnswer: string | null;
@@ -145,6 +146,7 @@ export default function AttemptClient({
                 <span className="text-slate-400 font-serif mr-2">Q{index + 1}.</span>
                 {question.questionText}
               </h2>
+              <QuestionFigure imageUrl={question.imageUrl} alt={question.questionText} className="mt-3" />
               {result && (
                 <span className={`shrink-0 text-xs font-semibold px-2.5 py-1 rounded-md border ${
                   result.isCorrect

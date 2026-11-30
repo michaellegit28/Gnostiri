@@ -19,6 +19,7 @@ import {
 import ExamTimer from "@/components/exam/ExamTimer";
 import NavigatorGrid from "@/components/exam/NavigatorGrid";
 import OptionCard from "@/components/exam/OptionCard";
+import QuestionFigure from "@/components/exam/QuestionFigure";
 
 interface Question {
   id: string;
@@ -26,6 +27,7 @@ interface Question {
   questionText: string;
   options: string[];
   hint: string | null;
+  imageUrl?: string | null;
 }
 
 interface Section {
@@ -461,6 +463,7 @@ export default function PracticeRunner({
 
           <article className="space-y-4 rounded-xl border border-slate-800 bg-slate-900 p-5 md:p-6">
             <h2 className="text-lg font-semibold whitespace-pre-wrap">{question.questionText}</h2>
+            <QuestionFigure imageUrl={question.imageUrl} alt={question.questionText} />
 
             {question.hint && !reveals[question.id] && (
               <div>

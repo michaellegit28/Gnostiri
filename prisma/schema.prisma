@@ -340,6 +340,8 @@ model Question {
   topic        Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
   type         String   @default("mcq")
   questionText String
+  imageUrl     String?  // diagram/figure for the question (biology, chemistry, physics…)
+
   options      Json
   correctAnswer String
   explanation  String?

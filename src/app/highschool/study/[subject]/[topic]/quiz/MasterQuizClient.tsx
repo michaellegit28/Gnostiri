@@ -1,5 +1,6 @@
 "use client";
 
+import QuestionFigure from "@/components/exam/QuestionFigure";
 import { useState } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
@@ -50,6 +51,7 @@ export default function MasterQuizClient({ topicId, sessionId, backHref, backLab
       {questions.map((q, i) => (
         <div key={q.id} className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
           <p className="font-semibold text-sm">Q{i + 1}. {q.questionText}</p>
+          <QuestionFigure imageUrl={(q as { imageUrl?: string | null }).imageUrl} alt={q.questionText} />
           <div className="mt-2 space-y-1">
             {q.options.map((o) => (
               <button type="button" key={o} disabled={score !== null} onClick={() => setPicked((p) => ({ ...p, [q.id]: o }))}
