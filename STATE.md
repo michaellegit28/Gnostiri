@@ -1090,3 +1090,66 @@ the legacy `/battle-plan` page, so the URL bar, `robots.ts` and every entry link
 secret rotation (VERCEL_TOKEN, UPSTASH_REDIS_REST_TOKEN) post-session. **Flagged for removal:** a `postgres`
 MCP server appeared in the tool catalog — AGENTS.md rule 8 says there is deliberately no Postgres MCP
 server (DB access is the Prisma CLI + Supabase MCP for reads); it went unused.
+
+## 2026-12-01 — High School completion sweep (#159–#161)
+
+**Owner directive: finish High School to perfection; do not build questions; the whole GSE-JAMB
+question bank will be deleted later (unrealistic, no diagrams, too short).**
+
+### Found by sweeping every HS route against production
+1. **`/highschool/practice/{board}` was a hard 500** — it read through the cached
+   `boardTopicQuestionCounts` (the failure mode the P0 series chased; this route was missed).
+2. **Every `/highschool/exams/{board}/{subject}` page showed a 404 shell** — the `ExamPaper` table is
+   **empty in production**, so `no papers → notFound()` fired for physics, chemistry, biology,
+   mathematics, all subjects.
+3. **The `*Direct` twins were not direct** — they chained back through the *cached* helpers. Closed.
+
+### #159 (merged) — the fixes + the policy
+- Practice picker reads directly. All remaining cached consumers (exams hub, `/api/questions`,
+  the CBT manifest) read directly. `board-bank.ts` no longer calls a cached function at all.
+- Subject pages render an honest panel instead of a 404: papers land here as the board's official
+  papers are transcribed, and the topic-level practice that exists today is one tap away (a real
+  next step, no invented content).
+- `tests/perf-caching.test.mjs` pins the policy: **no code may call the cached wrappers**.
+- Verified live: the practice hub renders 78.6KB zero-digest; the subject page renders its panel.
+
+### #160 (merged) — AGENTS.md truth
+Every MCP server tested: github/vercel/supabase/context7/memory work; **`postgres` is configured but
+DNS-dead from this box** (`ENOTFOUND db.<ref>.supabase.co`) — not a DB path, reads stay on Supabase MCP;
+playwright/chrome-devtools configured but not exposed and no browsers installed; markitdown still
+disabled. Rule 10 added: no `unstable_cache` from a rendered route.
+
+### #161 (merged) — the speed complaint answered
+Not the device. Measured: static routes 0.6–0.9s, DB routes 3.7–4.9s warm, 5–9s cold. Two causes:
+- **Seven sequential DB round-trips on the board page** → four (one `Promise.all` batch for the
+  blueprint + tree root + both bank reads). The old try/catch re-ran the *same* call on failure — now
+  each read degrades independently, and the honest page guard is unchanged.
+- **`DATABASE_URL` points at Supabase's DIRECT host (5432, no pooler)** — every cold invocation opens
+  a fresh direct Postgres connection. The pooler endpoint is verified reachable and routing correctly
+  from this box (`aws-1-<region>.pooler.supabase.com:6543`, tenant user `postgres.<ref>`).
+  **The change is owner-side and one line** (Vercel → Settings → Env Vars → DATABASE_URL (Production)):
+  `postgresql://postgres.<REF>:<SAME PASSWORD>@aws-1-eu-west-1.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1`
+  Keep the existing password; only host/port/user/flag change. Then redeploy. I did not make it
+  myself: the password in `.env` is stale (pooler auth test rejects it) and I would not write an
+  unverified credential to production — nor read the live one back to verify it.
+
+### Suggested next integrations (owner asked)
+- **Vercel Web Analytics + Speed Insights** — not enabled; without them we are guessing about speed.
+  Gives real-user LCP/TTFB per route. Free tier.
+- **Sentry (or any error tracker) with an MCP** — the P0 board-page saga took six PRs because render
+  failures left no readable stack traces in this plan's logs. This is the highest-value addition.
+- **Enable playwright MCP + `npx playwright install chromium`** — real browser flows/a11y instead of
+  RSC-digest inference.
+- **`markitdown`** — remains the right tool for the official-paper transcription that fills the empty
+  `ExamPaper`/`PaperQuestion` tables (needs PyPI reachable).
+
+### The GSE-JAMB deletion plan (quantified, NOT executed)
+`Question` holds **6,637 rows, 0 with `imageUrl`, averaging 14.4 words** — the owner's assessment
+confirmed. `PaperQuestion` (0 rows) and `ExamPaper` (0 rows) are already empty. When the owner gives
+the word: empty `Question` (and `QuestionBoardTag`), keep the topic tree, then the board page's
+honest empty states take over (they already exist and are tested).
+
+### Security note
+A grep printed the DB password into a tool output this session (a regex failed to strip it). The
+password should be treated as compromised and rotated — together with the standing
+VERCEL_TOKEN / UPSTASH_REDIS_REST_TOKEN rotation.
