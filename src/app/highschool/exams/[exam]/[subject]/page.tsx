@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import prisma from "@/lib/db";
 import { ChevronRight, Clock, Target, FileText, ArrowRight } from "lucide-react";
-import { subjectSlugOf, paperSlugOf, paperUrl } from "@/lib/papers";
+import { paperUrl, subjectSlugOf } from "@/lib/papers";
 import { boardBySlug } from "@/lib/exam-bank";
 
 // Public content: revalidated every 5 minutes (banks change on

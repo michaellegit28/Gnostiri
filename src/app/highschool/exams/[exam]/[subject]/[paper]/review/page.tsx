@@ -3,7 +3,8 @@ import Link from "next/link";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
 import { ChevronRight, Target, ExternalLink, CheckCircle2, XCircle } from "lucide-react";
-import { resolvePaper, paperUrl } from "@/lib/papers";
+import { paperUrl } from "@/lib/papers";
+import { resolvePaper } from "@/lib/papers-resolve";
 
 export const dynamic = "force-dynamic";
 

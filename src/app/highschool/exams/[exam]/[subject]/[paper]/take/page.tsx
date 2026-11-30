@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import prisma from "@/lib/db";
 import { ChevronRight } from "lucide-react";
-import { resolvePaper, paperUrl } from "@/lib/papers";
+import { paperUrl } from "@/lib/papers";
+import { resolvePaper } from "@/lib/papers-resolve";
 import AttemptClient from "./AttemptClient";
 
 export const dynamic = "force-dynamic";
