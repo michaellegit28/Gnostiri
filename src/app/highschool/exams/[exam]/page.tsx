@@ -13,7 +13,6 @@ import {
   type TopicTypeCounts,
 } from "@/lib/board-bank";
 import { presetFor, scoringExplainer } from "@/lib/cbt/config";
-import { paperUrl, subjectSlugOf } from "@/lib/papers";
 import { topicSlugOf } from "./topic-slug";
 
 // Diagnosis: this dynamic-segment route throws during on-demand ISR renders
@@ -60,6 +59,10 @@ interface BoardPageProps {
 export async function generateMetadata({ params }: { params: { exam: string } }) {
   if (!boardBySlug(params.exam.toLowerCase())) notFound();
   return { title: "Examination board" };
+}
+
+function slugify(value: string): string {
+  return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
 function formatDuration(minutes: number): string {
@@ -502,7 +505,7 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
                     {String(gi + 1).padStart(2, "0")}
                   </span>
                   <Link
-                    href={`/highschool/exams/${examination.slug}/${subjectSlugOf(group.subject)}`}
+                    href={`/highschool/exams/${examination.slug}/${slugify(group.subject)}`}
                     className="rounded text-xl md:text-2xl font-serif font-bold hover:text-electric-text transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     {group.subject}
@@ -515,7 +518,7 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
                   {group.papers.map((paper) => (
                     <Link
                       key={paper.id}
-                      href={paperUrl(examination.slug, paper.subject, paper.year, paper.paperNumber)}
+                      href={`/highschool/exams/${examination.slug}/${slugify(paper.subject)}/${paper.year}-${slugify(paper.paperNumber)}`}
                       className="flex flex-col justify-between bg-slate-900/80 border border-slate-800 rounded-xl p-6 transition-all group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary gn-motion gn-shadow"
                     >
                       <div className="flex items-start justify-between gap-3 mb-4">
