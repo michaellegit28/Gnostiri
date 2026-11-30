@@ -989,3 +989,30 @@ All merged to `main`, deployed and verified (prod sweep: every route 200 except 
 2. Set `TWA_PACKAGE_NAME` + `TWA_SHA256_CERT_FINGERPRINTS` (upload key AND Play App Signing key) before
    a Play build.
 3. Rotate `VERCEL_TOKEN` + `UPSTASH_REDIS_REST_TOKEN` post-session (standing).
+
+## 2026-11-30 — High School examination review shipped (#131–#135, all merged & verified live)
+
+- **Study vs Practice de-duplicated** — Study is textbook study only; GSE exam halls + Timed CBT live only
+  on Practice (the Study Plan + Library cards left the practice grid). One door per destination, and the
+  duplicate `/highschool` hub redirects to the Examination Centre.
+- **Boards are GSE-{board}** — the flagship reads **GSE-JAMB** (was "JAMB (UTME)") across the exam bank,
+  CBT config, smoke catalogue, audit mirror and the CSV importer; the Examination Centre tags
+  **"GSE — Gnostiri Senior Examination"** at entry (the copyright-safe framing).
+- **Reveal discipline** — answers reveal **after submit** by default (exam-honest), with a labelled
+  study-mode toggle for instant reveal. The results phase already showed the key + explanation.
+- **Downloadable question sets** — a print view per practice set keeps the board's own structure
+  (sections, types, minutes, marks, lettered options); the browser print dialog is the download. No
+  answer key in the download (a URL-served key would be spoofable).
+- **Diagram questions** — `Question.imageUrl` (additive migration `20261130100000_question_images`,
+  owner-applied) rendered on every surface via a shared `QuestionFigure`; text-only questions render
+  nothing; pre-migration fallback keeps practice pages working.
+- **Board-true rules** — every board page shows its own marking (scoring preset), timing (per-paper
+  durations) and difficulty (measured from the board's own tagged bank, with the sample size). Counts
+  already followed the bank — verified no session cap exists anywhere.
+- **Gates** — `prisma generate` · `tsc` · `next lint` · `node --test` → **525 pass / 0 fail**.
+
+**Owner actions pending** (owner-side only):
+1. Apply `prisma/migrations/20261130100000_question_images/migration.sql` (Question.imageUrl).
+2. Apply `prisma/migrations/20261128140000_lane_scope_compete/migration.sql` (Season.domain).
+3. Set `TWA_PACKAGE_NAME` + `TWA_SHA256_CERT_FINGERPRINTS` before a Play build.
+4. Rotate `VERCEL_TOKEN` + `UPSTASH_REDIS_REST_TOKEN` post-session (standing).
