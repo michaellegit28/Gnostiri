@@ -6,7 +6,10 @@ import CurriculumAlignmentWidget from "@/components/curriculum/CurriculumAlignme
 import AlignmentDisclaimer from "@/components/curriculum/AlignmentDisclaimer";
 import LiteModeBanner from "@/components/curriculum/LiteModeBanner";
 
-export const dynamic = "force-dynamic";
+// Public content: revalidated every 5 minutes (banks change on
+// transcription, not per request) — the bank-bank data cache holds the
+// heavy reads, this caches the rendered page.
+// Public content: revalidated every minute — the lightest public surface.
 export const revalidate = 60;
 
 const LESSON_BLOCK_TYPES: LessonBlock["type"][] = [

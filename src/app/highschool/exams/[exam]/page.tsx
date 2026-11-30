@@ -9,7 +9,10 @@ import { presetFor, scoringExplainer } from "@/lib/cbt/config";
 import { paperUrl, subjectSlugOf } from "@/lib/papers";
 import { topicSlugOf } from "./topic-slug";
 
-export const dynamic = "force-dynamic";
+// Public content: revalidated every 5 minutes (banks change on
+// transcription, not per request) — the bank-bank data cache holds the
+// heavy reads, this caches the rendered page.
+export const revalidate = 300;
 
 interface PaperSummary {
   id: string;

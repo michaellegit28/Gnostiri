@@ -4,7 +4,10 @@ import { listCbtBoards, type CbtBoardCard } from "@/lib/cbt/data";
 import { CBT } from "@/lib/cbt/ui";
 import Step1Client from "@/components/cbt/Step1Client";
 
-export const dynamic = "force-dynamic";
+// Public content: revalidated every 5 minutes (banks change on
+// transcription, not per request) — the bank-bank data cache holds the
+// heavy reads, this caches the rendered page.
+export const revalidate = 300;
 
 export const metadata = {
   title: "Computer-Based Test — Gnostiri",

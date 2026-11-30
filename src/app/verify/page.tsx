@@ -2,7 +2,10 @@ import prisma from "@/lib/db";
 import { verificationCode, type CertificateFields } from "@/lib/certificate";
 import { tierInfo } from "@/lib/ranking";
 
-export const dynamic = "force-dynamic";
+// Public content: revalidated every 5 minutes (banks change on
+// transcription, not per request) — the bank-bank data cache holds the
+// heavy reads, this caches the rendered page.
+export const revalidate = 300;
 
 // Public certificate verification — what makes the PDF *verified* rather than
 // a pretty picture. A 12-character code is pasted (or linked as ?code=), this

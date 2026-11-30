@@ -6,7 +6,10 @@ import { ChevronRight, ClipboardCheck, HelpCircle, FlaskConical } from "lucide-r
 import { boardTopicQuestionCounts, totalOf, type TopicTypeCounts } from "@/lib/board-bank";
 import { boardBySlug } from "@/lib/exam-bank";
 
-export const dynamic = "force-dynamic";
+// Public content: revalidated every 5 minutes (banks change on
+// transcription, not per request) — the bank-bank data cache holds the
+// heavy reads, this caches the rendered page.
+export const revalidate = 300;
 
 interface PickerPageProps {
   params: { exam: string };
