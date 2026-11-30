@@ -1,9 +1,9 @@
 // Contract tests for the study-plan fold.
 //
 // There is one plan page now: the manual builder folded into the canonical
-// Study plan surface (/battle-plan), /study-plan redirects there, and the
-// folded form is lane-scoped by the session (no domain selector — lane
-// switches live only in the menu and Settings).
+// Study plan surface (/study-plan), /battle-plan 308s there now that Battle
+// Plan is renamed, and the folded form is lane-scoped by the session (no
+// domain selector — lane switches live only in the menu and Settings).
 
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -12,19 +12,19 @@ import { readFileSync } from "node:fs";
 const ROOT = new URL("..", import.meta.url).pathname;
 const q = (p) => readFileSync(ROOT + p, "utf8");
 
-test("/study-plan redirects to the canonical Study plan surface", () => {
+test("/battle-plan redirects to the canonical Study plan surface", () => {
   // A route-level redirect: an in-page redirect() renders inside the streaming
   // shell and never emits the HTTP status, so non-JS clients and direct hits
   // would get a blank 200. next.config is the mechanism that actually 308s.
   const config = q("next.config.mjs");
-  assert.match(config, /source: "\/study-plan", destination: "\/battle-plan", permanent: true/, "the config redirects old links to the one plan page");
-  const page = q("src/app/study-plan/page.tsx");
-  assert.match(page, /redirect\("\/battle-plan"\)/, "and the page itself still redirects as a fallback");
+  assert.match(config, /source: "\/battle-plan", destination: "\/study-plan", permanent: true/, "the config redirects old links to the one plan page");
+  const page = q("src/app/battle-plan/page.tsx");
+  assert.match(page, /permanentRedirect\("\/study-plan"\)/, "and the page itself still redirects as a fallback");
   assert.doesNotMatch(page, /^["']use client["']/m, "the fallback is server-side");
 });
 
 test("the canonical Study plan page carries the folded manual builder", () => {
-  const page = q("src/app/battle-plan/page.tsx");
+  const page = q("src/app/study-plan/page.tsx");
   assert.match(page, /<ManualPlanForm \/>/, "the manual builder lives on the one plan page");
 });
 
@@ -40,8 +40,8 @@ test("the folded form is lane-scoped by the session — no domain selector", () 
 
 test("no links to the folded plan route remain anywhere", () => {
   const home = q("src/app/page.tsx");
-  assert.doesNotMatch(home, /href="\/study-plan"/, "Home points at the canonical plan surface");
-  assert.match(home, /href="\/battle-plan"/, "via the View full plan link");
+  assert.doesNotMatch(home, /href="\/battle-plan"/, "Home points at the canonical plan surface");
+  assert.match(home, /href="\/study-plan"/, "via the View full plan link");
   const dash = q("src/components/progress/ProgressDashboard.tsx");
   assert.doesNotMatch(dash, /study-plan/, "and Progress carries no plan card at all");
 });

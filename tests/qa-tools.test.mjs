@@ -256,7 +256,7 @@ test("catalogue: the full priority surface is covered", () => {
     "/api/boards",
     // app-shell surfaces (agent-4): every nav destination must be smoke-probed
     "/league","/library","/notifications","/profile","/settings","/offline",
-    "/study","/tutor","/pricing","/battle-plan","/progress","/desk",
+    "/study","/tutor","/pricing","/study-plan","/progress","/desk",
     "/certificates","/library/credits","/university/revision",
   ];
   for (const path of required) {

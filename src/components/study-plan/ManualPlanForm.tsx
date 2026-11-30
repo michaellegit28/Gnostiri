@@ -7,7 +7,7 @@ import { DEFAULT_LEARNING_DOMAIN } from "@/lib/learning-domain";
 
 /**
  * Write your study plan by hand — folded into the canonical Study plan
- * surface (/battle-plan) so there is one plan page, not two.
+ * surface (/study-plan) so there is one plan page, not two.
  *
  * Lane-scoped: the plan is written for the SESSION's lane, so this form
  * carries no domain selector (lane switches live only in the menu and

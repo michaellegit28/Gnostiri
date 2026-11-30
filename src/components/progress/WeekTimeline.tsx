@@ -74,7 +74,7 @@ export default function WeekTimeline({ domain }: { domain: LearningDomain }) {
           This week&apos;s plan
         </h2>
         <Link
-          href="/battle-plan"
+          href="/study-plan"
           className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-gold underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           View full plan →
@@ -98,7 +98,7 @@ export default function WeekTimeline({ domain }: { domain: LearningDomain }) {
           {week.map((day, index) => (
             <li key={day.date}>
               <Link
-                href="/battle-plan"
+                href="/study-plan"
                 aria-current={index === 0 ? "date" : undefined}
                 aria-label={`${day.label}: ${
                   day.complete ? "complete" : day.current ? "current stop" : day.count ? `${day.count} planned` : "no stop"

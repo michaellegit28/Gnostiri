@@ -103,8 +103,8 @@ export const NAV_ZONES: NavZone[] = [
     items: [
       // One URL per lane audience: the route self-scopes (or lane-gates), so
       // each lane only ever sees its own entry.
-      { href: "/battle-plan", label: "Study Plan", icon: ListChecks, audience: "highschool" },
-      { href: "/battle-plan", label: "Study Plan", icon: ListChecks, audience: "university" },
+      { href: "/study-plan", label: "Study Plan", icon: ListChecks, audience: "highschool" },
+      { href: "/study-plan", label: "Study Plan", icon: ListChecks, audience: "university" },
       { href: "/progress", label: "Progress", icon: BarChart3, audience: "highschool" },
       { href: "/progress", label: "Progress", icon: BarChart3, audience: "university" },
       { href: "/league", label: "Compete", icon: Trophy, audience: "highschool" },

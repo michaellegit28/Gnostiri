@@ -35,8 +35,8 @@ test("nav items declare which lane may see them", () => {
   assert.match(NAV, /href: "\/tutor"[\s\S]{0,80}?audience: "highschool"/, "the AI tutor has a High School entry");
   assert.match(NAV, /href: "\/tutor"[\s\S]{0,80}?audience: "university"/, "and a University entry");
   // Battle Plan is one route with one entry per lane; the lane comes from the session.
-  assert.match(NAV, /href: "\/battle-plan"[\s\S]{0,80}?audience: "highschool"/, "the study plan has a High School entry");
-  assert.match(NAV, /href: "\/battle-plan"[\s\S]{0,80}?audience: "university"/, "and a University entry");
+  assert.match(NAV, /href: "\/study-plan"[\s\S]{0,80}?audience: "highschool"/, "the study plan has a High School entry");
+  assert.match(NAV, /href: "\/study-plan"[\s\S]{0,80}?audience: "university"/, "and a University entry");
   assert.match(NAV, /href: "\/study"[\s\S]{0,80}?audience: "shared"/, "the study hub is shared (it filters itself)");
   // The /desk PDF workspace is a University-only feature (owner directive), never High School.
   assert.match(NAV, /href: "\/desk"[\s\S]{0,80}?audience: "university"/, "PDF Desk belongs to University");
@@ -99,5 +99,5 @@ test("discovery + notifications are the only cross-lane surfaces; the lane route
   assert.doesNotMatch(NAV, /href: "\/library"[\s\S]{0,80}?audience: "shared"/, "library is per-lane now");
   assert.doesNotMatch(NAV, /href: "\/league"[\s\S]{0,80}?audience: "shared"/, "compete is per-lane now");
   assert.doesNotMatch(NAV, /href: "\/progress"[\s\S]{0,80}?audience: "shared"/, "progress is per-lane now");
-  assert.doesNotMatch(NAV, /href: "\/battle-plan"[\s\S]{0,80}?audience: "shared"/, "the study plan is per-lane now");
+  assert.doesNotMatch(NAV, /href: "\/study-plan"[\s\S]{0,80}?audience: "shared"/, "the study plan is per-lane now");
 });

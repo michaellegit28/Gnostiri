@@ -1,7 +1,7 @@
 // Battle Plan foundation contract (UX/IA + tiered planner pass).
 //
 // Tiered architecture check, all static (no DB, no network):
-//   - a single shared /battle-plan nav item whose page toggles High School
+//   - a single shared /study-plan nav item whose page toggles High School
 //     (rules-driven, automated) vs University (AI, premium)
 //   - the Prisma schema carries one unified BattlePlan store (goals, dates,
 //     generated plan) shared by both lanes
@@ -17,7 +17,7 @@ const read = (p) => readFileSync(`${ROOT}${p}`, "utf8");
 const has = (p) => existsSync(`${ROOT}${p}`);
 
 const SCHEMA = "prisma/schema.prisma";
-const PAGE = "src/app/battle-plan/page.tsx";
+const PAGE = "src/app/study-plan/page.tsx";
 const MIGRATION_DIR = "prisma/migrations/20261126120000_battle_plan";
 const MIGRATION = `${MIGRATION_DIR}/migration.sql`;
 const EXTRA_MIGRATION = `${MIGRATION_DIR}/README.md`;
@@ -26,8 +26,8 @@ const EXTRA_MIGRATION = `${MIGRATION_DIR}/README.md`;
 
 test("the study plan is one route with one entry per lane; the lane comes from the session (no inline toggle)", () => {
   const nav = read("src/components/chrome/nav-model.ts");
-  assert.match(nav, /href: "\/battle-plan"[\s\S]{0,80}?audience: "highschool"/, "a High School nav entry");
-  assert.match(nav, /href: "\/battle-plan"[\s\S]{0,80}?audience: "university"/, "and a University nav entry");
+  assert.match(nav, /href: "\/study-plan"[\s\S]{0,80}?audience: "highschool"/, "a High School nav entry");
+  assert.match(nav, /href: "\/study-plan"[\s\S]{0,80}?audience: "university"/, "and a University nav entry");
   const page = has(PAGE) ? read(PAGE) : "";
   // Owner directive: lane switches live ONLY in the menu and Settings — the page
   // never offers its own toggle, so a High School student cannot flip to the
@@ -40,7 +40,7 @@ test("the study plan is one route with one entry per lane; the lane comes from t
 
 test("the plan speaks 'study plan', not 'battle plan'", () => {
   const page = has(PAGE) ? read(PAGE) : "";
-  assert.match(read("src/app/battle-plan/layout.tsx"), /title: "Study plan/, "the tab title is renamed");
+  assert.match(read("src/app/study-plan/layout.tsx"), /title: "Study [Pp]lan/, "the tab title is renamed");
   assert.doesNotMatch(page, /Battle Plan/, "no user-visible 'Battle Plan' copy remains on the page");
 });
 
@@ -73,7 +73,7 @@ test("the migration is additive and cannot break existing tables", () => {
 
 // ─── rule 4 on the client page ────────────────────────────────────────────────
 
-test("the battle-plan page is a client page that never imports the DB client", () => {
+test("the study-plan page is a client page that never imports the DB client", () => {
   const page = has(PAGE) ? read(PAGE) : "";
   assert.match(page, /^["']use client["']/m, "the interactive planner is a client component");
   assert.doesNotMatch(page, /@\/lib\/db|from ["']@prisma\/client["']/, "no Prisma client in the browser bundle (rule 4)");

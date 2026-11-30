@@ -199,7 +199,7 @@ export default async function TodaysPath({ userId }: { userId: string }) {
           ) : null}
           {cta ? (
             <Link
-              href="/battle-plan"
+              href="/study-plan"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               {cta}
@@ -256,7 +256,7 @@ export default async function TodaysPath({ userId }: { userId: string }) {
                 You have {overdue.length} {overdue.length === 1 ? "task" : "tasks"} to catch up on.
               </p>
               <Link
-                href="/battle-plan"
+                href="/study-plan"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-warning/50 px-4 text-sm font-semibold text-amber-200 transition-colors hover:text-amber-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 Review overdue

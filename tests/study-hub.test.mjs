@@ -33,7 +33,7 @@ test("the hub carries each lane's full surface set", () => {
   for (const href of ["/university", "/university/ai", "/desk", "/university/revision"]) {
     assert.match(page, new RegExp(`href: "${href}"`), `${href} is a University hub card`);
   }
-  for (const href of ["/tutor", "/discovery", "/battle-plan"]) {
+  for (const href of ["/tutor", "/discovery", "/study-plan"]) {
     assert.match(page, new RegExp(`href: "${href}"`), `${href} is a shared tool card`);
   }
 });
