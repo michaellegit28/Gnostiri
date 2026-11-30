@@ -187,3 +187,106 @@ async function countBoardQuestions_raw(
   });
   return total;
 }
+
+export interface BoardPaperRow {
+  id: string;
+  subject: string;
+  year: number;
+  paperNumber: string;
+  durationMinutes: number;
+  totalMarks: number;
+}
+
+export interface BoardBlueprintRow {
+  paperId: string;
+  paperName: string;
+  questionTypes: unknown;
+  durationMinutes: number;
+  marks: number;
+}
+
+export interface BoardPageSnapshot {
+  examination: {
+    id: string;
+    name: string;
+    code: string;
+    country: string | null;
+    slug: string;
+    papers: BoardPaperRow[];
+  } | null;
+  blueprintPapers: BoardBlueprintRow[];
+  subjectTopics: { id: string; title: string }[];
+  childTopics: { id: string; title: string; parentId: string | null }[];
+}
+
+/**
+ * Everything the board page reads structurally — the examination with its
+ * published papers, the blueprint papers, and the board's subject/topic tree.
+ * One cached unit (5 minutes, same tag as the counts) so a stale-revalidation
+ * render is a cache read, not five round trips. Returns a null examination
+ * when the slug isn't a live board.
+ */
+export const boardPageSnapshot = unstable_cache(
+  async (examSlug: string): Promise<BoardPageSnapshot> => {
+    const examination = await prisma.examination.findFirst({
+      where: {
+        domain: "highschool",
+        slug: { equals: examSlug, mode: "insensitive" },
+      },
+      include: {
+        papers: {
+          where: { isPublished: true },
+          orderBy: [{ subject: "asc" }, { year: "desc" }, { paperNumber: "asc" }],
+          select: { id: true, subject: true, year: true, paperNumber: true, durationMinutes: true, totalMarks: true },
+        },
+      },
+    });
+    if (!examination) {
+      return { examination: null, blueprintPapers: [], subjectTopics: [], childTopics: [] };
+    }
+
+    const [blueprintPapers, rootTopic] = await Promise.all([
+      prisma.examinationPaper.findMany({
+        where: { examinationId: examination.id },
+        orderBy: { sequence: "asc" },
+        select: { paperId: true, paperName: true, questionTypes: true, durationMinutes: true, marks: true },
+      }),
+      prisma.topic.findFirst({
+        where: { domain: "highschool", id: examination.code.toLowerCase() },
+        select: { id: true },
+      }),
+    ]);
+
+    const subjectTopics = rootTopic
+      ? await prisma.topic.findMany({
+          where: { domain: "highschool", parentId: rootTopic.id },
+          orderBy: { orderIndex: "asc" },
+          select: { id: true, title: true },
+        })
+      : [];
+
+    const childTopics = subjectTopics.length
+      ? await prisma.topic.findMany({
+          where: { parentId: { in: subjectTopics.map((s) => s.id) } },
+          orderBy: { orderIndex: "asc" },
+          select: { id: true, title: true, parentId: true },
+        })
+      : [];
+
+    return {
+      examination: {
+        id: examination.id,
+        name: examination.name,
+        code: examination.code,
+        country: examination.country,
+        slug: examination.slug,
+        papers: examination.papers,
+      },
+      blueprintPapers,
+      subjectTopics,
+      childTopics,
+    };
+  },
+  ["board-page-snapshot"],
+  { revalidate: 300, tags: ["board-bank"] }
+);

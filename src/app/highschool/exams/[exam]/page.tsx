@@ -4,7 +4,7 @@ import prisma from "@/lib/db";
 import { SectionMark } from "@/components/logo/GnostiriLogo";
 import { BookOpen, ChevronRight, Clock, FileText, HelpCircle, MonitorPlay, Target } from "lucide-react";
 import { boardBySlug, EXAM_CLASSES } from "@/lib/exam-bank";
-import { boardDifficultyMix, boardTopicQuestionCounts, totalOf } from "@/lib/board-bank";
+import { boardDifficultyMix, boardPageSnapshot, boardTopicQuestionCounts, totalOf } from "@/lib/board-bank";
 import { presetFor, scoringExplainer } from "@/lib/cbt/config";
 import { paperUrl, subjectSlugOf } from "@/lib/papers";
 import { topicSlugOf } from "./topic-slug";
@@ -80,55 +80,21 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
     notFound();
   }
 
-  const examination = await prisma.examination.findFirst({
-    where: {
-      domain: "highschool",
-      slug: {
-        equals: examSlug,
-        mode: "insensitive",
-      },
-    },
-    include: {
-      papers: {
-        where: { isPublished: true },
-        orderBy: [{ subject: "asc" }, { year: "desc" }, { paperNumber: "asc" }],
-      },
-    },
-  });
-
+  const snapshot = await boardPageSnapshot(examSlug);
+  const examination = snapshot.examination;
   if (!examination) {
     notFound();
   }
   const cbtPreset = presetFor(examination.code);
   const sectionBase = `/highschool/${examination.code.toLowerCase()}`;
 
-  const blueprintPapers = await prisma.examinationPaper.findMany({
-    where: { examinationId: examination.id },
-    orderBy: { sequence: "asc" },
-    select: { paperId: true, paperName: true, questionTypes: true, durationMinutes: true, marks: true },
-  });
+  const blueprintPapers = snapshot.blueprintPapers;
 
   // The board's topic tree: {code} -> {code}-{subject} -> {code}-{subject}-{topic}.
+  // (Read inside boardPageSnapshot — one cached unit with the other structural reads.)
   const boardCode = examination.code.toLowerCase();
-  const rootTopic = await prisma.topic.findFirst({
-    where: { domain: "highschool", id: boardCode },
-    select: { id: true },
-  });
-  const subjectTopics = rootTopic
-    ? await prisma.topic.findMany({
-        where: { domain: "highschool", parentId: rootTopic.id },
-        orderBy: { orderIndex: "asc" },
-        select: { id: true, title: true },
-      })
-    : [];
-
-  const childTopics = subjectTopics.length
-    ? await prisma.topic.findMany({
-        where: { parentId: { in: subjectTopics.map((s) => s.id) } },
-        orderBy: { orderIndex: "asc" },
-        select: { id: true, title: true, parentId: true },
-      })
-    : [];
+  const subjectTopics = snapshot.subjectTopics;
+  const childTopics = snapshot.childTopics;
 
   const childrenByParent = new Map<string, TopicCount[]>();
   for (const child of childTopics) {
