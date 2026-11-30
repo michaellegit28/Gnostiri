@@ -16,6 +16,7 @@ import { BRAND_GOLD, BRAND_LINE, BRAND_NAVY } from "../components/brand/brand-co
 export const NOTIFICATION_TYPES = [
   "cup_starting",
   "streak_risk",
+  "review_due",
   "overtaken",
   "bracket_invite",
   "milestone",
