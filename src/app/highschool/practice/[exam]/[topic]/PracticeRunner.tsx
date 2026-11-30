@@ -70,6 +70,48 @@ function formatClock(totalSeconds: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+/**
+ * Reveal discipline switch. After-submit is the default: it matches exam
+ * conditions and keeps the score honest (no peeking at the key mid-question).
+ * Study mode reveals instantly for revision. Two labelled buttons — the state
+ * is exposed with aria-pressed, never colour alone.
+ */
+function RevealModeSwitch({
+  mode,
+  onChange,
+  compact = false,
+}: {
+  mode: "submit" | "instant";
+  onChange: (mode: "submit" | "instant") => void;
+  compact?: boolean;
+}) {
+  const options: { id: "submit" | "instant"; label: string }[] = [
+    { id: "submit", label: "Reveal after submit" },
+    { id: "instant", label: "Reveal instantly" },
+  ];
+  return (
+    <div
+      role="group"
+      aria-label="When answers are revealed"
+      className={`inline-flex rounded-lg border border-slate-700 bg-slate-800/80 p-0.5 ${compact ? "" : "w-full sm:w-auto"}`}
+    >
+      {options.map((option) => (
+        <button
+          key={option.id}
+          type="button"
+          aria-pressed={mode === option.id}
+          onClick={() => onChange(option.id)}
+          className={`gn-motion min-h-[44px] flex-1 rounded-md px-3 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 ${
+            mode === option.id ? "bg-slate-100 text-slate-900" : "text-slate-400 hover:text-slate-100"
+          }`}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export default function PracticeRunner({
   boardName,
   boardSlug,
@@ -92,6 +134,9 @@ export default function PracticeRunner({
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, Record<string, string | null>>>({});
   const [reveals, setReveals] = useState<Record<string, Reveal>>({});
+  // Reveal discipline: AFTER SUBMIT by default (exam-honest — no peeking),
+  // switchable to instant for revision sessions (study mode).
+  const [revealMode, setRevealMode] = useState<"submit" | "instant">("submit");
   const [hintsOpen, setHintsOpen] = useState<Record<string, boolean>>({});
   const [explanationsOpen, setExplanationsOpen] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState(false);
@@ -180,6 +225,9 @@ export default function PracticeRunner({
       ...prev,
       [section.sectionId]: { ...(prev[section.sectionId] ?? {}), [q.id]: option },
     }));
+    // Submit mode: record the pick, reveal nothing — the section submit grades
+    // it and the results phase shows the answer + explanation.
+    if (revealMode === "submit") return;
     try {
       const res = await fetch("/api/quiz/answer", {
         method: "POST",
@@ -347,6 +395,7 @@ export default function PracticeRunner({
       {/* ---------- OVERVIEW ---------- */}
       {phase === "overview" && (
         <div className="space-y-4">
+          <RevealModeSwitch mode={revealMode} onChange={setRevealMode} />
           {sections.map((s) => (
             <div key={s.sectionId} className="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -394,9 +443,12 @@ export default function PracticeRunner({
               </p>
               <p className="mt-1 text-sm text-slate-400">Question {questionProgress}</p>
             </div>
-            {secondsLeft !== null && (
-              <ExamTimer secondsLeft={secondsLeft} />
-            )}
+            <div className="flex items-center gap-4">
+              <RevealModeSwitch mode={revealMode} onChange={setRevealMode} compact />
+              {secondsLeft !== null && (
+                <ExamTimer secondsLeft={secondsLeft} />
+              )}
+            </div>
           </div>
 
           <NavigatorGrid
