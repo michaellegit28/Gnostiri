@@ -1204,3 +1204,35 @@ then integration.
 
 **Still armed:** `prisma/owner-sql/20261201_delete_gse_jamb_questions.sql` — the owner runs it in the Supabase SQL editor before the new
 banks land (6,637 `Question` rows / 5,997 tags to go).
+
+## 2026-12-02 — platform-wide IA/junk audit: clean; premium downloads gated; CBT figures fixed
+
+**Audit of record (2026-12-02).** The owner's standing directive was a site-wide audit for UI, junk text and gated-lane issues.
+Checked and clean:
+- **One door per destination** — no screen carries 3+ links to the same target. The one flagged case
+  (`PodPlayClient` → `/league/ladder` ×3) was verified as one CTA per mutually exclusive state
+  (waiting / matched / error), which is the correct pattern, not a duplicate.
+- **Junk text** — no filler copy ("coming soon", "lorem", "TBD"), no raw JS values rendered
+  (`>{null}<`, `[object Object]`), no stray TODOs in shipped copy (the three hits are a launch-code input
+  placeholder, a doc comment, and the deliberate WAITLIST-TODO marker for the payments lane).
+- **Heading structure** — 21 files carry multiple `<h1>`s, all verified as state alternatives
+  (signed-out panel / degrade panel / the real page); no screen renders two simultaneously.
+- **Lane toggle** — only `LaneDropdown` (menu) and `LearningDomainControls` (Settings) may change it;
+  pinned by `tests/lane-toggle-surfaces.test.mjs`.
+
+**#176 (CBT figures)** — the 20 diagram questions rendered in topic practice but lost their figure inside a
+CBT session (the builder never selected `imageUrl`; the runner never rendered one). Fixed at both layers and
+verified live: `POST /api/cbt/session` builds a real paper (GSE-JAMB practice, 750 s, 10 questions) and
+`/cbt/session` renders a live session (timer 12:30, "Question 1 of 10").
+
+**#177 (premium downloads)** — your requirement "premium students will be able to download board questions".
+The entitlement model already priced it (`downloadsPerMonth: paid ? null : 0`) but the print route never
+consulted it. Now: signed out → /login; free → an honest panel with /pricing and a way back; premium → the
+print view unchanged. The gate runs before `buildRenderManifest`, so a free visitor costs nothing. Answers
+and marking schemes still never leave the app — a downloadable key would be spoofable.
+
+**Still open, both awaiting the owner's decision:** (1) the board-registration flow — "a download can
+register itself as a new board exam if there is no board exam to merge with" (recommendation on record:
+premium users may DRAFT a board from an uploaded set — private, all rows needs-human-review, invisible to
+others until the review queue promotes it); (2) the live-competition design (specced: match-seeded shared
+order, difficulty-weighted marks, nothing revealed until the pod ends).
