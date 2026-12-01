@@ -1,0 +1,9 @@
+import SectionLoading from "@/components/ui/SectionLoading";
+
+/**
+ * Profile segment loading — stack order applies after 01 (Skeleton) via the
+ * shared SectionLoading shell. Server component, no fetching.
+ */
+export default function ProfileLoading() {
+  return <SectionLoading segment="Profile" variant="form" />;
+}

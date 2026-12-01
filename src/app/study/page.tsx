@@ -141,9 +141,9 @@ export default async function StudyPage() {
           href="/settings#learning-domain-settings"
           className="font-semibold text-electric-text underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          Switch school type
-        </Link>{" "}
-        live in Settings.
+          Change school type in Settings
+        </Link>
+        .
       </p>
       <div className="mt-6">
         <QuestionSearch domain={domain} />
