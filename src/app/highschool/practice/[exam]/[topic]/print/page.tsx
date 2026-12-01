@@ -1,6 +1,8 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import prisma from "@/lib/db";
+import { getCurrentUser } from "@/lib/server-auth";
+import { hasPremiumAccess } from "@/lib/entitlements";
 import { buildRenderManifest } from "@/lib/exam-manifest";
 import { SUBJECTS, topicBySlug } from "@/lib/curriculum";
 import { ChevronRight, Download } from "lucide-react";
@@ -33,6 +35,56 @@ function fallbackSubject(topicId: string): string | null {
  * the download — no fake file endpoint, no answer leak.
  */
 export default async function PracticePrintPage({ params, searchParams }: PracticePageProps) {
+  // Downloads are a premium entitlement (EntitlementFeatures.downloadsPerMonth
+  // is 0 on the free plan) — the gate the entitlement model already described,
+  // wired here. Signed-out visitors go to login; free users get an honest
+  // panel, not a silent dead end. The manifest is only built once entitled.
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  const premium = await hasPremiumAccess({ id: user.id, email: user.email }, "highschool");
+  if (!premium) {
+    return (
+      <main className="min-h-screen bg-transparent text-slate-100 px-5 py-10 md:p-12">
+        <div className="mx-auto max-w-2xl space-y-6">
+          <nav className="flex items-center gap-2 text-sm text-slate-400">
+            <Link href="/highschool/practice" className="hover:text-electric-text transition-colors">Practice</Link>
+            <ChevronRight className="w-4 h-4 text-slate-600" />
+            <span className="text-slate-100 font-medium">Download</span>
+          </nav>
+          <div className="gn-card space-y-4 p-6 md:p-8">
+            <div className="flex items-center gap-3">
+              <Download className="w-6 h-6 text-gold" aria-hidden />
+              <h1 className="font-serif text-2xl font-bold">Downloads are part of Premium</h1>
+            </div>
+            <p className="text-sm text-muted">
+              A download prints the whole question set — stems, options and figures — so you can study it on
+              paper. The answer key stays in the app and is revealed after you submit, so a printed sheet
+              cannot spoil the practice.
+            </p>
+            <p className="text-sm text-muted">
+              Your plan includes practice, CBT and study without any limit. Premium adds downloads of every
+              board&apos;s question sets, the AI tutor and marking, and unlimited competition entries.
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/pricing"
+                className="gn-btn-gold inline-flex min-h-[44px] items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors"
+              >
+                See plans
+              </Link>
+              <Link
+                href="/highschool/practice"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-line px-5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-electric/50"
+              >
+                Back to practice
+              </Link>
+            </div>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
   const boardSlug = params.exam.toLowerCase();
   const topicParam = params.topic;
 
