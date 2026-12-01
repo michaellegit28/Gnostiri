@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M120 320 L120 120 L520 320 L520 120" stroke-width="3"/>
+<path d="M120 320 L520 320" stroke-width="3" fill="#dbeafe"/>
+<rect x="170" y="150" width="60" height="18" fill="#94a3b8" stroke="#0f172a"/>
+<rect x="400" y="130" width="70" height="18" fill="#94a3b8" stroke="#0f172a"/>
+<path d="M200 150 L200 90" stroke-width="2" marker-end="none"/>
+<path d="M435 130 L435 60" stroke-width="2"/>
+<path d="M425 90 L435 70 L445 90" stroke-width="2"/>
+<rect x="405" y="60" width="60" height="40" fill="#e2e8f0" stroke="#0f172a"/>
+<path d="M120 300 L520 300" stroke="#3b82f6" stroke-width="4"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="150" y="105">40 N</text>
+<text x="470" y="75">F₂</text>
+<text x="150" y="345">small piston</text>
+<text x="400" y="345">large piston</text>
+<text x="150" y="370">A₁ = 0.005 m²</text>
+<text x="400" y="370">A₂ = 0.50 m²</text>
+<text x="285" y="292" fill="#1d4ed8">oil</text>
+
+</g>
+</svg>

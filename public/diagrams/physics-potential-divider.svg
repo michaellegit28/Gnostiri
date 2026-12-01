@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M120 120 L120 300 L520 300 L520 120" stroke-width="3"/>
+<path d="M120 120 L200 120" stroke-width="3"/>
+<rect x="200" y="100" width="90" height="40" fill="#e2e8f0" stroke-width="3"/>
+<path d="M290 120 L380 120" stroke-width="3"/>
+<rect x="380" y="100" width="90" height="40" fill="#e2e8f0" stroke-width="3"/>
+<path d="M470 120 L520 120" stroke-width="3"/>
+<path d="M155 120 L155 175 M155 215 L155 300" stroke-width="3"/>
+<path d="M140 175 L140 215 M140 175 L170 175 M140 215 L170 215" stroke-width="2.5"/>
+<path d="M245 140 L245 210 L245 210 M225 210 L265 210" stroke-width="2"/>
+<circle cx="245" cy="235" r="18" stroke-width="2.5"/>
+<path d="M425 140 L425 210 M405 210 L445 210" stroke-width="2"/>
+<circle cx="425" cy="235" r="18" stroke-width="2.5"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="212" y="90">3.0 kΩ</text>
+<text x="392" y="90">6.0 kΩ</text>
+<text x="112" y="255" fill="#1d4ed8">12 V</text>
+<text x="272" y="242">V</text>
+<text x="452" y="242">V</text>
+<text x="272" y="330">4.0 V</text>
+<text x="452" y="330">12 V</text>
+<text x="200" y="350">output across 3.0 kΩ only</text>
+
+</g>
+</svg>
