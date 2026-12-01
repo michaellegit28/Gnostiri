@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M120 330 L520 330 L320 90 Z" fill="#f0fdf4" stroke-width="3"/>
+<rect x="280" y="290" width="80" height="26" rx="13" fill="#dcfce7" stroke-width="2.5"/>
+<circle cx="310" cy="228" r="16" fill="#fef3c7" stroke-width="2.5"/>
+<ellipse cx="320" cy="170" rx="26" ry="16" fill="#e2e8f0" stroke-width="2.5"/>
+<rect x="305" y="108" width="34" height="20" rx="8" fill="#fee2e2" stroke-width="2.5"/>
+<path d="M320 300 L320 260 M320 230 L320 200 M320 160 L320 140" stroke="#16a34a" stroke-width="2.5"/>
+<path d="M312 252 L320 240 L328 252 Z" fill="#16a34a" stroke="#16a34a" stroke-width="0"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="540" y="120" fill="#16a34a">energy flows upward</text>
+<text x="200" y="318">algae — 5000 kJ/m²</text>
+<text x="200" y="248">tadpoles — 500</text>
+<text x="360" y="175">tilapia — 50</text>
+<text x="360" y="122">kingfishers — 5</text>
+<text x="200" y="370">upright trophic pyramid — about 10% passes each level</text>
+
+</g>
+</svg>

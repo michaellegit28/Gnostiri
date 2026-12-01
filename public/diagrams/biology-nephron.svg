@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<circle cx="150" cy="120" r="42" stroke-width="3"/>
+<path d="M108 120 A 42 42 0 0 0 192 120 A 26 26 0 0 1 108 120" stroke-width="2.5"/>
+<path d="M192 120 L300 130" stroke-width="3"/>
+<path d="M300 130 C 340 130, 330 190, 300 190 L250 190" stroke-width="3"/>
+<path d="M250 190 C 215 190, 220 250, 255 250 L320 250" stroke-width="3"/>
+<path d="M320 250 L320 340 L470 340" stroke-width="3"/>
+<path d="M150 78 L60 78" stroke-width="2.5"/>
+<path d="M320 250 L500 250" stroke-width="2" stroke-dasharray="6 5"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="60" y="60">blood in</text>
+<text x="90" y="180">glomerulus + Bowman's capsule</text>
+<text x="200" y="100">filtration</text>
+<text x="210" y="240">reabsorption</text>
+<text x="380" y="330">collecting duct</text>
+<text x="480" y="240">urine</text>
+<text x="60" y="370">loop of Henle</text>
+
+</g>
+</svg>

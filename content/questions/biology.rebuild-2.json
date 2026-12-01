@@ -1,0 +1,2706 @@
+[
+ {
+  "id": "rebuild-biology-human-physiology-q1",
+  "coreId": "rebuild-biology-human-physiology-q1",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In the sickle-cell clinic at Aminu Kano Teaching Hospital a twelve-year-old boy is admitted during a crisis: his fingers and toes swell painfully and a blood film shows red cells shaped like crescents and sickles. The counsellor explains to visiting students that the disease began as a single inherited error in the haemoglobin molecule of the beta-globin chain, where one amino acid is substituted for another.",
+  "options": [
+   "valine is replaced by glutamic acid at the sixth position of the alpha-globin chain",
+   "glutamic acid is replaced by valine at the sixth position of the beta-globin chain",
+   "glycine is replaced by proline at the first position of the beta-globin chain",
+   "aspartic acid is replaced by arginine at the second position of the gamma-globin chain"
+  ],
+  "correctAnswer": "glutamic acid is replaced by valine at the sixth position of the beta-globin chain",
+  "explanation": "Sickle-cell anaemia is a point mutation of the beta-globin gene: glutamic acid (hydrophilic) at position 6 is replaced by valine (hydrophobic), so haemoglobin S crystallises when oxygen is low and the red cell is dragged into a sickle that blocks capillaries and bursts easily, causing crises and chronic anaemia. The reverse valine-to-glutamic substitution is not the mutation; glycine-to-proline replaces describe a different protein disorder; gamma-chain errors belong to fetal haemoglobin, not sickle-cell disease.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q2",
+  "coreId": "rebuild-biology-human-physiology-q2",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A fourteen-year-old diabetic in Enugu injects himself with insulin before school but, because he was late for assembly, he skips breakfast. Forty minutes later he is sweating heavily, trembling and too confused to answer his teacher, so a classmate who has read the first-aid poster fetches him a bottle of soft drink before the clinic arrives.",
+  "options": [
+   "his blood glucose rose too high because the insulin failed to work",
+   "his blood sodium fell sharply because the injection diluted his blood",
+   "his blood calcium fell because he ate no breakfast that morning",
+   "his blood glucose fell below normal after the insulin, so his brain was short of fuel"
+  ],
+  "correctAnswer": "his blood glucose fell below normal after the insulin, so his brain was short of fuel",
+  "explanation": "Insulin drives glucose from blood into liver and muscle cells and lowers blood sugar; if the insulin is not matched by food, the level falls (hypoglycaemia) and the glucose-dependent brain starves, giving sweating, trembling and confusion, which sugary drink reverses. A rise in glucose (hyperglycaemia) develops over days with thirst and drowsiness, not in forty minutes; sodium and calcium shifts have no link to insulin and give quite different signs.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q3",
+  "coreId": "rebuild-biology-human-physiology-q3",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A fifty-eight-year-old trader in the crowded Onitsha market suddenly clutches his chest while lifting a heavy sack of cassava. He is brought to the teaching hospital pale, sweating and in crushing chest pain, and the ECG shows dead tissue in the wall of his left ventricle. The cardiology team explains that a vessel that feeds the heart muscle itself was blocked by a clot.",
+  "options": [
+   "coronary artery, which supplies the heart muscle with blood",
+   "pulmonary artery, which carries blood to the lungs",
+   "aorta, which carries blood away to the rest of the body",
+   "superior vena cava, which returns blood to the right atrium"
+  ],
+  "correctAnswer": "coronary artery, which supplies the heart muscle with blood",
+  "explanation": "The coronary arteries branch from the base of the aorta and deliver oxygenated blood to the cardiac muscle; a clot in one starves part of the myocardium, giving the crushing pain of myocardial infarction and the ECG damage. The pulmonary artery serves the lungs, the aorta serves the body, and the vena cava returns venous blood to the atrium, so none of them feed the heart wall.",
+  "difficulty": "medium",
+  "imageSuggestion": "internal structure of the human heart in anterior section: four chambers, the tricuspid and bicuspid valves, the semilunar valves at the bases of the aorta and pulmonary artery, and the two coronary arteries branching over the surface of the left ventricle",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q4",
+  "coreId": "rebuild-biology-human-physiology-q4",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "During an anatomy practical for open-heart surgery at Lagos University Teaching Hospital, a student is asked to identify the one vessel that carries deoxygenated blood away from the right ventricle towards the lungs. Her supervisor offers her four large vessels lying at the base of the heart and warns her that names of blood vessels describe the direction of flow, not the oxygen content.",
+  "options": [
+   "pulmonary vein, which returns oxygenated blood from the lungs",
+   "pulmonary artery, the only artery that carries deoxygenated blood",
+   "aorta, which carries oxygenated blood away to the body",
+   "superior vena cava, which returns deoxygenated blood to the right atrium"
+  ],
+  "correctAnswer": "pulmonary artery, the only artery that carries deoxygenated blood",
+  "explanation": "The pulmonary trunk leaves the right ventricle and divides into right and left pulmonary arteries, so deoxygenated blood travels to the lungs. The pulmonary vein is a vein carrying oxygenated blood, which reverses the usual pattern; the vena cava empties into the right atrium rather than leaving the ventricle; confusing artery with vein and heart side with destination are the classic errors this practical tests.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q5",
+  "coreId": "rebuild-biology-human-physiology-q5",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A thirty-five-year-old businessman is passing foamy urine and finds his ankles puff up every evening. Laboratory results show heavy albumin in the urine and a falling level of blood protein; a kidney biopsy points to a leak in the first filtering structure of the nephron, which normally should not let protein escape.",
+  "options": [
+   "the loop of Henle, which reabsorbs water and salts from the filtrate",
+   "the glomerulus and the Bowman's capsule, which carry out ultrafiltration of the blood",
+   "the distal convoluted tubule, which adjusts the pH of the urine",
+   "the ureter, which carries urine from the kidney to the bladder"
+  ],
+  "correctAnswer": "the glomerulus and the Bowman's capsule, which carry out ultrafiltration of the blood",
+  "explanation": "The glomerulus filters water, salts, glucose, urea and amino acids into the Bowman's capsule while holding back plasma proteins and cells, so a damaged glomerulus leaks albumin (albuminuria) and the falling blood protein lets fluid leave the capillaries, causing ankle oedema. The loop of Henle, the distal tubule and the ureter all handle fluid after filtration and cannot be the site of a plasma leak.",
+  "difficulty": "medium",
+  "imageSuggestion": "a single nephron with its glomerulus, Bowman's capsule, proximal and distal convoluted tubules, loop of Henle, collecting duct and surrounding capillary network, with arrows showing filtration and reabsorption",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q6",
+  "coreId": "rebuild-biology-human-physiology-q6",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A man with a tumour of the pituitary stalk passes about twelve litres of pale, sugar-free urine every day and drinks water almost continuously. His doctors explain that a hormone which normally opens small pores in the final part of the kidney tubules is absent from his blood, so water is never pulled back into him.",
+  "options": [
+   "antidiuretic hormone (ADH) is missing, so the collecting ducts cannot reabsorb water",
+   "insulin is missing, so glucose is being lost in the urine",
+   "aldosterone is missing, so sodium is never reabsorbed in the tubules",
+   "thyroxine is missing, so the kidney tubules cool down and shut"
+  ],
+  "correctAnswer": "antidiuretic hormone (ADH) is missing, so the collecting ducts cannot reabsorb water",
+  "explanation": "ADH from the posterior pituitary makes the collecting duct walls permeable to water through aquaporins, so water is reabsorbed and the urine becomes small in volume and concentrated. Without it the patient has diabetes insipidus, passing litres of dilute urine. Insulin loss gives glucose in the urine (diabetes mellitus, not 12 litres of sugar-free urine); aldosterone regulates sodium rather than water volume; thyroxine has no direct role in tubular water handling.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q7",
+  "coreId": "rebuild-biology-human-physiology-q7",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "After a Lagos woman has her gall bladder removed she is told to stop deep-frying her akara with large pots of oil. Her surgeon reassures her that her liver still makes bile as before, but that the small reservoir which released a large dose at the moment the fatty meal arrived is gone.",
+  "options": [
+   "it emulsifies fats into tiny droplets, increasing the surface area for lipase",
+   "it hydrolyses fats into fatty acids and glycerol inside the gut",
+   "it digests the protein in the beans to peptides in the stomach",
+   "it absorbs fatty acids into the lacteals of the villi"
+  ],
+  "correctAnswer": "it emulsifies fats into tiny droplets, increasing the surface area for lipase",
+  "explanation": "Bile salts lower surface tension and break large fat globules into a fine emulsion; this is mechanical digestion only, but it multiplies the surface area on which pancreatic lipase can act, and that is why a fatty meal after gall-bladder removal is hard to handle. Bile contains no enzymes, so it cannot hydrolyse fat or digest protein, and absorption of fatty acids into the lacteals is a separate job of the villi.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q8",
+  "coreId": "rebuild-biology-human-physiology-q8",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A retired long-distance bus driver who has smoked for forty years climbs the stairs of his house with difficulty and sits panting for minutes. His chest is barrel-shaped, his X-ray shows an over-inflated chest, and lung function tests show that his alveoli have lost their elastic walls and merged into fewer, larger air sacs.",
+  "options": [
+   "his gas-exchange surface is reduced and the lungs have lost their elasticity",
+   "his trachea has been narrowed by the rings of cartilage that support it",
+   "his diaphragm has been paralysed so that he cannot draw air in",
+   "his nasal passages are blocked by mucus produced from the smoke"
+  ],
+  "correctAnswer": "his gas-exchange surface is reduced and the lungs have lost their elasticity",
+  "explanation": "Smoke irritants attract neutrophils whose elastase destroys the alveolar walls, so many small alveoli merge into a few large ones; the surface area for gas exchange shrinks, the lungs lose elastic recoil so air is trapped, and the chest becomes barrel-shaped, which is emphysema. Cartilage widening or narrowing of the trachea is a separate airway problem, diaphragmatic paralysis gives shallow breathing without barrel chest, and a blocked nose causes snoring rather than exercise breathlessness.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q9",
+  "coreId": "rebuild-biology-human-physiology-q9",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A woman receiving strong chemotherapy in a Lagos cancer ward develops tiny purple spots on her legs and her gums bleed whenever she brushes. A blood count shows that her platelet count has dropped to about twenty thousand per cubic millimetre while her red and white cell counts are normal.",
+  "options": [
+   "red blood cells, which carry oxygen to the tissues",
+   "white blood cells, which fight bacterial infection",
+   "platelets, which plug damaged vessels and set off the clotting cascade",
+   "plasma water, which keeps the blood liquid"
+  ],
+  "correctAnswer": "platelets, which plug damaged vessels and set off the clotting cascade",
+  "explanation": "Platelets are cell fragments that stick to exposed collagen, clump into a plug and release thromboplastin to start clotting, so a low count (thrombocytopenia) produces purple petechiae and bleeding gums. Low red cells cause pallor and breathlessness from poor oxygen carriage; low white cells cause repeated infection; plasma volume loss causes thirst and oedema, neither of which produces skin petechiae.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q10",
+  "coreId": "rebuild-biology-human-physiology-q10",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "After a crash on the Benin-Ore road an unconscious accident victim reaches the emergency theatre. There is no time to cross-match his blood group, so the theatre sister releases group O Rh-negative blood from the bank into the drip and explains to the intern what makes that choice the safest in an emergency.",
+  "options": [
+   "its red cells carry no A, no B and no Rh D antigens that the patient could attack",
+   "it contains antibodies against every other blood group in the bank",
+   "it is the rarest group and therefore always in stock on the shelf",
+   "its plasma clots much faster than the plasma of other groups"
+  ],
+  "correctAnswer": "its red cells carry no A, no B and no Rh D antigens that the patient could attack",
+  "explanation": "Blood group antigens are surface markers; group O Rh-negative cells lack the A, B and D antigens, so whatever antibodies the unknown recipient has cannot bind to the transfused cells and attack them, which is why packed group O red cells are the emergency choice. Group O plasma is actually rich in anti-A and anti-B antibodies, so it is the cells, not the antibodies, that make it safe; rarity and clotting speed are irrelevant.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q11",
+  "coreId": "rebuild-biology-human-physiology-q11",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "An Rh-negative mother delivered her first baby safely. Nine months later her second newborn is deeply yellow within the first day of life and a blood smear shows red cells being broken down. The paediatrician explains that her first delivery allowed fetal cells to enter her blood and sensitise her immune system to a foreign antigen.",
+  "options": [
+   "the baby's immature liver failed to make bile pigment for excretion",
+   "anti-Rh antibodies made by the mother crossed the placenta and destroyed the baby's Rh-positive red cells",
+   "the mother carries an inherited abnormality of her own haemoglobin",
+   "the cord blood was infected with malaria parasites from the mother"
+  ],
+  "correctAnswer": "anti-Rh antibodies made by the mother crossed the placenta and destroyed the baby's Rh-positive red cells",
+  "explanation": "Fetal Rh-positive cells entering an Rh-negative mother at delivery provoke anti-D antibodies of the IgG class, which in a later pregnancy cross the placenta and haemolyse the fetal red cells, causing haemolytic disease of the newborn with early jaundice and anaemia. Ordinary physiological jaundice of newborns appears on day two or three and is mild; abnormal maternal haemoglobin would sicken the mother; congenital malaria does not cause first-day haemolysis.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q12",
+  "coreId": "rebuild-biology-human-physiology-q12",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "During the rainy season in a swampy part of Port Harcourt, malaria cases rise sharply and public health teams drain the ponds, spray the breeding pools and distribute nets. Surveillance confirms that the Plasmodium parasite is passed to people when an insect takes a blood meal, and that the male of that insect feeds only on plant juice.",
+  "options": [
+   "the male Aedes mosquito, which breeds in clean water containers",
+   "the female Culex mosquito, which breeds in blocked drains",
+   "the tsetse fly, which bites by day in the bush",
+   "the female Anopheles mosquito, which passes sporozoites in her saliva"
+  ],
+  "correctAnswer": "the female Anopheles mosquito, which passes sporozoites in her saliva",
+  "explanation": "Only the female Anopheles mosquito sucks blood, and she injects Plasmodium sporozoites from her salivary glands when she feeds; males feed on nectar and transmit nothing. Culex carries filarial worms, Aedes carries yellow fever and dengue, and the tsetse fly carries trypanosomiasis, so none of those transmit malaria.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q13",
+  "coreId": "rebuild-biology-human-physiology-q13",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a neurological ward a doctor taps a patient's patellar tendon with a small hammer and the lower leg kicks forward before the man can speak. The pathway used bypasses the conscious parts of the brain and is completed in a fraction of a second, protecting the limb faster than any thought could manage.",
+  "options": [
+   "effector, motor neurone, brain, sensory neurone, receptor",
+   "receptor, motor neurone, brain, sensory neurone, effector",
+   "sensory neurone, brain, effector, receptor, motor neurone",
+   "receptor, sensory neurone, spinal cord, motor neurone, effector"
+  ],
+  "correctAnswer": "receptor, sensory neurone, spinal cord, motor neurone, effector",
+  "explanation": "A reflex arc starts at a receptor (here stretch receptors in the tendon), carries the impulse along a sensory neurone to the spinal cord, crosses a synapse there, returns through a motor neurone and ends at an effector muscle that contracts. The brain is informed after the movement but is not in the path; the other sequences reverse the direction of travel or place the brain inside the arc, which is the standard error.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q14",
+  "coreId": "rebuild-biology-human-physiology-q14",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A secondary school student always begs for the front desk in class, because the blackboard is a blur to him although his book is clear at thirty centimetres. An optometrist measures his eyeball as slightly too long, so the image of the board forms in front of his retina instead of on it.",
+  "options": [
+   "long-sightedness (hypermetropia), corrected with a convex converging lens",
+   "astigmatism, corrected with a cylindrical lens",
+   "short-sightedness (myopia), corrected with a concave diverging lens",
+   "presbyopia, corrected with a pair of reading glasses alone"
+  ],
+  "correctAnswer": "short-sightedness (myopia), corrected with a concave diverging lens",
+  "explanation": "An elongated eyeball bends light too strongly so the focal point lies in front of the retina and distant objects are blurred while near print is clear, a defect called myopia; a concave (diverging) lens spreads the rays slightly so the focus falls back onto the retina. Hypermetropia is the opposite fault of a short eyeball, astigmatism is uneven corneal curvature, and presbyopia is the age-related loss of accommodation that appears after forty-five.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q15",
+  "coreId": "rebuild-biology-human-physiology-q15",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A fisherman who had a severe middle-ear infection cannot now stand steadily with his eyes closed, although his hearing test is normal. His doctor explains that a part of his inner ear which carries no hearing function has been damaged by the infection, so he cannot feel the movements of his own head.",
+  "options": [
+   "the cochlea, which converts sound waves into nerve impulses",
+   "the ear ossicles, which amplify vibrations from the ear drum",
+   "the eustachian tube, which equalises air pressure across the drum",
+   "the semicircular canals, which detect rotational movement of the head"
+  ],
+  "correctAnswer": "the semicircular canals, which detect rotational movement of the head",
+  "explanation": "The semicircular canals and their ampullae form the vestibular apparatus, sensing rotation and acceleration of the head and supplying the balance information lost by this patient. The cochlea is the hearing organ, which matches his normal hearing test; the malleus, incus and stapes only amplify sound; the eustachian tube equalises pressure and infection of it causes pain, not imbalance.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q16",
+  "coreId": "rebuild-biology-human-physiology-q16",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Three months after a pelvic infection a woman in a fertility clinic is found to be pregnant with the embryo growing inside her fallopian tube. She has severe lower abdominal pain and signs of internal bleeding, so the surgeon removes the damaged tube to save her life while explaining to the intern where pregnancy should normally begin.",
+  "options": [
+   "in the lining of the uterus, where the embryo will later implant",
+   "in the ovary itself, where the egg cells were produced",
+   "in the cervix at the neck of the uterus",
+   "in the ampulla of the fallopian tube, where the sperm meets the ovum"
+  ],
+  "correctAnswer": "in the ampulla of the fallopian tube, where the sperm meets the ovum",
+  "explanation": "Fertilisation takes place in the ampulla of the uterine tube soon after ovulation, and only the zygote travels to the uterus to implant; tubal scarring after pelvic infection blocks that journey and produces the ectopic pregnancy described. The uterus is the site of implantation rather than fertilisation; the ovary releases the ovum; the cervix is the birth canal, so naming those answers confuses the three stages.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q17",
+  "coreId": "rebuild-biology-human-physiology-q17",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A couple using the rhythm method chart the wife's twenty-eight-day cycle carefully. On about day fourteen a surge of a pituitary hormone causes the Graafian follicle to rupture and release the ovum into the tube, so they avoid intercourse from day ten to day seventeen.",
+  "options": [
+   "menstruation, triggered by a fall in oestrogen alone",
+   "implantation, triggered by a surge of progesterone from the ovary",
+   "ovulation, triggered by a surge of luteinising hormone from the pituitary",
+   "fertilisation, triggered by a surge of follicle-stimulating hormone"
+  ],
+  "correctAnswer": "ovulation, triggered by a surge of luteinising hormone from the pituitary",
+  "explanation": "Rising oestrogen from the mature follicle triggers the LH surge from the anterior pituitary, which bursts the follicle and releases the secondary oocyte on about day fourteen. FSH has already matured the follicle, progesterone prepares the endometrium for implantation after ovulation, and menstruation follows the withdrawal of progesterone at the end of the cycle, so none of those fit day fourteen.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q18",
+  "coreId": "rebuild-biology-human-physiology-q18",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In an IVF unit a five-day-old embryo is transferred to a woman whose corpus luteum is known to be failing. The clinic gives her daily injections of a hormone that keeps the endometrium thick, soft and well supplied with blood until the placenta is ready to take over that duty in the later weeks of pregnancy.",
+  "options": [
+   "oestrogen, which triggers the surge of luteinising hormone",
+   "progesterone, which maintains the endometrium of pregnancy",
+   "follicle-stimulating hormone, which matures the Graafian follicle",
+   "adrenaline, which prepares the body to meet an emergency"
+  ],
+  "correctAnswer": "progesterone, which maintains the endometrium of pregnancy",
+  "explanation": "The corpus luteum secretes progesterone, which keeps the uterine lining secretory and vascular, inhibits contractions and menstruation and is therefore essential for the embryo until the placenta supplies enough of it. Oestrogen does prepare the lining, but the hormone that maintains it after ovulation is progesterone; FSH works on the follicle; adrenaline is the short-term stress hormone of the adrenal medulla.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q19",
+  "coreId": "rebuild-biology-human-physiology-q19",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A farmer had surgery on his groin that accidentally damaged his sperm duct on one side, but his testes remained healthy and his doctor still records normal sperm in his semen. Healthy sperm cells are actually formed inside the testes, and the damaged duct only carried the mature cells outward past the bladder.",
+  "options": [
+   "the epididymis, where the sperms are stored and become mature",
+   "the prostate gland, which adds a milky fluid to the semen",
+   "the seminiferous tubules of the testes, where meiosis produces sperms",
+   "the sperm duct (vas deferens), which carries sperms to the urethra"
+  ],
+  "correctAnswer": "the seminiferous tubules of the testes, where meiosis produces sperms",
+  "explanation": "Spermatogenesis by meiotic division of germ cells occurs in the tiny coiled seminiferous tubules, and these were untouched by the operation. The epididymis only stores and matures the finished sperm; the prostate and seminal vesicles add fluid but make no sperm; the damaged vas deferens is a transport tube, which is the standard trap in a question like this.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q20",
+  "coreId": "rebuild-biology-human-physiology-q20",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A man whose kidneys have failed is admitted to the dialysis unit three times a week. A machine removes waste from his blood by passing it across a synthetic membrane into a warm salt solution, doing a job his own body can no longer carry out while the technicians monitor his potassium.",
+  "options": [
+   "the small intestine, by digesting the waste in his food",
+   "the lungs, by blowing the wastes out with expired air",
+   "the glomerulus, by filtering the dissolved wastes out of the blood",
+   "the liver, by picking the wastes out of stored glycogen"
+  ],
+  "correctAnswer": "the glomerulus, by filtering the dissolved wastes out of the blood",
+  "explanation": "Haemodialysis stands in for glomerular filtration: blood flows against a membrane that lets urea, salts and water leak out while holding back proteins and cells, while the salt solution is set to pull out excess potassium too. The intestine handles nutrients, the lungs only remove carbon dioxide and water vapour, and the liver changes ammonia to urea but does not filter it; all three are common wrong answers.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q21",
+  "coreId": "rebuild-biology-human-physiology-q21",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A patient with badly damaged kidneys is told by his dietitian to cut down on meat, fish and eggs. He is surprised because these are good body-building foods, but the dietitian explains that his body can no longer clear the nitrogenous waste produced when surplus amino acids are broken down.",
+  "options": [
+   "ammonia, which is excreted directly in human urine",
+   "carbon dioxide, which is removed by the lungs instead",
+   "glucose, which is conserved by the kidney tubules",
+   "urea, which is made in the liver by deamination of excess amino acids"
+  ],
+  "correctAnswer": "urea, which is made in the liver by deamination of excess amino acids",
+  "explanation": "Excess amino acids are deaminated in the liver; the nitrogen is joined into urea, which the failed kidneys can no longer clear, so a high-protein meal raises the blood level fast. Mammals do not excrete ammonia directly because it is poisonous, carbon dioxide leaves through the lungs, and glucose is never a waste product of amino acid breakdown.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q22",
+  "coreId": "rebuild-biology-human-physiology-q22",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A young footballer in Lagos collapses at the end of a fierce afternoon match on a humid day. His skin is hot and dry, his core temperature is measured at forty-one degrees Celsius and his cooling mechanism has failed completely, frightening the coaches and the crowd on the touchline.",
+  "options": [
+   "shivering by the skeletal muscles, which should have warmed him further",
+   "sweating and evaporation from the skin, which failed in the humid heat",
+   "vasoconstriction of the skin arterioles to reduce heat loss",
+   "piloerection, the standing of hairs to trap a layer of air"
+  ],
+  "correctAnswer": "sweating and evaporation from the skin, which failed in the humid heat",
+  "explanation": "Evaporation of sweat from the skin is the main route of heat loss in exercise, and in very humid air evaporation is slowed so the body overheats and sweating may stop, giving heat stroke with hot dry skin. Shivering, vasoconstriction and piloerection are heat-conserving responses to cold, and raising core temperature further, which is the opposite of the treatment he needs.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q23",
+  "coreId": "rebuild-biology-human-physiology-q23",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a hilly inland community whose soil is poor in one trace element, many adults develop a swelling in the front of the neck, feel tired, gain weight and cannot tolerate cold. The visiting health team hands out iodised salt and the new cases of that swelling slow down within a year.",
+  "options": [
+   "iodine is in excess, so the thyroid makes too much thyroxine",
+   "iodine is lacking, so the body cannot make thyroxine efficiently",
+   "vitamin D is lacking, so calcium cannot be absorbed from food",
+   "iron is lacking, so haemoglobin cannot be made in the marrow"
+  ],
+  "correctAnswer": "iodine is lacking, so the body cannot make thyroxine efficiently",
+  "explanation": "Iodine is the raw material of thyroxine; with a shortage the thyroid cannot produce enough hormone, the pituitary releases more thyroid-stimulating hormone and the gland enlarges into a goitre while metabolism slows with tiredness and weight gain. Excess iodine does not cause goitre, vitamin D deficiency causes rickets and osteomalacia, and iron deficiency causes anaemia with pallor rather than a neck swelling.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q24",
+  "coreId": "rebuild-biology-human-physiology-q24",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "During an armed robbery in a shop in Kaduna, a teenage boy feels his heart pounding, his mouth drying and his pupils widening while his breathing quickens. These changes flood his muscles with glucose within seconds, and the emergency response fades only after the robbers have been chased away by neighbours.",
+  "options": [
+   "insulin released from the pancreas to lower blood glucose",
+   "antidiuretic hormone released from the hypothalamus to store water",
+   "adrenaline released from the adrenal medulla during the alarm reaction",
+   "thyroxine released from the thyroid to set the metabolic rate"
+  ],
+  "correctAnswer": "adrenaline released from the adrenal medulla during the alarm reaction",
+  "explanation": "Adrenaline is the emergency hormone of the adrenal medulla; it speeds the heart, dilates the pupils and bronchi, converts liver glycogen to glucose and suppresses saliva, preparing the body for fight or flight. Insulin would lower blood glucose and is the direct opposite; ADH and thyroxine act over much longer timescales and do not produce the pounding, widening scene described.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q25",
+  "coreId": "rebuild-biology-human-physiology-q25",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A sixteen-year-old boy in Ibadan is referred to the endocrine clinic because he is already two metres and five centimetres tall, has huge hands and feet and a prominent jaw, and his growth plates have not yet sealed. A scan shows a small tumour in a gland at the base of his brain secreting hormones in excess.",
+  "options": [
+   "growth hormone from the anterior pituitary before the epiphyses fused",
+   "thyroxine from the thyroid gland after puberty had finished",
+   "insulin from the pancreas during childhood",
+   "testosterone from the testes acting alone at puberty"
+  ],
+  "correctAnswer": "growth hormone from the anterior pituitary before the epiphyses fused",
+  "explanation": "Excess growth hormone from an anterior pituitary tumour before the long-bone epiphyses close causes proportional excessive growth, a condition called gigantism; after the plates fuse the same excess produces acromegalic thickening of jaw and hands instead. Thyroxine speeds metabolism without enlarging the frame this way, insulin affects glucose storage, and testosterone alone drives the pubertal growth spurt but not continuous overgrowth.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q26",
+  "coreId": "rebuild-biology-human-physiology-q26",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A weightlifter in the gym lifts a heavy load to his chest and his upper arm bulges visibly. A student of anatomy watching him notes that the two main muscles of his upper arm cannot shorten at the same time, because each works in opposition to the other as the joint bends.",
+  "options": [
+   "the triceps contracts while the biceps relaxes, an antagonistic pair",
+   "both muscles contract equally and pull the bone both ways",
+   "the biceps contracts while the triceps relaxes, an antagonistic pair",
+   "both muscles relax equally and the arm rises by itself"
+  ],
+  "correctAnswer": "the biceps contracts while the triceps relaxes, an antagonistic pair",
+  "explanation": "Biceps and triceps are antagonists: the biceps flexes the elbow and shortens as the arm is raised, while the triceps must lengthen and relax; to straighten the arm the roles reverse. Muscles can only pull, not push, so equal contraction or equal relaxation cannot bend the joint, which is why two muscles are needed for movement at a hinge joint.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q27",
+  "coreId": "rebuild-biology-human-physiology-q27",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "An elderly woman at a Lagos orthopaedic clinic complains of deep pain in her groin and knee whenever she walks. Her X-rays show the smooth cartilage on the head of her femur worn thin and bone rubbing against bone in a joint that allows movement in every direction.",
+  "options": [
+   "a hinge joint, suffering from osteoarthritis of worn cartilage",
+   "a fixed suture joint, suffering from osteoarthritis of worn cartilage",
+   "a ball-and-socket joint, suffering from osteoarthritis of worn cartilage",
+   "a pivot joint, suffering from osteoarthritis of worn cartilage"
+  ],
+  "correctAnswer": "a ball-and-socket joint, suffering from osteoarthritis of worn cartilage",
+  "explanation": "The hip is a ball-and-socket joint, the head of the femur turning in the acetabulum of the pelvis, which gives movement in all planes; long use wears away the cartilage cushion, leaving bone on bone, pain and stiffness of osteoarthritis. Hinge joints are one-way joints like the elbow and knee, fixed sutures are found in the skull, and a pivot joint only allows rotation as between the atlas and axis in the neck.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q28",
+  "coreId": "rebuild-biology-human-physiology-q28",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A baby born eight weeks early is put in an incubator in the neonatal ward and struggles to inflate her lungs with each breath. The consultant explains that a fatty substance that lines the alveoli and stops them sticking together has not yet begun to be secreted at this early stage of gestation.",
+  "options": [
+   "mucus, which traps dust before it reaches the deeper lung",
+   "surfactant, which lowers surface tension so the alveoli stay open",
+   "hydrochloric acid, which kills bacteria swallowed with milk",
+   "saliva, which begins the digestion of starch in the mouth"
+  ],
+  "correctAnswer": "surfactant, which lowers surface tension so the alveoli stay open",
+  "explanation": "Surfactant is released by type II alveolar cells late in pregnancy and lowers the surface tension of the film lining each alveolus so they do not collapse at the end of expiration; its absence in the premature baby gives the stiff collapsing lungs of respiratory distress syndrome. Mucus protects the airway but does not stop alveolar collapse, while hydrochloric acid and saliva belong to digestion.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q29",
+  "coreId": "rebuild-biology-human-physiology-q29",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A trader with severe protein deficiency has swollen legs and a swollen abdomen, and his wounds refuse to heal. His physician explains that the blood proteins that hold water inside the capillaries are depleted, so more fluid leaves his capillaries than returns to them.",
+  "options": [
+   "loss of plasma proteins lowers the osmotic pressure that pulls fluid back into capillaries",
+   "the arterial blood pressure in his capillaries has fallen to zero",
+   "his red blood cells have swollen and burst inside the capillaries",
+   "his lymph vessels are pumping excess blood into the tissues"
+  ],
+  "correctAnswer": "loss of plasma proteins lowers the osmotic pressure that pulls fluid back into capillaries",
+  "explanation": "Albumin and plasma proteins maintain the oncotic pressure that draws tissue fluid back at the venule end, so their loss lets water accumulate in the tissues as oedema, which is what happens in kwashiorkor and starvation. Arterial pressure drives fluid out rather than keeping it in, erythrocytes do not swell in this situation, and lymph vessels drain excess tissue fluid rather than pump blood.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q30",
+  "coreId": "rebuild-biology-human-physiology-q30",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A patient with damage to the ring of muscle at the bottom of his oesophagus cannot push his swallowed bolus of amala down towards his stomach. Food normally moves along his gut by waves of contraction and relaxation of the smooth muscle behind and ahead of the bolus, a process cut in half by the surgeon's scalpel.",
+  "options": [
+   "peristalsis, waves of muscular contraction behind the bolus",
+   "diffusion of the food molecules towards the stomach",
+   "sphincter contraction that grips the bolus firmly",
+   "suction created when the stomach contracts"
+  ],
+  "correctAnswer": "peristalsis, waves of muscular contraction behind the bolus",
+  "explanation": "Peristalsis is the rhythmic circular-muscle wave that narrows the tube behind the bolus and relaxes it in front, pushing food along the gut even against gravity. Diffusion only moves dissolved molecules and cannot move a bolus; sphincters open and shut the openings of tracts; the stomach does not suck food in.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q31",
+  "coreId": "rebuild-biology-human-physiology-q31",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A patient with advanced HIV infection in an Abuja clinic catches oral thrush, then a persistent cough, then pneumonia within one year. Laboratory tests show that a virus has been entering a particular class of his white blood cells and quietly turning them into factories of new virus particles over many years.",
+  "options": [
+   "red blood cells, which carry oxygen around the body",
+   "platelets, which plug wounds and take part in clotting",
+   "helper T lymphocytes, which coordinate the whole immune response",
+   "motor neurones, which carry impulses to the muscles"
+  ],
+  "correctAnswer": "helper T lymphocytes, which coordinate the whole immune response",
+  "explanation": "HIV binds to CD4 receptors on helper T cells, hijacks them and destroys them, so the command centre of immunity collapses and opportunistic infections such as thrush and pneumonia take over; that is why CD4 counts guide treatment. The virus does not attack red cells, platelets or nerve cells as its main target, and the fall in those cells would give anaemia, bleeding or paralysis, not these infections.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q32",
+  "coreId": "rebuild-biology-human-physiology-q32",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A health worker visits a primary school in Umuahia to immunise children against measles, and a worried mother asks why her child needs an injection when he was well. The nurse explains that the vaccine teaches his body to build a standing guard against the virus before it ever meets it.",
+  "options": [
+   "a permanent supply of phagocytes stored in his lymph nodes",
+   "antibodies that remain in his plasma unchanged for life",
+   "more red blood cells able to engulf the virus particles",
+   "memory lymphocytes that act faster and harder on the real pathogen"
+  ],
+  "correctAnswer": "memory lymphocytes that act faster and harder on the real pathogen",
+  "explanation": "Vaccination presents harmless antigens so clones of B and T lymphocytes and long-lived memory cells are made; on meeting the real pathogen these memory cells respond quickly enough to prevent disease. Phagocytes are short lived and not increased by vaccines, antibodies decay and are remade by plasma cells, and red cells carry oxygen and cannot engulf anything.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q33",
+  "coreId": "rebuild-biology-human-physiology-q33",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A surgeon removes a metre and a half of a patient's damaged ileum after a traffic accident. Although the man eats well, he steadily loses weight and shows signs of vitamin deficiency, and the doctor explains to his family that the region removed was the main working surface of the gut.",
+  "options": [
+   "gastric glands and the rugae folds of the stomach",
+   "villi and microvilli, which multiply the surface area for absorption",
+   "the anal sphincters and the columns of the rectum",
+   "the taeniae coli and haustra of the large intestine"
+  ],
+  "correctAnswer": "villi and microvilli, which multiply the surface area for absorption",
+  "explanation": "The ileum is carpeted with villi whose cells carry microvilli, giving a huge absorbing surface for the end products of digestion, so its loss cuts nutrient uptake and the man wastes despite eating. Gastric glands mostly secrete juice, rugae are folds that let the stomach stretch, and sphincters, taeniae and haustra are muscles that move or retain faeces, none of which absorb much food.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q34",
+  "coreId": "rebuild-biology-human-physiology-q34",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A man lost in the bush for two days drinks a little muddy water and passes only a small volume of very dark, concentrated urine. His doctor explains that the last part of his kidney tubules is now held wide open by a hormone, so his body is reclaiming water from the filtrate to keep his blood volume safe.",
+  "options": [
+   "aldosterone, which makes the tubules permeable to glucose",
+   "insulin, which makes the tubules permeable to mineral salts",
+   "antidiuretic hormone, which makes the collecting duct permeable to water",
+   "adrenaline, which closes the collecting ducts to water completely"
+  ],
+  "correctAnswer": "antidiuretic hormone, which makes the collecting duct permeable to water",
+  "explanation": "In dehydration the posterior pituitary releases ADH, which inserts aquaporins into the walls of the collecting duct and distal tubule, so water leaves the filtrate by osmosis into the concentrated medulla and the urine becomes small in volume and dark. Aldosterone reabsorbs sodium rather than glucose, insulin belongs to blood sugar and does not act on tubules, and adrenaline would not be the hormone normalising water balance.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q35",
+  "coreId": "rebuild-biology-human-physiology-q35",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A two-year-old boy in a village near Ado-Ekiti is weaned onto a diet of nothing but boiled white garri and a little sugar when his mother stops breastfeeding. Months later he has a swollen pot belly, sparse reddish hair, cracked skin and swelling of the ankles that leaves a dent when the nurse presses it.",
+  "options": [
+   "vitamin D deficiency (rickets) from a lack of sunlight",
+   "protein deficiency (kwashiorkor) from a garri-only diet",
+   "iron deficiency (anaemia) from a lack of red meat",
+   "total calorie starvation (marasmus) from eating too little food"
+  ],
+  "correctAnswer": "protein deficiency (kwashiorkor) from a garri-only diet",
+  "explanation": "Cassava garri is almost pure starch, so the child gets energy but no protein for plasma albumin, muscle, enzymes and growth; the low albumin produces the swollen oedematous belly and legs of kwashiorkor. Rickets gives bowed legs and a soft skull, iron deficiency gives pallor and breathlessness, and marasmus is general wasting from too few calories, not the puffy oedematous child described.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-human-physiology-q36",
+  "coreId": "rebuild-biology-human-physiology-q36",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "human-physiology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A pregnant woman in Abakaliki eats little meat and no ugwu during her last trimester, because her family has sold the goats. She is breathless on the slightest walk, pale in the palms and lips, and the midwife finds her blood can carry too little oxygen to her unborn baby.",
+  "options": [
+   "iron, whose shortage limits the haemoglobin her red cells can carry",
+   "iodine, whose shortage enlarges the thyroid into a goitre",
+   "vitamin C, whose shortage ulcerates her gums and joints",
+   "calcium, whose shortage softens her bones and teeth"
+  ],
+  "correctAnswer": "iron, whose shortage limits the haemoglobin her red cells can carry",
+  "explanation": "Iron is the central atom of haemoglobin, so a shortage means each red cell carries less oxygen and the body is short of oxygen-carrying capacity, giving the pallor, breathlessness and low oxygen delivery of anaemia. Iodine acts on the thyroid, vitamin C on collagen and connective tissue, and calcium on bone mineralisation, none of which produce this pale breathless picture.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q1",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q1",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A biology class in Ilorin grinds fresh spinach leaves in cold sugar solution and separates the intact chloroplasts by gentle spinning. They suspend the chloroplasts in a medium that contains water but no carbon dioxide at all, switch on a bright lamp, and are still able to measure bubbles of oxygen escaping from the suspension.",
+  "options": [
+   "the thylakoid membranes (grana), where water is split in the light reaction",
+   "the stroma, where carbon is fixed into sugar",
+   "the cytosol, where respiration releases the bubbles",
+   "the inner mitochondrial membrane of the leaf cells"
+  ],
+  "correctAnswer": "the thylakoid membranes (grana), where water is split in the light reaction",
+  "explanation": "Photolysis of water and the release of oxygen belong to the light-dependent reaction on the thylakoid membranes, which needs light and water but no carbon dioxide in the moment of splitting. The stroma runs the Calvin cycle and needs the carbon dioxide and the products of the light reaction; the cytosol handles glycolysis; mitochondria release carbon dioxide rather than oxygen, so the bubbles betray the site tested.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q2",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q2",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A student feeds a C3 plant such as rice a radioactively labelled carbon dioxide molecule, and within seconds the radioactivity appears in a three-carbon compound in the chloroplast before it shows in any sugar. Further work shows the enzyme RuBisCo catalyses this first joining step, using ATP and NADPH made moments earlier in the light reaction.",
+  "options": [
+   "the thylakoid membranes, where chlorophyll traps the light",
+   "the stroma of the chloroplast, where RuBisCo fixes carbon",
+   "the inner mitochondrial membrane, where the protons pass",
+   "the cell membrane, where gases enter and leave the cell"
+  ],
+  "correctAnswer": "the stroma of the chloroplast, where RuBisCo fixes carbon",
+  "explanation": "The light-independent (Calvin) cycle runs in the fluid stroma: RuBisCo joins carbon dioxide to a five-carbon acceptor, giving phosphoglyceric acid which is reduced to triose phosphate using ATP and NADPH from the grana. Thylakoids only make the ATP and NADPH; mitochondria respire glucose rather than fix carbon dioxide; the membrane is only the entry point of the gas.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q3",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q3",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In the hot dry savanna around Sokoto, maize and sorghum photosynthesise strongly at leaf temperatures above thirty-eight degrees Celsius, while rice and soya beans flag badly. Anatomical sections of the maize leaf show a wreath of thick-walled bundle-sheath cells around its veins, with the carbon-fixing enzyme PEP carboxylase busy in the mesophyll.",
+  "options": [
+   "a second chlorophyll pigment that traps the extra heat energy",
+   "an ability to fix atmospheric nitrogen inside the leaf tissue",
+   "a high affinity holding of carbon dioxide, which limits photorespiration and waste",
+   "a store of sucrose that keeps the guard cells permanently turgid"
+  ],
+  "correctAnswer": "a high affinity holding of carbon dioxide, which limits photorespiration and waste",
+  "explanation": "C4 plants such as maize run PEP carboxylase in the mesophyll to load carbon dioxide into a four-carbon acid and hand it to the bundle sheath (Kranz anatomy), where RuBisCo meets a concentrated carbon dioxide supply; this suppresses RuBisCo wasteful binding to oxygen, so the plant keeps its stomata partly shut and saves water in heat. Chlorophyll types, nitrogen fixation and sucrose turgor are not what the wreath of cells achieves.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q4",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q4",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A tomato farmer on the Jos plateau runs a greenhouse where he flushes extra carbon dioxide into the air, supplies ample water and raises the temperature. His yield climbs for a while and then stops climbing, even though the plants keep photosynthesising at the new rate, and his adviser explains why further enrichment stops paying.",
+  "options": [
+   "the excess carbon dioxide has destroyed all the chlorophyll molecules",
+   "the plants have run out of water because carbon dioxide burns it",
+   "some other factor such as light intensity has become the limiting factor",
+   "the oxygen level has dropped to zero inside the greenhouse"
+  ],
+  "correctAnswer": "some other factor such as light intensity has become the limiting factor",
+  "explanation": "Photosynthesis is controlled by whichever factor is in shortest supply; once carbon dioxide, water and temperature are raised beyond the level the light can support, light itself limits the rate and extra carbon dioxide gives no further gain. Carbon dioxide does not destroy chlorophyll, water is not burnt by the air temperature change alone, and oxygen never reaches zero in a greenhouse.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q5",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q5",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A student paces about a science laboratory asking why every green leaf looks green to the eye. His teacher explains that the chlorophyll in the leaf does not absorb all colours equally, and that the eye simply reports the colour which reaches it after the leaf has done its filtering.",
+  "options": [
+   "green light is reflected and transmitted while red and blue are absorbed",
+   "all colours are absorbed equally, so nothing is left to reflect",
+   "green light is absorbed strongly and red light is reflected",
+   "orange light carries most of the energy used in the light reaction"
+  ],
+  "correctAnswer": "green light is reflected and transmitted while red and blue are absorbed",
+  "explanation": "Chlorophyll a and b absorb strongly in the red and blue-violet parts of the spectrum and reflect and transmit the middle green wavelengths, so the leaf appears green. Equal absorption would make the leaf black, absorption of green would never reach the eye, and orange light is not the main driving wavelength of photosynthesis.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q6",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q6",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a practical at a college in Oyo, students incubate yeast cells in a glucose solution in a sealed vessel and measure the products. The vessel warms slightly, the gas released turns limewater milky in another tube, and after a day the liquid smells of alcohol when the yeast was robbed of oxygen.",
+  "options": [
+   "ethanol and carbon dioxide, released by anaerobic fermentation",
+   "lactic acid and water, released by anaerobic fermentation",
+   "pyruvate and oxygen, released by aerobic respiration",
+   "citric acid and NADH, released by the Krebs cycle"
+  ],
+  "correctAnswer": "ethanol and carbon dioxide, released by anaerobic fermentation",
+  "explanation": "Yeast without oxygen ferments glucose: pyruvate from glycolysis loses its carbon dioxide in the cytosol and the remaining acetaldehyde is reduced to ethanol, regenerating the NAD that keeps glycolysis running, which is why bread rises and palm wine is fizzy. Lactic acid is the animal anaerobic product, and pyruvate plus oxygen and the Krebs intermediates belong to aerobic respiration.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q7",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q7",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A sprinter in the National Stadium finishes a four-hundred-metre race and his leg muscles burn during the final hundred metres. In that burst his muscles consume ATP faster than his blood can deliver oxygen, so his cells break down glucose without using oxygen for the extra energy they need.",
+  "options": [
+   "lactic acid accumulates in his muscle fibres from anaerobic glycolysis",
+   "ethanol accumulates in his muscle fibres from fermentation",
+   "carbon monoxide accumulates because oxygen ran short",
+   "glucose is stored in his muscle fibres as large starch grains"
+  ],
+  "correctAnswer": "lactic acid accumulates in his muscle fibres from anaerobic glycolysis",
+  "explanation": "Animal muscle without enough oxygen converts pyruvate to lactate so that NAD is regenerated for glycolysis; lactate accumulates and causes the muscle pain and fatigue of oxygen debt, and it is later oxidised in the liver or converted back to glucose. Yeast make ethanol, animals do not; carbon monoxide is a poison not a product; muscles store glycogen rather than free glucose grains.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q8",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q8",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A form three class compares the energy books of two cells. Cell A runs complete aerobic respiration of one molecule of glucose with oxygen present, while Cell B is kept without oxygen. The teacher asks them to tabulate the net number of ATP molecules banked from that single glucose molecule in each case.",
+  "options": [
+   "about thirty-two ATP for the aerobic cell and only about two for the anaerobic cell",
+   "about two ATP for the aerobic cell and about thirty-two for the anaerobic cell",
+   "about thirty-eight ATP for both cells, since the glucose is the same",
+   "about two ATP for both cells, since glycolysis alone is counted"
+  ],
+  "correctAnswer": "about thirty-two ATP for the aerobic cell and only about two for the anaerobic cell",
+  "explanation": "Aerobic respiration harvests about thirty-two ATP per glucose because pyruvate enters the Krebs cycle and feeds the electron transport chain, whereas anaerobic glycolysis banks only the two net ATP from substrate-level phosphorylation in the cytosol, the lactate or ethanol step recovering no further energy. The difference is enormous; reversing the figures or claiming both cells share one gross value are the usual errors.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q9",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q9",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A cook boils a piece of pawpaw leaf in water to soften meat for a sick man, but her grandmother scolds her because she boiled the extract too hard. Pawpaw contains papain, a protein-digesting enzyme, and the cook is warned what overheating has done to the protein catalyst in her pot.",
+  "options": [
+   "the enzyme is used up by one meat protein and is now finished",
+   "heat has denatured the enzyme, warping the shape of its active site",
+   "the meat protein has become larger than the enzyme itself",
+   "the co-factor has turned into a competitive inhibitor"
+  ],
+  "correctAnswer": "heat has denatured the enzyme, warping the shape of its active site",
+  "explanation": "Enzymes are proteins held in a particular three-dimensional shape; strong heat breaks the hydrogen and ionic bonds that maintain it, so the active site no longer fits the substrate and the enzyme is denatured and loses activity permanently. Enzymes are not consumed in the reaction and are ready to work again; the substrate does not grow larger; co-factors assist enzymes rather than turn into inhibitors.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q10",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q10",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A biochemist shows students an enzyme whose normal substrate is succinate in the Krebs cycle. She adds a substance called malonate, which has almost the same shape as succinate, and the reaction slows; when she floods the mixture with extra succinate, the reaction speed jumps back to its original maximum.",
+  "options": [
+   "a non-competitive inhibitor, which binds away from the active site permanently",
+   "a competitive inhibitor, because malonate competes for the active site and can be displaced",
+   "an allosteric activator, which stabilises the enzyme in its working shape",
+   "a co-enzyme, which shuttles hydrogens to the electron transport chain"
+  ],
+  "correctAnswer": "a competitive inhibitor, because malonate competes for the active site and can be displaced",
+  "explanation": "A competitive inhibitor resembles the substrate and occupies the active site, so raising substrate concentration lets substrate outcompete it and the maximum rate is restored. A non-competitive inhibitor binds elsewhere and also slows the saturated reaction, so extra substrate would not rescue it fully; an activator raises activity; NAD is a hydrogen-carrying co-enzyme, not an inhibitor or activator of the cycle.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q11",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q11",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A food science teacher in a secondary school sets three sugars before her class: table sugar from the market, milk sugar from fresh milk, and the malt sugar germinating in soaked guinea-corn grain. She asks them to pair the two monosaccharide units that make each disaccharide when a molecule of water is squeezed out between them.",
+  "options": [
+   "sucrose is glucose plus galactose, lactose is glucose plus fructose, maltose is glucose plus fructose",
+   "sucrose is fructose plus fructose, lactose is galactose plus galactose, maltose is glucose plus fructose",
+   "sucrose is glucose plus glucose, lactose is glucose plus glucose, maltose is glucose plus galactose",
+   "sucrose is glucose plus fructose, lactose is glucose plus galactose, maltose is glucose plus glucose"
+  ],
+  "correctAnswer": "sucrose is glucose plus fructose, lactose is glucose plus galactose, maltose is glucose plus glucose",
+  "explanation": "Each disaccharide forms by condensation between two monosaccharides: cane sucrose joins glucose (alpha1-2) with fructose, milk lactose joins glucose with galactose, and maltose joins two glucose units. The other pairings scramble the monomers, a common error because students remember that all three sugars are sweet and all yield glucose on digestion.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q12",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q12",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A nutritionist tells a family that the fibre in their boiled cassava and garri passes through them almost untouched and gives bulk to their faeces. She explains that humans possess no enzyme capable of breaking the particular glycosidic bond that links the glucose units of this plant polysaccharide.",
+  "options": [
+   "starch, which is fully digested to glucose by amylase",
+   "sucrose, which yields only fructose on digestion",
+   "glycogen, which is stored in the human liver in large grains",
+   "cellulose, whose beta-1,4 glycosidic bonds resist human digestive enzymes"
+  ],
+  "correctAnswer": "cellulose, whose beta-1,4 glycosidic bonds resist human digestive enzymes",
+  "explanation": "Cellulose differs from starch only in its beta-1,4 links, giving straight chains that pack into fibres; human amylase and maltase are specific for alpha links, so cellulose reaches the colon as roughage and supplies bulk rather than calories. Starch is alpha-linked and fully digested, sucrose is a small disaccharide, and glycogen is an animal store with alpha links that our own enzymes can break.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q13",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q13",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A health worker in a rural clinic explains to a farmer why palm oil and red oil from his plantation stay liquid at room temperature while the fat on a cow carcass is solid. She draws the chains of the fatty acids on a chalkboard, showing where the hydrogen atoms sit on each carbon.",
+  "options": [
+   "saturated fatty acids carry many double bonds, which keep them solid in the pot",
+   "saturated fatty acids are polyunsaturated and always liquid at room temperature",
+   "cholesterol is a protein used to build enzymes in the liver",
+   "saturated fatty acids carry no double bonds, so their chains pack tightly and solidify"
+  ],
+  "correctAnswer": "saturated fatty acids carry no double bonds, so their chains pack tightly and solidify",
+  "explanation": "A saturated fatty acid has all its carbon bonds filled with hydrogen, so its straight chains pack tightly and raise the melting point, and they raise blood cholesterol and heart-disease risk; unsaturated oils carry cis double bonds that kink the chains and keep them liquid. Claiming saturated chains hold double bonds reverses the definition, and cholesterol is a steroid lipid rather than a protein.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q14",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q14",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A biochemistry practical asks students to build two amino acids into a chain. They place a sample in a warm solution and drive off the small molecule released as the link forms, then confirm with a test reagent that the bond between the two residues has appeared in their tube.",
+  "options": [
+   "a peptide bond is formed by condensation, with a molecule of water lost",
+   "a glycosidic bond is formed by hydrolysis, with a molecule of carbon dioxide lost",
+   "an ester bond is formed by condensation, with a molecule of NADH lost",
+   "a phosphodiester bond is formed by oxidation, with a molecule of ammonia lost"
+  ],
+  "correctAnswer": "a peptide bond is formed by condensation, with a molecule of water lost",
+  "explanation": "The carboxyl group of one amino acid reacts with the amino group of the next in a condensation that releases water and forms the CO-NH peptide bond that strings amino acids into a polypeptide; hydrolysis by peptidases reverses it during digestion. Glycosidic bonds link sugars, esters belong to fats, and phosphodiester bonds join nucleotides in nucleic acids.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q15",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q15",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a feeding programme in a northern boarding school, boys fed only on maize pap and eba begin to show stunted growth, poor healing of wounds and a lack of the nitrogen compounds needed for body building. A nutritionist points out that the staple protein is short of two specific essential amino acids that the body cannot manufacture.",
+  "options": [
+   "glutamic acid and aspartic acid, which maize protein lacks in quantity",
+   "glycine and proline, which are only found in meat proteins",
+   "arginine and urea, which cannot be made by any human cell",
+   "lysine and tryptophan, which maize protein lacks in quantity"
+  ],
+  "correctAnswer": "lysine and tryptophan, which maize protein lacks in quantity",
+  "explanation": "Maize zein is particularly poor in lysine and tryptophan, two essential amino acids the body cannot synthesise, so a maize-only diet limits protein synthesis and growth; complementing maize with beans or animal protein supplies them. Glutamate and aspartate are abundant non-essential acids that plants make freely; glycine is made by the body; and urea is a nitrogenous waste, never an amino acid.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q16",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q16",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A biochemist grinds animal cells and separates the parts by spinning, then tests each fraction for the enzymes of glycolysis. He finds that a glucose molecule is still split into two pyruvates even in a test tube containing nothing but the cell-free fluid and no oxygen, because this first stage of breathing needs no mitochondria at all.",
+  "options": [
+   "glycolysis runs in the cytoplasm, splitting glucose into two pyruvates with a net gain of two ATP",
+   "glycolysis runs in the mitochondrial matrix with a net gain of two ATP",
+   "glycolysis runs in the cytoplasmic fluid with a net gain of thirty-six ATP",
+   "glycolysis runs in the chloroplast stroma with a net gain of eight ATP"
+  ],
+  "correctAnswer": "glycolysis runs in the cytoplasm, splitting glucose into two pyruvates with a net gain of two ATP",
+  "explanation": "Glycolysis is a ten-step pathway in the cytosol that phosphorylates, splits and oxidises glucose to two pyruvates, banking two ATP gross and spending two, so the net yield is two ATP per glucose with no oxygen required; this is why cells can make some energy in the complete absence of mitochondria. The mitochondrial matrix hosts the Krebs cycle, thirty-six is a gross aerobic figure from an old table, and chloroplasts never split glucose.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q17",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q17",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In the second stage of a practical, the pyruvate from glycolysis is fed into a preparation of isolated mitochondria and carbon dioxide is produced. The students observe that hydrogen is loaded onto carrier co-enzymes inside the inner compartment of the organelle, while nothing yet passes through the folded inner membrane itself.",
+  "options": [
+   "the cytoplasm, where glycolysis strips hydrogen from pyruvate",
+   "the inner mitochondrial membrane (the cristae), where NAD collects hydrogen",
+   "the outer mitochondrial membrane, where the carbon dioxide leaves",
+   "the mitochondrial matrix, where the Krebs cycle strips hydrogen from pyruvate"
+  ],
+  "correctAnswer": "the mitochondrial matrix, where the Krebs cycle strips hydrogen from pyruvate",
+  "explanation": "Pyruvate is converted to acetyl co-enzyme A in the matrix and enters the Krebs cycle there, releasing carbon dioxide and loading hydrogen onto NAD and FAD; only the reduced carriers travel to the cristae to feed the electron transport chain. The outer membrane is porous and conducts no energy harvest, the cytoplasm is the site of glycolysis, and the cristae perform the final phosphorylation stage rather than the Krebs cycle.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q18",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q18",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A forensic scientist finds cyanide in a poisoned drink at a party. She explains that cyanide blocks the electron transfer chain on the inner membrane of the mitochondria of the guests, so oxygen cannot accept the electrons at the end of the chain and ATP synthesis collapses even though glucose is abundant.",
+  "options": [
+   "the outer mitochondrial membrane, where glycolysis is completed under oxygen",
+   "the inner mitochondrial membrane, where protons drive ATP synthase to make ATP",
+   "the cytoplasm, where fermentation stores most cellular ATP",
+   "the ribosome, where the respiratory proteins are built"
+  ],
+  "correctAnswer": "the inner mitochondrial membrane, where protons drive ATP synthase to make ATP",
+  "explanation": "The electron transport chain sits in the inner mitochondrial membrane; electrons pass along the carriers, protons are pumped into the intermembrane space and flow back through ATP synthase, and oxygen is the terminal electron acceptor forming water. Blocking the chain stops ATP within minutes, which is why cyanide is lethal; the other membranes and the cytoplasm neither carry out oxidative phosphorylation nor build the respiratory enzymes.",
+  "difficulty": "hard",
+  "imageSuggestion": "a mitochondrion in section showing the outer membrane, the deeply folded inner membrane with the electron transport chain complexes, knob-like ATP synthase studs, the matrix holding the Krebs cycle enzymes, and the intermembrane space with protons accumulating",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q19",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q19",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A forensic laboratory in Lagos measures the base composition of a DNA sample recovered from a crime scene. The report states that of one thousand base pairs in the molecule, twenty per cent of the bases are adenine, and the technician notes that in a normal double helix the bases must pair in strict complements.",
+  "options": [
+   "twenty per cent guanine, because guanine pairs one to one with adenine",
+   "forty per cent guanine, because guanine pairs one to one with thymine",
+   "thirty per cent guanine, because guanine pairs with the remaining cytosine share",
+   "sixty per cent guanine, because guanine fills every remaining position"
+  ],
+  "correctAnswer": "thirty per cent guanine, because guanine pairs with the remaining cytosine share",
+  "explanation": "Chargaff's rule says A pairs with T and G with C, so if adenine is twenty per cent then thymine is twenty per cent too, leaving sixty per cent for guanine plus cytosine; the two are equal in the double helix, so guanine is thirty per cent. Pairing guanine with adenine, or with thymine, breaks the base-pairing rule that the whole wobble analysis depends on.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q20",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q20",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A genetics class is told that a messenger RNA molecule is copied from a gene and then read in the cytoplasm. The teacher stresses that a single codon of three bases stands for a single amino acid, so a protein of one hundred residues is directed by three hundred of these messages on the strand.",
+  "options": [
+   "one amino acid, and UAG, UAA and UGA are stop signals ending the chain",
+   "two amino acids, joined first into a dipeptide before translation",
+   "one complete protein, read as a single unit by the ribosome",
+   "one sugar molecule, which later forms the nucleotide phosphate"
+  ],
+  "correctAnswer": "one amino acid, and UAG, UAA and UGA are stop signals ending the chain",
+  "explanation": "The genetic code is a triplet code: each codon of three bases specifies one amino acid, and three codons signal termination, so sixty-one codons encode the twenty amino acids with some redundancy. No codon codes for two residues; a whole protein needs a whole gene rather than one codon; sugars are part of the nucleotide, not the message.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q21",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q21",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A biotechnology student is studying the start codon during protein synthesis. She notes that the messenger RNA carries the codon AUG, which codes methionine, and that a transfer RNA carries the matching anticodon complement to guide that first amino acid onto the ribosome.",
+  "options": [
+   "AUG, the same triplet as the messenger codon",
+   "TAC, which is the template strand of the DNA instead",
+   "UAC, complementary to the messenger codon AUG",
+   "ATT, which is the complement of the wrong base"
+  ],
+  "correctAnswer": "UAC, complementary to the messenger codon AUG",
+  "explanation": "Anticodons are read antiparallel to the codon using RNA bases, so AUG on the messenger pairs with UAC on the transfer RNA, which carries methionine and starts every chain. Repeating AUG as the anticodon, or giving TAC, confuses the coding strand, the messenger and the DNA template, which is the error that separates the three nucleic acids in translation.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q22",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q22",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In Maiduguri a nine-month-old baby kept indoors during the dusty harmattan begins to sweat on his pillow at night, his skull bones are soft and his ankles bow outward as he tries to stand. The clinic notes that the mother's breast milk carried too little of one fat-soluble vitamin and the baby has seen little direct sunlight.",
+  "options": [
+   "vitamin K, which allows the blood to clot after a small injury",
+   "thiamine (vitamin B1), which protects the carbohydrate-burning nerves",
+   "vitamin D, which allows calcium and phosphate to be laid down in growing bone",
+   "vitamin A, which keeps the retina of the eye sensitive in dim light"
+  ],
+  "correctAnswer": "vitamin D, which allows calcium and phosphate to be laid down in growing bone",
+  "explanation": "Vitamin D is made in the skin under sunlight and is converted to a hormone that drives absorption of calcium and phosphate and their deposition in bone; its lack in an infant gives soft skull bones, sweating and bowed legs of rickets. Vitamin K deficiency causes bleeding, thiamine deficiency beriberi, and vitamin A deficiency night blindness and xerophthalmia, none of which bend the legs.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q23",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q23",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A driver in a rural district admits that he cannot read road signs at dusk and that the corners of his eyes look dry and thickened. The visiting eye nurse explains that his diet of almost nothing but boiled yam has cut out the orange-coloured vegetables and eggs that supply one retinene fuel for his vision.",
+  "options": [
+   "vitamin B2 (riboflavin), needed to make the visual pigment rhodopsin",
+   "vitamin C (ascorbic acid), needed to make the visual pigment rhodopsin",
+   "vitamin E, needed to make the visual pigment rhodopsin",
+   "vitamin A (retinol), needed to make the visual pigment rhodopsin"
+  ],
+  "correctAnswer": "vitamin A (retinol), needed to make the visual pigment rhodopsin",
+  "explanation": "Retinol from carotenes in palm oil, carrots and eggs is converted to retinal, which combines with opsin into rhodopsin, the pigment that fires in dim light and keeps the cornea moist; its lack causes night blindness and xerophthalmia. None of the other vitamins are built into rhodopsin: riboflavin is a respiratory co-enzyme, ascorbic acid builds collagen and vitamin E is an antioxidant.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q24",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q24",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A community in the Niger Delta switches its milling from the traditional pounders to a machine that polishes rice and removes the brown outer husk. Within two months cases of a nerve disease appear, with tiredness, weakness and loss of feeling in the legs, and the health team blames the new polished grain eaten almost every day.",
+  "options": [
+   "ascorbic acid, which is destroyed when the rice is boiled",
+   "thiamine (vitamin B1), which is lost when the husk is polished away",
+   "vitamin D, which cannot be stored in polished grain",
+   "cellulose fibre, which is removed by the polishing machine"
+  ],
+  "correctAnswer": "thiamine (vitamin B1), which is lost when the husk is polished away",
+  "explanation": "Thiamine is concentrated in the husk and germ of cereals and acts as the co-enzyme for pyruvate decarboxylation and the Krebs cycle, so a diet of polished rice with no legumes or meat produces the burning, numb limbs and heart failure of beriberi. Vitamin C is heat labile but its loss gives scurvy, vitamin D is not carried by grain, and the fibre is useful bulk rather than the missing vitamin.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q25",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q25",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A physiology laboratory measures the respiratory quotients of a fasting patient and a marathon runner on different diets. The nurse records that the ratio of carbon dioxide given out to oxygen taken in is numerically 0.7 for the fasting man, which the technician interprets before adjusting his drip.",
+  "options": [
+   "the patient is oxidising mostly fat, whose respiratory quotient is about 0.7",
+   "the patient is oxidising mostly carbohydrate, whose respiratory quotient is about 1.0",
+   "the patient is oxidising mostly protein, whose respiratory quotient is about 0.9",
+   "the patient is oxidising mostly alcohol, whose respiratory quotient is about 0.5"
+  ],
+  "correctAnswer": "the patient is oxidising mostly fat, whose respiratory quotient is about 0.7",
+  "explanation": "The respiratory quotient is the volume of carbon dioxide given out over the volume of oxygen taken in; fat molecules carry proportionally less oxygen so more oxygen is consumed, giving about 0.7, while carbohydrate gives about 1.0 and protein about 0.8. Values below 0.7 cannot be maintained in healthy people, so pairing 0.7 with carbohydrate or protein mismatches the substrate to the number.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q26",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q26",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A secondary school class is asked to check the nutrition label on a packet of biscuits made from groundnut oil and wheat flour. The packet lists ten grams of fat, twenty grams of carbohydrate and five grams of protein per serving, and the teacher reminds them that fat yields about thirty-eight kilojoules, and carbohydrate and protein about seventeen kilojoules each, per gram.",
+  "options": [
+   "about three hundred and fifty kilojoules for that serving",
+   "about eight hundred and five kilojoules for that serving",
+   "about one hundred and forty kilojoules for that serving",
+   "about thirty-five kilojoules for that serving"
+  ],
+  "correctAnswer": "about eight hundred and five kilojoules for that serving",
+  "explanation": "Energy is the sum of the fuels multiplied by their values: ten grams of fat gives 380 kJ, twenty grams of carbohydrate gives 340 kJ and five grams of protein gives 85 kJ, totalling about 805 kJ. The other figures arise from multiplying only the fat, only the carbohydrate or by forgetting to multiply by the grams, which are the arithmetic slips that make the calculation a fair question.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q27",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q27",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A trainee nurse making up a drip accidentally sets up a bag of distilled water instead of saline for a patient. Within minutes the patient passes reddish urine and feels weak, and the doctor rushes to remove the drip because the pure water has been attacking his blood cells across their membranes.",
+  "options": [
+   "distilled water is hypertonic to the red cells, so water leaves them and they shrink",
+   "distilled water is hypotonic to the red cells, so water enters them and they swell and burst",
+   "the water dissolves the red cell membranes like an acid would",
+   "salts rush out of the cells by active transport and leave them empty"
+  ],
+  "correctAnswer": "distilled water is hypotonic to the red cells, so water enters them and they swell and burst",
+  "explanation": "A cell has solutes that a solution of pure water lacks, so water moves by osmosis from the dilute outside into the cell; animal cells with no wall therefore swell and lyse, dumping haemoglobin into the plasma and urine (haemolysis), which is why drips are made isotonic saline. Calling distilled water hypertonic reverses the direction of the flow, and no digestion of the membrane or active pumping is involved.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q28",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q28",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A physiologist studies how glucose leaves the lumen of the small intestine after a meal. Even when the concentration of glucose inside the cells lining the gut equals that in the lumen, glucose keeps leaking upward into the blood, and the study shows a sodium-dependent carrier protein is doing the work using ATP.",
+  "options": [
+   "osmosis, which carries dissolved sugar across the membrane with the water",
+   "active transport, which spends ATP to move glucose against a gradient",
+   "simple diffusion, which never works against a concentration gradient",
+   "facilitated diffusion, which carries glucose with no energy at all"
+  ],
+  "correctAnswer": "active transport, which spends ATP to move glucose against a gradient",
+  "explanation": "Glucose uptake by the enterocytes is sodium-glucose co-transport powered by the sodium-potassium pump and ATP, so absorption continues after the gradient between lumen and cell is abolished. Osmosis moves water only, simple diffusion stops at equilibrium, and facilitated diffusion uses carriers but never works against a gradient because it spends no energy.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q29",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q29",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A lab technician compares a flatworm, a frog and a lizard under the same conditions, and explains to a visitor that a flatworm has no circulatory or respiratory system at all. Its entire body plan is a response to a geometric rule that governs how easy it is to exchange substances across a surface.",
+  "options": [
+   "its flat body gives a surface area to volume ratio large enough for pure diffusion",
+   "its cells divide so rapidly that they cannot need extra oxygen",
+   "its skin is impermeable, so gases never have to enter at all",
+   "its vacuoles store oxygen in concentrated brine"
+  ],
+  "correctAnswer": "its flat body gives a surface area to volume ratio large enough for pure diffusion",
+  "explanation": "Diffusion is fast over short distances, so a very small or flattened organism has so much surface per unit volume that oxygen, carbon dioxide and ammonia can move straight across the body wall, making a heart and blood system unnecessary. Rapid division does not remove oxygen demand, impermeability would starve the animal of oxygen, and no animal stores respiratory oxygen in vacuoles.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q30",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q30",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A sprinter in the blocks pays about two million ATP molecules each second from the tiny store already in his muscle fibres, and his body must rebuild them instantly. His coach asks the class what energy currency the cell actually banks and how it is spent when the muscle contracts.",
+  "options": [
+   "adenosine diphosphate (ADP), which is the high energy phosphate store",
+   "glucose, which is a long-term store of free phosphate bonds",
+   "NADPH, which is used by muscle as the direct energy currency",
+   "adenosine triphosphate (ATP), which hydrolyses its last phosphate to release energy"
+  ],
+  "correctAnswer": "adenosine triphosphate (ATP), which hydrolyses its last phosphate to release energy",
+  "explanation": "ATP is adenosine linked to three phosphates and holds energy in the labile bonds between them; breaking the terminal bond gives ADP, inorganic phosphate and about thirty kilojoules per mole, and the cell recharges ADP by respiration and creatine phosphate. ADP is the empty battery, glucose must first be oxidised in respiration, and NADPH serves the anabolic reactions of photosynthesis.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q31",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q31",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "During the Krebs cycle a mitochondrion strips hydrogens from each turn of the cycle and parks them on a small shuttle molecule. The shuttle then delivers them to the electron transport chain, where the hydrogens are later split and their energy used to make ATP for the cell.",
+  "options": [
+   "ADP, which becomes phosphorylated into ATP by the hydrogens",
+   "haemoglobin, which carries the hydrogens to the tissues in blood",
+   "DNA polymerase, which builds a copy of the respiratory gene",
+   "NAD, which becomes reduced to NADH and carries the hydrogens forward"
+  ],
+  "correctAnswer": "NAD, which becomes reduced to NADH and carries the hydrogens forward",
+  "explanation": "NAD and its cousin FAD are the hydrogen and electron shuttles (co-enzymes) of respiration: they collect hydrogen from glycolysis, the link reaction and the Krebs cycle and hand the electrons to the chain on the cristae, being oxidised back for reuse. ADP is the phosphate acceptor rather than a carrier, haemoglobin carries oxygen, and DNA polymerase makes DNA.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q32",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q32",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A remote-controlled camera in a deep ocean trench films bizarre communities of clams and tube worms thriving at hydrothermal vents where no sunlight has ever reached. Scientists report that basal bacteria here build sugar from carbon dioxide by burning hydrogen sulphide instead of trapping photons.",
+  "options": [
+   "chemosynthesis, which taps chemical energy rather than sunlight",
+   "photosynthesis, which uses faint traces of vent light",
+   "fermentation, which yields sugar from glucose directly",
+   "transpiration, which draws water up bacterial stalks"
+  ],
+  "correctAnswer": "chemosynthesis, which taps chemical energy rather than sunlight",
+  "explanation": "Chemosynthetic bacteria oxidise inorganic chemicals such as hydrogen sulphide, ammonia or iron, and use that chemical energy to reduce carbon dioxide into organic matter, supporting whole food webs in the dark ocean depths. Photosynthesis needs light energy that never reaches the vents, fermentation only splits sugar without building it, and transpiration is a plant process for moving water.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q33",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q33",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A candidate reading an old textbook worries that the Calvin cycle can only happen after sunset, because it is called the dark reaction. His teacher corrects him, explaining that the pathway stops very quickly if the lamp over the leaf is switched off, because it depends on products made a second earlier in the light reaction.",
+  "options": [
+   "it occurs only during the night when the stomata are open",
+   "it produces oxygen in the dark to power sugar building",
+   "it does not need light directly, but it needs the ATP and NADPH from the light reaction",
+   "it needs no enzymes at all, so the light is what drives the reaction"
+  ],
+  "correctAnswer": "it does not need light directly, but it needs the ATP and NADPH from the light reaction",
+  "explanation": "The adjective dark means only that the Calvin cycle itself is not driven by photons; it consumes ATP and NADPH produced milliseconds earlier at the thylakoids, so darkness halts it within minutes, and it is catalysed by many enzymes in the stroma. It produces no oxygen at all, it runs in daylight when the light reaction is running, and enzymes are essential.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-bioenergetics-biochemistry-q34",
+  "coreId": "rebuild-biology-bioenergetics-biochemistry-q34",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "bioenergetics-biochemistry",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A qadi explains to his students why a camel can trek for weeks across the Sahara with no drinking water, while a man carrying an equal mass of carbohydrate would dry up sooner. He points out that the fat packed in the camel's hump releases stored water as it is oxidised, while each gram of carbohydrate releases less.",
+  "options": [
+   "carbohydrate yields more metabolic water per gram than fat when oxidised",
+   "both fuels yield exactly the same weight of water when oxidised",
+   "fat yields more metabolic water per gram than carbohydrate when oxidised",
+   "neither fuel yields any water during respiration"
+  ],
+  "correctAnswer": "fat yields more metabolic water per gram than carbohydrate when oxidised",
+  "explanation": "Oxidising a gram of fat yields roughly one hundred and seven grams of water against about sixty grams for a gram of carbohydrate, because fat carries relatively more hydrogen, and this metabolic water is why desert animals pack fat. Carbohydrate does replenish some water but less, the values are certainly not equal, and respiration always produces water as a final product.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q1",
+  "coreId": "rebuild-biology-plant-biology-q1",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a large maize farm at Kaduna the male flowers dangle tassels at the top of the stems while the female flowers hang as silky cobs lower down. The farmer notices clouds of light yellow dust drifting from the tassels on windy days, and very few insects visit the small, unscented, petal-less flowers.",
+  "options": [
+   "wind pollination, since the flowers are tiny, unscented and release dusty pollen",
+   "insect pollination, since the flowers are large, scented and sticky",
+   "water pollination, since the pollen germinates in pond water",
+   "self-pollination by explosive pods that fling pollen onto the silks"
+  ],
+  "correctAnswer": "wind pollination, since the flowers are tiny, unscented and release dusty pollen",
+  "explanation": "Maize is anemophilous: the tassels shed enormous quantities of light, dry pollen and the styles (silks) are feathery and protruding to catch it, while the absence of scent, nectar and colour keeps insects away. Water pollination suits only aquatic flowers like Vallisneria, and maize has no explosive pods, so those answers miss the flower structure shown.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q2",
+  "coreId": "rebuild-biology-plant-biology-q2",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A biology class pains to mount a slide of an ovule from a lily after pollination. They see two male nuclei travelling down a pollen tube; one fuses with the egg nucleus to make the zygote, and the second fuses with two polar nuclei in the middle of the embryo sac to build the food store for the developing embryo.",
+  "options": [
+   "the zygote, produced by the second fusion of the male nuclei",
+   "the testa, hardened around the seed to protect it",
+   "the ovary wall, which will become the fruit",
+   "the endosperm, produced by the triple fusion of the second male nucleus with the two polar nuclei"
+  ],
+  "correctAnswer": "the endosperm, produced by the triple fusion of the second male nucleus with the two polar nuclei",
+  "explanation": "Double fertilisation is unique to flowering plants: one male nucleus plus the egg gives a 2n zygote, while the second male nucleus joins the two polar nuclei (triple fusion) to give the triploid endosperm that nourishes the embryo. The zygote is the product of the first fusion, the testa comes from the integuments, and the fruit comes from the ovary wall, so naming those confuses the two fertilisation events.",
+  "difficulty": "easy",
+  "imageSuggestion": "longitudinal section of a generalised flower showing stigma, style, ovary, ovules with micropyle, anther with pollen grains, and a pollen tube growing down the style into the ovule, with the male nuclei labelled",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q3",
+  "coreId": "rebuild-biology-plant-biology-q3",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A student in a fruit market peels a ripe mango and wonders why its stone is so hard while a pawpaw is soft all through. His teacher explains that the wall of the ovary from which the fruit grows matured into three distinct layers in the mango, with the innermost layer hardened around the seed.",
+  "options": [
+   "the testa, which forms the outer skin and the stone of the fruit",
+   "the endosperm, which forms the flesh around the single seed",
+   "the pericarp, whose endocarp forms the stone, while the mesocarp is the flesh",
+   "the cotyledons, which swell into the edible flesh of the fruit"
+  ],
+  "correctAnswer": "the pericarp, whose endocarp forms the stone, while the mesocarp is the flesh",
+  "explanation": "After fertilisation the ovary wall ripens into the pericarp (fruit wall) with three layers: the thin exocarp as skin, the fleshy mesocarp, and the stony endocarp that encases the seed of the mango, making it a drupe. The testa is the seed coat not the fruit wall, the endosperm and cotyledons are internal food tissues of the seed, not the ripened ovary wall.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q4",
+  "coreId": "rebuild-biology-plant-biology-q4",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a school farm a class sows beans and maize side by side. Within a week the hook of each bean seedling pulls two fleshy seed leaves up into the light above the soil, while each maize seedling sends only a slender shoot above ground and stays anchored with its single seed leaf buried in the ground.",
+  "options": [
+   "hypogeal germination in the bean, where the cotyledons stay in the soil",
+   "viviparous germination in both seedlings, which grow while attached",
+   "epigeal germination in the bean, where the cotyledons are lifted above the soil",
+   "epigeal germination in maize, whose single cotyledon rises into the light"
+  ],
+  "correctAnswer": "epigeal germination in the bean, where the cotyledons are lifted above the soil",
+  "explanation": "In epigeal germination the hypocotyl elongates and arches upward, carrying the cotyledons into the air, as in beans and okra; hypogeal germination leaves the cotyledon underground while the epicotyl pushes out, as in maize, Guinea corn and other monocots. Viviparous germination happens in mangroves where the seedling grows on the parent plant, and maize never raises its cotyledon, so reversing the two types is the trap.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q5",
+  "coreId": "rebuild-biology-plant-biology-q5",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A farmer in Ibadan plants maize at thirty centimetres in a dry spell and nothing emerges, although seeds dug up two weeks later are still firm and alive. His son suggests testing for the environmental conditions that activate the dormant embryo and start respiration in the storage tissue.",
+  "options": [
+   "chlorophyll must be present before the root can emerge",
+   "sunlight must strike the seed for the embryo to start growth",
+   "nitrogen fertiliser must be in the soil before the radicle appears",
+   "water, oxygen and a warm temperature are all needed for germination"
+  ],
+  "correctAnswer": "water, oxygen and a warm temperature are all needed for germination",
+  "explanation": "Germination begins when water swells the seed, softens the testa and activates enzymes, while respiration of the stored food by the embryo demands oxygen and warmth; depth buried dry soil denies at least the water and often the oxygen. A seedling makes its chlorophyll only after emergence, light is not required by most seeds at sowing, and fertiliser helps growth later but does not start germination.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q6",
+  "coreId": "rebuild-biology-plant-biology-q6",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A shepherd walks his flock through bush land in Oyo, and returns home with dozens of small, spiny fruits stuck all over his trouser legs. Later that evening two of the fruits fall beside the path and grow into seedlings, so the shepherd realises the plants have used him as a transport without giving him any meal.",
+  "options": [
+   "dispersal by water, using air-filled fruits that float downstream",
+   "dispersal by animals, using hooked or bristled fruits that catch fur and cloth",
+   "dispersal by explosive dehiscence, using pods that burst open",
+   "dispersal by wind, using a parachute of hairs on the fruit"
+  ],
+  "correctAnswer": "dispersal by animals, using hooked or bristled fruits that catch fur and cloth",
+  "explanation": "Fruits such as those of Xanthium and Desmodium carry hooks, barbs or sticky glands that catch passing animals and are dropped far from the parent, reducing competition with the parent plant. Wind fruits carry parachutes or wings, water fruits are buoyant and explosive pods split along seams; those structures are absent here.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q7",
+  "coreId": "rebuild-biology-plant-biology-q7",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A botanist is tracing the path of water from soil into a young okra root. She finds the fastest absorption in a region just behind the tip where hundreds of thin projections from the surface cells push between the soil grains, greatly enlarging the root's contact with the soil water.",
+  "options": [
+   "the root cap, which pushes through the soil and secretes mucilage",
+   "the apical meristem, whose cells divide rapidly just behind the tip",
+   "the zone of root hairs, whose projections increase surface area for water and salts",
+   "the older woody region, whose lenticels let air into the trunk"
+  ],
+  "correctAnswer": "the zone of root hairs, whose projections increase surface area for water and salts",
+  "explanation": "Root hairs are extensions of epidermal cells that multiply the absorptive surface enormously and are the site of uptake of water and dissolved mineral ions by osmosis and active transport. The root cap protects and lubricates the tip but absorbs little, the meristem generates cells but does not absorb, and lenticels let gases into woody stems rather than water into roots.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q8",
+  "coreId": "rebuild-biology-plant-biology-q8",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A farmer strips a complete ring of bark from a mango stem to kill the tree before felling it. Weeks later the bark above the ring swells with stored food, the roots die of starvation and the whole tree topples in the wind, proving to the farm boy what the removed tissue actually carried.",
+  "options": [
+   "phloem, which translocates sugar from the leaves down the stem",
+   "xylem, which carries water and minerals upward from the roots",
+   "cambium, which stores water for the dry season",
+   "cortex, which conducts water up through the bark"
+  ],
+  "correctAnswer": "phloem, which translocates sugar from the leaves down the stem",
+  "explanation": "The bark's inner layer is phloem, which translocates sucrose from the leaves to the roots; removing the ring leaves sugar piling up above the cut while the roots starve and die, after which the tree can no longer absorb water. Xylem lies deep in the wood and lifts water and minerals, cambium divides cells rather than carrying sugar, and the cortex is not the long-distance conduit.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q9",
+  "coreId": "rebuild-biology-plant-biology-q9",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Students in Benue wonder how water reaches the top of a forty-metre palm with no pump anywhere in the tree. Their teacher explains that on a bright day, water leaving the pores of the leaves pulls the whole column upward, because each water molecule clings strongly to the next along the tiny pipes.",
+  "options": [
+   "a pumping action by living phloem cells in the trunk",
+   "transpiration pull together with cohesion of the water molecules",
+   "capillary action alone inside the narrow vessels",
+   "root pressure alone, which peaks at midday in full sun"
+  ],
+  "correctAnswer": "transpiration pull together with cohesion of the water molecules",
+  "explanation": "Evaporation from the leaf pores (transpiration) creates tension that is transmitted down the columns of water in the xylem because water molecules cohere to each other by hydrogen bonds and adhere to the vessel walls, lifting water far above the tallest tree. Xylem vessels are largely dead and cannot pump, capillary forces alone handle only millimetres, and root pressure is far too weak and is greatest before dawn, not at midday.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q10",
+  "coreId": "rebuild-biology-plant-biology-q10",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A technician peels a little leaf skin from a hibiscus plant and counts the stomata under a microscope. She records about two hundred and eighty pores on the lower surface and only twenty on the upper surface, and she notes that the pores open and close as the leaf manages its water balance during the day.",
+  "options": [
+   "most stomata lie on the upper epidermis to catch falling rain",
+   "the pores are spread equally over both surfaces of the leaf",
+   "the pores are sunk into the walls of the xylem vessels",
+   "most stomata lie on the lower epidermis, shaded from the drying sun"
+  ],
+  "correctAnswer": "most stomata lie on the lower epidermis, shaded from the drying sun",
+  "explanation": "In most dicot leaves the lower epidermis is cooler and shielded from direct sun and wind, so placing almost all stomata there cuts water loss while still allowing gaseous exchange; the distribution is a classic adaptation to life on land. Floating leaves may reverse this arrangement, so upper-surface dominance is not the rule, and stomata are never in the xylem walls.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q11",
+  "coreId": "rebuild-biology-plant-biology-q11",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A farmer in the pre-dawn darkness observes his bean leaves unfolding their pores and notices the guard cells swelling as light returns. Laboratory tests of the guard cells show that at dawn they actively accumulate potassium ions and sugar, and water follows them inwards across the membranes.",
+  "options": [
+   "chlorophyll absorbs water directly from the guard cell vacuoles",
+   "the nucleus swells and mechanically pushes the pore open",
+   "sugar leaves the guard cells and water follows it outwards",
+   "potassium ions enter, water follows by osmosis and the thin walls bulge outward"
+  ],
+  "correctAnswer": "potassium ions enter, water follows by osmosis and the thin walls bulge outward",
+  "explanation": "Guard cells pump in potassium (and make malate or sugar), which lowers their water potential; water follows by osmosis so the cells become turgid, and because the inner walls are thickened, the cells bow apart and open the pore. The reverse, loss of solutes and water, closes the pore at dusk, while the nucleus and chlorophyll play no mechanical part in opening.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q12",
+  "coreId": "rebuild-biology-plant-biology-q12",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A student cuts thin cross-sections of a cassava leaf and mounts them in water under the microscope. She observes that the region just beneath the upper epidermis holds long, upright, closely packed cells packed with green granules, while the loose tissue below has fewer granules but wide air spaces.",
+  "options": [
+   "the lower epidermis, where the guard cells hold the chloroplasts",
+   "the spongy mesophyll, which holds the highest number of chloroplasts",
+   "the veins, whose xylem cells hold the chloroplasts",
+   "the palisade mesophyll, the main site of photosynthesis in the leaf"
+  ],
+  "correctAnswer": "the palisade mesophyll, the main site of photosynthesis in the leaf",
+  "explanation": "Palisade cells are columnar, close-packed under the upper epidermis and rich in chloroplasts to intercept light efficiently, so they carry out most of the leaf's photosynthesis. The spongy mesophyll has fewer chloroplasts and serves gas exchange, the epidermis is transparent and holds chloroplasts only in the guard cells, and the xylem of the veins transports water rather than photosynthesising.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q13",
+  "coreId": "rebuild-biology-plant-biology-q13",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A xerophyte display at a botanical garden shows a fleshy cactus that has not been watered for months. Its leaves are reduced to sharp spines, its stem is thick and shiny with a waxy coat, and its stomata are sunken in pits, all of which help the plant survive in the dry savanna where it lives.",
+  "options": [
+   "a reduced leaf surface, thick cuticle and sunken stomata to cut transpiration",
+   "large thin leaves that spray water continuously for cooling",
+   "no roots at all, since water is never needed in the desert",
+   "stomata held open all day to take in as much carbon dioxide as possible"
+  ],
+  "correctAnswer": "a reduced leaf surface, thick cuticle and sunken stomata to cut transpiration",
+  "explanation": "Desert plants reduce the surface that can lose water vapour, seal it with a waxy cuticle and sink stomata in hairy pits to trap still, humid air, so transpiration is minimised and stored water is conserved. Large thin leaves would lose water very fast, roots are essential and often very deep, and stomata held open in heat would drown the plant in water loss, which is why many open them only at night.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q14",
+  "coreId": "rebuild-biology-plant-biology-q14",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A water lily in the pond at a Lagos park keeps its broad leaves flat on the surface with the pores facing the air and its stem filled with spongy tissue full of air. When the leaves are submerged by an oar, a stream of bubbles rises from the broken stalk, showing the channels inside.",
+  "options": [
+   "submerged leaves with pores on the lower surface and dense packing",
+   "a deep taproot system used instead of air channels for gas exchange",
+   "floating leaves with pores on the upper surface and aerenchyma for buoyancy",
+   "a thick cuticle and sunken stomata like those of a desert cactus"
+  ],
+  "correctAnswer": "floating leaves with pores on the upper surface and aerenchyma for buoyancy",
+  "explanation": "Hydrophytes such as water lily have large air spaces (aerenchyma) that float the leaf and store air, while the stomata of a floating leaf sit on the upper surface, the only surface that meets the air, keeping gas exchange possible. Pores on the lower surface would face the water, taproots are the habit of dry-land plants rather than aquatic ones, and thick cuticles and sunken stomata are xerophyte adaptations.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q15",
+  "coreId": "rebuild-biology-plant-biology-q15",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A sawmill worker in the mangrove forests of the Niger Delta pushes a dye up the trunk of a felled iroko tree. The dye rises quickly through the pale outer rings of wood, while the dark central heartwood stays almost untouched, and the foreman explains that the centre has been retired for years.",
+  "options": [
+   "the dark heartwood carries most of the water up the trunk",
+   "the bark on the outside carries all the water upward",
+   "the pale outer sapwood holds the working vessels, while the dark heartwood is blocked and dead",
+   "the pith at the very centre carries the water upward"
+  ],
+  "correctAnswer": "the pale outer sapwood holds the working vessels, while the dark heartwood is blocked and dead",
+  "explanation": "The outer few years of wood are still conducting water and minerals, so the dye rises through them, while the dark central heartwood has been clogged with gums, tannins and oils and no longer carries water, only adding strength and durability. Saying the heartwood carries most of the water reverses the anatomy; the bark handles phloem transport of sugar; and the pith at the centre is inert packing tissue, not a water column.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q16",
+  "coreId": "rebuild-biology-plant-biology-q16",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a market in Enugu a boy stacks cassava tubers beside a heap of yam tubers in the shade, and returns two weeks later to find tendrils sprouting from little buds on the yam while the cassava shows no sprouts at all. His biology teacher explains that both are swollen food stores, but only one of them is truly an underground stem bearing axillary buds.",
+  "options": [
+   "the cassava tuberous root, which carries axillary buds like a true stem",
+   "the carrot, which is a swollen underground stem storing sugar",
+   "the yam tuber, a swollen underground stem whose axillary buds sprout into vines",
+   "the onion, which stores its food in swollen fibrous roots underground"
+  ],
+  "correctAnswer": "the yam tuber, a swollen underground stem whose axillary buds sprout into vines",
+  "explanation": "A tuber such as the yam or Irish potato is a swollen stem: it carries nodes, scale leaves and axillary buds that sprout as shoots, so it can propagate vegetatively, which is what the boy observed. A cassava or carrot is a swollen root without axillary buds, and an onion bulb is a storage shoot of fleshy scale leaves with fibrous adventitious roots at its base, not swollen roots.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q17",
+  "coreId": "rebuild-biology-plant-biology-q17",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A school gardener pulls a piece of the stringy outer fibres from a hibiscus stem and tries to stretch them, but they are stiff and tough. In a laboratory, the fibres turn bright red with a stain that marks lignin, showing that their thick walls have been reinforced with that chemical.",
+  "options": [
+   "parenchyma, whose thin walls store starch and water",
+   "epidermal cells, which are thin and carry out photosynthesis",
+   "phloem sieve tubes, which conduct water upward",
+   "sclerenchyma fibres, whose walls are thickened with lignin for strength"
+  ],
+  "correctAnswer": "sclerenchyma fibres, whose walls are thickened with lignin for strength",
+  "explanation": "Sclerenchyma cells are dead, elongated tubes reinforced with lignin, so they give stems the tensile strength that lets fibrous plants such as hibiscus and jute be used as rope. Parenchyma is living storage tissue with thin walls, the epidermis is a thin protective layer with few chloroplasts, and the phloem moves sugar rather than water, so none of those give mechanical strength.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q18",
+  "coreId": "rebuild-biology-plant-biology-q18",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a practical a student studies a maize seedling beside a bean seedling. The maize root system is a bundle of similar fine roots, its veins run parallel up the leaf and its flower parts come in threes, while the bean shows one strong taproot with a net of branching veins and parts in fives.",
+  "options": [
+   "a dicotyledonous plant, with two cotyledons and net leaf venation",
+   "a gymnosperm, whose naked ovules ripen into cones",
+   "a pteridophyte, which reproduces by spores rather than seeds",
+   "a monocotyledonous plant, with one cotyledon and parallel leaf venation"
+  ],
+  "correctAnswer": "a monocotyledonous plant, with one cotyledon and parallel leaf venation",
+  "explanation": "Fibrous roots, parallel venation, flower parts in threes and a single cotyledon are the marks of monocots such as maize, guinea corn and oil palm; the bean shows the opposite dicot signs of a taproot, net venation and parts in fours or fives. Gymnosperms bear cones and naked ovules, and ferns with spores have neither cotyledons nor flowers, so those are a long way from maize.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q19",
+  "coreId": "rebuild-biology-plant-biology-q19",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A yam farmer near Oyo notices that the lower leaves of his crop have developed pale, scorched margins that curl inward, although the centre of each leaf stays green. He is told the crop is short of an element that governs the working of the guard cells and the movement of sugars, and that the shortage shows first on the oldest leaves.",
+  "options": [
+   "nitrogen, which is the raw material for chlorophyll and amino acids",
+   "magnesium, which is the central atom of the chlorophyll molecule",
+   "calcium, which forms the middle lamella between cell walls",
+   "potassium, which controls stomatal movement, enzyme action and protein synthesis"
+  ],
+  "correctAnswer": "potassium, which controls stomatal movement, enzyme action and protein synthesis",
+  "explanation": "Potassium deficiency first scorches and curls the margins of old leaves because potassium is mobile in the plant and is withdrawn to the growing points, leaving the guard cells, enzymes and protein synthesis short; it is the classic marginal chlorosis and necrosis in crops. Nitrogen shortage yellows the whole leaf and stunts the plant, magnesium gives interveinal chlorosis between the veins, and calcium deficiency deforms meristems rather than burning leaf edges.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q20",
+  "coreId": "rebuild-biology-plant-biology-q20",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A farmer inoculating soybeans at Makurdi is surprised to find pinkish, finger-like swellings on the roots when he uproots a sample plant. The extension officer tells him the small nodules are a happy partnership in which bacteria feed the plant with a gas taken straight from the air.",
+  "options": [
+   "mycorrhizal fungi in the nodules digest humus for the plant",
+   "Rhizobium bacteria in the root nodules fix atmospheric nitrogen into ammonia",
+   "nitrifying bacteria in the nodules turn ammonia into nitrate",
+   "blue-green algae in the nodules photosynthesise for the roots"
+  ],
+  "correctAnswer": "Rhizobium bacteria in the root nodules fix atmospheric nitrogen into ammonia",
+  "explanation": "Rhizobium infects the legume roots and forms nodules in which the enzyme nitrogenase, shielded by the pink pigment leg-haemoglobin, reduces atmospheric nitrogen to ammonia that the plant builds into amino acids while the bacterium receives sugars. Mycorrhiza is a fungal partnership that helps phosphate uptake rather than nitrogen fixation, nitrifying bacteria work free in the soil, and algae fix nitrogen in water or in other plants such as Azolla.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q21",
+  "coreId": "rebuild-biology-plant-biology-q21",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a sorghum field in Katsina the crop is stunted, yellowing and choked by purple-flowered weeds that are attached directly to the cereal roots and are almost invisible above ground. The farmer later learns that the weed cannot photosynthesise much at all, and drinks from the cereal through suckers called haustoria.",
+  "options": [
+   "Cuscuta, a stem parasite that twines over the shoots",
+   "Striga, a root parasite that sucks food from the host roots",
+   "Rhizobium, a nitrogen fixer living in the root nodules",
+   "an orchid, an epiphyte perched on the sorghum stem"
+  ],
+  "correctAnswer": "Striga, a root parasite that sucks food from the host roots",
+  "explanation": "Striga (witchweed) attaches to cereal roots and steals water and nutrients through haustoria, badly damaging maize, sorghum and rice, and its late emergence makes control difficult. Cuscuta is the shoot parasite but it twines visibly up the stems, Rhizobium helps the host, and an orchid merely perches and takes nothing.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q22",
+  "coreId": "rebuild-biology-plant-biology-q22",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A Venus flytrap in a glasshouse is potted in pure bog peat that has almost no usable nitrogen, and it catches several flies in a week. A visitor insists the plant must eat the flies for sugar, but the gardener explains that its green leaves do their own carbon work, and that it hunts for a mineral reason.",
+  "options": [
+   "the plant cannot photosynthesise at all and needs the sugar",
+   "the flies supply carbon dioxide for the rapid production of starch",
+   "the insects carry the chlorophyll that the leaves lack",
+   "the bog soil lacks nitrogen, so the insect bodies supply amino acids"
+  ],
+  "correctAnswer": "the bog soil lacks nitrogen, so the insect bodies supply amino acids",
+  "explanation": "Bogs are waterlogged and acidic, so nitrogen compounds are locked away and unavailable; insectivorous plants such as the Venus flytrap and pitcher plants digest insects to obtain nitrogen for amino acids, nucleic acids and chlorophyll while still photosynthesising their own sugar. The leaves are green, the insects do not fix carbon, and chlorophyll is made by the plant itself using that nitrogen.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q23",
+  "coreId": "rebuild-biology-plant-biology-q23",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a riverine forest in the Delta, a student finds a showy orchid with thick aerial roots clamped in the fork of a palm tree, forty metres above the ground. The orchid clearly flourishes there, yet the palm grows just as happily, and the farmer pruning beneath insists the orchid taps nothing from the palm.",
+  "options": [
+   "a parasite, which drains sap through suckers in the palm bark",
+   "a saprophyte, which feeds on dead leaves caught in the fork",
+   "an epiphyte, which uses the tree only for support and makes its own food",
+   "a symbiont that supplies the palm with sugar in return"
+  ],
+  "correctAnswer": "an epiphyte, which uses the tree only for support and makes its own food",
+  "explanation": "Epiphytes such as orchids and many ferns perch on a host, raise their leaves into the light and absorb rain and dust through aerial roots and velamen without drawing food from the support, so the palm is unharmed. Parasites have haustoria sunk into the host, saprophytes feed on dead material, and the relationship here is one-sided rather than mutually beneficial.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q24",
+  "coreId": "rebuild-biology-plant-biology-q24",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A farmer at a training centre joins a budwood from a sweet orange tree onto an old sour orange rootstock and binds the join with tape. Two years later the tree fruits exactly like the sweet parent, and the trainees are told which part of the graft decides the fruit character.",
+  "options": [
+   "the rootstock determines the size and taste of the fruit",
+   "the scion supplies the shoot and fruit characters, while the stock gives the roots",
+   "both parts share the fruit characters equally between them",
+   "the fruit is set by meiosis, so it varies from all parents"
+  ],
+  "correctAnswer": "the scion supplies the shoot and fruit characters, while the stock gives the roots",
+  "explanation": "In grafting the scion carries the shoot system, so all its tissues above the join, including flowers and fruit, keep the parent's traits, while the rootstock contributes root vigour, disease resistance and size. The join is a union of tissues, not a genetic mixture, and as grafted plants are clones, the fruit does not vary like a sexually bred seedling.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q25",
+  "coreId": "rebuild-biology-plant-biology-q25",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A biotechnology unit in Zaria takes pinhead pieces of banana sucker tissue, sterilises them and grows them in bottles of agar with added hormones. Within weeks they have thousands of identical young banana plants, each carrying the mother plant's resistance to the leaf spot disease.",
+  "options": [
+   "cross-pollination, which recombines the traits of two parents",
+   "grafting, which joins the shoots of two different trees",
+   "tissue culture, which clones the plant and multiplies it very quickly",
+   "mutation breeding, which showers the tissue with X-rays"
+  ],
+  "correctAnswer": "tissue culture, which clones the plant and multiplies it very quickly",
+  "explanation": "Micro-propagation exploits the totipotency of plant cells: tiny explants in sterile hormone media form shoots and roots that are genetically identical to the donor, giving year-round mass production of disease-free uniform planting material. Cross-pollination and mutation breeding generate variation rather than preserve it, and grafting cannot multiply one plant into thousands of uniform plantlets.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q26",
+  "coreId": "rebuild-biology-plant-biology-q26",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A class in a flowering garden hand-pollinates an okra flower and then follows the pollen microscopically. The grain swells on the sticky stigma, puts out a tube that grows down the style through the tissues of the ovary wall, and enters the ovule by a tiny pore in its coats to release two male nuclei.",
+  "options": [
+   "the pollen tube enters the ovule through the micropyle to release the male nuclei",
+   "the pollen grain itself swims like a fish through the style to the ovule",
+   "the antipodal cells grow upward to meet the pollen grain at the top",
+   "the tube grows upward from the placenta to the stigma"
+  ],
+  "correctAnswer": "the pollen tube enters the ovule through the micropyle to release the male nuclei",
+  "explanation": "After pollination the pollen grain germinates and its tube grows down the style, attracted through the micropyle of the ovule by the synergid; the tube releases two male nuclei for double fertilisation inside the embryo sac. Pollen grains do not swim, the synergids (not the antipodal cells) guide the tube, and growth is downward, not upward.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q27",
+  "coreId": "rebuild-biology-plant-biology-q27",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A primary school pupil touches the leaflets of a Mimosa pudica plant in a corridor and within seconds they fold upwards and the whole leaf droops, though no light, gravity or chemical gradient has been involved. When the sounds of the corridors settle, the leaves slowly reopen again.",
+  "options": [
+   "phototropism, a growth of the shoot towards the light",
+   "seismonasty, a non-directional response to touch or vibration",
+   "geotropism, a growth of the root towards gravity",
+   "chemotropism, a growth of the pollen tube towards a chemical"
+  ],
+  "correctAnswer": "seismonasty, a non-directional response to touch or vibration",
+  "explanation": "Mimosa folds its leaflets by rapid loss of turgor in the pulvini at the base of each leaflet, a nastism because the response does not depend on the direction of the stimulus, only its strength. Phototropism, geotropism and chemotropism are directional growth responses to light, gravity and chemicals respectively, and they unfold over hours rather than seconds.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q28",
+  "coreId": "rebuild-biology-plant-biology-q28",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A maize seedling stands at the edge of a window inside a laboratory and bends visibly towards the light within two days. Tests show that a plant hormone made in the shoot tip has moved across the shaded side of the stem and stimulated those cells to elongate, tipping the shoot towards the window.",
+  "options": [
+   "auxin is destroyed by the light, so the lit cells shorten and pull the shoot over",
+   "auxin accumulates on the shaded side, so those cells elongate more and the shoot bends",
+   "auxin makes the cells on the lit side divide until they push the shoot forward",
+   "gibberellin collects on the lit side and makes the leaf curl downwards"
+  ],
+  "correctAnswer": "auxin accumulates on the shaded side, so those cells elongate more and the shoot bends",
+  "explanation": "Indoleacetic acid (auxin) is transported away from the illuminated side to the shaded side of the shoot tip, where its higher concentration loosens the cell walls and drives cell elongation; the longer shaded flank bends the organ towards the light. Light does not destroy auxin, auxin is not a cell-division signal in this response, and gibberellin acts on stem elongation and germination rather than directing a bend.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q29",
+  "coreId": "rebuild-biology-plant-biology-q29",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A class measures transpiration with a potometer in three mornings: a hot dry windy morning, a still humid morning in the same week, and an overcast, damp morning. The air bubble in the capillary tube moves quickest on the hot dry day and barely stirs on the damp cloudy morning.",
+  "options": [
+   "high temperature, dry air and wind steepen the vapour gradient from leaf to air",
+   "still humid air raises transpiration above that of windy dry air",
+   "darkness with dry air raises transpiration more than bright sunshine",
+   "heavy rain on the leaves doubles the rate of loss to the sky"
+  ],
+  "correctAnswer": "high temperature, dry air and wind steepen the vapour gradient from leaf to air",
+  "explanation": "Transpiration depends on the steepness of the water-vapour gradient: warmth increases evaporation inside the leaf, dry air lowers the external vapour pressure and wind removes the saturated layer at the surface, so all three raise loss, as the potometer shows. Humid still air narrows the gradient, darkness closes stomata and lowers loss, and rain raises external humidity and lowers loss.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-plant-biology-q30",
+  "coreId": "rebuild-biology-plant-biology-q30",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "plant-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A market woman in Onitsha sells a grain labelled maize seed, and a student examines it carefully. The hard outer coat is fused to the single seed inside, so the structure behaves both as a fruit and as a seed, and the food store lies alongside the embryo rather than inside a swollen seed leaf.",
+  "options": [
+   "a true naked seed whose testa is starchy and whose cotyledons are the food store",
+   "a drupe with a fleshy mesocarp around a single stony seed",
+   "a legume pod that will split along two seams at maturity",
+   "a one-seeded fruit (caryopsis) whose fruit wall is fused to the seed coat, with the endosperm as food store"
+  ],
+  "correctAnswer": "a one-seeded fruit (caryopsis) whose fruit wall is fused to the seed coat, with the endosperm as food store",
+  "explanation": "A cereal grain is a caryopsis: the ovary wall has ripened tightly against the seed coat so the two cannot be separated, making the fruit and the seed one unit, and the starchy endosperm feeds the embryo during germination. A true loose seed such as a bean has a free testa and often swollen cotyledons, a drupe has a fleshy middle layer like a mango, and a legume is a dry dehiscent pod such as cowpea.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ }
+]

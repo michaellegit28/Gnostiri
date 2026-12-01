@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<ellipse cx="320" cy="200" rx="240" ry="130" stroke-width="3"/>
+<ellipse cx="320" cy="200" rx="200" ry="96" stroke-width="2.5"/>
+<path d="M180 150 C 240 120, 300 160, 280 200 C 260 240, 200 230, 175 205" stroke-width="2"/>
+<path d="M460 150 C 400 120, 340 160, 360 200 C 380 240, 440 230, 465 205" stroke-width="2"/>
+<path d="M210 250 C 270 290, 350 280, 420 250" stroke-width="2"/>
+<path d="M240 110 C 300 80, 360 90, 400 115" stroke-width="2"/>
+<path d="M180 200 L120 200 M460 200 L520 200" stroke="#1d4ed8" stroke-width="3"/>
+<path d="M112 190 L126 200 L112 210 Z" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="0"/>
+<path d="M508 190 L522 200 L508 210 Z" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="0"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="70" y="185" fill="#1d4ed8">glucose in</text>
+<text x="470" y="185" fill="#1d4ed8">ATP out</text>
+<text x="250" y="70">cristae — the folded inner membrane where ATP is made</text>
+<text x="250" y="370">outer membrane</text>
+<text x="120" y="330">matrix (Krebs cycle)</text>
+
+</g>
+</svg>

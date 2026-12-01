@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<circle cx="320" cy="200" r="160" stroke-width="3"/>
+<circle cx="245" cy="160" r="42" stroke-width="2.5"/>
+<circle cx="390" cy="175" r="42" stroke-width="2.5"/>
+<circle cx="270" cy="270" r="42" stroke-width="2.5"/>
+<path d="M220 160 L270 160 M218 156 L226 160 M218 164 L226 160" stroke-width="2"/>
+<path d="M220 165 L270 165 M218 161 L226 165 M218 169 L226 169" stroke-width="2"/>
+<path d="M365 175 L415 175 M363 171 L371 175 M363 179 L371 179" stroke-width="2"/>
+<path d="M365 180 L415 180 M363 176 L371 180 M363 184 L371 184" stroke-width="2"/>
+<path d="M245 160 L203 160 M245 160 L203 138 M245 160 L245 118 M390 175 L432 175 M390 175 L432 153 M390 175 L390 133" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="4 4"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="470" y="205">field of view — onion root-tip squash</text>
+<text x="300" y="100">chromosomes single-file at the equator</text>
+<text x="300" y="330">spindle fibres to the poles</text>
+<text x="60" y="60" fill="#b45309">METAPHASE</text>
+
+</g>
+</svg>

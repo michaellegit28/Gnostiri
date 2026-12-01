@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M80 150 C 180 90, 300 90, 380 150 C 300 210, 180 210, 80 150" stroke-width="3"/>
+<path d="M80 190 C 180 250, 300 250, 380 190 C 300 130, 180 130, 80 190" stroke-width="3"/>
+<text x="92" y="140">T</text><text x="132" y="122">A</text><text x="172" y="118">C</text>
+<text x="212" y="122">G</text><text x="252" y="130">G</text><text x="292" y="140">C</text>
+<text x="92" y="205">A</text><text x="132" y="228">T</text><text x="172" y="234">G</text>
+<text x="212" y="228">C</text><text x="252" y="218">C</text><text x="292" y="205">G</text>
+<ellipse cx="230" cy="170" rx="40" ry="24" fill="#fde68a" stroke-width="2.5"/>
+<path d="M270 170 C 340 150, 420 120, 500 90" stroke="#dc2626" stroke-width="3"/>
+<text x="380" y="95">A</text><text x="415" y="82">U</text><text x="450" y="70">G</text>
+<path d="M500 90 L540 70 M540 70 L560 60" stroke-width="2.5"/>
+<circle cx="565" cy="55" r="14" fill="#e2e8f0" stroke-width="2.5"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="80" y="80" fill="#1d4ed8">template strand runs 3′ → 5′</text>
+<text x="300" y="200" fill="#b45309">RNA polymerase</text>
+<text x="420" y="50" fill="#dc2626">mRNA 5′-AUGCCG-3′</text>
+<text x="430" y="300">the new RNA peels off and leaves the nucleus</text>
+
+</g>
+</svg>

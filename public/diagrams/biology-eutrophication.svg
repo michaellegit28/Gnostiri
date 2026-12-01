@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M20 200 L160 200 L160 360 L20 360 Z" stroke-width="2.5"/>
+<path d="M170 200 L310 200 L310 360 L170 360 Z" stroke-width="2.5"/>
+<path d="M320 200 L460 200 L460 360 L320 360 Z" stroke-width="2.5"/>
+<path d="M470 200 L610 200 L610 360 L470 360 Z" stroke-width="2.5"/>
+<path d="M40 340 L40 250 M40 250 L120 250" stroke="#3b82f6" stroke-width="2.5"/>
+<path d="M190 340 L190 260" stroke="#16a34a" stroke-width="3"/>
+<path d="M340 340 L340 280" stroke="#65a30d" stroke-width="3"/>
+<path d="M490 340 L490 300" stroke="#0ea5e9" stroke-width="3"/>
+<circle cx="215" cy="250" r="7" fill="#16a34a" stroke="#16a34a"/>
+<circle cx="240" cy="240" r="7" fill="#16a34a" stroke="#16a34a"/>
+<circle cx="365" cy="275" r="7" fill="#65a30d" stroke="#65a30d"/>
+<circle cx="390" cy="265" r="7" fill="#65a30d" stroke="#65a30d"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="24" y="185">1 · runoff</text>
+<text x="174" y="185">2 · algal bloom</text>
+<text x="324" y="185">3 · bacterial decay</text>
+<text x="474" y="185">4 · fish surface</text>
+<text x="330" y="380" fill="#65a30d">oxygen falls to zero</text>
+<text x="474" y="380" fill="#0ea5e9">suffocating fish</text>
+
+</g>
+</svg>
