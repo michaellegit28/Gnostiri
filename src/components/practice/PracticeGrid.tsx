@@ -44,9 +44,6 @@ export default function PracticeGrid({ cards = PRACTICE_CARDS }: { cards?: Pract
             </Link>
           ))}
         </div>
-        <p className="mt-4 text-xs text-muted">
-          Switch between High School and University in <Link href="/settings#learning-domain-settings" className="text-electric-text hover:underline">settings</Link>.
-        </p>
       </section>
     </>
   );

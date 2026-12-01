@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -105,6 +107,12 @@ export default function RootLayout({
             <TutorPill />
           </DomainProvider>
         </AuthProvider>
+        {/* Real-user traffic and Core Web Vitals. These do not speed anything
+            up by themselves — they measure what students actually experience,
+            which is the only way to prove a speed change landed. Both are
+            no-ops until Web Analytics is enabled on the Vercel project. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

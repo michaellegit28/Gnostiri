@@ -48,5 +48,8 @@ test("the hub ships only the current lane's cards (server-side audience filter)"
 test("the hub carries NO inline lane switch — the toggle lives only in the menu and Settings", () => {
   const page = q(PAGE);
   assert.doesNotMatch(page, /StudyLaneSwitch|setLearningDomain/, "the study hub must not switch lanes inline");
-  assert.match(page, /settings#learning-domain-settings/, "it points at the canonical lane settings instead");
+  // The hub used to carry a 'change school type' link into Settings — the owner
+  // directive is that the toggle is reachable ONLY from the menu and Settings,
+  // so the hub no longer points at it either.
+  assert.doesNotMatch(page, /learning-domain-settings|school type/i, "and it does not lead toward the toggle");
 });

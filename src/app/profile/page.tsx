@@ -33,8 +33,6 @@ export default async function ProfilePage() {
       {profile?.currentDomain && (
         <p className="mt-2 text-sm text-muted">
           Learning lane: <span className="font-semibold text-ink">{profile.currentDomain === "university" ? "University" : profile.currentDomain === "highschool" ? "High School" : profile.currentDomain}</span>
-          {" · "}
-          <Link href="/settings#learning-domain-settings" className="rounded text-electric-text underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Change</Link>
         </p>
       )}
 

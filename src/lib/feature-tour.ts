@@ -31,7 +31,7 @@ export const FEATURE_TOUR_SLIDES: FeatureTourSlide[] = [
   {
     id: "settings",
     title: "Settings",
-    body: "Switch school type, appearance, themes, accessibility and replay this tour from Settings.",
+    body: "Appearance, themes, accessibility and replaying this tour all live here.",
   },
 ];
 
