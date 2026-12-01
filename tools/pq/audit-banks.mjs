@@ -3,7 +3,8 @@
  * audit-banks.mjs — the round-2 deliverable proof, run over the 12 JAMB banks.
  *
  * Gates (exit non-zero on any failure):
- *   1. each bank is a valid JSON array of EXACTLY 500 question objects
+ *   1. each bank is a valid JSON array of the EXPECTED number of question objects
+ *      (500 by default; the 12 canonical banks always stay locked at 500)
  *   2. schema conformance — core fields present, MCQ 4 distinct options, key
  *      present, dual-version fields (coreId/variant/provenance/track) well-formed
  *   3. reviewStatus is "needs-human-review" everywhere — nothing "verified"
@@ -11,7 +12,12 @@
  *   5. ids, coreIds and stems are unique within each bank
  *   6. answer-key positions do not cluster (share at any position <= 35%)
  *
- * Usage: node tools/pq/audit-banks.mjs [bank ...]
+ * Usage: node tools/pq/audit-banks.mjs [--count=N] [bank ...]
+ *   no args      -> the 12 canonical banks, each locked to exactly 500 items
+ *   --count=N    -> assert exactly N items (any bank, including a named one)
+ *   named banks  -> full gate run; the item-count assertion is relaxed when no
+ *                   --count is supplied (ad-hoc/incremental bank files report
+ *                   their own size instead of pretending to be a 500-item bank)
  */
 
 import { readFileSync } from "node:fs";
@@ -31,7 +37,13 @@ const BANKS = [
   "literature-in-english",
 ];
 const ROOT = new URL("../../", import.meta.url).pathname;
-const files = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const argv = process.argv.slice(2);
+const countArg = argv.find((a) => /^--count=\d+$/.test(a));
+const EXPECTED = countArg ? Number(countArg.split("=")[1]) : null;
+const files = argv.filter((a) => !a.startsWith("--"));
+const explicit = files.length > 0;
+// A requested count always wins; otherwise only the canonical run is locked to 500.
+const WANT = EXPECTED ?? (explicit ? null : 500);
 const targets = files.length
   ? files
   : BANKS.map((s) =>
@@ -83,7 +95,9 @@ for (const rel of targets) {
     continue;
   }
   const where = (i) => `${rel}[${i}]`;
-  if (rows.length !== 500) errors.push(`${rel}: has ${rows.length} items, expected exactly 500`);
+  if (WANT !== null && rows.length !== WANT) {
+    errors.push(`${rel}: has ${rows.length} items, expected exactly ${WANT}`);
+  }
 
   const ids = new Set();
   const cores = new Set();
@@ -158,7 +172,8 @@ for (const rel of targets) {
   });
 }
 
-console.log(JSON.stringify({ banks: summary.length, gates: "count=500 · schema · needs-human-review · no-'verified' · uniqueness · position-share<=35%" }, null, 2));
+const wantLabel = WANT === null ? "count reported (relaxed: named file, no --count)" : `count=${WANT}`;
+console.log(JSON.stringify({ banks: summary.length, gates: `${wantLabel} · schema · needs-human-review · no-'verified' · uniqueness · position-share<=35%` }, null, 2));
 for (const s of summary) console.log(JSON.stringify(s));
 if (errors.length) {
   console.error(`\nFAILED — ${errors.length} violations:`);
@@ -166,4 +181,4 @@ if (errors.length) {
   if (errors.length > 50) console.error(`  ... and ${errors.length - 50} more`);
   process.exit(1);
 }
-console.log(`\nPASS — ${summary.length} banks: 500 each, schema-conformant, no "verified", keys balanced.`);
+console.log(`\nPASS — ${summary.length} banks: ${WANT === null ? "all gates except the relaxed item count" : `${WANT} items each`}, no "verified", keys balanced.`);
