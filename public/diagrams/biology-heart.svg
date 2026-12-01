@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M210 120 C 250 90, 330 90, 380 130 C 420 165, 425 250, 380 300 C 330 345, 250 345, 205 305 C 170 270, 175 155, 210 120 Z" stroke-width="3"/>
+<path d="M292 105 L292 320" stroke-width="2.5"/>
+<path d="M212 122 L290 110 M370 130 L300 112" stroke-width="2"/>
+<path d="M205 300 L285 315 M380 302 L300 318" stroke-width="2"/>
+<path d="M290 130 L290 165 M292 250 L292 300" stroke="#b91c1c" stroke-width="3"/>
+<path d="M255 175 L255 210 M330 240 L330 275" stroke="#1d4ed8" stroke-width="3"/>
+<path d="M255 175 L330 175" stroke-width="2"/>
+<path d="M330 240 L255 240" stroke-width="2"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="205" y="170">right atrium</text>
+<text x="180" y="255">right ventricle</text>
+<text x="345" y="215">left atrium</text>
+<text x="318" y="320">left ventricle</text>
+<text x="415" y="120" fill="#1d4ed8">aorta</text>
+<text x="140" y="380">valves guard every chamber exit</text>
+
+</g>
+</svg>

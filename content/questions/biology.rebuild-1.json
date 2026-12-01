@@ -1,0 +1,2708 @@
+[
+ {
+  "id": "rebuild-biology-cell-biology-q1",
+  "coreId": "rebuild-biology-cell-biology-q1",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A student in a Katsina laboratory cuts four equal cylinders from a raw irish potato and drops them into beakers of distilled water, 5%, 20% and 40% sucrose solutions for two hours. The cylinder in distilled water becomes firm and heavier while the one in 40% sucrose becomes flabby and lighter. What name is given to the process that best explains these changes?",
+  "options": [
+   "Osmosis, the movement of water from the weaker to the stronger solution",
+   "Diffusion of sucrose into the potato cylinders",
+   "Active transport of water out of the cylinders",
+   "Plasmolysis of the cylinder in distilled water"
+  ],
+  "correctAnswer": "Osmosis, the movement of water from the weaker to the stronger solution",
+  "explanation": "Water moved by osmosis from the weaker (dilute) solution to the stronger one through the semi-permeable membranes of the potato cells: the distilled-water cylinder gained water and became turgid, while the 40%-sucrose cylinder lost water and became flaccid. Osmosis matters in the kitchen and in the clinic, since salting vegetables draws out water and saline drips are matched to blood concentration so cells neither burst nor shrink. Diffusion explains sucrose spread, not the mass change; active transport of water does not occur because water moves passively; and plasmolysis happened only in the 40% cylinder.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q2",
+  "coreId": "rebuild-biology-cell-biology-q2",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "During a practical in an Ibadan school, onion epidermis is mounted in a strong salt solution and viewed under the microscope. Within minutes the cell contents shrink and pull away from the cell walls, while the walls themselves stay firm in outline. Which term best describes this observation, and why do the walls not collapse?",
+  "options": [
+   "Haemolysis, because the cell membrane dissolves in strong salt",
+   "Plasmolysis, because water leaves the cells and the rigid cellulose wall stays in place",
+   "Crenation, because the cell wall is living and shrinks",
+   "Loss of turgor, because the wall is made of phospholipids"
+  ],
+  "correctAnswer": "Plasmolysis, because water leaves the cells and the rigid cellulose wall stays in place",
+  "explanation": "Water left the cytoplasm by osmosis because the salt solution outside was stronger, so the protoplast shrank away from the cell wall — plasmolysis. The cellulose wall is rigid and freely permeable, so it keeps its shape while the living contents inside contract. Haemolysis is the bursting of red cells in a weak solution; crenation is the shrivelling of animal cells, which have no wall; loss of turgor is flaccidity, but the pulling away from the wall is specifically plasmolysis.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q3",
+  "coreId": "rebuild-biology-cell-biology-q3",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "At a clinic in Enugu a technician accidentally mixes a drop of blood with distilled water instead of saline and views it at high power. The red cells have swollen and burst, releasing their contents into the fluid. Which term describes the bursting, and what property of the cells explains it?",
+  "options": [
+   "Crenation, because water leaves the red cells by osmosis into the salt",
+   "Plasmolysis, because the red cells have a cellulose wall",
+   "Haemolysis, because water enters the red cells by osmosis through the semi-permeable membrane",
+   "Loss of turgor, because red cells have no wall and go flabby"
+  ],
+  "correctAnswer": "Haemolysis, because water enters the red cells by osmosis through the semi-permeable membrane",
+  "explanation": "The red cell cytoplasm is more concentrated than distilled water, so water enters by osmosis through the semi-permeable membrane; having no rigid wall to resist the swelling, the cell swells and bursts — haemolysis. This is why drips given to patients are saline that is isotonic with blood rather than distilled water. Crenation would have occurred in a strong salt solution, plasmolysis is a plant-cell term, and a red cell has no wall so its collapse is not turgor loss.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q4",
+  "coreId": "rebuild-biology-cell-biology-q4",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A physiology teacher in Benin City asks why a single muscle fibre of the thigh contains hundreds of mitochondria while a skin surface cell has only a few, since the fibre contracts repeatedly and needs a steady supply of ATP. Which statement gives the correct reason?",
+  "options": [
+   "Muscle cells store glucose inside the mitochondria as starch",
+   "Mitochondria generate oxygen for the contracting protein fibres",
+   "Mitochondria divide the muscle cell by mitosis",
+   "Muscle cells respire far more actively, so they carry many mitochondria to release ATP"
+  ],
+  "correctAnswer": "Muscle cells respire far more actively, so they carry many mitochondria to release ATP",
+  "explanation": "Mitochondria are the sites of aerobic respiration where the Krebs cycle and the electron transport chain release energy as ATP; a working muscle has one of the highest energy demands in the body, so it is packed with them. This is the same reason sperm cells and the flight muscles of birds are mitochondrion-rich. Mitochondria consume, not generate, oxygen; glycogen rather than starch is the animal storage compound and it sits in the cytoplasm; and mitochondria release energy, they do not control division.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q5",
+  "coreId": "rebuild-biology-cell-biology-q5",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Cells of the pancreas that secrete digestive enzymes are packed with rough endoplasmic reticulum and ribosomes, and they also contain a large Golgi apparatus and many vesicles. A student must link each organelle to its role in these cells. Which pairing is correct?",
+  "options": [
+   "Ribosomes build the protein; the Golgi apparatus packages and secretes it",
+   "Ribosomes package the protein; the Golgi apparatus builds it",
+   "Lysosomes build protein; the nucleus secretes the enzymes",
+   "The cell membrane builds protein; the ribosomes package secretion"
+  ],
+  "correctAnswer": "Ribosomes build the protein; the Golgi apparatus packages and secretes it",
+  "explanation": "Ribosomes are the site of protein synthesis, the enzymes being made there; the Golgi apparatus then modifies, concentrates and packages the enzymes into vesicles that fuse with the membrane and release their contents — exactly what a secretory cell needs. Lysosomes digest worn-out material, the nucleus holds the genetic code, and the cell membrane controls entry and exit; none of these builds proteins.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q6",
+  "coreId": "rebuild-biology-cell-biology-q6",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A plant cell and an animal cell are compared under an electron microscope in a school laboratory in Uyo. The plant cell shows a thick rigid layer outside a thin membrane, while the animal cell shows only a thin flexible boundary. Which statement correctly identifies and compares these two structures?",
+  "options": [
+   "The plant layer is a phospholipid cell wall and the animal boundary is a cellulose membrane",
+   "The plant layer is a cellulose cell wall and the animal boundary is a phospholipid cell membrane",
+   "Both layers are made of cellulose and are fully permeable",
+   "Both layers are phospholipid bilayers and are freely permeable"
+  ],
+  "correctAnswer": "The plant layer is a cellulose cell wall and the animal boundary is a phospholipid cell membrane",
+  "explanation": "Plant cells have a cellulose cell wall outside the membrane — rigid, freely permeable and supportive; animal cells have no wall, only a phospholipid bilayer with proteins that is semi-permeable. The errors to avoid are swapping the two materials (cellulose is the polysaccharide of walls, phospholipids build membranes) and calling the membrane fully permeable: water and small molecules cross, but many solutes are selected by protein channels.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q7",
+  "coreId": "rebuild-biology-cell-biology-q7",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A cross-section of a mango leaf is examined in a Zaria laboratory. The palisade mesophyll just below the upper epidermis is packed with chloroplasts, while the lower epidermis has almost none. Which explanation accounts for the palisade cells having the most chloroplasts?",
+  "options": [
+   "They absorb dissolved minerals and so accumulate chloroplasts for storage",
+   "They are furthest from the light and store chloroplasts for use at night",
+   "They lie closest to the light and carry out most of the photosynthesis",
+   "Chloroplasts manufacture oxygen that the palisade cells breathe"
+  ],
+  "correctAnswer": "They lie closest to the light and carry out most of the photosynthesis",
+  "explanation": "Palisade cells sit directly beneath the upper epidermis where light is strongest, so they are the main photosynthetic layers and are crowded with chloroplasts holding chlorophyll. Lower epidermal cells mainly protect the leaf and lack chloroplasts, letting light through. Chloroplasts are not mineral stores, they do not work at night without light, and they release oxygen as a by-product rather than making it for the cell to breathe.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q8",
+  "coreId": "rebuild-biology-cell-biology-q8",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A mucus-secreting cell of the goat intestine and a mammalian red blood cell are compared. The mucus cell has a very well-developed Golgi apparatus and many vesicles near its surface, while the mature red blood cell has no nucleus and no Golgi. Which statement is correct?",
+  "options": [
+   "The red blood cell needs a Golgi apparatus to carry oxygen",
+   "Both cells need the Golgi apparatus to release energy",
+   "The Golgi apparatus is the site of protein synthesis in the mucus cell",
+   "A well-developed Golgi apparatus and many vesicles suit the mucus cell's role in secretion"
+  ],
+  "correctAnswer": "A well-developed Golgi apparatus and many vesicles suit the mucus cell's role in secretion",
+  "explanation": "Goblet (mucus) cells pour out large amounts of glycoprotein, so a large Golgi apparatus plus plentiful vesicles are structural adaptations to secretion. The red blood cell instead fills itself with haemoglobin and sheds its organelles to make more room, carrying oxygen by pigment binding rather than by Golgi activity. The Golgi packages but does not build protein — ribosomes do that — and energy release is the job of mitochondria.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q9",
+  "coreId": "rebuild-biology-cell-biology-q9",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A phagocytic white blood cell engulfs a bacterium from a wound in a patient at LUTH. Inside the cell the bacterium is enclosed in a vesicle and digested by powerful enzymes, while the rest of the cell is unharmed. Which organelle supplies those enzymes, and why is this a hazard to the cell itself?",
+  "options": [
+   "Lysosomes, because their enzymes would also digest the cell's own material if released",
+   "Ribosomes, because they synthesise the enzymes that digest the bacterium",
+   "The nucleus, because it organises the digestion of engulfed bacteria",
+   "Mitochondria, because they supply the digestive enzymes"
+  ],
+  "correctAnswer": "Lysosomes, because their enzymes would also digest the cell's own material if released",
+  "explanation": "Lysosomes contain hydrolytic enzymes held within a membrane; the food vesicle fuses with a lysosome so the bacterium is digested outside the main cytoplasm. The hazard is that if the lysosome membrane ruptures the same enzymes digest the cell's own structures, which is why lysosomes are called suicide bags and why lysosomal storage disorders damage cells. Ribosomes make protein, the nucleus controls the cell and mitochondria release energy; none supplies digestive enzymes.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q10",
+  "coreId": "rebuild-biology-cell-biology-q10",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "The mature mammalian red blood cell has no nucleus and no mitochondria yet survives about 120 days in the blood. A student asks why this cell cannot repair itself or divide. Which statement is the correct explanation?",
+  "options": [
+   "It cannot respire at all, because respiration occurs in the nucleus",
+   "It cannot make new RNA or proteins, so neither growth, repair nor mitosis is possible",
+   "It can still divide by mitosis, but it slowly loses haemoglobin",
+   "It cannot store energy for division because mitochondria hold the energy"
+  ],
+  "correctAnswer": "It cannot make new RNA or proteins, so neither growth, repair nor mitosis is possible",
+  "explanation": "All synthesis of new RNA and protein is directed from the nucleus, so without one a cell cannot replace worn parts or run mitosis and dies once its machinery wears out. Respiration does not need a nucleus — the red cell actually makes its ATP by simple glycolysis without mitochondria, and that limitation affects energy supply, not division. A nucleus is also required before any mitotic programme can be run.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q11",
+  "coreId": "rebuild-biology-cell-biology-q11",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A microscope at Ilaro has an eyepiece of ×10 and an objective of ×40. Measuring across a student's drawing, the image of a plant cell is 20 mm across. Using the total magnification of the instrument, determine the actual diameter of the cell.",
+  "options": [
+   "0.5 mm (500 micrometres)",
+   "2.0 mm",
+   "0.05 mm (50 micrometres)",
+   "0.005 mm (5 micrometres)"
+  ],
+  "correctAnswer": "0.05 mm (50 micrometres)",
+  "explanation": "Magnification is eyepiece × objective = 10 × 40 = 400×, so the actual size is image ÷ magnification = 20 mm ÷ 400 = 0.05 mm = 50 micrometres. The value 0.5 mm comes from using the objective alone, 2.0 mm from using the eyepiece alone, and 0.005 mm from misplacing the decimal when converting micrometres. Estimating cell size this way is routine in cytology and in checking sperm or red-cell dimensions.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q12",
+  "coreId": "rebuild-biology-cell-biology-q12",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A teacher compares the light microscope used in the school laboratory with a university transmission electron microscope with resolution a thousand times greater and magnification above 100,000×. Which statement about these instruments is correct?",
+  "options": [
+   "The electron microscope can show living cells in natural colour",
+   "The light microscope gives better resolution because light has a short wavelength",
+   "Both instruments need stains and have about the same resolving power",
+   "The electron microscope resolves fine internal structure but cannot show living cells in colour"
+  ],
+  "correctAnswer": "The electron microscope resolves fine internal structure but cannot show living cells in colour",
+  "explanation": "Electron beams have far shorter effective wavelengths than light, so electron microscopes resolve fine internal (ultra) structure, but specimens must be dead, dehydrated and in a vacuum, and images are monochrome. Light microscopes can view living cells in colour and are cheap enough for schools, yet cannot resolve ribosomes or single membranes. Light has a longer wavelength than electrons, so the second option reverses the physics, and the two resolving powers differ enormously.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q13",
+  "coreId": "rebuild-biology-cell-biology-q13",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A bottle of perfume is opened at one end of a laboratory in Kaduna and within minutes students at the far end smell it; the teacher repeats the demonstration in a warmer room with a fan blowing across the bottle. Which statement explains how these two changes affect the demonstration?",
+  "options": [
+   "Higher temperature and air movement both increase the rate of diffusion",
+   "Higher temperature slows diffusion while air movement increases it",
+   "Both changes slow diffusion by carrying the molecules away",
+   "Only air movement matters, because perfume molecules are too heavy to diffuse"
+  ],
+  "correctAnswer": "Higher temperature and air movement both increase the rate of diffusion",
+  "explanation": "Diffusion is the net movement of molecules from high to low concentration; raising the temperature gives molecules more kinetic energy, and a draught carries them away from the source, so both changes increase the rate of spread. This is why smells travel further in hot market halls than on cool mornings. Air movement removes rather than slows molecules, temperature never slows gaseous diffusion, and molecules in random motion do not stop because they are heavy.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q14",
+  "coreId": "rebuild-biology-cell-biology-q14",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Root hair cells of a mango seedling at Ilorin continue to absorb mineral ions from the soil even when the ion concentration inside the cell is already higher than in the soil water. The uptake stops completely when the roots are treated with a respiratory inhibitor that blocks ATP formation. Which process is being described?",
+  "options": [
+   "Osmosis, because water follows the ions into the root",
+   "Active transport, because ions move against the gradient using energy from respiration",
+   "Diffusion, because molecules always spread from high to low concentration",
+   "Transpiration, because the leaves pull ions up the stem"
+  ],
+  "correctAnswer": "Active transport, because ions move against the gradient using energy from respiration",
+  "explanation": "Moving solutes against their concentration gradient requires energy, and stopping respiration stops the uptake, so the process is active transport using ATP from respiration. This is how roots gather nitrates and potassium ions from very poor soil, and why waterlogged, airless soils starve roots of these ions. Osmosis moves only water, diffusion runs only down a gradient, and transpiration moves water rather than ions.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q15",
+  "coreId": "rebuild-biology-cell-biology-q15",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A student examining the lower leaf surface of Talinum in the early morning finds the stomata open, but by noon in dry heat the same stomata have closed, saving the plant from wilting. Which sequence explains how guard cells control the pores?",
+  "options": [
+   "The pore opens when the guard cells are flaccid as the thin walls stiffen",
+   "Guard cells divide by mitosis at noon to close the pores",
+   "Guard cells take in potassium ions and water by osmosis, become turgid and bow apart to open the stoma",
+   "Guard cells lose water and swell, which pulls the pore shut"
+  ],
+  "correctAnswer": "Guard cells take in potassium ions and water by osmosis, become turgid and bow apart to open the stoma",
+  "explanation": "In light, guard cells take up potassium ions by active transport and water follows by osmosis; the thin outer walls stretch more than the thick inner walls, so the cells buckle apart and the pore opens. In drought or darkness the ions leave, water follows, the cells become flaccid and the pore shuts, cutting transpiration. Flaccid guard cells close rather than open, and mature guard cells do not divide to move the pore.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q16",
+  "coreId": "rebuild-biology-cell-biology-q16",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A cut grass field regrows within days and a cut finger skin closes over within a week, both depending on mitotic division in the growing tissues. Which statement about mitosis is correct, and why is it suited to these processes?",
+  "options": [
+   "It halves the chromosome number and produces four gametes",
+   "It produces four genetically different daughter cells for reproduction",
+   "It doubles the chromosome number in each daughter cell",
+   "It produces two genetically identical daughter cells with the same chromosome number"
+  ],
+  "correctAnswer": "It produces two genetically identical daughter cells with the same chromosome number",
+  "explanation": "Mitosis is the division used for growth and repair: DNA is copied and two daughter cells each receive identical sets with the same chromosome number as the parent. That faithful copying is exactly what replaces lost tissue on a cut finger. Halving the number and making four cells is meiosis, which makes gametes, and mitosis never doubles the chromosome number.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q17",
+  "coreId": "rebuild-biology-cell-biology-q17",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a prepared onion root-tip squash viewed at high power, most dividing cells show their chromosomes arranged in a single line across the equator, each attached by its centromere to spindle fibres running to both poles. Which stage has been reached, and what normally happens next?",
+  "options": [
+   "Metaphase, followed by separation of sister chromatids to the poles in anaphase",
+   "Prophase, followed by dissolution of the nuclear envelope in metaphase",
+   "Anaphase, followed by formation of two nuclei in telophase",
+   "Telophase, followed by reformation of the nucleolus in interphase"
+  ],
+  "correctAnswer": "Metaphase, followed by separation of sister chromatids to the poles in anaphase",
+  "explanation": "Lining up at the equator is the defining feature of metaphase, which follows chromosome condensation and nuclear-envelope breakdown; next, centromeres split and sister chromatids are pulled to opposite poles in anaphase. Metaphase figures are the standard marker of actively dividing root-tip meristem, which is why root tips are squashed for mitosis studies. Prophase has condensing chromosomes inside an intact nucleus, anaphase shows chromatids already moving apart, and telophase shows two new nuclei.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed",
+  "imageSuggestion": "Draw a high-power microscope field of an onion root-tip squash at metaphase: a circle of field of view containing several large cells, with thick chromosomes lined up single-file across the equator in each cell, spindle fibres radiating to opposite poles, and a labelled callout reading 'chromosomes at the equator — metaphase'."
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q18",
+  "coreId": "rebuild-biology-cell-biology-q18",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In the testes of a mammal, germ cells divide so that sperm end up with half the chromosome number of the parent cell, and the division includes pairing of homologous chromosomes followed by two nuclear divisions. Which statement is correct?",
+  "options": [
+   "Mitosis produces four haploid gametes inside the gonads",
+   "Meiosis produces four genetically different haploid gametes from one diploid cell",
+   "Meiosis produces two identical diploid cells in the gonads",
+   "Meiosis doubles the chromosome number in every gamete"
+  ],
+  "correctAnswer": "Meiosis produces four genetically different haploid gametes from one diploid cell",
+  "explanation": "Meiosis is the reduction division: homologous chromosomes pair and separate in meiosis I and chromatids separate in meiosis II, giving four haploid, genetically different cells. That halving matters because fertilisation restores the diploid number, and without it the number would double each generation. Gonads use meiosis for gametes rather than mitosis, and meiosis halves rather than doubles the number.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q19",
+  "coreId": "rebuild-biology-cell-biology-q19",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A genetic counselling clinic in Owerri reminds a couple that a normal human body cell has 46 chromosomes in 23 pairs. Which numbers are correct for the sperm, the egg and the zygote formed at fertilisation?",
+  "options": [
+   "23 chromosomes in each gamete and 23 chromosomes in the zygote",
+   "46 chromosomes in each gamete and 92 chromosomes in the zygote",
+   "23 chromosomes in each gamete and 46 chromosomes in the zygote",
+   "46 chromosomes in each gamete and 46 chromosomes in the zygote"
+  ],
+  "correctAnswer": "23 chromosomes in each gamete and 46 chromosomes in the zygote",
+  "explanation": "Gametes are haploid with 23 chromosomes; fertilisation combines two gametes to give a diploid zygote of 46. Karyotyping laboratories count 46 in body cells and 23 in gametes when investigating infertility or recurrent miscarriage, because either error shows up quickly. Keeping the haploid stage in gametes is what prevents doubling of the chromosome number every generation.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q20",
+  "coreId": "rebuild-biology-cell-biology-q20",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Two students argue about the sources of genetic variation in meiosis, one claiming that only the random lining up of chromosomes matters, the other that exchange of segments also creates new combinations. Which statement correctly describes crossing over?",
+  "options": [
+   "Crossing over occurs between sister chromatids, doubling the chromosome number",
+   "Crossing over joins the two gametes at fertilisation to double the variation",
+   "Crossing over happens between non-homologous chromosomes during anaphase I",
+   "Crossing over in prophase I swaps segments between homologous chromatids, creating new allele combinations"
+  ],
+  "correctAnswer": "Crossing over in prophase I swaps segments between homologous chromatids, creating new allele combinations",
+  "explanation": "In prophase I homologous chromosomes pair and swap equivalent segments at chiasmata, so a chromatid carries a new mixture of maternal and paternal alleles — variation beyond that from independent assortment. The significance is evolutionary, since it fuels natural selection, and clinical, because recombination can unbalance chromosome segments and cause some miscarriage syndromes. Crossing over happens between non-sister homologous chromatids, never doubles the chromosome number, and does not join gametes.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q21",
+  "coreId": "rebuild-biology-cell-biology-q21",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A biology teacher explains that at metaphase I each of the 23 pairs of human homologues orients independently, so either member may pass to the same pole as any member of another pair. Neglecting crossing over, approximately how many different chromosome combinations can a human gamete carry from this mechanism alone?",
+  "options": [
+   "About 8 million (2^23) combinations",
+   "Exactly 23 combinations",
+   "About 4.6 billion combinations",
+   "Exactly 46 combinations"
+  ],
+  "correctAnswer": "About 8 million (2^23) combinations",
+  "explanation": "Each pair orients in two ways, so for 23 independent pairs the number is 2 × 2 × ... 23 times = 2^23 = 8,388,608, about 8 million combinations. This figure is the combinatorial basis of why siblings other than identical twins differ, and why genetic counsellors cannot predict a single carrier child's exact make-up from assortment alone. There are not merely 23 (one per pair) or 46 (two per pair) combinations, and 4.6 billion is the approximate haploid base count, not the assortment count.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q22",
+  "coreId": "rebuild-biology-cell-biology-q22",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A student's pie chart of the cell cycle shows that a cultured onion root-tip cell spends 90% of its time in interphase and 10% in the M phase. Given that the whole cycle lasts 20 hours, how much of the cycle is interphase, and what happens during it?",
+  "options": [
+   "10 hours in interphase and 10 hours replicating DNA",
+   "18 hours in interphase, inside which the S phase is the period of DNA replication",
+   "2 hours in interphase, mostly in the G2 phase",
+   "18 hours in mitosis and 2 hours copying DNA"
+  ],
+  "correctAnswer": "18 hours in interphase, inside which the S phase is the period of DNA replication",
+  "explanation": "Interphase occupies 90% of 20 hours, that is 18 hours, and consists of G1 growth, the S phase in which DNA is replicated, and G2 preparation; the M phase of mitosis takes the remaining 2 hours. This long preparation phase explains why so few cells are caught dividing at any instant, and why drugs that block the S phase affect so many tissues. Chromosomes are not copied during mitosis itself.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q23",
+  "coreId": "rebuild-biology-cell-biology-q23",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A doctor in Abuja explains to a patient that a tumour has appeared because some of his cells began dividing continuously, ignoring the normal checkpoints of the cycle, and that the cells escaped the signals telling them to stop. Which explanation of the origin is biologically correct?",
+  "options": [
+   "Cancer cells divide by meiosis instead of mitosis",
+   "Cancer cells lack chromosomes and therefore divide faster",
+   "Mutation in genes that regulate the cell cycle has removed the controls on division",
+   "Cancer is caused by bacteria that trigger mitosis"
+  ],
+  "correctAnswer": "Mutation in genes that regulate the cell cycle has removed the controls on division",
+  "explanation": "Cancer begins when mutations in oncogenes or tumour-suppressor genes remove the cell-cycle checkpoints, so a clone divides without restraint and can invade tissue. Clinically this is why screening looks for early lesions and why therapies target rapidly dividing cells. Somatic cells divide by mitosis and never by meiosis, cancer cells still carry chromosomes though often abnormal ones, and no parasite triggers mitosis here.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q24",
+  "coreId": "rebuild-biology-cell-biology-q24",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A display board in a Lagos school shows a sperm cell, a nerve cell and a root hair cell, and visitors must match each cell's form to its function. Which match is correct?",
+  "options": [
+   "Nerve cell: many chloroplasts to conduct impulses",
+   "Root hair cell: cilia and flagella to absorb water",
+   "Sperm: a large food store instead of mitochondria for the journey",
+   "Sperm: many mitochondria and a streamlined head to power the swim to the egg"
+  ],
+  "correctAnswer": "Sperm: many mitochondria and a streamlined head to power the swim to the egg",
+  "explanation": "A sperm carries a haploid nucleus and a midpiece packed with mitochondria to power flagellar beating, and its streamlined head reduces drag on the journey to the egg. Nerve cells instead have long axons for conduction, and root hairs increase surface area with a long vacuole for absorbing water; neither uses chloroplasts or cilia, which belong to plants and epithelia respectively.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q25",
+  "coreId": "rebuild-biology-cell-biology-q25",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Soil from a cassava farm at Makurdi is examined under a microscope, and the dominant organisms have no nuclear membrane, small 70S ribosomes, and cell walls containing peptidoglycan. Which group do they belong to, and how does their wall differ from that of a plant cell?",
+  "options": [
+   "Bacteria (prokaryotes), whose walls contain peptidoglycan unlike the cellulose walls of plants",
+   "Fungi (prokaryotes), whose walls contain the same cellulose as plants",
+   "Protozoa (prokaryotes), whose walls are cellulose",
+   "Viruses (prokaryotes), whose protein coats replace walls"
+  ],
+  "correctAnswer": "Bacteria (prokaryotes), whose walls contain peptidoglycan unlike the cellulose walls of plants",
+  "explanation": "Organisms without a nuclear membrane are prokaryotes — here bacteria, whose walls are made of peptidoglycan, the target of antibiotics such as penicillin, whereas plant cell walls are cellulose. Fungi, though walled, are eukaryotes with chitin walls; protozoa are eukaryotes; viruses are not cells at all and have no wall. This prokaryote–eukaryote distinction underlies how antibiotics attack bacteria without harming human cells.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q26",
+  "coreId": "rebuild-biology-cell-biology-q26",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A model is built in which one cube of 30 mm side is compared with 27 cubes of 10 mm side, which together have the same volume but nine times the total surface area. Which statement explains why most body cells stay very small?",
+  "options": [
+   "Small cells have a smaller surface area to volume ratio, which speeds osmosis",
+   "Small cells have a larger surface area to volume ratio, so exchange across the membrane is faster",
+   "Cell size makes no difference to the rate of exchange across the membrane",
+   "Large cells exchange materials faster because they hold more cytoplasm"
+  ],
+  "correctAnswer": "Small cells have a larger surface area to volume ratio, so exchange across the membrane is faster",
+  "explanation": "The surface area to volume ratio falls as an object grows: doubling a cell's diameter multiplies its volume eightfold but its surface only fourfold, so a small cell always has a larger exchange surface per unit of cytoplasm. This is why diffusion alone cannot supply large cells, forcing them to fold membranes, use lungs and pump blood — the reason villi and alveoli exist. A larger rather than a smaller ratio speeds exchange, and surface area is the whole point of such folding.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q27",
+  "coreId": "rebuild-biology-cell-biology-q27",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Students in a class in Oyo State are asked to state the three main points of the cell theory accepted in biology. Which set of statements is correct?",
+  "options": [
+   "They are made of cells, but only plants follow the cell theory",
+   "All cells have a cell wall, divide by meiosis and contain chlorophyll",
+   "All living things are made of cells; the cell is the unit of structure and function; cells arise only from pre-existing cells",
+   "Cells arise spontaneously from non-living matter when conditions are warm"
+  ],
+  "correctAnswer": "All living things are made of cells; the cell is the unit of structure and function; cells arise only from pre-existing cells",
+  "explanation": "Schleiden and Schwann extended the cell idea to all living things, Virchow added that cells come only from pre-existing cells, and the cell is accepted as the unit of structure and function. The theory matters clinically because infections and cancers are understood as disorders of cells prepared from other cells. Animal cells have no wall and do not all photosynthesise, cells divide by mitosis as well as meiosis, and spontaneous generation was disproved by Pasteur.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q28",
+  "coreId": "rebuild-biology-cell-biology-q28",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "An amoeba in a freshwater pond constantly gains water because its cytoplasm is more concentrated than the pond water, yet it survives because a contractile vacuole collects the excess and expels it through the membrane. Which process is being balanced by this organelle?",
+  "options": [
+   "Diffusion of salts out of the cell causes the swelling",
+   "Active transport of water into the cell deliberately swells the amoeba",
+   "Plasmolysis removes water through the cell wall",
+   "Osmosis into the cell is removed by pumping from the contractile vacuole"
+  ],
+  "correctAnswer": "Osmosis into the cell is removed by pumping from the contractile vacuole",
+  "explanation": "Fresh water entering by osmosis would eventually burst the cell, so the contractile vacuole gathers the water and actively pumps it back out, balancing uptake — a striking example of an organelle devoted to osmoregulation. This is why freshwater protozoa have contractile vacuoles while marine ones usually do not. Salt loss by diffusion does not cause the water gain, the cell does not pump water in, and an amoeba has no wall so plasmolysis cannot occur.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q29",
+  "coreId": "rebuild-biology-cell-biology-q29",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Uprooted ugwu seedlings wilt during the hot afternoon market at Ose but become firm again after their roots are watered at dusk. Which explanation accounts for the revival?",
+  "options": [
+   "Water re-enters the vacuoles by osmosis, restoring turgor pressure against the cell walls",
+   "Water is actively transported into the walls, which expand by themselves",
+   "The walls lose water and shrink, hardening the plant",
+   "The cells plasmolyse, which stiffens the stem"
+  ],
+  "correctAnswer": "Water re-enters the vacuoles by osmosis, restoring turgor pressure against the cell walls",
+  "explanation": "Cut off from the soil supply, the cells lose water by transpiration faster than the roots can replace it, turgor pressure falls, the cells become flaccid and the shoot wilts; watering restores water by osmosis into the vacuoles, turgor returns against the walls, and the seedling stands firm again. Cell walls do not absorb water to expand by themselves, and plasmolysis — cells shrinking away from the wall — is the extreme opposite of turgid revival.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q30",
+  "coreId": "rebuild-biology-cell-biology-q30",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Students are asked to distinguish osmosis from diffusion: in the apparatus, water crosses a semi-permeable membrane into a strong sugar solution on the other side, while the sugar itself does not cross. Which statement defines osmosis correctly?",
+  "options": [
+   "The movement of any molecule from high to low concentration through any membrane",
+   "The movement of water molecules from a dilute to a more concentrated solution through a semi-permeable membrane",
+   "The movement of solute molecules from a region of high concentration to low concentration",
+   "The uptake of water by cells using ATP against a concentration gradient"
+  ],
+  "correctAnswer": "The movement of water molecules from a dilute to a more concentrated solution through a semi-permeable membrane",
+  "explanation": "Osmosis is the movement of water (solvent) molecules across a semi-permeable membrane from a dilute to a more concentrated solution, down the water-potential gradient; the first option describes diffusion of any molecule, which need not involve a membrane at all. Osmosis is passive, so energy is not used; the third option describes solute diffusion. Confusing these two is the classic error when explaining why raisins swell in water while syrups thicken.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q31",
+  "coreId": "rebuild-biology-cell-biology-q31",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A sodium channel in a kidney tubule cell lets sodium ions pass in one direction only, while glucose is carried inward by a specific carrier protein that changes shape during transport. Which statement about these mechanisms is correct?",
+  "options": [
+   "Transport proteins break the membrane apart so any substance may pass",
+   "The membrane is fully permeable and merely slows larger molecules",
+   "Channel proteins give the membrane selective permeability and carrier proteins change shape as they carry a solute",
+   "Every protein in the membrane pumps its solute against the gradient"
+  ],
+  "correctAnswer": "Channel proteins give the membrane selective permeability and carrier proteins change shape as they carry a solute",
+  "explanation": "Ion channels are selective pores that let ions diffuse down a gradient, and carriers bind their solute and change shape to release it on the other side, so the membrane is semi-permeable and specific. This selectivity is why the kidney tubule can reabsorb glucose fully while surplus ions are lost, and why some inherited channel diseases cause salt loss. Channels and carriers do not chop up the membrane, the membrane is not freely permeable, and carriers do not always pump — some merely facilitate diffusion.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q32",
+  "coreId": "rebuild-biology-cell-biology-q32",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A liver cell is described as having unusually abundant smooth endoplasmic reticulum, many peroxisomes and large glycogen granules. Which of the following activities is therefore most likely to occur in large quantities in this cell?",
+  "options": [
+   "Synthesis of ribosomal RNA for export",
+   "Photosynthesis of glucose using chlorophyll",
+   "Generation of ATP by chloroplasts",
+   "Detoxification of drugs and storage of glycogen"
+  ],
+  "correctAnswer": "Detoxification of drugs and storage of glycogen",
+  "explanation": "The smooth endoplasmic reticulum is the liver's drug-detoxifying machinery and peroxisomes break down hydrogen peroxide and fatty acids, while glycogen granules store the glucose the liver releases between meals — all liver specialisations. Matching organelle to cell type explains why liver damage first shows up as failed detoxification and low blood sugar. Ribosomal RNA is made in the nucleolus, and photosynthesis and chloroplast ATP production belong to plant cells, not animal liver.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q33",
+  "coreId": "rebuild-biology-cell-biology-q33",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Chloroplasts and mitochondria contain their own circular DNA and 70S ribosomes like those of bacteria, and they divide by binary fission. Which theory explains these features?",
+  "options": [
+   "Endosymbiotic theory, that these organelles descended from free-living prokaryotes taken into a host cell",
+   "Cell theory, that all organelles divide by mitosis",
+   "Germ-plasm theory, that organelles are inherited only from the father",
+   "Mutation theory, that organelles arose from damaged nuclei"
+  ],
+  "correctAnswer": "Endosymbiotic theory, that these organelles descended from free-living prokaryotes taken into a host cell",
+  "explanation": "The endosymbiotic theory (Lynn Margulis) holds that ancestral host cells engulfed free-living bacteria that became permanent residents: the double membrane, circular DNA and bacterial-type ribosomes are all supporting evidence. This matters because it explains why antibiotics that attack bacterial ribosomes can disturb mitochondria. The cell theory concerns cells, not organelle origin; the germ-plasm theory concerns inheritance through gametes; and organelles are not damaged nuclei.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-cell-biology-q34",
+  "coreId": "rebuild-biology-cell-biology-q34",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "cell-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "An electron micrograph shows an organelle bounded by two membranes, the inner one folded into finger-like cristae around a fluid matrix. A student is asked to identify the organelle and to explain the significance of the folds.",
+  "options": [
+   "Chloroplast; the cristae increase the light-absorbing surface for photosynthesis",
+   "Mitochondrion; the cristae increase the surface area for the enzymes of respiration",
+   "Nucleus; the cristae anchor the chromosomes to the envelope",
+   "Lysosome; the cristae store the digestive enzymes"
+  ],
+  "correctAnswer": "Mitochondrion; the cristae increase the surface area for the enzymes of respiration",
+  "explanation": "The folded inner membrane of a mitochondrion forms cristae that pack a large surface for the electron transport chain and Krebs enzymes, so highly active cells with heavily folded cristae release energy rapidly. Chloroplasts have stacked thylakoids instead, the nucleus has a pore-studded envelope with no cristae, and lysosomes are single-membrane sacs of enzymes. Counting cristae density is a standard way cytologists estimate how energetically active a cell is.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q1",
+  "coreId": "rebuild-biology-ecology-evolution-q1",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A fish farmer at a pond in Oyo State measures that the microscopic algae fix 5,000 kJ of energy per square metre per year. Tadpoles eat the algae, tilapia eat the tadpoles and kingfishers eat the tilapia. Assuming only 10% of the energy passes from one trophic level to the next, estimate the energy available to the kingfishers.",
+  "options": [
+   "500 kJ per m² per year",
+   "50 kJ per m² per year",
+   "5.0 kJ per m² per year",
+   "0.5 kJ per m² per year"
+  ],
+  "correctAnswer": "5.0 kJ per m² per year",
+  "explanation": "Three separate transfers stand between algae and kingfishers: algae to tadpoles gives 500 kJ, tadpoles to tilapia gives 50 kJ, and tilapia to kingfishers gives 5.0 kJ; counting transfers rather than levels is the step students skip. The rest of the energy is lost as heat in respiration and in undigested material, which is why top predators need such large territories. Taking only two transfers gives 50 kJ and adding a fourth gives 0.5 kJ.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed",
+  "imageSuggestion": "Draw a fish-pond food chain diagram: algae at the base, then tadpoles, tilapia and kingfishers, each drawn as a simple labelled icon in an upright trophic pyramid with arrows upward and the energy values 5000, 500, 50 and 5 kJ per square metre written beside the four levels."
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q2",
+  "coreId": "rebuild-biology-ecology-evolution-q2",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a savanna food web, grass is eaten by grasshoppers, grasshoppers by lizards, and lizards by snakes. A student must label the trophic levels of one chain. Which labelling is correct?",
+  "options": [
+   "Grass is a primary consumer and the grasshopper is the producer",
+   "Snake is the decomposer and grass is a secondary consumer",
+   "Lizard is a producer because it eats the primary consumer",
+   "Grass is the producer, the grasshopper the primary consumer, and the lizard and snake secondary and tertiary consumers"
+  ],
+  "correctAnswer": "Grass is the producer, the grasshopper the primary consumer, and the lizard and snake secondary and tertiary consumers",
+  "explanation": "Producers are the photosynthesising plants; the first animal to feed on them is the primary consumer, then the secondary, then the tertiary. Reading a food chain from the sun through producers and consumers is the basis of all energy-flow diagrams. Grass cannot be a consumer because it makes its own food, the snake is not a decomposer, and eating a consumer does not make anything a producer.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q3",
+  "coreId": "rebuild-biology-ecology-evolution-q3",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A teacher asks why food chains in a Nigerian rainforest rarely extend beyond four or five trophic levels. Samples show that most of the energy in the grass eaten by a herbivore never becomes herbivore tissue. Which statement is the correct explanation?",
+  "options": [
+   "Most energy is lost as heat in respiration and in undigested waste, so little passes on",
+   "Energy is stored in apex predators and recycled back to the producers",
+   "Energy is created at each transfer by the consumers themselves",
+   "Energy is lost as light by photosynthesis at the producer level only"
+  ],
+  "correctAnswer": "Most energy is lost as heat in respiration and in undigested waste, so little passes on",
+  "explanation": "Only about 10% of the energy in one level is converted into tissue of the next; the rest leaves as heat of respiration, in faeces and urine, and in parts not eaten, so the pyramid tapers to nothing by the fourth or fifth level. This is why predators are rare and need big home ranges, and why feeding the world on meat costs far more land than feeding it on grain. Energy is not stored and recycled in a chain — that is the role of decomposers for matter — and no level creates energy.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q4",
+  "coreId": "rebuild-biology-ecology-evolution-q4",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Measurements in a lake near Sokoto show the standing crop of phytoplankton is smaller than the biomass of the zooplankton feeding on it, giving an inverted pyramid of biomass. Which statement explains this observation correctly?",
+  "options": [
+   "The zooplankton manufacture food by photosynthesis and are therefore heavier",
+   "Phytoplankton reproduce fast and are grazed as fast as they grow, so their standing biomass stays small",
+   "A pyramid of biomass must always be upright, so the measurement must be wrong",
+   "Energy flows from the zooplankton to the phytoplankton"
+  ],
+  "correctAnswer": "Phytoplankton reproduce fast and are grazed as fast as they grow, so their standing biomass stays small",
+  "explanation": "Phytoplankton are tiny and short-lived with a very high turnover, so the mass present at any instant is small even though a year's productivity is large; the zooplankton simply outweigh them at a given moment. Fisheries managers must therefore use productivity, not standing biomass, when estimating a lake's fish yield. The energy pyramid still narrows upward, so the observation does not contradict thermodynamics.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed",
+  "imageSuggestion": "Draw a cross-section of a lake water column with the biomass pyramid: a small rounded base labelled 'phytoplankton — small standing biomass, rapid turnover', a larger middle band labelled 'zooplankton — larger standing biomass', with a note explaining that this pyramid is inverted and that an energy pyramid drawn beside it would still point upward."
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q5",
+  "coreId": "rebuild-biology-ecology-evolution-q5",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A teacher displays a diagram of the carbon cycle for farmland near a busy highway and asks which processes return carbon dioxide to the atmosphere. Which combination is correct?",
+  "options": [
+   "Photosynthesis, respiration and protein synthesis",
+   "Photosynthesis, feeding and digestion only",
+   "Respiration, combustion of fuel and burning of farm waste",
+   "Transpiration, translocation and osmosis"
+  ],
+  "correctAnswer": "Respiration, combustion of fuel and burning of farm waste",
+  "explanation": "All living organisms respire, releasing carbon dioxide, and both bush burning and the burning of fuel in vehicles release long-stored carbon as carbon dioxide; photosynthesis is the main remover, not a source. This balance matters because raised vehicle exhaust and burning raise atmospheric carbon dioxide and drive climate change. Protein synthesis and digestion do not release carbon as carbon dioxide, and transpiration releases water vapour, not carbon dioxide.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q6",
+  "coreId": "rebuild-biology-ecology-evolution-q6",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A farmer at Zaria rotates his maize with cowpea on the same land and finds the following maize crop grows better with less fertiliser. Which statement explains the benefit of growing the cowpea first?",
+  "options": [
+   "Cowpea releases carbon dioxide that the maize uses as its food",
+   "Cowpea roots absorb nitrogen from the air through their stomata",
+   "Cowpea kills the bacteria that would otherwise cause maize disease",
+   "Rhizobium in the cowpea root nodules converts atmospheric nitrogen into nitrates"
+  ],
+  "correctAnswer": "Rhizobium in the cowpea root nodules converts atmospheric nitrogen into nitrates",
+  "explanation": "Cowpea roots bear nodules containing Rhizobium, which fixes atmospheric nitrogen into ammonia that becomes soil nitrates for the following cereal — a mutualism that saves fertiliser cost. This is why cereal monoculture exhausts the soil while cereal–legume rotation restores it, a principle taught to every farm family. Roots do not take in gaseous nitrogen through stomata, carbon dioxide is not food, and the effect is nutritional, not disease control.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q7",
+  "coreId": "rebuild-biology-ecology-evolution-q7",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Students label the stages of the nitrogen cycle: free-living Azotobacter fixes nitrogen; Nitrosomonas converts ammonia to nitrites; Nitrobacter acts next; and denitrifying bacteria in waterlogged soil return N2 to the air. Which labelling is correct?",
+  "options": [
+   "Nitrobacter performs nitrification and the denitrifiers perform denitrification",
+   "Nitrobacter fixes atmospheric nitrogen and the denitrifiers nitrate the soil",
+   "Nitrobacter performs nitrogen fixation and the denitrifiers convert nitrates to ammonia",
+   "Both groups convert ammonia into nitrites and nitrates"
+  ],
+  "correctAnswer": "Nitrobacter performs nitrification and the denitrifiers perform denitrification",
+  "explanation": "Nitrosomonas oxidises ammonia to nitrite and Nitrobacter oxidises nitrite to nitrate, and the two steps together are nitrification; denitrifiers reverse the process, returning nitrate to atmospheric nitrogen, which is why waterlogged fields lose fertiliser badly. Nitrate is the form plant roots mainly absorb, so nitrification is the step fertiliser manufacturers and farmers pay for. Neither group fixes nitrogen — that is Azotobacter and Rhizobium — and denitrifiers do not make ammonia from nitrate.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q8",
+  "coreId": "rebuild-biology-ecology-evolution-q8",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A quarry face at Ibadan is first colonised by lichens, then mosses, then grasses and shrubs, and finally a stable forest many years later. Which statement about this succession is correct?",
+  "options": [
+   "It is secondary succession because lichens are producers",
+   "It is primary succession on a surface with no soil, ending in a climax community",
+   "It ends as soon as grasses appear because they are the climax",
+   "Lichens are the climax community of forest"
+  ],
+  "correctAnswer": "It is primary succession on a surface with no soil, ending in a climax community",
+  "explanation": "Bare rock without soil starts primary succession: lichens are the pioneers that weather rock and build the first humus, and each community modifies conditions for the next until a stable climax is reached. Restoration ecologists copy this sequence on bare mining sites. Secondary succession follows disturbance where soil survives, and lichens are pioneers, not the final climax.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q9",
+  "coreId": "rebuild-biology-ecology-evolution-q9",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A guide points out the thick corky fire-resistant bark of the baobab and the small shiny leaves of savanna acacias which are shed in the dry season. These features are best described as which type of adaptation?",
+  "options": [
+   "Behavioural adaptations for escaping the drought",
+   "Physiological adaptations caused by learning",
+   "Structural adaptations that reduce water loss and protect against fire",
+   "Parasitic adaptations for obtaining food"
+  ],
+  "correctAnswer": "Structural adaptations that reduce water loss and protect against fire",
+  "explanation": "Thick bark survives the grass fires that sweep savannas, and small shiny leaves that drop reduce transpiration during drought — both are built-in structural features. Adaptation types matter in classification questions: structural refers to body form, behavioural to actions such as bird migration, and physiological to internal processes like the camel's concentrated urine. No learning is involved, and these plants make their own food rather than parasitising.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q10",
+  "coreId": "rebuild-biology-ecology-evolution-q10",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A stick insect resting among twigs in a school garden at Awka is almost invisible to the students until it moves. Which statement explains the advantage and the type of adaptation?",
+  "options": [
+   "Mimicry of a predator that helps it catch prey",
+   "Warning colouration that warns the insect of danger",
+   "Hibernation that protects it through the dry season",
+   "Camouflage (a structural adaptation) that helps the insect avoid predators"
+  ],
+  "correctAnswer": "Camouflage (a structural adaptation) that helps the insect avoid predators",
+  "explanation": "The twig-like body and colour hide the insect from predators, a structural camouflage, and the stick insect even sways as if in the wind to improve the illusion. Camouflage hides, warning colour advertises danger, mimicry copies another species, and hibernation is an inactivity behaviour — none of the last three fits a resting stick insect.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q11",
+  "coreId": "rebuild-biology-ecology-evolution-q11",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A documentary shows a brightly coloured poison dart frog sitting openly on a leaf in the forest, and a student in a Lagos classroom asks why it does not hide itself. Which statement best describes its colouration?",
+  "options": [
+   "Warning (aposematic) colouration advertising that it is poisonous",
+   "Camouflage that hides the frog among the leaves",
+   "Mimicry of a harmless species",
+   "Countershading for a life in water"
+  ],
+  "correctAnswer": "Warning (aposematic) colouration advertising that it is poisonous",
+  "explanation": "Conspicuous colour advertising poison is aposematic (warning) colouration; predators learn to leave such prey alone, so sitting openly is the advantage. Poison frogs manufacture skin alkaloids, which is why handling them is dangerous. Camouflage would conceal rather than advertise, mimicry is copying another species, and countershading is a camouflage pattern of dark backs and pale bellies.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q12",
+  "coreId": "rebuild-biology-ecology-evolution-q12",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A harmless hoverfly in a garden near Jos carries the black-and-yellow banding of a wasp and gains protection from birds, which have learned to avoid stinging wasps. Which term describes this relationship?",
+  "options": [
+   "Mutualism, because both the hoverfly and the wasp benefit",
+   "Batesian mimicry, where a harmless species copies the warning colours of a harmful one",
+   "Camouflage, where the colours hide the hoverfly among leaves",
+   "Parasitism, where the hoverfly feeds on the wasp"
+  ],
+  "correctAnswer": "Batesian mimicry, where a harmless species copies the warning colours of a harmful one",
+  "explanation": "A harmless species copying the warning signal of a harmful one is Batesian mimicry; it works because predators generalise from the model's sting. The model gains nothing and can be harmed if mimics become common. This is not mutualism, since only the mimic gains, and it is not camouflage, because the colours advertise rather than hide, nor parasitism, because the wasp is not fed upon.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q13",
+  "coreId": "rebuild-biology-ecology-evolution-q13",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a garden pond, water lily pads spread across the surface while submerged pondweeds grow beneath the same patch of water, and the two groups compete for light and dissolved carbon dioxide. Which statement is correct?",
+  "options": [
+   "The species share exactly the same niche and never compete at all",
+   "The pondweed is a parasite of the water lily",
+   "The species occupy different niches and compete for shared resources",
+   "Competition occurs only between animals, not between plants"
+  ],
+  "correctAnswer": "The species occupy different niches and compete for shared resources",
+  "explanation": "Both are producers needing the same resources, but they occupy slightly different niches — one at the surface, one beneath — so they compete where their niches overlap. Ecologists manage competition in aquaria by limiting plant numbers because light and nutrients are limiting. Plants compete as animals do, and neither species parasitises the other.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q14",
+  "coreId": "rebuild-biology-ecology-evolution-q14",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Records from a northern fur-trading post, repeated in a textbook, show lynx numbers peaking a year or two after snowshoe hare numbers and then falling together. Which statement explains the lag?",
+  "options": [
+   "Hare numbers rise because lynx numbers rise in the same year",
+   "The cycle is unrelated to the food supply",
+   "Predators control hare numbers instantly with no delay",
+   "Predator numbers follow prey with a delay because predators breed more when food is abundant"
+  ],
+  "correctAnswer": "Predator numbers follow prey with a delay because predators breed more when food is abundant",
+  "explanation": "Abundant hares feed more lynx breeding, but lynx numbers take a generation to build; then intense predation crashes the hares, and starvation crashes the lynx — the classic predator–prey cycle with a lag. The lag matters to wildlife managers who set hunting quotas from such cycles. The cycle is not unrelated to food, it is not instant, and the causality runs from prey to predator, not the reverse.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q15",
+  "coreId": "rebuild-biology-ecology-evolution-q15",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A lichen growing on a rock in the savanna is examined and found to be a fungus and an alga living together, the alga photosynthesising food while the fungus supplies water, minerals and protection. Which relationship is this?",
+  "options": [
+   "Mutualism, because both partners benefit from the association",
+   "Parasitism, because the fungus harms the alga",
+   "Commensalism, because only the alga gains",
+   "Saprophytism, because both feed on dead matter"
+  ],
+  "correctAnswer": "Mutualism, because both partners benefit from the association",
+  "explanation": "Both organisms gain from the association, so this is mutualism; lichens colonise bare rock precisely because the partnership survives where neither partner could alone. If one partner were harmed it would be parasitism, one-sided gain commensalism, and feeding on dead matter is saprophytism — none of which describes a lichen.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q16",
+  "coreId": "rebuild-biology-ecology-evolution-q16",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A tapeworm removed from the intestine of a cow at an abattoir has a flattened body covered by a living cuticle, with hooks and suckers but no gut and no eyes. Which statement explains these features?",
+  "options": [
+   "Adaptations for a free-living existence in the soil",
+   "Adaptations for absorbing digested food from the host and anchoring in the gut",
+   "Adaptations for photosynthesis inside the host's gut",
+   "Adaptations for catching prey like a predator"
+  ],
+  "correctAnswer": "Adaptations for absorbing digested food from the host and anchoring in the gut",
+  "explanation": "The tapeworm lives in pre-digested food inside the host, so it simply absorbs nutrients through its body surface, which is why no gut is needed; hooks and suckers anchor it against peristalsis. Parasite adaptations are the favourite exam contrast with free-living flatworms, which have a mouth and gut. Tapeworms are not free-living, do not photosynthesise in the dark gut, and never hunt prey.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q17",
+  "coreId": "rebuild-biology-ecology-evolution-q17",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A remora fish attaches itself to a shark and feeds on scraps of the shark's meals while the shark appears completely unaffected. Which term describes this relationship, and why?",
+  "options": [
+   "Predation, because the remora eats the shark",
+   "Parasitism, because the remora harms the shark",
+   "Commensalism, because one partner benefits and the other is neither helped nor harmed",
+   "Mutualism, because the shark also gains cleaning from the remora"
+  ],
+  "correctAnswer": "Commensalism, because one partner benefits and the other is neither helped nor harmed",
+  "explanation": "One partner gains food scraps and transport while the other is neither helped nor harmed, which is commensalism. Contrast this with the mutualism of cleaner wrasses, which remove parasites from their clients, and with parasitism, where the host is harmed. Predation would require the remora to kill the shark, which it never does.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q18",
+  "coreId": "rebuild-biology-ecology-evolution-q18",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A heap of decaying cassava peels behind a market in Abeokuta shrinks over several weeks into a dark crumbly humus. Which group of organisms is chiefly responsible, and what is their ecological role?",
+  "options": [
+   "Earthworms, which photosynthesise the cassava peels",
+   "Carnivores, which hunt the animals attracted to the peels",
+   "Green plants, which absorb the peels by osmosis through their roots",
+   "Bacteria and fungi, which secrete enzymes and return nutrients to the soil"
+  ],
+  "correctAnswer": "Bacteria and fungi, which secrete enzymes and return nutrients to the soil",
+  "explanation": "Bacteria and fungi are the main decomposers; they secrete extracellular enzymes that digest dead matter externally, then absorb the soluble products, releasing nitrates and carbon dioxide back to the soil. This recycling of nutrients is what prevents permanent litter and makes compost valuable on farms. Earthworms are detritivores that fragment the material to help decomposers rather than photosynthesise it, and green plants cannot absorb solid peels.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q19",
+  "coreId": "rebuild-biology-ecology-evolution-q19",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In industrial-era Britain, soot darkened tree trunks, and the dark melanic form of the peppered moth rose from rare to common in polluted districts while pale forms remained common in unpolluted countryside. Which statement gives the selective explanation?",
+  "options": [
+   "Birds preyed on the conspicuous form, so the better-camouflaged form survived and reproduced",
+   "The moths were painted black by the soot and passed the colour to their offspring",
+   "The dark form was stronger and killed the pale moths directly",
+   "The moths chose to change their colour in order to survive"
+  ],
+  "correctAnswer": "Birds preyed on the conspicuous form, so the better-camouflaged form survived and reproduced",
+  "explanation": "Variation in colour already existed in the population; soot made pale moths conspicuous to birds, so dark moths survived to breed and the melanic allele's frequency rose — natural selection acting on existing variation. The case is the classic field evidence for Darwin's mechanism and is why biologists reject the alternatives: soot did not alter genes, since acquired characters are not inherited, darker moths did not fight pale ones, and organisms do not evolve by choice.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q20",
+  "coreId": "rebuild-biology-ecology-evolution-q20",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A patient at a clinic in Ilorin stops his antibiotic course as soon as he feels better; weeks later the infection returns and laboratory tests show the bacteria now carry a resistance gene. Which statement is the correct explanation?",
+  "options": [
+   "The antibiotic caused the bacteria to learn resistance within days",
+   "Bacteria carrying resistance genes survived the drug and multiplied, so the infection relapsed",
+   "The patient's own cells became resistant to the antibiotic",
+   "The antibiotic destroyed the bacteria's chromosomes permanently"
+  ],
+  "correctAnswer": "Bacteria carrying resistance genes survived the drug and multiplied, so the infection relapsed",
+  "explanation": "Antibiotics kill the sensitive bacteria, but any cell already carrying a resistance mutation survives the shortened course and multiplies, so the relapse is a resistant strain — selection of pre-existing variation. Clinically this is why courses must be completed and why doctors reserve certain drugs. Bacteria do not learn, resistance is not acquired by the patient's cells, and the drug selects for chromosomes rather than destroying them.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q21",
+  "coreId": "rebuild-biology-ecology-evolution-q21",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A museum guide shows students a sequence of horse fossils from small four-toed forest browsers to large single-toed grassland grazers. Which statement is correct about this evidence?",
+  "options": [
+   "Separate creation of each species in its present form",
+   "Inheritance of characteristics acquired during life",
+   "Change in a line of descent over millions of years",
+   "A record of bones formed within the last 100 years"
+  ],
+  "correctAnswer": "Change in a line of descent over millions of years",
+  "explanation": "Fossils are dated remains that trace structural change through descent, and the horse series shows size increase, toe reduction and tooth change as grasslands spread. Fossil series are central evidence for evolution and for dating transitions. Fossils do not show separate creation, they contradict the inheritance of acquired characters because the changes appear across generations, not within a lifetime, and fossilisation requires far longer than a century.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q22",
+  "coreId": "rebuild-biology-ecology-evolution-q22",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "The pentadactyl limb of a human arm, the wing of a bat, the flipper of a whale and the leg of a lizard all show the same basic bone pattern of humerus, radius, ulna and digits. Which statement is the correct interpretation?",
+  "options": [
+   "They are analogous structures showing identical function only",
+   "They are vestigial organs that have lost all function",
+   "They prove that these animals live in the same habitat",
+   "They are homologous structures indicating descent from a common ancestor"
+  ],
+  "correctAnswer": "They are homologous structures indicating descent from a common ancestor",
+  "explanation": "The same underlying structure with different functions indicates homology and a common ancestor; the bat wing and whale flipper were modified for flight and swimming from a shared limb plan. This is why comparative anatomy is used to build family trees. Analogous organs, such as the bird wing and the insect wing, have similar function but different origin; none of these limbs is vestigial, and shared bone pattern says nothing about shared habitat.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q23",
+  "coreId": "rebuild-biology-ecology-evolution-q23",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "The wing of a bird and the wing of a grasshopper both enable flight, yet the bird wing has bones, muscles and feathers while the insect wing is a thin chitinous outgrowth of the body wall. Which statement is correct?",
+  "options": [
+   "They are analogous structures, similar in function but different in origin",
+   "They are homologous structures from a common winged ancestor",
+   "They are vestigial organs inherited from reptiles",
+   "They show that birds and insects share a recent common ancestor"
+  ],
+  "correctAnswer": "They are analogous structures, similar in function but different in origin",
+  "explanation": "Similar function with different structure and origin is analogy — flight evolved independently in the two groups, a case of convergent evolution. Distinguishing homology from analogy is what keeps evolutionary trees honest; pairing bird and insect wings would wrongly nest insects with vertebrates. Insect wings are not vestigial, since they are fully functional, and birds and insects do not share a recent winged ancestor.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q24",
+  "coreId": "rebuild-biology-ecology-evolution-q24",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A population of frogs is split by a new road and canal system for many generations, and when the two groups are brought together they can no longer interbreed successfully. Which statement is correct?",
+  "options": [
+   "Speciation can occur only within a single generation",
+   "Geographic isolation has led to reproductive isolation, so the two groups are now separate species",
+   "The two groups remain one species because they once interbred",
+   "Reproductive isolation always comes before geographic isolation"
+  ],
+  "correctAnswer": "Geographic isolation has led to reproductive isolation, so the two groups are now separate species",
+  "explanation": "Geographic (allopatric) isolation cut gene flow, so the isolated groups diverged genetically until reproductive isolation arose — the point at which they are counted as separate species. This matters to conservationists who keep separated populations from artificial mixing, and to farmers who manage crop wild relatives. Speciation takes generations, past interbreeding does not override present isolation, and geographic isolation usually comes first.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q25",
+  "coreId": "rebuild-biology-ecology-evolution-q25",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A poster shows two theories of the giraffe's long neck: Lamarck's idea that ancestors stretched their necks to reach higher leaves and passed the stretch to offspring, and Darwin's idea that longer-necked individuals survived better and left more offspring. Which statement best evaluates these theories?",
+  "options": [
+   "Lamarck was right because exercise changes the genes",
+   "Both theories explain the long neck in exactly the same way",
+   "Darwin's natural selection acts on inherited variation, while Lamarck's acquired changes are not usually inherited",
+   "Neither theory can explain adaptation"
+  ],
+  "correctAnswer": "Darwin's natural selection acts on inherited variation, while Lamarck's acquired changes are not usually inherited",
+  "explanation": "Darwin's mechanism is selection acting on heritable variation already present; offspring are not born with acquired stretching improvements, which is why Lamarck's inheritance of acquired characters is rejected. The distinction matters whenever students explain antibiotic resistance, pesticide resistance or artificial breeding, where selection rather than directed change operates. Exercise can change a body but not its genes, the two theories differ in mechanism, and natural selection does explain adaptation.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q26",
+  "coreId": "rebuild-biology-ecology-evolution-q26",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A field of cassava at Otukpo shows variation in leaf shape and tuber colour that was not present in the parent stock. Which statement correctly identifies the ultimate source of this new variation?",
+  "options": [
+   "Mitosis, which reshuffles the existing alleles",
+   "Feeding, which changes the genes that are expressed",
+   "Learning, which adjusts the plants' genotype",
+   "Mutation, which introduces new alleles into the population"
+  ],
+  "correctAnswer": "Mutation, which introduces new alleles into the population",
+  "explanation": "Only mutation creates new alleles; mitosis merely copies and separates those already present. This distinction underlies both crop breeding, where mutagenesis and hybridisation use new alleles, and the variation that natural selection needs. Feeding changes only expression, learning does not apply to plants, and neither changes the genotype.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q27",
+  "coreId": "rebuild-biology-ecology-evolution-q27",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Students in Minna place ten 1 m² quadrats at random over a 2,500 m² school farm and count spear grass plants: 8, 6, 10, 7, 9, 8, 6, 10, 7, 9. What is the mean density and the best estimate of the whole population?",
+  "options": [
+   "8 plants per m² and about 20,000 plants on the farm",
+   "10 plants per m² and about 25,000 plants on the farm",
+   "80 plants per m² and about 200 plants on the farm",
+   "8 plants per m² and about 8,000 plants on the farm"
+  ],
+  "correctAnswer": "8 plants per m² and about 20,000 plants on the farm",
+  "explanation": "The mean count is 80 ÷ 10 = 8 per m², so the estimate is 8 × 2,500 = 20,000 plants. Quadrats must be placed at random so the estimate is unbiased, and the mean of many quadrats beats a single count. Using only the highest count overestimates at 10 per m², forgetting the division gives 80 per m², and reading the farm area as 1,000 m² gives 8,000.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q28",
+  "coreId": "rebuild-biology-ecology-evolution-q28",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A fisheries officer catches 60 tilapia in a reservoir, tags them and releases them. A week later he catches 80 tilapia and finds 6 carry tags. Using the mark-recapture estimate N = (first catch × second catch) ÷ tagged recaptures, what is the estimated population?",
+  "options": [
+   "480 tilapia",
+   "800 tilapia",
+   "86 tilapia",
+   "6,000 tilapia"
+  ],
+  "correctAnswer": "800 tilapia",
+  "explanation": "N = (60 × 80) ÷ 6 = 800 tilapia. The method assumes tagged fish mix evenly, that marks are not lost, and that births, deaths and migration are negligible over the week — the assumptions wildlife officers must check before trusting the figure. 480 comes from multiplying 60 by the wrong ratio, 86 from adding the counts, and 6,000 from an extra multiplication.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q29",
+  "coreId": "rebuild-biology-ecology-evolution-q29",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Fertiliser washed from a farm in Ondo State into a stream causes a dense algal bloom in a downstream pond; within a week, fish are found dead at the surface in the morning. Which sequence explains the fish kill?",
+  "options": [
+   "Algae absorb all the nitrogen, which poisons the fish directly",
+   "The fish eat the algae and choke on the cells",
+   "Nutrients feed algae whose dead matter is decomposed by bacteria that exhaust the oxygen, suffocating the fish",
+   "Decomposers release extra oxygen that burns the fish gills"
+  ],
+  "correctAnswer": "Nutrients feed algae whose dead matter is decomposed by bacteria that exhaust the oxygen, suffocating the fish",
+  "explanation": "Nitrate and phosphate enrichment triggers eutrophication; algae bloom, die, and decomposing bacteria multiply, their respiration driving dissolved oxygen to zero so suffocating fish surface at dawn. This is why buffer strips and controlled fertiliser timing are recommended near waterways. Nitrogen enrichment does not poison fish directly, the fish do not choke on algal cells, and decomposition consumes rather than releases oxygen.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed",
+  "imageSuggestion": "Draw a four-panel sequence of a Nigerian pond: panel one shows fertiliser runoff washing into clear water; panel two shows a green algal bloom; panel three shows dead algae being decomposed by bacteria with an oxygen meter plunging toward zero; panel four shows fish surfacing at dawn, with labels for nitrate enrichment, bacterial decay and oxygen depletion."
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q30",
+  "coreId": "rebuild-biology-ecology-evolution-q30",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a school garden, removing all the predatory birds leads within a season to a rise in grasshoppers and a fall in leaf area on the cabbages. Which statement describes the role of the birds in this food web?",
+  "options": [
+   "They are producers feeding the grasshoppers directly",
+   "They are decomposers recycling nutrients to the cabbage",
+   "They are parasites of the grasshoppers",
+   "They are predators that control the herbivore population, a top-down control"
+  ],
+  "correctAnswer": "They are predators that control the herbivore population, a top-down control",
+  "explanation": "The birds kept herbivore numbers in check, so their removal released the grasshoppers to strip the crop — a top-down control. This is why biological control using birds or parasitoid wasps is used in pest management instead of blanket spraying. Eating herbivores makes them predators, not producers, decomposers or parasites.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q31",
+  "coreId": "rebuild-biology-ecology-evolution-q31",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Students are asked to distinguish a pyramid of numbers from a pyramid of energy in an ecosystem diagram. Which statement is correct?",
+  "options": [
+   "A pyramid of energy is always upright because energy decreases at every trophic level",
+   "A pyramid of numbers always shows energy values in kilojoules",
+   "A pyramid of energy can be inverted at the top because predators are few",
+   "Both pyramids count only the producers"
+  ],
+  "correctAnswer": "A pyramid of energy is always upright because energy decreases at every trophic level",
+  "explanation": "Energy is lost as heat at each transfer, so the energy pyramid must always narrow upward; pyramids of numbers and of biomass can invert where a single large producer supports many small consumers. Ecologists therefore prefer energy pyramids when comparing communities. Numbers pyramids count organisms rather than energy, and no pyramid counts only producers.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q32",
+  "coreId": "rebuild-biology-ecology-evolution-q32",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A greenhouse at Kano keeps soil water and light constant, but at midday in the dry season the tomato seedlings' growth slows because their stomata close to save water, cutting the carbon dioxide supply inside the leaf. Which factor is limiting photosynthesis in this situation?",
+  "options": [
+   "Light intensity, which is lowest at midday in the dry season",
+   "Carbon dioxide concentration, restricted by stomatal closure in the heat",
+   "Chlorophyll concentration, which is missing from tomato leaves",
+   "Oxygen concentration, which the plant cannot absorb"
+  ],
+  "correctAnswer": "Carbon dioxide concentration, restricted by stomatal closure in the heat",
+  "explanation": "Carbon dioxide enters only through open stomata, so stomatal closure in heat starves the Calvin cycle of its substrate and photosynthesis slows. This is the physiological trade-off behind why irrigation in the cool morning saves yield, and why sealed greenhouses add carbon dioxide to raise output. Light is plentiful at midday, chlorophyll is present in leaves, and oxygen uptake is not the limiting factor for photosynthesis.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-ecology-evolution-q33",
+  "coreId": "rebuild-biology-ecology-evolution-q33",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "ecology-evolution",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A squirrel lives in the canopy of an iroko tree where it nests and forages, eating seeds, caching nuts and avoiding hawks. Which statement correctly uses the terms habitat and niche?",
+  "options": [
+   "Niche is where it lives and habitat is its role in the community",
+   "Habitat and niche are exactly the same thing with different names",
+   "Habitat is where it lives and niche is its role and interactions in the community",
+   "Niche is the food it eats and habitat is the predators it avoids"
+  ],
+  "correctAnswer": "Habitat is where it lives and niche is its role and interactions in the community",
+  "explanation": "Habitat is the address — the physical place the organism lives — while niche is its profession: feeding habits, breeding role and interactions with other species. Two species may share a habitat but differ in niche, which is how competition is reduced. Reversing the terms, or equating them, is the standard error.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q1",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q1",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A genetic counsellor in Kano explains to a pregnant woman of blood group AB, whose husband is group O, that each child inherits one allele from each parent and that IA and IB are codominant with i recessive. Which set of blood groups is possible for their children?",
+  "options": [
+   "A, B, AB and O only",
+   "O only",
+   "AB and O only",
+   "A and B only"
+  ],
+  "correctAnswer": "A and B only",
+  "explanation": "The AB mother passes either IA or IB, and the O father passes only i, so the children are IAi (group A) or IBi (group B) — group A or group B only. Counting the four possible gamete combinations shows no child can be O, which needs two i alleles, and none can be AB, which needs IA together with IB. This cross is used in counselling to reassure AB and O parents, while noting that a group O child would need investigation.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q2",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q2",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A pure-breeding tall pea plant is crossed with a pure-breeding dwarf pea plant in a school garden at Enugu, and every plant in the F1 is tall. Which principle does this illustrate, and what does it show about the F1?",
+  "options": [
+   "Dominance, because the F1 all carry the dwarf allele in hidden form as heterozygotes",
+   "Incomplete dominance, because the F1 were of intermediate height",
+   "Codominance, because the F1 were both tall and dwarf",
+   "Segregation, because the alleles separated in the F1 generation itself"
+  ],
+  "correctAnswer": "Dominance, because the F1 all carry the dwarf allele in hidden form as heterozygotes",
+  "explanation": "With genotypes TT crossed with tt, every F1 is Tt, and tallness dominates so all F1 plants look tall while still carrying the hidden dwarf allele — the reason dominance conceals recessive traits for a generation. Breeding stock is kept pure by selfing rather than by looks alone. Incomplete dominance would give an intermediate height, codominance would show both traits together, and segregation appears when the F1 make gametes, not in the F1 plants themselves.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q3",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q3",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "The F1 tall pea plants from the previous cross are self-pollinated, and 160 F2 seeds are grown; 118 plants are tall and 42 are dwarf. Which ratio does this approximate, and what explains it?",
+  "options": [
+   "1:1, because only half of the offspring receive the tall allele",
+   "3:1, because the heterozygous F1 make T and t gametes that combine at random",
+   "9:3:3:1, because two pairs of alleles are involved",
+   "1:2:1, because the phenotypic and genotypic ratios are always identical"
+  ],
+  "correctAnswer": "3:1, because the heterozygous F1 make T and t gametes that combine at random",
+  "explanation": "Tt selfed gives TT, Tt, tT and tt offspring, so phenotypes tally as 3 tall to 1 dwarf while genotypes tally as 1:2:1 — the two ratios are not the same. The 118:42 split approximates 3:1 with normal sampling error, and such tallies are how students check Mendelian ratios in a garden. A 9:3:3:1 ratio needs two independently inherited pairs, and a 1:1 ratio belongs to a test cross.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q4",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q4",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A couple at Onitsha expect another child; the wife has 22 pairs plus XX and the husband 22 pairs plus XY. Which statement about the sex of the child is correct?",
+  "options": [
+   "The mother decides because she carries two X chromosomes",
+   "The child's sex is decided by the ovum alone",
+   "The father's sperm decides: an X-bearing sperm gives a girl, a Y-bearing sperm gives a boy",
+   "All children of an XY father must be boys"
+  ],
+  "correctAnswer": "The father's sperm decides: an X-bearing sperm gives a girl, a Y-bearing sperm gives a boy",
+  "explanation": "Sperm are of two kinds, X-bearing and Y-bearing, and the ovum always carries X, so the father's sperm determines whether the child is XX (girl) or XY (boy) with a 50:50 chance each time. This is why sex is not inherited from the mother, and why blaming for daughters has no genetic basis in this system. The ovum alone cannot select sex, and each pregnancy is an independent event.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q5",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q5",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A woman who is a carrier for red-green colour blindness marries a man with normal colour vision, and their eldest son is being assessed for a driving licence application. Which statement about the risks to their children is correct?",
+  "options": [
+   "All sons will be colour blind and all daughters normal",
+   "All daughters will be colour blind and no sons affected",
+   "Each child has a 25% chance of being colour blind",
+   "Each son has a 50% chance of being colour blind; each daughter has normal vision and a 50% chance of being a carrier"
+  ],
+  "correctAnswer": "Each son has a 50% chance of being colour blind; each daughter has normal vision and a 50% chance of being a carrier",
+  "explanation": "Red-green colour blindness is X-linked recessive: a carrier mother (XcX) with a normal father (XY) gives sons who are either normal (XY) or colour blind (XcY) at 50% each, and daughters who all have normal vision, half of them becoming carriers (XcX). This is why boys inherit the condition far more often than girls, and why colour-vision testing is routine for drivers. One quarter of all children is the autosomal-recessive figure, not this per-group risk.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q6",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q6",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Haemophilia is a sex-linked recessive condition in which blood clots slowly. A normal man and a carrier woman plan a family. Which statement is correct for their children?",
+  "options": [
+   "Half their sons have a 50% chance of the disease; daughters will not have the disease but may be carriers",
+   "All children will be haemophiliac",
+   "Only daughters can be haemophiliac",
+   "Half of all children will have the disease"
+  ],
+  "correctAnswer": "Half their sons have a 50% chance of the disease; daughters will not have the disease but may be carriers",
+  "explanation": "A carrier mother (XHXh) crossed with a normal father (XHY) gives sons either XHY (normal) or XhY (haemophiliac) at 50% each, and daughters either XHXH or XHXh — all unaffected, half carriers. This pattern is why haemophilia was recorded in royal families through carrier women, and why clotting factor replacement is planned before surgery in affected boys. Not all children can inherit the recessive combination, daughters cannot be affected from this couple, and the per-child risk is not one half.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q7",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q7",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A blood sample in a Lagos laboratory is typed as group AB, and the report notes that both A and B antigens are present on the red cells. Which inheritance pattern explains this result?",
+  "options": [
+   "Incomplete dominance, because IA and IB blend to form a new antigen",
+   "Codominance, because alleles IA and IB are both fully expressed in the heterozygote",
+   "Multiple dominance, because one allele masks the other completely",
+   "Sex linkage, because the blood group genes sit on the X chromosome"
+  ],
+  "correctAnswer": "Codominance, because alleles IA and IB are both fully expressed in the heterozygote",
+  "explanation": "IA and IB are codominant: neither masks the other, so the heterozygote expresses both antigens. The ABO genes lie on chromosome 9 and are autosomal, so both sexes are affected equally, a pattern that matters for transfusion matching. Incomplete dominance would give an intermediate phenotype rather than both antigens; multiple alleles describes the three-allele system, not dominance; and sex linkage would give a sex-skewed pattern.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q8",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q8",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A gardener crosses red-flowered four o'clock plants with white-flowered plants and gets all pink F1; when the pink F1 are selfed, the F2 are red, pink and white in a 1:2:1 ratio. Which statement is correct?",
+  "options": [
+   "Complete dominance, because pink is a recessive phenotype",
+   "Codominance, because both pigments appear in separate patches",
+   "Incomplete dominance, because the heterozygote shows an intermediate phenotype",
+   "Sex linkage, because the colour gene is carried on the Y chromosome"
+  ],
+  "correctAnswer": "Incomplete dominance, because the heterozygote shows an intermediate phenotype",
+  "explanation": "Neither pigment allele dominates fully, so the heterozygote is an intermediate pink, and selfing gives the 1:2:1 genotypic and phenotypic ratio together. This pattern is common in flower colour and is a favourite contrast question with codominance. Pink is not recessive, the pigments are not shown separately as patches, and genes for flower colour are not Y-linked.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q9",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q9",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A farmer has a tall groundnut-like plant that may be pure-breeding (TT) or heterozygous (Tt) and wants to determine its genotype. Which plan is correct?",
+  "options": [
+   "Cross it with another tall plant and count only the tall offspring",
+   "Self it and observe only the height of the parent plant",
+   "Measure its height again in the dry season to decide",
+   "Cross it with a dwarf (tt) plant; if any dwarf offspring appear, the plant was heterozygous"
+  ],
+  "correctAnswer": "Cross it with a dwarf (tt) plant; if any dwarf offspring appear, the plant was heterozygous",
+  "explanation": "Crossing the unknown with a homozygous dwarf is a test cross: TT gives all tall offspring while Tt gives about half dwarf, exposing the hidden allele. Test crosses are how seed companies fix pure lines. Crossing to another tall plant hides the answer, selfing reveals only what the alleles express in the parent, and re-measuring height tests the environment, not the genotype.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q10",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q10",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Both parents are heterozygous carriers (Aa) of the recessive allele for albinism. Which statement about the risk for their children is correct?",
+  "options": [
+   "Each child has a 25% chance of being albino; the chance that their first two children are both albino is 1/16",
+   "Each child has a 50% chance of being albino, and the chance of two albino children is 1/4",
+   "All children must be albino because both parents carry the allele",
+   "There is no chance of albinism unless a grandparent was albino"
+  ],
+  "correctAnswer": "Each child has a 25% chance of being albino; the chance that their first two children are both albino is 1/16",
+  "explanation": "Aa crossed with Aa gives AA, Aa, Aa and aa, so each child independently has a 1 in 4 chance of being albino, and the chance that the first two are both albino is 1/4 × 1/4 = 1/16, since the events are independent. Genetic counsellors use such figures to explain recurrence risk after the first affected child. One half is the chance of being a carrier, carriers are unaffected, and an affected child can arise with no albino grandparent because carriers are silent.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q11",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q11",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Pure-breeding round-yellow pea seeds are crossed with pure-breeding wrinkled-green seeds, and the F1 seeds are all round and yellow. When the F1 plants are self-pollinated, which F2 ratio results?",
+  "options": [
+   "3 tall : 1 dwarf only",
+   "9 round-yellow : 3 round-green : 3 wrinkled-yellow : 1 wrinkled-green",
+   "1 : 2 : 1 for seed shape only",
+   "All offspring are round-yellow like the F1"
+  ],
+  "correctAnswer": "9 round-yellow : 3 round-green : 3 wrinkled-yellow : 1 wrinkled-green",
+  "explanation": "Two independently assorting pairs give 16 equally likely combinations: 9 with both dominants, 3 of each single-dominant class, and 1 double recessive. This 9:3:3:1 ratio is the signature of dihybrid inheritance and underlies yield in crops where qualities such as colour and shape are combined. The 3:1 applies to one pair only, 1:2:1 to one pair's genotypes, and the F2 no longer looks like the F1.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q12",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q12",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In the cross above, the F2 produced 480 seeds in total. Using the 9:3:3:1 dihybrid ratio, how many of the seeds are expected to be wrinkled and green?",
+  "options": [
+   "120 seeds",
+   "160 seeds",
+   "30 seeds",
+   "270 seeds"
+  ],
+  "correctAnswer": "30 seeds",
+  "explanation": "Wrinkled-green is the double recessive class, 1/16 of the total, so 480 ÷ 16 = 30 seeds. The other classes predict 270 round-yellow (9/16) and 90 each of the single-dominant classes, totals to check the tally. Using 1/4 gives 120 and 1/3 gives 160, which comes from reading the fraction from the wrong ratio.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q13",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q13",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A model of DNA in a laboratory at Ile-Ife shows two twisting strands forming a double helix, with adenine pairing with thymine and cytosine pairing with guanine. Which statement about the molecule is correct?",
+  "options": [
+   "The two strands are parallel and are joined by peptide bonds",
+   "Each base on a strand pairs with any other base at random",
+   "DNA is single-stranded and uses uracil instead of thymine",
+   "The strands are antiparallel and are held together by hydrogen bonds between complementary bases"
+  ],
+  "correctAnswer": "The strands are antiparallel and are held together by hydrogen bonds between complementary bases",
+  "explanation": "The sugar-phosphate backbones run in opposite directions (antiparallel) and the bases pair specifically across hydrogen bonds: A with T by two bonds, C with G by three. This complementarity is what makes exact copying possible and lets restriction enzymes find their cut sites. Strands are not parallel, base pairing is specific rather than random, and uracil replaces thymine in RNA, not DNA.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q14",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q14",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Chemical analysis of a DNA sample shows that adenine makes up 30% of the bases. Using Chargaff's base-pairing rules, what are the percentages of the other three bases?",
+  "options": [
+   "Thymine 30%, guanine 20%, cytosine 20%",
+   "Thymine 70%, guanine 30%, cytosine 70%",
+   "Thymine 30%, guanine 30%, cytosine 30%",
+   "Thymine 20%, guanine 30%, cytosine 20%"
+  ],
+  "correctAnswer": "Thymine 30%, guanine 20%, cytosine 20%",
+  "explanation": "A pairs with T and G with C, so thymine must also be 30% and the remaining 40% splits equally: guanine 20% and cytosine 20%. Chargaff's rules follow directly from complementarity and let laboratories check the purity of a DNA sample from base composition alone. Assigning 70% to thymine mistakes the complementary remainder of the whole, and the other options break the A=T and G=C pairing.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q15",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q15",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "During replication, an enzyme unzips the double helix at a replication fork while other enzymes add nucleotides to each template strand. Which description of replication is correct?",
+  "options": [
+   "Conservative: both daughter molecules are made entirely of new strands",
+   "Semiconservative: each daughter molecule keeps one old strand and gains one new strand",
+   "Dispersive: new and old segments alternate randomly along each strand",
+   "Each new molecule uses uracil in place of thymine"
+  ],
+  "correctAnswer": "Semiconservative: each daughter molecule keeps one old strand and gains one new strand",
+  "explanation": "Each daughter double helix contains one parental and one new strand, so replication is semiconservative, a result established by Meselson and Stahl's labelling work. This mechanism underlies the fidelity of inheritance and the way sequencing reads one strand to infer the other. Replication is not conservative or dispersive, and new DNA still uses thymine; uracil appears in RNA.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q16",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q16",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A segment of a gene in the nucleus acts as a template for building a messenger RNA strand, and the DNA template runs 3′-TACGGC-5′. Which mRNA sequence is produced, and what happens next?",
+  "options": [
+   "5′-TACGGC-3′, which stays in the nucleus as a second DNA strand",
+   "5′-UACGGC-3′, which is inserted into the cell membrane",
+   "5′-AUGCCG-3′, which then leaves the nucleus to be translated on a ribosome",
+   "5′-AUGCGG-3′, which is degraded immediately in the nucleus"
+  ],
+  "correctAnswer": "5′-AUGCCG-3′, which then leaves the nucleus to be translated on a ribosome",
+  "explanation": "Transcription builds mRNA antiparallel to the template, pairing A with U and G with C, so template 3′-TACGGC-5′ gives mRNA 5′-AUGCCG-3′; the mRNA then leaves the nucleus to be translated, and note that it begins with AUG, the start codon. The classic errors are copying the template without reversing direction (TACGGC), keeping thymine instead of uracil, and reading the sequence in the wrong order (AUGCGG). The direction of antiparallel running is what the mark is awarded for.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed",
+  "imageSuggestion": "Draw a replication-transcription diagram: a DNA double helix with one strand labelled as the template running 3-prime to 5-prime with the bases T-A-C-G-G-C, a RNA polymerase molecule moving along it, and a growing mRNA strand labelled 5-prime-A-U-G-C-C-G-3-prime peeling off toward a ribosome, with arrows showing the antiparallel direction."
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q17",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q17",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A ribosome reads an mRNA strand that begins with the codon AUG and ends with a stop codon, while a series of tRNA molecules bring specific amino acids to the growing chain. Which statement about translation is correct?",
+  "options": [
+   "tRNA carries codons to the ribosome to be matched with anticodons",
+   "The ribosome synthesises the mRNA and tRNA at the same time",
+   "Translation occurs in the nucleus on a DNA template",
+   "tRNA anticodons pair with mRNA codons, and the ribosome links the amino acids into a polypeptide"
+  ],
+  "correctAnswer": "tRNA anticodons pair with mRNA codons, and the ribosome links the amino acids into a polypeptide",
+  "explanation": "Each tRNA carries one specific amino acid and exposes an anticodon that pairs with the mRNA codon; the ribosome moves along, catalysing peptide bonds between arriving amino acids until a stop codon is reached. Knowing this explains how a single base change can swap one amino acid for another. Codons belong to mRNA and anticodons to tRNA, the ribosome does not make RNA, and translation happens on cytoplasmic ribosomes, not in the nucleus.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q18",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q18",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A polypeptide 150 amino acids long is being synthesised in a cell. Ignoring the stop codon, how many nucleotides does the coding sequence of its mRNA need, and what is the relationship to the gene?",
+  "options": [
+   "450 nucleotides, because each amino acid is coded by a triplet codon",
+   "150 nucleotides, one nucleotide per amino acid",
+   "300 nucleotides, two nucleotides per amino acid",
+   "450 nucleotides, plus one nucleotide for the start and one for the stop"
+  ],
+  "correctAnswer": "450 nucleotides, because each amino acid is coded by a triplet codon",
+  "explanation": "The code is a triplet code, so 150 amino acids require 150 × 3 = 450 coding nucleotides, part of the single-stranded mRNA copied from the gene. The same 450-base stretch is read continuously except for the final stop signal, which explains why a single-base insertion can wreck the whole protein. One or two bases per acid is not how the code works, and the stop codon adds three bases beyond the coding region, not one.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q19",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q19",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Three mutations in a gene are compared: a substitution changing one codon, a deletion of a single base, and a duplication of the whole gene. Which statement is correct?",
+  "options": [
+   "A substitution always destroys the whole protein",
+   "A single-base deletion shifts the reading frame and changes every codon downstream",
+   "A duplication of a whole gene never changes the protein",
+   "Only deletions that remove whole codons matter"
+  ],
+  "correctAnswer": "A single-base deletion shifts the reading frame and changes every codon downstream",
+  "explanation": "Removing one base shifts the reading frame of each codon after it, altering every downstream amino acid until the protein is usually truncated, which is why frameshift mutations are generally the most severe. Gene duplications, by contrast, can be neutral or even useful, since extra copies allow new functions as in the haemoglobin gene families, and many substitutions are silent because the code is degenerate. Substitutions do not always destroy a protein, and single-base deletions do matter.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q20",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q20",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "At a clinic in Ibadan a couple are being counselled before marriage: both are genotype AS. Which statement about the risk to their children is correct?",
+  "options": [
+   "Each child has a 50% chance of genotype SS and 50% of genotype AS",
+   "Only one child in three can be genotype SS",
+   "Each child has a 25% chance of genotype SS, with 50% expected to be AS carriers",
+   "Each parent has a 25% chance of passing the S allele at fertilisation"
+  ],
+  "correctAnswer": "Each child has a 25% chance of genotype SS, with 50% expected to be AS carriers",
+  "explanation": "AS crossed with AS gives AA, AS, AS and SS, so each child has a 25% chance of the sickle-cell genotype SS and a 50% chance of being an AS carrier. This is why genotype testing is offered widely in Nigeria before marriage. Carriers have a selective advantage in malaria areas, which keeps the allele common. Half of the children carry the allele (AS) while half of each parent's gametes carry S, so the SS figure per child is one quarter, not one half.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q21",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q21",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "At the molecular level, the haemoglobin of a sickle-cell patient differs from normal haemoglobin because of a single base change in the beta-globin gene. Which statement is correct about this mutation?",
+  "options": [
+   "A whole chromosome is missing from the red blood cells",
+   "Two bases are deleted from every codon of the gene",
+   "The mutation lies in the father's mitochondria and passes only to sons",
+   "A single base substitution replaces glutamic acid with valine in the beta-globin chain"
+  ],
+  "correctAnswer": "A single base substitution replaces glutamic acid with valine in the beta-globin chain",
+  "explanation": "One base substitution (GAG to GUG) in the sixth codon places valine where glutamic acid belongs, and the altered haemoglobin polymerises when oxygen is low, deforming the red cell into a sickle. This is the classic example of how one base change can cause a clinical disease, and it underlies screening programmes. Whole chromosomes are not deleted from red cells, codons do not each lose bases, and the mutation is autosomal, not mitochondrial.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q22",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q22",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "In a biotechnology lesson, the human insulin gene is inserted into a plasmid which is then returned to a bacterium so the bacterium manufactures human insulin. Which enzyme joins the gene and the plasmid together?",
+  "options": [
+   "DNA ligase, which seals the sugar-phosphate backbone after cutting enzymes open the plasmid",
+   "Restriction endonuclease, which joins the sticky ends together",
+   "DNA polymerase, which transcribes the plasmid into mRNA",
+   "Helicase, which unwinds the plasmid for insertion"
+  ],
+  "correctAnswer": "DNA ligase, which seals the sugar-phosphate backbone after cutting enzymes open the plasmid",
+  "explanation": "Restriction endonucleases cut the plasmid and the gene to leave matching sticky ends, and DNA ligase then seals the sugar-phosphate backbone to make the recombinant molecule. Without ligase the inserted gene falls out during replication, and this pairing of cut-then-ligate is the backbone of genetic engineering. Restriction enzymes cut rather than join, polymerase copies DNA, and unwinding for replication is not the step that seals an insert.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q23",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q23",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A farmer plants Bt cotton engineered to produce a protein toxic to bollworms, and the crop needs fewer insecticide sprays than the local variety. Which statement is correct about this crop?",
+  "options": [
+   "The cotton was sprayed with bacteria that kill bollworms on the leaf",
+   "A bacterial gene was transferred into the plant so it makes its own insecticide",
+   "The cotton was bred by crossing it with a bollworm-resistant wild grass",
+   "The cotton was treated with a chemical that removes all its genes"
+  ],
+  "correctAnswer": "A bacterial gene was transferred into the plant so it makes its own insecticide",
+  "explanation": "Bt cotton is transgenic: a gene from the bacterium Bacillus thuringiensis was transferred into the plant, and the plant now makes a toxin that is harmless to humans but lethal to bollworms. Cutting sprays lowers cost and reduces poisoning risk to farm workers. The bacteria are not sprayed, conventional crossing cannot move a bacterial gene into cotton, and no treatment removes genes.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q24",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q24",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Two plants grown from one split seed are planted a metre apart; one receives manure weekly and grows taller than its twin. Which statement is correct?",
+  "options": [
+   "Their phenotypes and genotypes are both identical because they are twins",
+   "Manure changes the genes of the treated plant",
+   "Their genotypes are identical but their phenotypes differ because of the environment",
+   "The taller plant must have a different genotype"
+  ],
+  "correctAnswer": "Their genotypes are identical but their phenotypes differ because of the environment",
+  "explanation": "Phenotype is genotype expressed in an environment; identical genes with different treatment give different heights, exactly as identical twins differ in build with different diets. Nutrition, light and disease therefore modify phenotype without altering genotype, which is why acquired characters are not inherited. The taller plant's genes are unchanged, and a plant's phenotype differs from its genotype by definition.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q25",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q25",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "The human ABO blood group is controlled by three alleles, IA, IB and i, although any one person carries only two of them. Which statement is correct?",
+  "options": [
+   "A person can carry three alleles of the ABO gene",
+   "The ABO system is an example of sex linkage",
+   "IA and IB are both recessive to i",
+   "The system shows multiple alleles, with IA and IB codominant and i recessive"
+  ],
+  "correctAnswer": "The system shows multiple alleles, with IA and IB codominant and i recessive",
+  "explanation": "The presence of three allele forms for one gene in the population is multiple allelism, and within the individual IA and IB are codominant with i recessive. The system is a standard teaching example because it combines multiple alleles, codominance and recessiveness at once. Only two alleles fit into a diploid individual, ABO genes are autosomal, and i is the recessive one.",
+  "difficulty": "easy",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q26",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q26",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "During a genetics revision class in an Enugu secondary school, students cut out five cards labelled nucleotide base, gene, DNA molecule, chromosome and nucleus, and the teacher asks each group to arrange the five terms from the smallest unit to the largest before checking the textbook diagram on the board. The groups argue about whether a chromosome is really larger than the DNA molecule it is made of, and about where the gene belongs between the base and the chromosome. A student arranges the terms in order of increasing size: nucleus, chromosome, DNA molecule, gene, nucleotide base. Which order is correct?",
+  "options": [
+   "Base → gene → DNA molecule → chromosome → nucleus",
+   "Gene → base → chromosome → DNA molecule → nucleus",
+   "DNA molecule → gene → chromosome → nucleus → base",
+   "Chromosome → gene → DNA molecule → base → nucleus"
+  ],
+  "correctAnswer": "Base → gene → DNA molecule → chromosome → nucleus",
+  "explanation": "The hierarchy runs base (nucleotide), then gene (a coding sequence), then DNA molecule with its histones, then chromosome (one long DNA molecule), then nucleus, each level including the smaller. This ordering is used when explaining how a single base change can affect a whole chromosome-bearing trait. Reversing levels or placing a chromosome inside a DNA molecule is the common slip.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q27",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q27",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A couple in their forties in Jos has a child with Down syndrome; chromosome analysis shows 47 chromosomes with three copies of chromosome 21. Which statement is correct?",
+  "options": [
+   "A mutation in a single gene on chromosome 21 causes the syndrome",
+   "Non-disjunction produced an egg with 24 chromosomes, leaving the child with three copies of chromosome 21",
+   "The father's sperm lost a chromosome during mitosis",
+   "The condition was caused by unclean water during pregnancy"
+  ],
+  "correctAnswer": "Non-disjunction produced an egg with 24 chromosomes, leaving the child with three copies of chromosome 21",
+  "explanation": "Non-disjunction during meiosis left the egg with 24 chromosomes, so the zygote carries trisomy 21; the risk rises sharply with maternal age, which is why amniocentesis is offered to older mothers. Karyotyping is the diagnostic route, and the features of the syndrome follow from the gene dosage of the extra chromosome. It is a chromosome-number error rather than a single-gene mutation, it happened in meiosis rather than in mitosis, and no drinking water causes it.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q28",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q28",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A karyotype shows a tall male with 47 chromosomes including XXY, reduced fertility and sparse body hair, a condition known as Klinefelter syndrome. Which statement explains the karyotype?",
+  "options": [
+   "A deletion removed the Y chromosome",
+   "Non-disjunction in mitosis of the nerve cells produced the extra X",
+   "Non-disjunction of the sex chromosomes during meiosis gave an extra X, an XXY karyotype",
+   "The condition is an autosomal recessive trait inherited from carrier parents"
+  ],
+  "correctAnswer": "Non-disjunction of the sex chromosomes during meiosis gave an extra X, an XXY karyotype",
+  "explanation": "The extra X arose when the sex chromosomes failed to separate (non-disjunction) in meiosis, producing a sperm or egg with two sex chromosomes that combined with the other gamete. Such sex-chromosome non-disjunction underlies several clinical karyotypes, which is why clinicians order karyotyping rather than blame a single gene. The Y is present, the error is meiotic rather than somatic-mitotic, and the trait is chromosomal, not autosomal recessive.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q29",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q29",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A paternity dispute in a court in Kaduna is settled by DNA profiling: samples are cut with restriction enzymes, separated by gel electrophoresis and compared band by band. Which statement is correct?",
+  "options": [
+   "DNA profiles are identical in all unrelated people",
+   "The test compares blood groups only",
+   "The child's bands must all match the father's bands exactly",
+   "Bands from a child are half-inherited from the father's profile, allowing a match"
+  ],
+  "correctAnswer": "Bands from a child are half-inherited from the father's profile, allowing a match",
+  "explanation": "Half of a child's bands come from the father and half from the mother, so matching paternal bands establishes paternity, while mismatches exclude. The variable regions used make profiles individual like fingerprints, which is why the same method solves crimes. Profiles differ between unrelated people, the test reads DNA bands rather than blood groups, and all bands cannot come from one parent.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed",
+  "imageSuggestion": "Draw a gel electrophoresis result with three vertical lanes labelled mother, child and father: each lane shows a set of horizontal dark bands at different heights, with dashed lines connecting each band in the child's lane to the matching band in either the mother's or the father's lane, and one band in the alleged father's lane that matches nothing."
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q30",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q30",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "Dolly the sheep was produced by transferring the nucleus of an udder cell into an enucleated egg and implanting it into a surrogate mother. Which statement about the clone is correct?",
+  "options": [
+   "Dolly's nuclear DNA came from the udder cell donor, so she is genetically identical to that donor",
+   "Dolly inherited half her genes from the surrogate mother",
+   "Dolly's DNA was copied from both the egg and the surrogate",
+   "The egg's own nucleus remained and supplied most of the genes"
+  ],
+  "correctAnswer": "Dolly's nuclear DNA came from the udder cell donor, so she is genetically identical to that donor",
+  "explanation": "The nuclear genome came from the udder cell, so Dolly matched that donor, with only a small mitochondrial contribution from the egg; the surrogate contributed no genes. Somatic-cell nuclear transfer is used in pharming and in conservation efforts to preserve threatened lineages. The surrogate gives no genes, nuclear and mitochondrial sources are mixed rather than both nuclear, and the egg's own nucleus must be removed first.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q31",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q31",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A market trader sells bread risen with yeast, cheese made by bacterial action on milk, and garri pressed from cassava fermented after peeling. Which statement about these processes is correct?",
+  "options": [
+   "Only plants can cause fermentation; animals only spoil food",
+   "Microorganisms ferment sugars and other substrates, producing gas, acid and flavour compounds",
+   "Fermentation requires oxygen at every stage and produces alcohol only",
+   "Fermentation stops as soon as the microorganisms die"
+  ],
+  "correctAnswer": "Microorganisms ferment sugars and other substrates, producing gas, acid and flavour compounds",
+  "explanation": "In each case microorganisms respire anaerobically: yeast ferments sugar to carbon dioxide, which raises bread, and to alcohol; Lactobacillus ferments lactose to lactic acid in cheese; and fermenting cassava reduces its cyanide while developing flavour — the biochemical basis of these Nigerian trades. Fermentation is anaerobic rather than oxygen-requiring, it is not limited to plants, and live microbes are the agents, so the process stops when they die.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q32",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q32",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "The heights of 100 students in a class range continuously from 145 cm to 185 cm, while the ability to roll the tongue is either present or absent with no intermediate forms. Which statement is correct?",
+  "options": [
+   "Height is discontinuous and tongue-rolling is continuous",
+   "Both traits are controlled by single genes only",
+   "Height shows continuous variation controlled by many genes and environment; tongue-rolling shows discontinuous variation",
+   "Continuous variation never occurs in humans"
+  ],
+  "correctAnswer": "Height shows continuous variation controlled by many genes and environment; tongue-rolling shows discontinuous variation",
+  "explanation": "Height varies continuously because many genes and nutrition both contribute, while tongue-rolling is a single-gene trait with two alternative states — the usual classroom contrast. Continuous traits are measured and plotted as curves, discontinued traits counted as ratios. Neither statement reverses the two, single genes do not produce a smooth continuum, and height is the clearest example of continuous human variation.",
+  "difficulty": "medium",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ },
+ {
+  "id": "rebuild-biology-genetics-molecular-biology-q33",
+  "coreId": "rebuild-biology-genetics-molecular-biology-q33",
+  "provenance": "original",
+  "variant": "B",
+  "track": [
+   "jamb",
+   "global"
+  ],
+  "domain": "highschool",
+  "topicSlug": "genetics-molecular-biology",
+  "styleBoard": "JAMB",
+  "type": "mcq",
+  "questionText": "A pedigree chart of albinism shows two unaffected parents producing an affected child, with the trait skipping a generation and affecting both sexes equally. Which statement is correct?",
+  "options": [
+   "Albinism is dominant because it skips a generation",
+   "Albinism is sex-linked because only males appear affected in the chart",
+   "Albinism came from the child's diet",
+   "Albinism is recessive, so the unaffected parents must both be carriers and the affected child is homozygous recessive"
+  ],
+  "correctAnswer": "Albinism is recessive, so the unaffected parents must both be carriers and the affected child is homozygous recessive",
+  "explanation": "A recessive trait appears when two carriers meet, so unaffected parents each contribute a recessive allele and the affected child is homozygous; equal effect in both sexes excludes sex linkage. This quiet passage through carriers is why recessive disorders persist in populations, and why cousin marriages raise the recurrence risk. Dominant traits appear in every generation, sex linkage skews to males, and diet does not set the genotype.",
+  "difficulty": "hard",
+  "sourceExam": "original-exam-style",
+  "reviewStatus": "needs-human-review",
+  "selfCheck": "passed"
+ }
+]

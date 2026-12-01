@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M320 60 L320 90" stroke-width="3"/>
+<ellipse cx="320" cy="82" rx="16" ry="10" fill="#fecaca" stroke-width="3"/>
+<path d="M320 90 L320 210" stroke-width="3"/>
+<path d="M290 120 C 260 130, 250 170, 268 200 C 290 210, 300 170, 295 140 Z" stroke-width="2.5"/>
+<path d="M350 120 C 380 130, 390 170, 372 200 C 350 210, 340 170, 345 140 Z" stroke-width="2.5"/>
+<path d="M285 230 C 250 230, 235 300, 285 320 C 330 320, 355 260, 350 230 Z" stroke-width="3"/>
+<circle cx="300" cy="280" r="9" stroke-width="2.5"/>
+<circle cx="330" cy="288" r="9" stroke-width="2.5"/>
+<path d="M320 90 L306 274" stroke="#b45309" stroke-width="3" stroke-dasharray="8 6"/>
+<circle cx="320" cy="82" r="5" fill="#fde68a" stroke="#0f172a"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="345" y="86">stigma</text>
+<text x="345" y="150">style</text>
+<text x="365" y="240">ovary</text>
+<text x="360" y="285">ovules</text>
+<text x="180" y="200" fill="#b45309">pollen tube growing down the style</text>
+
+</g>
+</svg>

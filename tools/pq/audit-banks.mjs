@@ -36,14 +36,36 @@ const BANKS = [
   "agricultural-science",
   "literature-in-english",
 ];
+
+/**
+ * The expected size per canonical bank. The 2026-12-01 rebuild replaced the
+ * four owner-named subjects (English, Mathematics, Physics, Biology) with
+ * 200 content-rich questions each — the old 500-per-subject generator banks
+ * were deleted with the questions they had seeded. The other eight canonical
+ * banks still hold their 500, and this proof run still locks each bank to its
+ * own declared size rather than pretending the four are unchanged.
+ */
+const EXPECT = {
+  english: 200,
+  mathematics: 200,
+  physics: 200,
+  biology: 200,
+};
+const DEFAULT_COUNT = 500;
 const ROOT = new URL("../../", import.meta.url).pathname;
 const argv = process.argv.slice(2);
 const countArg = argv.find((a) => /^--count=\d+$/.test(a));
 const EXPECTED = countArg ? Number(countArg.split("=")[1]) : null;
 const files = argv.filter((a) => !a.startsWith("--"));
 const explicit = files.length > 0;
-// A requested count always wins; otherwise only the canonical run is locked to 500.
-const WANT = EXPECTED ?? (explicit ? null : 500);
+// A requested count always wins; a named file without --count reports its own
+// size; the canonical run locks each bank to its EXPECT entry (default 500).
+const WANT = EXPECTED ?? (explicit ? null : null);
+const wantFor = (rel) => {
+  if (explicit) return null;
+  const name = String(rel).replace(/\.json$/, "");
+  return EXPECT[name] ?? DEFAULT_COUNT;
+};
 const targets = files.length
   ? files
   : BANKS.map((s) =>
@@ -95,8 +117,9 @@ for (const rel of targets) {
     continue;
   }
   const where = (i) => `${rel}[${i}]`;
-  if (WANT !== null && rows.length !== WANT) {
-    errors.push(`${rel}: has ${rows.length} items, expected exactly ${WANT}`);
+  const want = WANT ?? wantFor(rel);
+  if (want !== null && rows.length !== want) {
+    errors.push(`${rel}: has ${rows.length} items, expected exactly ${want}`);
   }
 
   const ids = new Set();
