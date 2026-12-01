@@ -6,6 +6,7 @@ import Greeting from "@/components/dashboard/Greeting";
 import BattlePlanHero from "@/components/dashboard/TodaysPath";
 import UniversityToday from "@/components/dashboard/UniversityToday";
 import WeekTimeline from "@/components/progress/WeekTimeline";
+import HighSchoolMomentum from "@/components/dashboard/HighSchoolMomentum";
 import Landing from "@/components/landing/Landing";
 import { LogoMark } from "@/components/brand/Logo";
 import AnalyticsBeacon from "@/components/dashboard/AnalyticsBeacon";
@@ -74,6 +75,10 @@ export default async function Home() {
                 own header link reaches the plan — Home carries no orphan
                 duplicate of it (one door per destination, one door per screen). */}
             <WeekTimeline domain={domain} />
+            {/* The rewards strip: what the student has actually earned, in one
+                compact row. It carries no action of its own — the plan hero
+                above stays the only "what now" on this screen. */}
+            <HighSchoolMomentum userId={user.id} />
           </>
         )}
       </section>
