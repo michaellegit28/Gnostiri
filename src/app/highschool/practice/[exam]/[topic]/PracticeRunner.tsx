@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { canonicalOrder, shuffleForSession } from "@/lib/question-shuffle";
 import Link from "next/link";
 import useDialogFocus from "@/components/ui/useDialogFocus";
 import { useAuth } from "@/context/AuthContext";
@@ -162,7 +163,22 @@ export default function PracticeRunner({
 
   const transitionRef = useDialogFocus<HTMLDivElement>(phase === "transition");
 
-  const section = sections[sectionIndex];
+  // Every student gets the same SET in their own order (owner directive): the
+  // seed is this attempt's session id, so nobody sitting the same topic sees
+  // the same sequence, and a retake/review replays identically because the seed
+  // is stored with the session. Before the attempt exists the overview shows the
+  // paper's own order — there is nothing to be fair against yet. Sections keep
+  // their paper order (objectives, then theory); only items inside a section
+  // shuffle.
+  const orderedSections = useMemo(
+    () =>
+      sessionId
+        ? sections.map((s) => ({ ...s, questions: shuffleForSession(s.questions, sessionId) }))
+        : canonicalOrder(sections),
+    [sections, sessionId]
+  );
+
+  const section = orderedSections[sectionIndex];
   const question = section?.questions[questionIndex];
   const sectionAnswers = section ? answers[section.sectionId] ?? {} : {};
 
@@ -194,7 +210,7 @@ export default function PracticeRunner({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not start session");
       setSessionId(data.sessionId);
-      const first = sections[0];
+      const first = orderedSections[0];
       const startRes = await fetch("/api/practice/section/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -282,11 +298,11 @@ export default function PracticeRunner({
         const data = await draftRes.json();
         throw new Error(data.error || "Could not save section");
       }
-      const isLast = sectionIndex >= sections.length - 1;
+      const isLast = sectionIndex >= orderedSections.length - 1;
       if (isLast) {
         await submitSession();
       } else {
-        const next = sections[sectionIndex + 1];
+        const next = orderedSections[sectionIndex + 1];
         const startRes = await fetch("/api/practice/section/start", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -310,7 +326,7 @@ export default function PracticeRunner({
   }
 
   function advanceToNextSection() {
-    const next = sections[sectionIndex + 1];
+    const next = orderedSections[sectionIndex + 1];
     setSectionIndex((i) => i + 1);
     setQuestionIndex(0);
     setPhase("section");
@@ -398,7 +414,7 @@ export default function PracticeRunner({
       {phase === "overview" && (
         <div className="space-y-4">
           <RevealModeSwitch mode={revealMode} onChange={setRevealMode} />
-          {sections.map((s) => (
+          {orderedSections.map((s) => (
             <div key={s.sectionId} className="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg font-serif font-bold">{s.sectionName}</h2>
@@ -582,7 +598,7 @@ export default function PracticeRunner({
                 disabled={busy}
                 className="inline-flex items-center gap-2 min-h-11 rounded-lg bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                {busy ? "Saving…" : sectionIndex < sections.length - 1 ? "Complete section" : "Finish & submit"}
+                {busy ? "Saving…" : sectionIndex < orderedSections.length - 1 ? "Complete section" : "Finish & submit"}
               </button>
             )}
           </div>
@@ -603,7 +619,7 @@ export default function PracticeRunner({
             <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
             <h2 className="text-xl font-serif font-bold">{section?.transitionMessage ?? "Section complete."}</h2>
             <p className="text-sm text-slate-400">
-              Next up: {sections[sectionIndex + 1]?.sectionName ?? ""} — earlier sections are now locked.
+              Next up: {orderedSections[sectionIndex + 1]?.sectionName ?? ""} — earlier sections are now locked.
             </p>
             <button
               type="button"
