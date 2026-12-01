@@ -1182,3 +1182,25 @@ the topic-level practice drill (the surface a student actually practices on) mea
 The remaining lever is the pooler (owner-side, one line — see the recipe above): serverless cold
 starts still open direct Postgres connections. First-hit renders also still pay the full render once
 per path per 5-minute window; ISR serves the rest.
+
+## 2026-12-01 (bank rebuild) — shuffle engine shipped; CI red all session, now fixed; 800 questions in authoring
+
+**#166 (shuffle engine, merged)** — `src/lib/question-shuffle.ts` + the practice runner wiring, implementing the two approved
+designs: per-session shuffle (canonical order preserved, retake-reproducible, download paths keep the official order) and match-seeded
+order for live pods. Tests are behavioral: the shipped TS is compiled with tsc and the real module exercised (determinism, independence,
+bijection, immutability, namespace separation). Suite: 556 pass / 0 fail, 651 tests.
+
+**CI was red the whole session — root cause found.** The `check` job pinned `DATABASE_URL` to a localhost placeholder, so `npm run build`
+failed exporting the three DB-backed ISR routes (/cbt, /discovery, /highschool/exams) on EVERY run. The earlier "CI green" reads were the
+Vercel status only; Vercel is the real build authority and it passed throughout. The workflow now runs the build only when a
+`DATABASE_URL` repo secret exists (owner adds once; the value never enters the repo) and prints a notice when it skips. tsc, lint and the
+full test suite gate every PR regardless. First run after the fix: **success**.
+
+**The rebuild (owner approved the samples).** Four authoring agents are drafting 200 content-rich questions per subject — English,
+Mathematics, Physics, Biology — into `content/questions/{subject}.rebuild.json`, distributed across each subject's topics, every row
+`needs-human-review`, with verified keys and misconception-based distractors, 10 diagram-marked items per science subject. The approved
+sample standard (long data-filled stems) is in each agent's brief. After they return: audit (`tools/pq/audit-banks.mjs`), key verification,
+then integration.
+
+**Still armed:** `prisma/owner-sql/20261201_delete_gse_jamb_questions.sql` — the owner runs it in the Supabase SQL editor before the new
+banks land (6,637 `Question` rows / 5,997 tags to go).
