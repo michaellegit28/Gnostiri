@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M300 60 C 220 90, 190 200, 300 340 C 410 200, 380 90, 300 60 Z" fill="#fef3c7" fill-opacity="0.6" stroke-width="3"/>
+<path d="M300 60 C 260 62, 235 90, 232 120 C 240 150, 275 158, 300 156" stroke-width="2.5"/>
+<ellipse cx="258" cy="130" rx="14" ry="22" fill="#dbeafe" stroke-width="2.5"/>
+<path d="M232 210 L480 210" stroke="#ef4444" stroke-width="2.5"/>
+<path d="M120 210 L232 210" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M112 202 L128 202 M112 218 L128 218" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M120 120 L160 150 L200 120" stroke="#7c3aed" stroke-width="3"/>
+<path d="M200 120 L160 150 L200 180" stroke-width="0"/>
+<path d="M200 120 L200 180" stroke-width="0"/>
+<circle cx="300" cy="240" r="34" fill="#fecaca" stroke-width="2.5"/>
+<path d="M360 130 L360 300" stroke-width="2" stroke-dasharray="7 6"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="100" y="190">distant object — parallel rays</text>
+<text x="150" y="105" fill="#7c3aed">diverging lens, f = 0.50 m</text>
+<text x="318" y="245" fill="#b91c1c">focus falls in FRONT of the retina</text>
+<text x="330" y="130">retina</text>
+<text x="150" y="370">short-sighted eye — power prescribed = −2.0 D</text>
+
+</g>
+</svg>

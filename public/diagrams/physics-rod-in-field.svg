@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<rect x="120" y="90" width="90" height="220" fill="#fee2e2" stroke-width="3"/>
+<rect x="430" y="90" width="70" height="220" fill="#dbeafe" stroke-width="3"/>
+<path d="M210 200 L300 200 M300 200 L340 200 L360 200 L430 200" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="10 8"/>
+<path d="M185 150 L185 150" stroke-width="0"/>
+<path d="M165 130 L165 270" stroke="#b45309" stroke-width="4"/>
+<path d="M165 118 L165 270" stroke-width="0"/>
+<path d="M165 122 L155 145 L175 145 Z" fill="#b45309"/>
+<path d="M165 200 L215 200" stroke="#b45309" stroke-width="2.5"/>
+<path d="M165 200 L260 260" stroke="#0f172a" stroke-width="3"/>
+<path d="M248 246 L262 262 L244 268" stroke="#0f172a" stroke-width="0" fill="#0f172a"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="138" y="215" font-size="20" font-weight="700">N</text>
+<text x="455" y="215" font-size="20" font-weight="700">S</text>
+<text x="230" y="180" fill="#0ea5e9">B = 0.40 T</text>
+<text x="185" y="112" fill="#b45309">I = 5.0 A</text>
+<text x="272" y="252">F = 0.40 N</text>
+<text x="150" y="300">copper rod, l = 0.20 m</text>
+<text x="120" y="340">field runs from N to S</text>
+
+</g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M180 110 L380 110 A 100 100 0 0 0 180 310 Z" fill="#dbeafe" fill-opacity="0.55" stroke-width="3"/>
+<path d="M180 210 L380 210" stroke-width="1.5" stroke-dasharray="7 6"/>
+<path d="M60 210 L280 210" stroke="#b45309" stroke-width="3"/>
+<path d="M280 210 L330 172" stroke="#0ea5e9" stroke-width="3"/>
+<path d="M280 210 L280 160" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M280 160 L272 174 M280 160 L288 174" stroke-width="1.5"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="52" y="200" fill="#b45309">ray enters along the radius — no bending at the flat face</text>
+<text x="300" y="150" fill="#0ea5e9">refracted ray grazes the surface at 30°</text>
+<text x="196" y="340">glass, n = 2.0</text>
+<text x="255" y="188">normal</text>
+<text x="300" y="228">critical angle = 30°</text>
+
+</g>
+</svg>

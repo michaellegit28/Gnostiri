@@ -511,7 +511,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "Draw two connected vertical cylinders of different bore filled with oil: a small piston of area 0.005 m² pushed by a 40 N hand force on the left, and a wide piston of area 0.50 m² lifting a load on the right, with the equal-pressure arrows labelled and a return valve joining the two chambers."
+  "imageSuggestion": "Draw two connected vertical cylinders of different bore filled with oil: a small piston of area 0.005 m² pushed by a 40 N hand force on the left, and a wide piston of area 0.50 m² lifting a load on the right, with the equal-pressure arrows labelled and a return valve joining the two chambers.",
+  "imageUrl": "/diagrams/physics-hydraulic-press.svg"
  },
  {
   "id": "rebuild-physics-mechanics-q20",
@@ -539,7 +540,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "Draw a 2.0 m plank balanced on a triangular pivot at its centre: a 60 N weight hanging 0.40 m to the left of the pivot, and a 40 N weight on the right at 0.60 m, with dashed vertical lines from each weight to the pivot and equal clockwise and anticlockwise moment arrows."
+  "imageSuggestion": "Draw a 2.0 m plank balanced on a triangular pivot at its centre: a 60 N weight hanging 0.40 m to the left of the pivot, and a 40 N weight on the right at 0.60 m, with dashed vertical lines from each weight to the pivot and equal clockwise and anticlockwise moment arrows.",
+  "imageUrl": "/diagrams/physics-pivoted-plank.svg"
  },
  {
   "id": "rebuild-physics-mechanics-q21",
@@ -648,7 +650,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "Draw a laboratory bench 5.0 m high with a ball leaving the horizontal edge at 3.0 m/s: show the horizontal dashed line, the curved fall, dashed measurement lines for the 1.0 s time of flight and the 3.0 m horizontal landing distance."
+  "imageSuggestion": "Draw a laboratory bench 5.0 m high with a ball leaving the horizontal edge at 3.0 m/s: show the horizontal dashed line, the curved fall, dashed measurement lines for the 1.0 s time of flight and the 3.0 m horizontal landing distance.",
+  "imageUrl": "/diagrams/physics-projectile-bench.svg"
  },
  {
   "id": "rebuild-physics-mechanics-q25",
@@ -1351,7 +1354,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "Draw a series circuit: a 12 V battery, a 3.0 kΩ resistor and a 6.0 kΩ resistor in series, with a voltmeter connected across the 3.0 kΩ resistor only, labelled 4.0 V, and a second voltmeter across the pair labelled 12 V."
+  "imageSuggestion": "Draw a series circuit: a 12 V battery, a 3.0 kΩ resistor and a 6.0 kΩ resistor in series, with a voltmeter connected across the 3.0 kΩ resistor only, labelled 4.0 V, and a second voltmeter across the pair labelled 12 V.",
+  "imageUrl": "/diagrams/physics-potential-divider.svg"
  },
  {
   "id": "rebuild-physics-electricity-magnetism-q11",
@@ -1595,7 +1599,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "Draw a straight horizontal copper rod 0.20 m long between the poles of a magnet, field lines running from the labelled north pole to the south pole, a current arrow along the rod, and a labelled force arrow of 0.40 N perpendicular to both."
+  "imageSuggestion": "Draw a straight horizontal copper rod 0.20 m long between the poles of a magnet, field lines running from the labelled north pole to the south pole, a current arrow along the rod, and a labelled force arrow of 0.40 N perpendicular to both.",
+  "imageUrl": "/diagrams/physics-rod-in-field.svg"
  },
  {
   "id": "rebuild-physics-electricity-magnetism-q20",
@@ -2325,7 +2330,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "Draw a ray of light in air striking one flat face of a rectangular glass block at 30° to the normal: mark the normal, the incident ray, the refracted ray inside the block bending towards the normal, and the emergent ray leaving the far face parallel to the incident ray."
+  "imageSuggestion": "Draw a ray of light in air striking one flat face of a rectangular glass block at 30° to the normal: mark the normal, the incident ray, the refracted ray inside the block bending towards the normal, and the emergent ray leaving the far face parallel to the incident ray.",
+  "imageUrl": "/diagrams/physics-refraction-block.svg"
  },
  {
   "id": "rebuild-physics-waves-optics-q7",
@@ -2353,7 +2359,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "Draw a semicircular glass block with its flat face towards the observer and a ray entering along the radius to the centre of the flat side, refracted out of the curved surface at exactly 30° to the normal, with the normal drawn at the exit point."
+  "imageSuggestion": "Draw a semicircular glass block with its flat face towards the observer and a ray entering along the radius to the centre of the flat side, refracted out of the curved surface at exactly 30° to the normal, with the normal drawn at the exit point.",
+  "imageUrl": "/diagrams/physics-critical-angle.svg"
  },
  {
   "id": "rebuild-physics-waves-optics-q8",
@@ -2867,7 +2874,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "Draw a Young's double-slit arrangement: a laser, two slits 0.50 mm apart, and a screen 2.0 m away, with a central bright fringe, the screen markings showing bright fringes 2.4 mm apart labelled as the fringe spacing."
+  "imageSuggestion": "Draw a Young's double-slit arrangement: a laser, two slits 0.50 mm apart, and a screen 2.0 m away, with a central bright fringe, the screen markings showing bright fringes 2.4 mm apart labelled as the fringe spacing.",
+  "imageUrl": "/diagrams/physics-double-slit.svg"
  },
  {
   "id": "rebuild-physics-waves-optics-q27",
@@ -2895,7 +2903,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "Draw a myopic eye with parallel rays from a distant object brought to a focus in front of the retina, and then the same eye with a diverging spectacle lens of focal length 0.50 m placed in front of it, the rays now focused exactly on the retina."
+  "imageSuggestion": "Draw a myopic eye with parallel rays from a distant object brought to a focus in front of the retina, and then the same eye with a diverging spectacle lens of focal length 0.50 m placed in front of it, the rays now focused exactly on the retina.",
+  "imageUrl": "/diagrams/physics-myopic-eye.svg"
  },
  {
   "id": "rebuild-physics-waves-optics-q28",
@@ -5083,7 +5092,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "Draw a cross-section of a banked road bend: a road surface tilted at an angle to the horizontal, a car on the surface, the normal reaction drawn perpendicular to the surface with its horizontal component labelled as the centripetal force, and the weight drawn vertically downwards."
+  "imageSuggestion": "Draw a cross-section of a banked road bend: a road surface tilted at an angle to the horizontal, a car on the surface, the normal reaction drawn perpendicular to the surface with its horizontal component labelled as the centripetal force, and the weight drawn vertically downwards.",
+  "imageUrl": "/diagrams/physics-banked-road.svg"
  },
  {
   "id": "rebuild-physics-further-mechanics-fields-q19",

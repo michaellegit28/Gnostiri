@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<rect x="180" y="110" width="280" height="180" fill="#dbeafe" fill-opacity="0.55" stroke-width="3"/>
+<path d="M320 110 L320 290" stroke-width="1.5" stroke-dasharray="7 6"/>
+<path d="M120 60 L295 175" stroke="#b45309" stroke-width="3"/>
+<path d="M320 175 L390 145" stroke="#0ea5e9" stroke-width="3"/>
+<path d="M295 175 L330 175" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M330 175 L322 166 M330 175 L322 184" stroke-width="1.5"/>
+<path d="M390 145 L460 122" stroke="#0ea5e9" stroke-width="3"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="105" y="52" fill="#b45309">air</text>
+<text x="170" y="320">glass, n = 1.50</text>
+<text x="150" y="165">normal</text>
+<text x="240" y="215" fill="#b45309">incident ray, 30° to the normal</text>
+<text x="345" y="120" fill="#0ea5e9">refracted ray — bends towards the normal</text>
+<text x="430" y="112">air</text>
+
+</g>
+</svg>

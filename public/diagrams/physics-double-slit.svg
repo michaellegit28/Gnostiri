@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<rect x="60" y="60" width="26" height="60" fill="#f59e0b" stroke-width="2"/>
+<path d="M86 90 L160 130" stroke="#f59e0b" stroke-width="2.5"/>
+<path d="M160 130 L560 130" stroke-width="3"/>
+<path d="M190 130 L190 270" stroke-width="3"/>
+<path d="M212 130 L212 270" stroke-width="3"/>
+<path d="M188 200 L188 200" stroke-width="0"/>
+<path d="M186 200 L216 200" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M216 130 L560 160" stroke="#f59e0b" stroke-width="2"/>
+<path d="M216 130 L560 100" stroke="#f59e0b" stroke-width="2"/>
+<path d="M216 130 L560 220" stroke="#f59e0b" stroke-width="2"/>
+<rect x="560" y="40" width="16" height="320" fill="#e2e8f0" stroke-width="3"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="50" y="52" fill="#f59e0b">laser, λ = 600 nm</text>
+<text x="150" y="120">d = 0.50 mm</text>
+<text x="150" y="290">two slits</text>
+<text x="470" y="90">bright fringes</text>
+<text x="500" y="240">fringe spacing 2.4 mm</text>
+<text x="380" y="370">screen distance D = 2.0 m</text>
+<text x="150" y="150">central bright fringe</text>
+
+</g>
+</svg>

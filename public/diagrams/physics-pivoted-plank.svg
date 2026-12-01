@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M80 200 L560 200" stroke-width="3"/>
+<path d="M310 200 L340 200 L325 240 Z" fill="#0f172a"/>
+<path d="M325 240 L325 300" stroke-width="2"/>
+<path d="M180 200 L180 240" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M430 200 L430 260" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="150" y="240" width="60" height="34" fill="#e2e8f0"/>
+<rect x="400" y="260" width="60" height="34" fill="#e2e8f0"/>
+<path d="M325 200 L325 160" stroke-width="2"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="132" y="222">0.40 m</text>
+<text x="388" y="242">0.60 m</text>
+<text x="150" y="300">60 N</text>
+<text x="405" y="320">40 N</text>
+<text x="305" y="160">pivot</text>
+<text x="80" y="180">2.0 m plank, pivoted at its centre</text>
+
+</g>
+</svg>

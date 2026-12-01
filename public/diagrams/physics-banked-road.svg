@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M80 300 L340 190 L600 190" stroke-width="3"/>
+<path d="M340 190 L340 300" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M80 300 L80 190" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="196" y="196" width="80" height="34" rx="8" fill="#e2e8f0" stroke-width="3"/>
+<circle cx="218" cy="238" r="10" stroke-width="2.5"/>
+<circle cx="256" cy="238" r="10" stroke-width="2.5"/>
+<path d="M236 213 L236 150" stroke="#0ea5e9" stroke-width="3"/>
+<path d="M226 162 L236 146 L246 162" fill="#0ea5e9" stroke="#0ea5e9" stroke-width="0"/>
+<path d="M236 150 L300 150" stroke="#b45309" stroke-width="3"/>
+<path d="M290 140 L304 150 L290 160" fill="#b45309" stroke="#b45309" stroke-width="0"/>
+<path d="M236 213 L170 260" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 4"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="250" y="140" fill="#0ea5e9">normal reaction N</text>
+<text x="312" y="140" fill="#b45309">component of N — this is the centripetal force</text>
+<text x="86" y="330">banked surface — tilted towards the inside of the bend</text>
+<text x="200" y="300">no friction needed at the design speed</text>
+
+</g>
+</svg>

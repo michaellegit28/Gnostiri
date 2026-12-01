@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M140 360 L540 360" stroke-width="3"/>
+<rect x="140" y="120" width="220" height="26" fill="#e2e8f0" stroke-width="3"/>
+<path d="M360 133 L420 133" stroke="#b45309" stroke-width="3"/>
+<circle cx="360" cy="133" r="7" fill="#b45309" stroke="#b45309"/>
+<path d="M360 133 C 420 160, 480 250, 540 358" stroke="#b45309" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M360 133 L360 360" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M540 358 L560 358" stroke-width="2"/>
+<path d="M140 120 L140 60 L370 60" stroke-width="1.5" stroke-dasharray="6 5"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="425" y="128" fill="#b45309">3.0 m/s</text>
+<text x="150" y="105">5.0 m</text>
+<text x="470" y="250" fill="#b45309">t = 1.0 s</text>
+<text x="480" y="352" fill="#b45309">3.0 m</text>
+<text x="150" y="52">bench</text>
+<text x="150" y="385">ground</text>
+
+</g>
+</svg>
