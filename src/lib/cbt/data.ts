@@ -29,6 +29,8 @@ export interface CbtQuestionView {
   questionText: string;
   options: string[];
   hint: string | null;
+  /** The question's diagram, where one exists — carried so a CBT session shows the same figure the topic-practice surface shows. */
+  imageUrl: string | null;
 }
 
 export interface CbtSubjectPaper {
@@ -147,7 +149,9 @@ export async function sampleSubjectQuestions(code: string, subjectTopicId: strin
   if (!chosen.length) return null;
   const rows = await prisma.question.findMany({
     where: { id: { in: chosen } },
-    select: { id: true, type: true, questionText: true, options: true, hint: true, topicId: true },
+    // imageUrl is carried through so a diagram question keeps its figure in a
+    // CBT session exactly as it does in topic practice.
+    select: { id: true, type: true, questionText: true, options: true, hint: true, topicId: true, imageUrl: true },
   });
   return {
     topicId: root.id,
@@ -158,6 +162,7 @@ export async function sampleSubjectQuestions(code: string, subjectTopicId: strin
       questionText: r.questionText,
       options: Array.isArray(r.options) ? r.options.map(String) : [],
       hint: r.hint,
+      imageUrl: r.imageUrl ?? null,
     })),
   };
 }

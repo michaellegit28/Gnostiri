@@ -7,6 +7,7 @@
  * Answers live in React state mirrored to sessionStorage; grading happens
  * server-side on submit — this component never sees the answer key.
  */
+import QuestionFigure from "@/components/exam/QuestionFigure";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, ArrowLeft, ArrowRight, Bookmark, Grid3X3, X } from "lucide-react";
@@ -236,6 +237,7 @@ export default function ExamRunner({ paper }: { paper: CbtSessionPaper }) {
                 Hint: {activeQ.hint}
               </p>
             )}
+            <QuestionFigure imageUrl={activeQ.imageUrl} alt={activeQ.questionText} className="mb-4" />
             <h1 className="font-reading text-base leading-relaxed text-slate-100 md:text-lg">{activeQ.questionText}</h1>
 
             {paperTab === "objective" ? (
