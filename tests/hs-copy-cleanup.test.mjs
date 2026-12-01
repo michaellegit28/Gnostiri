@@ -58,7 +58,10 @@ test("the toggle vocabulary is 'High School or University' everywhere it is visi
   assert.match(q("src/components/chrome/LaneDropdown.tsx"), /aria-label="Choose High School or University"/, "the menu dropdown");
   assert.match(q("src/components/settings/LearningDomainControls.tsx"), /High School or University/, "settings");
   assert.match(q("src/lib/feature-tour.ts"), /Switch any time from the menu or Settings\./, "the tour");
-  assert.match(q("src/components/practice/PracticeGrid.tsx"), /Switch between High School and University in/, "the practice hub");
+  // Owner directive (2026-12-01): nothing outside the menu and Settings may
+  // lead a user toward the toggle — the practice hub used to spell out where
+  // the switch lived, and that direction was the thing to remove.
+  assert.doesNotMatch(q("src/components/practice/PracticeGrid.tsx"), /learning-domain-settings|Switch between High School and University/i, "the practice hub carries no lane-switch wayfinding");
 });
 
 test("the Study hub reads as an app, not a taxonomy", () => {

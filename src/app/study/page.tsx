@@ -136,14 +136,7 @@ export default async function StudyPage() {
       <p className="text-[11px] uppercase tracking-[0.3em] text-primary">Study</p>
       <h1 className="gn-title-gradient mt-3 font-serif text-3xl font-bold tracking-tight md:text-4xl">Study</h1>
       <p className="mt-3 max-w-2xl text-sm text-muted">
-        Everything for {domainLabel(domain)}, plus the tools that follow you everywhere.{" "}
-        <Link
-          href="/settings#learning-domain-settings"
-          className="font-semibold text-electric-text underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        >
-          Change school type in Settings
-        </Link>
-        .
+        Everything for {domainLabel(domain)}, plus the tools that follow you everywhere.
       </p>
       <div className="mt-6">
         <QuestionSearch domain={domain} />
