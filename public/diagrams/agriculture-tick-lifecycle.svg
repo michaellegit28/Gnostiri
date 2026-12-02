@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<ellipse cx="200" cy="110" rx="40" ry="24" fill="#fde68a" stroke-width="2.5"/>
+<text x="175" y="115" font-size="13">eggs</text>
+<ellipse cx="200" cy="210" rx="14" ry="9" fill="#fef3c7" stroke-width="2.5"/>
+<text x="225" y="215" font-size="13">larva (6 legs)</text>
+<ellipse cx="400" cy="210" rx="18" ry="11" fill="#fef3c7" stroke-width="2.5"/>
+<text x="425" y="215" font-size="13">nymph (8 legs)</text>
+<ellipse cx="400" cy="310" rx="22" ry="13" fill="#fef3c7" stroke-width="2.5"/>
+<text x="432" y="315" font-size="13">adult</text>
+<path d="M214 110 L200 196 M220 210 L382 210 M418 210 L400 297" stroke="#16a34a" stroke-width="2.5"/>
+<path d="M192 128 L198 140 M184 130 L190 142" stroke="#16a34a" stroke-width="2.5"/>
+<path d="M180 180 L172 200" stroke="#0f172a" stroke-width="2"/>
+<path d="M172 200 C 150 230, 160 280, 140 320" stroke-width="2.5"/>
+<text x="60" y="340" font-size="13">grass stem</text>
+<path d="M140 200 L140 320" stroke-width="2.5"/>
+<rect x="300" y="80" width="90" height="34" rx="16" fill="#e2e8f0" stroke-width="2.5"/>
+<text x="322" y="102" font-size="13">animal host</text>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="60" y="60">eggs are laid on the pasture and hatch into larvae</text>
+<text x="60" y="380">the larva climbs a grass stem and waits for a host to brush past</text>
+<text x="300" y="380">each stage feeds once, then drops off to moult</text>
+
+</g>
+</svg>

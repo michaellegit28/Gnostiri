@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<rect x="140" y="120" width="180" height="120" rx="8" fill="#dcfce7" stroke-width="3"/>
+<rect x="320" y="120" width="180" height="120" rx="8" fill="#fef3c7" stroke-width="3"/>
+<rect x="320" y="240" width="180" height="120" rx="8" fill="#e0f2fe" stroke-width="3"/>
+<rect x="140" y="240" width="180" height="120" rx="8" fill="#fee2e2" stroke-width="3"/>
+<text x="180" y="185" font-size="17">maize</text>
+<text x="365" y="185" font-size="17">cowpea</text>
+<text x="365" y="305" font-size="17">cassava</text>
+<text x="180" y="305" font-size="17">groundnut</text>
+<path d="M320 160 L340 160 M330 150 L340 160 L330 170" stroke="#16a34a" stroke-width="3"/>
+<path d="M410 240 L410 262 M400 252 L410 262 L420 252" stroke="#16a34a" stroke-width="3"/>
+<path d="M320 300 L300 300 M310 290 L300 300 L310 310" stroke="#16a34a" stroke-width="3"/>
+<path d="M230 240 L230 220 M220 230 L230 220 L240 230" stroke="#16a34a" stroke-width="3"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="430" y="150" fill="#16a34a">year 2</text>
+<text x="430" y="320" fill="#16a34a">year 3</text>
+<text x="120" y="320" fill="#16a34a">year 4</text>
+<text x="230" y="110" fill="#16a34a">year 1</text>
+<text x="140" y="390">the legume (cowpea) fixes nitrogen, so the next cereal crop needs less fertiliser</text>
+
+</g>
+</svg>

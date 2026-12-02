@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M120 130 L520 130 L520 200 L120 200 Z" fill="#dbeafe" stroke-width="3"/>
+<path d="M120 200 C 200 260, 300 320, 520 320 L520 200" fill="#bfdbfe" stroke-width="3"/>
+<path d="M200 140 L200 200" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M120 160 L120 200" stroke="#1d4ed8" stroke-width="2.5"/>
+<ellipse cx="300" cy="245" rx="26" ry="10" fill="#fef3c7" stroke-width="2.5"/>
+<path d="M326 245 L344 238 M326 245 L344 252" stroke="#b45309" stroke-width="2"/>
+<path d="M280 235 L288 235" stroke="#0f172a" stroke-width="1.5"/>
+<ellipse cx="400" cy="280" rx="20" ry="8" fill="#fef3c7" stroke-width="2"/>
+<path d="M420 280 L434 274 M420 280 L434 286" stroke="#b45309" stroke-width="2"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="150" y="120" fill="#1d4ed8">shallow spawning end</text>
+<text x="380" y="120">deep end — 1.8 m</text>
+<text x="150" y="370">earthen pond — the shallow end warms first and the fish spawn there</text>
+<text x="310" y="225">tilapia</text>
+
+</g>
+</svg>
