@@ -47,9 +47,16 @@ export async function buildCbtSession(
     durationSec = (minutesOverride && minutesOverride > 0 ? minutesOverride : perSubject * 75) * chosen.length;
   }
 
+  // Board-true counts: the locked first subject carries its own question
+  // count (JAMB: Use of English is 60), every other subject the per-subject
+  // count (40). A simulation is therefore 180 questions, not 4 x 40.
+  const firstCount = preset.sim?.firstSubjectQuestions ?? perSubject;
+
   const built: CbtSessionPaper["subjects"] = [];
-  for (const topicId of chosen) {
-    const paper = await sampleSubjectQuestions(preset.code, topicId, perSubject);
+  for (let index = 0; index < chosen.length; index += 1) {
+    const topicId = chosen[index];
+    const count = index === 0 ? firstCount : perSubject;
+    const paper = await sampleSubjectQuestions(preset.code, topicId, count);
     if (paper) built.push(paper);
   }
   if (!built.length) return { ok: false, error: "no questions available for the selected subjects", status: 409 };

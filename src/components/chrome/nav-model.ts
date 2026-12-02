@@ -17,6 +17,7 @@ import {
   BarChart3,
   FileBadge,
   Bell,
+  Upload,
   type LucideIcon,
 } from "lucide-react";
 import { isVisibleForAudience, type LearningDomain, type NavAudience } from "@/lib/learning-domain";
@@ -75,6 +76,7 @@ export const NAV_ZONES: NavZone[] = [
       { href: "/highschool/exams", label: GSE, icon: ClipboardList, audience: "highschool" },
       { href: "/highschool/study", label: "Textbook study", icon: BookOpen, audience: "highschool" },
       { href: "/cbt", label: "Timed CBT", icon: MonitorPlay, audience: "highschool" },
+      { href: "/highschool/contribute", label: "Contribute", icon: Upload, audience: "highschool" },
       // ── University — no Timed CBT; the advanced AI cluster lives in its own lane ──
       { href: "/university", label: "Courses", icon: GraduationCap, audience: "university" },
       { href: "/university/ai", label: "AI Studio", icon: Sparkles, audience: "university" },
