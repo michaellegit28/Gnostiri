@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * audit-banks.mjs — the rebuild deliverable proof, run over the 14 JAMB banks.
+ * audit-banks.mjs — the rebuild deliverable proof, run over the 16 JAMB banks.
  *
  * Gates (exit non-zero on any failure):
  *   1. each bank is a valid JSON array of the EXPECTED number of question objects
@@ -37,6 +37,8 @@ const BANKS = [
   "literature-in-english",
   "christian-religious-studies",
   "islamic-religious-studies",
+  "fine-art",
+  "history",
 ];
 
 /**
@@ -63,6 +65,8 @@ const EXPECT = {
   geography: 200,
   "literature-in-english": 200,
   accounting: 200,
+  "fine-art": 200,
+  history: 200,
 };
 const DEFAULT_COUNT = 500;
 const ROOT = new URL("../../", import.meta.url).pathname;
