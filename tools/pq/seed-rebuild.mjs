@@ -78,6 +78,8 @@ const SUBJECT_TITLES = {
   chemistry: "Chemistry", "agricultural-science": "Agricultural Science", economics: "Economics",
   government: "Government", commerce: "Commerce", accounting: "Accounting", geography: "Geography",
   "literature-in-english": "Literature in English",
+  "christian-religious-studies": "Christian Religious Studies",
+  "islamic-religious-studies": "Islamic Religious Studies",
 };
 
 const title = (slug) => slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -118,7 +120,8 @@ let grandRows = 0;
 
 for (const subject of subjects) {
   const bank = JSON.parse(readFileSync(join(ROOT, "content/questions", `${subject}.rebuild.json`), "utf8"));
-  const rootId = `jamb-${subject === "agricultural-science" ? "agriculture" : subject === "government" ? "government" : subject === "literature-in-english" ? "literature-in-english" : subject}`;
+  const boardId = "jamb"; // every rebuild bank is a JAMB bank; the root hangs off the board root
+  const rootId = `${boardId}-${subject}`;
 
   // the subject root, then one child per distinct bank slug (created only when
   // the slug has no existing child in the map)
@@ -129,7 +132,9 @@ for (const subject of subjects) {
   }
 
   const topics = [
-    { id: rootId, slug: rootId, title: SUBJECT_TITLES[subject] ?? title(subject), domain: "highschool", parentId: null, orderIndex: 0, isPublished: true, needsVerification: true },
+    // the root MUST hang off the board root: the CBT picker reads the direct
+    // children of the board topic, so a root with parentId null is invisible
+    { id: rootId, slug: rootId, title: SUBJECT_TITLES[subject] ?? title(subject), domain: "highschool", parentId: boardId, orderIndex: 0, isPublished: true, needsVerification: true },
   ];
   // Deduplicate by id: several slugs can map to the same existing child
   // (chemistry's atomic-structure, periodicity and

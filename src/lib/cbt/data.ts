@@ -109,6 +109,24 @@ export async function descendantTopicIds(rootId: string): Promise<string[]> {
   return ids;
 }
 
+/**
+ * The order a candidate sees subjects in — the way a registration form lists
+ * them, not by raw bank size. Without this, twelve equal 200-question banks
+ * came back in whatever order the database felt like, and the picker looked
+ * random.
+ */
+const SUBJECT_DISPLAY_ORDER = [
+  "english", "mathematics", "physics", "chemistry", "biology", "economics", "government",
+  "agricultural-science", "commerce", "accounting", "geography", "literature-in-english",
+  "christian-religious-studies", "islamic-religious-studies",
+];
+
+const displayRank = (topicId: string): number => {
+  const suffix = topicId.replace(/^[a-z]+-/, "");
+  const i = SUBJECT_DISPLAY_ORDER.indexOf(suffix);
+  return i === -1 ? SUBJECT_DISPLAY_ORDER.length : i;
+};
+
 /** Subjects (topic roots) with real question coverage for a board. */
 export async function boardSubjects(code: string): Promise<CbtSubjectOption[]> {
   // Subject roots are the DIRECT CHILDREN of the board root topic (id === code).
@@ -128,7 +146,9 @@ export async function boardSubjects(code: string): Promise<CbtSubjectOption[]> {
     });
     if (count > 0) out.push({ topicId: root.id, title: root.title, questionCount: count });
   }
-  return out.sort((a, b) => b.questionCount - a.questionCount);
+  return out.sort(
+    (a, b) => displayRank(a.topicId) - displayRank(b.topicId) || a.title.localeCompare(b.title)
+  );
 }
 
 /** Sample n MCQs for a subject from the board tree — answers stay server-side. */

@@ -9,11 +9,14 @@ import { Calculator, X } from "lucide-react";
  * Simple by design (the owner was explicit: not scientific): add, subtract,
  * multiply, divide, a decimal point, clear, and backspace. No powers, no
  * roots, no memory keys, no percent — the things that would make an exam
- * calculator a做题 shortcut rather than a arithmetic aid.
+ * calculator a shortcut rather than an arithmetic aid.
  *
- * It is a panel, not a page: it opens from the header's top-left button and
- * never moves focus away from the question behind it, and every key is a real
- * button with an accessible label so it is fully keyboard-operable.
+ * It is a panel, not a page: it opens from the button at the header's
+ * top-right and never moves focus away from the question behind it, and every
+ * key is a real button with an accessible label so it is fully
+ * keyboard-operable. The panel is OPAQUE — a see-through calculator over a
+ * live question is unreadable, and the answer options show straight through a
+ * translucent surface.
  */
 type Op = "+" | "-" | "×" | "÷" | null;
 
@@ -125,7 +128,7 @@ export default function SimpleCalculator() {
           ref={panelRef}
           role="dialog"
           aria-label="Calculator"
-          className="absolute left-4 top-full z-30 mt-2 w-56 rounded-2xl border border-line bg-bg/98 p-3 shadow-lg backdrop-blur"
+          className="absolute right-0 top-full z-30 mt-2 w-56 rounded-2xl border border-line bg-bg p-3 shadow-lg"
         >
           <output
             aria-live="polite"
