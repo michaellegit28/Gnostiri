@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Lock, Timer } from "lucide-react";
 import { CBT } from "@/lib/cbt/ui";
+import { naturalPracticeMinutes, presetFor } from "@/lib/cbt/config";
 import type { CbtSubjectOption } from "@/lib/cbt/data";
 import {
   BAND_NOTES,
@@ -337,7 +338,13 @@ export default function Step2Client({
               <span className={`mb-1 block text-xs font-semibold uppercase tracking-wider ${CBT.faint}`}>Questions per subject</span>
               <select
                 value={practiceCount}
-                onChange={(e) => setPracticeCount(Number(e.target.value))}
+                onChange={(e) => {
+                  const next = Number(e.target.value);
+                  // carry the natural duration with the count, but never
+                  // overwrite one the candidate set themselves
+                  setPracticeMinutes((minutes) => (minutes === naturalPracticeMinutes(presetFor(boardCode)!, practiceCount) ? naturalPracticeMinutes(presetFor(boardCode)!, next) : minutes));
+                  setPracticeCount(next);
+                }}
                 className="min-h-[48px] w-full rounded-xl border border-line bg-bg px-3 text-sm text-slate-100 focus:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 {practiceRules.countOptions.map((n) => <option key={n} value={n}>{n} questions</option>)}
