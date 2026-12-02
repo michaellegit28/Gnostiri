@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * audit-banks.mjs — the round-2 deliverable proof, run over the 12 JAMB banks.
+ * audit-banks.mjs — the rebuild deliverable proof, run over the 14 JAMB banks.
  *
  * Gates (exit non-zero on any failure):
  *   1. each bank is a valid JSON array of the EXPECTED number of question objects
@@ -36,6 +36,7 @@ const BANKS = [
   "agricultural-science",
   "literature-in-english",
   "christian-religious-studies",
+  "islamic-religious-studies",
 ];
 
 /**
@@ -58,6 +59,7 @@ const EXPECT = {
   "agricultural-science": 200,
   commerce: 200,
   "christian-religious-studies": 200,
+  "islamic-religious-studies": 200,
   geography: 200,
   "literature-in-english": 200,
 };
