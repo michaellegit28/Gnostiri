@@ -173,12 +173,15 @@ if (treeCounts) {
 }
 
 const coverage: SubjectCoverage[] = subjectTopics.map((subject) => {
-  const topics = childrenByParent.get(subject.id) ?? [];
-  let questionCount = countsByTopic.get(subject.id) ?? 0;
-  for (const topic of topics) {
-    topic.questionCount = countsByTopic.get(topic.id) ?? 0;
-    questionCount += topic.questionCount;
-  }
+  const all = childrenByParent.get(subject.id) ?? [];
+  // A topic with no questions is not drillable, so it is not listed. Empty
+  // nodes seeded by an earlier round (the "-full-syllabus" placeholders and
+  // legacy topic slugs) used to appear as rows with "0 q" and a dead link.
+  const topics = all
+    .map((topic) => ({ ...topic, questionCount: countsByTopic.get(topic.id) ?? 0 }))
+    .filter((topic) => topic.questionCount > 0);
+  const own = countsByTopic.get(subject.id) ?? 0;
+  const questionCount = topics.reduce((sum, t) => sum + t.questionCount, own);
   return {
     slug: subject.id.slice(boardCode.length + 1),
     title: subject.title,
@@ -277,9 +280,9 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
       <div className="max-w-6xl mx-auto space-y-10">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-slate-400">
-          <Link href="/highschool" className="rounded hover:text-electric-text transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">High School</Link>
+          <Link href="/highschool" className="inline-flex min-h-[36px] items-center rounded hover:text-electric-text transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">High School</Link>
           <ChevronRight className="w-4 h-4 text-slate-600" />
-          <Link href="/highschool/exams" className="rounded hover:text-electric-text transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Exams</Link>
+          <Link href="/highschool/exams" className="inline-flex min-h-[36px] items-center rounded hover:text-electric-text transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Exams</Link>
           <ChevronRight className="w-4 h-4 text-slate-600" />
           <span className="text-slate-100 font-medium">{examination.name.toUpperCase()}</span>
         </nav>
@@ -305,7 +308,7 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
           </h2>
           <div className="mx-auto grid max-w-3xl gap-3 pt-2 sm:grid-cols-3">
             <div className="rounded-xl border border-line bg-surface/50 p-3 text-left">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Marking</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Marking</p>
               <ul className="mt-1 space-y-0.5 text-xs text-slate-300">
                 {markingRules.map((rule) => (
                   <li key={rule}>{rule}</li>
@@ -313,7 +316,7 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
               </ul>
             </div>
             <div className="rounded-xl border border-line bg-surface/50 p-3 text-left">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Timing</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Timing</p>
               <ul className="mt-1 space-y-0.5 text-xs text-slate-300">
                 {blueprintPapers.length > 0 ? (
                   blueprintPapers.map((paper) => (
@@ -327,7 +330,7 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
               </ul>
             </div>
             <div className="rounded-xl border border-line bg-surface/50 p-3 text-left">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Difficulty in the bank</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Difficulty in the bank</p>
               {difficultyMix ? (
                 <>
                   <p className="mt-1 text-xs text-slate-300">
@@ -338,7 +341,7 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
                     <span className="bg-primary" style={{ width: `${difficultyMix.medium}%` }} />
                     <span className="bg-warning" style={{ width: `${difficultyMix.hard}%` }} />
                   </div>
-                  <p className="mt-1 text-[10px] text-subtle">measured across {difficultyMix.total.toLocaleString()} questions</p>
+                  <p className="mt-1 text-xs text-subtle">measured across {difficultyMix.total.toLocaleString()} questions</p>
                 </>
               ) : (
                 <p className="mt-1 text-xs text-slate-400">No tagged questions yet — the mix appears as the bank fills.</p>
@@ -483,7 +486,7 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
                       <li key={topic.id} className="flex items-center justify-between gap-3 text-sm">
                         <Link
                           href={`${sectionBase}/${subject.slug}/${topic.topicSlug}/study`}
-                          className="rounded text-slate-300 hover:text-electric-text transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                          className="inline-flex min-h-[36px] items-center rounded text-slate-300 hover:text-electric-text transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                           {topic.title}
                         </Link>
@@ -491,7 +494,7 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
                           <span>{topic.questionCount.toLocaleString()} q</span>
                           <Link
                             href={`${sectionBase}/${subject.slug}/${topic.topicSlug}/quiz`}
-                            className="rounded font-semibold text-electric-text/80 hover:text-electric-text transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                            className="inline-flex min-h-[36px] items-center rounded px-1.5 font-semibold text-electric-text/80 hover:text-electric-text transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                           >
                             Quiz
                           </Link>
@@ -502,9 +505,9 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
                   <div className="mt-5 pt-4 border-t border-slate-800">
                     <Link
                       href={subject.href}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-teal-300 hover:text-teal-200 transition-colors"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-teal-500/25 bg-teal-500/10 px-4 text-sm font-semibold text-teal-200 hover:border-teal-400/50 hover:text-teal-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
-                      Open {subject.title} <ChevronRight className="w-4 h-4" />
+                      Open {subject.title} <ChevronRight className="w-4 h-4" aria-hidden />
                     </Link>
                   </div>
                 </div>

@@ -233,7 +233,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </main>
         <footer className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 pb-28 pt-4 lg:pb-6">
           <p className="text-xs text-muted">Gnostiri</p>
-          <Link href="/settings" className="rounded text-xs text-slate-400 underline-offset-2 hover:text-electric-text focus:outline-none">
+          <Link href="/settings" className="inline-flex min-h-[36px] items-center rounded text-xs text-muted underline-offset-2 hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             Appearance & accessibility
           </Link>
         </footer>

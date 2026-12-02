@@ -206,8 +206,8 @@ export default function Step2Client({
             </button>
           ))}
         </div>
-        <p className={`mt-1.5 text-[11px] ${CBT.faint}`}>{JAMB_DEPARTMENTS.find((d) => d.id === band)?.blurb}</p>
-        {BAND_NOTES[band] && <p className={`mt-1 text-[11px] text-subtle`}>{BAND_NOTES[band]}</p>}
+        <p className={`mt-1.5 text-xs ${CBT.faint}`}>{JAMB_DEPARTMENTS.find((d) => d.id === band)?.blurb}</p>
+        {BAND_NOTES[band] && <p className={`mt-1 text-xs text-subtle`}>{BAND_NOTES[band]}</p>}
 
         <ul className="mt-3 flex flex-wrap gap-2">
           {bandCourses.map((c) => {
@@ -244,14 +244,14 @@ export default function Step2Client({
             <button
               type="button"
               onClick={() => { setCourseId(null); setPicked([]); }}
-              className="mt-1.5 text-[11px] font-semibold text-subtle underline hover:text-slate-200"
+              className="mt-1.5 text-xs font-semibold text-subtle underline hover:text-slate-200"
             >
               Clear the combination
             </button>
           </div>
         )}
 
-        <p className="mt-2 text-[11px] text-subtle">{COMBINATION_DISCLAIMER}</p>
+        <p className="mt-2 text-xs text-subtle">{COMBINATION_DISCLAIMER}</p>
       </section>
 
       {/* The paper, live */}
