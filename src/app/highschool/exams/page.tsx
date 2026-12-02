@@ -74,7 +74,11 @@ export default async function HighSchoolHubPage() {
           </p>
           <h1 className="text-3xl md:text-5xl font-serif font-bold tracking-tight">
             The examination centre,{" "}
-            <GradientText colors={["rgb(var(--primary))", "rgb(var(--gold))", "rgb(var(--electric-text))"]} animationSpeed={10}>
+            {/* The stops are the TEXT-safe accent steps, never the fill tokens: --primary
+                is a button fill paired with navy ink, and it measures 4.08:1 in
+                Solarized Dark. These three clear AA on every theme's ground
+                (worst case 5.42:1) — pinned by tests/gradient-text-contrast.test.mjs. */}
+              <GradientText colors={["rgb(var(--electric-text))", "rgb(var(--gold-text))", "rgb(var(--cyan-text))"]} animationSpeed={10}>
               board by board
             </GradientText>
           </h1>
