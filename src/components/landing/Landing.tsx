@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BookOpen, GraduationCap, Trophy, Sparkles, FileText, Library, Award } from "lucide-react";
 import HeroVisual from "@/components/brand/HeroVisual";
 import MiniQuizDemo from "@/components/landing/MiniQuizDemo";
+import LaunchStrip from "./LaunchStrip";
 
 /**
  * The signed-out home. One job: say what Gnostiri is — a global learning and
@@ -75,6 +76,9 @@ export default function Landing() {
         </div>
         <MiniQuizDemo />
       </section>
+
+      {/* The launch countdown — nothing until a date is announced. */}
+      <LaunchStrip />
 
       {/* ── The six pillars ──────────────────────────────────────────────── */}
       <section className="mt-16">

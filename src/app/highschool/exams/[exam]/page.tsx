@@ -11,6 +11,8 @@ import {
   type TopicTypeCounts,
 } from "@/lib/board-bank";
 import { presetFor, scoringExplainer } from "@/lib/cbt/config";
+import GlowPanel from "@/components/ui/GlowPanel";
+import StatCounter from "@/components/ui/StatCounter";
 import { topicSlugOf } from "./topic-slug";
 
 // Public content, revalidated every 5 minutes (a bank changes on
@@ -467,17 +469,18 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {coverage.map((subject) => (
-                <div key={subject.slug} className="flex flex-col bg-slate-900/80 border border-slate-800 rounded-xl p-6 hover:border-electric/40 transition-all gn-motion gn-shadow">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-xl font-serif font-bold text-slate-100">
-                      <Link href={subject.href} className="rounded hover:text-electric-text transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                        {subject.title}
-                      </Link>
-                    </h3>
-                    <span className="shrink-0 text-xs font-semibold text-teal-200 bg-teal-500/10 border border-teal-500/20 px-2 py-0.5 rounded-md">
-                      {subject.questionCount.toLocaleString()} question{subject.questionCount === 1 ? "" : "s"}
-                    </span>
-                  </div>
+                <GlowPanel key={subject.slug} className="[&>div]:!bg-transparent [&>div]:!shadow-none">
+                  <div className="flex flex-col rounded-xl p-6 transition-all gn-motion">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-xl font-serif font-bold text-slate-100">
+                        <Link href={subject.href} className="rounded hover:text-electric-text transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                          {subject.title}
+                        </Link>
+                      </h3>
+                      <span className="shrink-0 text-xs font-semibold text-electric-text bg-electric/10 border border-electric/20 px-2 py-0.5 rounded-md">
+                        <StatCounter value={subject.questionCount} /> question{subject.questionCount === 1 ? "" : "s"}
+                      </span>
+                    </div>
                   <p className="mt-1 text-xs text-slate-400">
                     {subject.topics.length} topic{subject.topics.length === 1 ? "" : "s"} in the {boardCode.toUpperCase()} syllabus tree
                   </p>
@@ -502,15 +505,16 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-5 pt-4 border-t border-slate-800">
+                  <div className="mt-5 pt-4 border-t border-line">
                     <Link
                       href={subject.href}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-teal-500/25 bg-teal-500/10 px-4 text-sm font-semibold text-teal-200 hover:border-teal-400/50 hover:text-teal-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-primary/25 bg-primary/10 px-4 text-sm font-semibold text-electric-text hover:border-primary/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       Open {subject.title} <ChevronRight className="w-4 h-4" aria-hidden />
                     </Link>
                   </div>
-                </div>
+                  </div>
+                </GlowPanel>
               ))}
             </div>
           </section>

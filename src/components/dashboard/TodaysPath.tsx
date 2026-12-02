@@ -1,6 +1,7 @@
 import Link from "next/link";
 import prisma from "@/lib/db";
 import { ArrowRight, Check, CircleDot, Clock, Flame, MapPin } from "lucide-react";
+import Countdown from "@/components/ui/Countdown";
 
 interface BattleItem {
   subject: string;
@@ -209,10 +210,15 @@ export default async function TodaysPath({ userId }: { userId: string }) {
         </div>
       </div>
 
-      {daysLeft !== null ? (
-        <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted">
-          {daysLeft === 0 ? "Exam is today" : `${daysLeft} days to exam`}
-        </p>
+      {plan?.examDate ? (
+        <div className="mt-4 border-t border-line pt-3">
+          <Countdown
+            to={plan.examDate}
+            label="Time to your exam"
+            compact
+            className="scale-90 origin-left"
+          />
+        </div>
       ) : null}
 
       {loadFailed ? (

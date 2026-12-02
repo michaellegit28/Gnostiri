@@ -5,6 +5,8 @@ import { GSE, GSE_NAME } from "@/lib/exam-brand";
 import ResumeBanner from "@/components/exam/ResumeBanner";
 import { EXAM_BANK, EXAM_CLASSES, EXAM_CLASS_ORDER, type ExamBankBoard } from "@/lib/exam-bank";
 import { countBoardQuestionsDirect } from "@/lib/board-bank";
+import GradientText from "@/components/bits/GradientText";
+import StatCounter from "@/components/ui/StatCounter";
 
 // Public board picker: the shell is revalidated every 5 minutes; the signed-in
 // "Continue" banner is a client fetch (ResumeBanner), so the page itself stays
@@ -71,14 +73,17 @@ export default async function HighSchoolHubPage() {
             <span className="text-ink">{GSE}</span> — {GSE_NAME}. Boards appear as {GSE}-&#123;board&#125; (e.g. {GSE}-JAMB).
           </p>
           <h1 className="text-3xl md:text-5xl font-serif font-bold tracking-tight">
-            The examination centre, <span className="text-electric-text">board by board</span>
+            The examination centre,{" "}
+            <GradientText colors={["rgb(var(--primary))", "rgb(var(--gold))", "rgb(var(--electric-text))"]} animationSpeed={10}>
+              board by board
+            </GradientText>
           </h1>
           <p className="text-slate-400 text-base md:text-lg">Select your exam board to start practicing.</p>
           {liveBoards.length > 0 ? (
             <p className="text-sm text-muted">
               {liveBoards.map((b) => b.name).join(", ")}
               {liveCountries.length > 0 ? ` (${liveCountries.join(", ")})` : ""} ·{" "}
-              {totals.questions.toLocaleString()} practice question{totals.questions === 1 ? "" : "s"} across{" "}
+              <StatCounter value={totals.questions} /> practice question{totals.questions === 1 ? "" : "s"} across{" "}
               {totals.subjects} subject{totals.subjects === 1 ? "" : "s"} and {totals.papers} published paper
               {totals.papers === 1 ? "" : "s"}.
             </p>
