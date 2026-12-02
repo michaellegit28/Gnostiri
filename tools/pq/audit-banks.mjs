@@ -35,6 +35,7 @@ const BANKS = [
   "geography",
   "agricultural-science",
   "literature-in-english",
+  "christian-religious-studies",
 ];
 
 /**
@@ -56,6 +57,7 @@ const EXPECT = {
   chemistry: 200,
   "agricultural-science": 200,
   commerce: 200,
+  "christian-religious-studies": 200,
 };
 const DEFAULT_COUNT = 500;
 const ROOT = new URL("../../", import.meta.url).pathname;
