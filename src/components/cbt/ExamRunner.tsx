@@ -175,10 +175,6 @@ export default function ExamRunner({ paper }: { paper: CbtSessionPaper }) {
       <header className="sticky top-0 z-20 border-b border-line bg-bg/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur">
         <div className="mx-auto max-w-2xl">
           <div className="flex items-center justify-between gap-2">
-            {/* the simple calculator lives at the top-left of the sitting */}
-            <div className="relative shrink-0">
-              <SimpleCalculator />
-            </div>
             <div className="flex min-w-0 flex-wrap gap-1" role="tablist" aria-label="Subjects">
               {activePaper.subjects.map((s, i) => (
                 <button
@@ -194,15 +190,21 @@ export default function ExamRunner({ paper }: { paper: CbtSessionPaper }) {
                 </button>
               ))}
             </div>
-            <span
-              role="timer"
-              aria-label={`Time remaining ${formatClock(remaining)}`}
-              className={`shrink-0 rounded-lg border px-2.5 py-1 font-mono text-sm font-bold tabular-nums ${
-                lowTime ? CBT.timerLow : "border-line bg-surface-2 text-electric-text"
-              }`}
-            >
-              {formatClock(remaining)}
-            </span>
+            <div className="flex shrink-0 items-center gap-2">
+              <span
+                role="timer"
+                aria-label={`Time remaining ${formatClock(remaining)}`}
+                className={`rounded-lg border px-2.5 py-1 font-mono text-sm font-bold tabular-nums ${
+                  lowTime ? CBT.timerLow : "border-line bg-surface-2 text-electric-text"
+                }`}
+              >
+                {formatClock(remaining)}
+              </span>
+              {/* the simple calculator lives at the top-right of the sitting */}
+              <div className="relative shrink-0">
+                <SimpleCalculator />
+              </div>
+            </div>
           </div>
 
           <div className="mt-2.5 flex items-center justify-between text-xs text-slate-400">

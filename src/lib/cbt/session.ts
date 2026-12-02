@@ -34,9 +34,21 @@ export async function buildCbtSession(
         all.find((s) => /english/i.test(s.topicId));
       if (english) chosen.push(english.topicId);
     }
-    for (const s of all) {
-      if (chosen.length >= preset.maxSubjectSlots) break;
-      if (!chosen.includes(s.topicId)) chosen.push(s.topicId);
+    // The candidate's clicks ARE the paper. The setup page sends the exact
+    // combination they picked, so it is served as-is — the board's own ordering
+    // is never silently substituted (it used to be: every simulation came back
+    // with whichever subjects happened to have the biggest bank). Slots are
+    // topped up from the board's list ONLY when nothing was requested at all,
+    // so a bare API call still gets a full board-true sitting.
+    const requested = subjects
+      .filter((s) => all.some((x) => x.topicId === s))
+      .slice(0, preset.maxSubjectSlots);
+    for (const id of requested) if (!chosen.includes(id)) chosen.push(id);
+    if (requested.length === 0) {
+      for (const s of all) {
+        if (chosen.length >= preset.maxSubjectSlots) break;
+        if (!chosen.includes(s.topicId)) chosen.push(s.topicId);
+      }
     }
     if (chosen.length < 2) return { ok: false, error: "not enough subjects with content for a simulation", status: 409 };
   } else {
@@ -47,10 +59,13 @@ export async function buildCbtSession(
     durationSec = (minutesOverride && minutesOverride > 0 ? minutesOverride : perSubject * 75) * chosen.length;
   }
 
-  // Board-true counts: the locked first subject carries its own question
-  // count (JAMB: Use of English is 60), every other subject the per-subject
-  // count (40). A simulation is therefore 180 questions, not 4 x 40.
-  const firstCount = preset.sim?.firstSubjectQuestions ?? perSubject;
+  // Board-true counts: in a SIMULATION the locked first subject carries its
+  // own question count (JAMB: Use of English is 60), every other subject the
+  // per-subject count (40) — so the sitting is 180 questions, not 4 x 40.
+  // Practice is uniform: every chosen subject gets the same count, otherwise
+  // the first subject the candidate happened to click got a 60-question paper
+  // and the rest 10.
+  const firstCount = mode === "simulation" ? (preset.sim?.firstSubjectQuestions ?? perSubject) : perSubject;
 
   const built: CbtSessionPaper["subjects"] = [];
   for (let index = 0; index < chosen.length; index += 1) {

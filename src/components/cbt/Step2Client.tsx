@@ -51,9 +51,12 @@ export default function Step2Client({
     () => (lockedFirst ? subjects.find((s) => /english/i.test(s.topicId)) ?? null : null),
     [lockedFirst, subjects]
   );
-  const lockedCount = lockedSubject ? 1 : 0;
+  const lockedCount = lockedSubject && mode === "simulation" ? 1 : 0;
   const openSlots = Math.max(maxSlots - lockedCount, 1);
-  const chosenCount = (lockedSubject && (mode === "simulation" || picked.includes(lockedSubject.topicId)) ? 1 : 0) + picked.length;
+  // In a simulation the compulsory subject is always in the paper; in practice
+  // the paper is exactly what the candidate clicks (English included when they
+  // click it).
+  const chosenCount = lockedCount + picked.length;
 
   const totalQuestions =
     mode === "simulation" && simRules
@@ -62,7 +65,10 @@ export default function Step2Client({
       : chosenCount * practiceCount;
   const totalMinutes = mode === "simulation" && simRules ? simRules.durationMinutes : practiceMinutes * Math.max(chosenCount, 1);
 
-  const canStart = hasContent && chosenCount >= 1 && !starting;
+  const canStart =
+    hasContent &&
+    !starting &&
+    (mode === "simulation" ? chosenCount >= maxSlots : chosenCount >= 1);
 
   function toggle(topicId: string) {
     if (subjectDisabled(topicId)) return;
@@ -80,12 +86,16 @@ export default function Step2Client({
     if (!canStart) return;
     setStarting(true);
     const params = new URLSearchParams({ board: boardCode, mode });
-    // simulation uses the board's own combination: the locked subject plus the
-    // candidate's picks, in the order they were chosen (English stays first)
-    const order = [
-      ...(lockedSubject ? [lockedSubject.topicId] : []),
-      ...picked.filter((t) => t !== lockedSubject?.topicId),
-    ].slice(0, maxSlots);
+    // The paper is exactly what was chosen: a simulation carries the locked
+    // subject first (Use of English), then the picks in the order they were
+    // clicked; a practice sitting carries only the picks. The session builder
+    // serves this list as-is, so what is clicked is what is rendered.
+    const order = mode === "simulation"
+      ? [
+          ...(lockedSubject ? [lockedSubject.topicId] : []),
+          ...picked.filter((t) => t !== lockedSubject?.topicId),
+        ].slice(0, maxSlots)
+      : [...picked].slice(0, maxSlots);
     params.set("subjects", order.join(","));
     if (mode === "practice") {
       params.set("count", String(practiceCount));
@@ -137,15 +147,15 @@ export default function Step2Client({
           </span>
         </div>
 
-        {/* the compulsory subject, pinned */}
-        {lockedSubject && (
+        {/* the compulsory subject, pinned — a simulation only */}
+        {lockedSubject && mode === "simulation" && (
           <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3">
             <span className="flex items-center gap-2 text-sm font-semibold text-slate-100">
               <Lock className="h-3.5 w-3.5 text-electric-text" aria-hidden />
               1. {lockedSubject.title} <span className={CBT.faint}>(compulsory)</span>
             </span>
             <span className={CBT.chip}>
-              {mode === "simulation" && simRules ? `${simRules.firstSubjectQuestions ?? simRules.questionsPerSubject} questions` : `${lockedSubject.questionCount} available`}
+              {simRules ? `${simRules.firstSubjectQuestions ?? simRules.questionsPerSubject} questions` : `${lockedSubject.questionCount} available`}
             </span>
           </div>
         )}
@@ -159,7 +169,10 @@ export default function Step2Client({
           </p>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {subjects
-              .filter((s) => !lockedSubject || s.topicId !== lockedSubject.topicId)
+              // in a simulation the compulsory subject is pinned above, so it
+              // is not repeated in the grid; in practice every subject —
+              // English included — is fair game
+              .filter((s) => mode !== "simulation" || !lockedSubject || s.topicId !== lockedSubject.topicId)
               .map((s) => {
                 const on = picked.includes(s.topicId);
                 const off = subjectDisabled(s.topicId);
@@ -239,7 +252,9 @@ export default function Step2Client({
           <p className={`mt-2 text-center text-xs ${CBT.faint}`}>
             {chosenCount === 0
               ? "Choose at least one subject"
-              : `${chosenCount} subject${chosenCount === 1 ? "" : "s"} · ${totalQuestions} questions · ${totalMinutes} min · answers revealed after you submit`}
+              : mode === "simulation" && chosenCount < maxSlots
+                ? `The board sits all ${maxSlots} subjects — pick ${maxSlots - chosenCount} more to start`
+                : `${chosenCount} subject${chosenCount === 1 ? "" : "s"} · ${totalQuestions} questions · ${totalMinutes} min · answers revealed after you submit`}
           </p>
         </div>
       </div>
