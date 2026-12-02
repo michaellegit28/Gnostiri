@@ -38,12 +38,13 @@ const BANKS = [
 ];
 
 /**
- * The expected size per canonical bank. The 2026-12-01 rebuild replaced the
- * four owner-named subjects (English, Mathematics, Physics, Biology) with
- * 200 content-rich questions each — the old 500-per-subject generator banks
- * were deleted with the questions they had seeded. The other eight canonical
- * banks still hold their 500, and this proof run still locks each bank to its
- * own declared size rather than pretending the four are unchanged.
+ * The expected size per canonical bank. The 2026-12-01/02 rebuilds replaced
+ * the owner-named subjects with 200 content-rich questions each — the old
+ * 500-per-subject generator banks were deleted with the questions they had
+ * seeded. Banks absent from this map still hold their legacy 500, and this
+ * proof run locks each bank to its own declared size rather than pretending
+ * anything is unchanged. Every rebuilt bank ships alongside the same 200 rows
+ * in its canonical <subject>.json (identical content, one source of truth).
  */
 const EXPECT = {
   english: 200,
@@ -53,6 +54,8 @@ const EXPECT = {
   economics: 200,
   government: 200,
   chemistry: 200,
+  "agricultural-science": 200,
+  commerce: 200,
 };
 const DEFAULT_COUNT = 500;
 const ROOT = new URL("../../", import.meta.url).pathname;
