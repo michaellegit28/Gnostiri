@@ -1,3 +1,12 @@
+## [2026-12-02] app-lane — DONE — owner's colour question: gold shipped as two free themes + selector swatches (PRs #196, #197)
+- what: Scholar Gold (dark) and Gold Leaf (light) — accent-only themes that swap electric blue for gold site-wide (the accent is a token, so bg-primary / text-electric-text / focus rings / the CBT surfaces all follow with no component edits). Defaults unchanged: Midnight Scholar and Paper White stay put until the owner says otherwise.
+- evidence (a real browser, off the rendered CTA): gold label on fill 11.65:1 vs blue 5.20:1; fill vs ground 11.73 vs 5.19; accent text 13.32:1 vs 10.59:1. Gold is the MORE accessible direction on this navy, not just a prettier one.
+- rules: links stay blue (one warm identity + one cool utility accent, so gold does not mean everything); gold stays gold (reward/premium/action reads as one family); Gold Leaf is the bronze path because raw gold on white is 1.43:1.
+- alternatives measured on the navy, ranked: teal 12.9, violet 8.2, coral 7.1 — gold wins on institutional pairing + differentiation; each would ship as one token block.
+- selector: three palette dots per theme (ground/accent/ink), pinned by a contract test so a swatch that drifts from the CSS fails CI.
+- gates: tsc 0 · lint clean · node --test 606/0 (701) · queue empty.
+- blocker: none. Payments excluded by owner directive.
+- next: owner decides whether gold becomes the default (a one-line change) and whether the light bronze partner replaces Paper White's indigo; then the next non-Nigerian board (WAEC/Ghana recommended).
 ## [2026-12-02] app-lane — DONE — owner round 4: department/course picker, Use of English 300, History + Fine Art built, UI/UX sweep (PRs #188–#193)
 - picker: department bands (Science / Arts / Commercial) + 21 course chips that fill the three free slots in the university's own order, editable, manual click clears the chip; OR-groups spelled out; missing content reported not substituted; disclaimer names the brochure; Geography and Mathematics cross-cutting notes. src/lib/cbt/jamb-combinations.ts.
 - English: extended to 300 (60 x 5, five full papers) — 100 new questions with four original reading passages; simulation still 180 in 120 min; a 60-question practice option added, with its length derived from the board's pace (40 s/question), and the seeder's title map now keeps the Use of English rename.
