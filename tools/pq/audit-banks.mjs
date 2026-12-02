@@ -49,7 +49,7 @@ const BANKS = [
  * in its canonical <subject>.json (identical content, one source of truth).
  */
 const EXPECT = {
-  english: 200,
+  english: 300, // Use of English sits its own 60-question paper: 60 x 5 = 300
   mathematics: 200,
   physics: 200,
   biology: 200,
