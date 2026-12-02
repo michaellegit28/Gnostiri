@@ -50,11 +50,22 @@ test("the study hub is a dedicated route carrying the lane doors and the tools",
 });
 
 test("the logo mark is an SVG that carries the refined gold and stays simple", () => {
+  // the mark moved to ./marks (three authored directions); the guarantees are
+  // the same — inline SVG, the shared token, the gradient, and few enough
+  // paths to survive a 16px tab
+  const marks = q("src/components/brand/marks.tsx");
+  assert.match(marks, /<svg/, "inline SVG, crisp at any size");
+  assert.match(marks, /BRAND_GOLD\b/, "the refined brass gold comes from the shared token");
+  assert.match(marks, /linearGradient/, "the mark carries the brand gradient");
+  assert.ok((marks.match(/<path/g) ?? []).length <= 12, "no fine detail that dies at 16px");
+  // and every direction is authored, none of them raster or an <img>
+  for (const dir of ["Terminal", "Levels", "Codex"]) {
+    assert.match(marks, new RegExp(`export function ${dir}Mark`), `${dir} is authored`);
+  }
+  // Logo.tsx stays the single import surface for app code
   const logo = q("src/components/brand/Logo.tsx");
-  assert.match(logo, /<svg/, "inline SVG, crisp at any size");
-  assert.match(logo, /BRAND_GOLD/, "the refined brass gold comes from the shared token");
-  assert.match(logo, /linearGradient/, "the mark carries the brand gradient");
-  assert.ok((logo.match(/<path/g) ?? []).length <= 5, "no fine detail that dies at 16px");
+  assert.match(logo, /export \{ MARKS, ACTIVE_MARK, MARK_INK, type MarkId \} from "\.\/marks";/, "the catalogue is re-exported");
+  assert.match(logo, /export \{ ActiveMark as LogoMark \} from "\.\/marks";/, "and LogoMark still resolves from the mark's old home");
 });
 
 test("the brand art is a lightweight animated SVG, not a video or bitmap", () => {

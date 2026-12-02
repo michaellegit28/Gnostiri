@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/server-auth";
 import { THEMES_ALL_FREE } from "@/lib/access";
 import { getEntitlements } from "@/lib/entitlements";
 import AppearanceControls from "@/components/settings/AppearanceControls";
+import { LogoMark } from "@/components/brand/Logo";
 import LearningPreferences from "@/components/settings/LearningPreferences";
 import LearningDomainControls from "@/components/settings/LearningDomainControls";
 import TourReplay from "@/components/onboarding/TourReplay";
@@ -75,6 +76,13 @@ export default async function SettingsPage() {
           <div className="mt-4">
             <AppearanceControls premium={premium} />
           </div>
+          <Link
+            href="/brand"
+            className="gn-motion mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line bg-surface/50 px-4 text-sm font-semibold text-ink transition-colors hover:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <LogoMark size={20} aria-hidden />
+            The Gnostiri mark — see it at 16 to 96px
+          </Link>
         </section>
         <section aria-labelledby="tour-settings">
           <h2 id="tour-settings" className="font-serif text-xl font-bold text-ink">
