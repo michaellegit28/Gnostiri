@@ -1205,6 +1205,55 @@ then integration.
 **Still armed:** `prisma/owner-sql/20261201_delete_gse_jamb_questions.sql` — the owner runs it in the Supabase SQL editor before the new
 banks land (6,637 `Question` rows / 5,997 tags to go).
 
+## 2026-12-02 (round 3 — owner feedback completed) — JAMB subject list COMPLETE: 2,800 questions, 14 subjects, all live
+
+**The bug the owner reported** ("there is a problem selecting subjects, please check all subjects selected on click
+actually render the clicked subjects") — root-caused and fixed: `buildCbtSession`'s simulation branch ignored the
+`subjects` it was handed and rebuilt every paper from the board's own list, so clicking Mathematics, Physics and
+Chemistry still served English + Chemistry + Economics + Mathematics. The builder now serves the clicked ids as-is;
+the board's ordering is only a fallback for a bare API call that names no subjects. Two sibling defects fixed with
+it: a practice sitting gave slot one the board's 60-question English count and the rest the chosen count
+(60+10/10/10) — `firstCount` is simulation-only now; and Use of English could never be practised (it was pinned and
+filtered out of the grid in both modes) — selectable in practice now, and a simulation must be the board's full
+four-subject paper before Start unlocks. The subject picker now lists subjects in the conventional JAMB
+registration order instead of by raw bank size.
+
+**The calculator** — moved from the header's top-left to the top-right and its panel made opaque (`bg-bg`, no
+`backdrop-blur`): a see-through calculator over a live question let the answer options show through. Still simple
+— the contract test scans it for every scientific token and finds none.
+
+**Browser verification is now a real capability.** Termux cannot run a desktop chromium (the Playwright MCP is
+still not exposed to sessions and no local browser exists), so E2E runs in the Vercel sandbox `gnostiri-e2e`
+(chromium 159 + Playwright 1.56, its system libraries installed by hand). It produced the round's evidence:
+clicked tabs render exactly `["English Language","Mathematics","Physics","Chemistry"]` at 60/40/40/40 with a
+2:00:00 timer; calculator button box `{x:940,y:25}` on a 1280 viewport (top-right), panel `rgb(250,250,250)`
+`backdrop none`, 7x6 = 42, Escape closes; navigator 40 cells open / 0 hidden / 40 shown; zero page errors.
+Final round, on the complete board: clicking Geography + CRS + IRS renders exactly
+`["English Language","Geography","Christian Religious Studies","Islamic Religious Studies"]` at 60/40/40/40.
+
+**"Cover up the rest of JAMB subjects" — done, all six banks seeded live.** 200 questions each, every one verified
+by the reviewer tools before seeding (keys in options, four distinct options, content-rich stems at 130+ chars /
+18+ words, unique ids and stems, no cross-bank duplicates against the other thirteen, positions 50/50/50/50,
+difficulty 70/90/40, every row `needs-human-review`, no "verified" string anywhere):
+
+| subject | topics | figures |
+|---|---|---|
+| Commerce | 13 | — |
+| Accounting | 12 | — |
+| Geography | 13 | 12 hand-drawn (vertical exaggeration, squared-paper area, bench-mark gradient, soil profile, Enugu climograph, ITCZ movement, river discharge, meander, rift valley, seismogram, population pyramid, urban flood) |
+| Literature in English | 10 | — |
+| Christian Religious Studies | 9 | — |
+| Islamic Religious Studies | 9 | — |
+
+Live: **2,800 questions across 14 subjects and 127 topics, 48 hand-drawn figures**. Every subject and every topic
+serves a practice session; the board page reads "2,800 practice questions across 14 subjects and 127 topics"; the
+simulation serves English 60 + 40 x 3 = 180 questions in 120 minutes. Each bank's canonical `<subject>.json` now
+carries the same 200 rebuild rows and `audit-banks.mjs` declares 14 canonical banks at 200 — the bare audit and the
+`--count=200` run both pass.
+
+State: main @ f0214ec · queue empty · tsc 0 errors · next lint clean · node --test 589 pass / 0 fail (684 tests) ·
+pq family 9/9 · audit-banks 14 banks PASS.
+
 ## 2026-12-02 (round 2 — owner feedback) — clicked-subjects bug fixed; calculator top-right + opaque; 1,600 live; six more banks authoring
 
 **The bug the owner reported** — "there is a problem selecting subjects, please check all subjects selected on
