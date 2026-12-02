@@ -23,11 +23,7 @@ const {
   subjectSlugOf,
   titleCaseSlug,
   topicIdOfSlug,
-} = await import("../src/lib/cbt/jamb-combinations.ts", { with: { type: "json" } }).catch(async () => {
-  // Node 26 runs TS sources directly
-  const mod = await import("../src/lib/cbt/jamb-combinations.ts");
-  return mod;
-});
+} = await import("../src/lib/cbt/jamb-combinations.ts");
 
 const PICKER = "src/components/cbt/Step2Client.tsx";
 
@@ -58,7 +54,6 @@ test("the bands hold every subject exactly once, and English is in none of them"
     }
   }
   assert.ok(!seen.includes("english"), "the compulsory subject is never inside a band");
-  // the compulsory subject must not be reachable through a band, in either mode
   for (const slug of seen) {
     assert.notEqual(subjectSlugOf(`jamb-${slug}`), "english");
   }
@@ -74,7 +69,6 @@ test("a course resolves to its own subjects, in its own order", () => {
 });
 
 test("an OR-group takes the first available subject instead of inventing one", () => {
-  // Economics with only Geography available for the third slot
   const available = ["jamb-mathematics", "jamb-economics", "jamb-geography"];
   const r = resolveCombination(JAMB_COURSES.find((c) => c.id === "economics"), available);
   assert.deepEqual(r.ids, ["jamb-mathematics", "jamb-economics", "jamb-geography"]);
@@ -82,7 +76,6 @@ test("an OR-group takes the first available subject instead of inventing one", (
 });
 
 test("a requirement the platform cannot satisfy is reported, never swapped", () => {
-  // Fine & Applied Arts with no Fine Art content available yet
   const available = ["jamb-english", "jamb-literature-in-english", "jamb-government"];
   const r = resolveCombination(JAMB_COURSES.find((c) => c.id === "fine-arts"), available);
   assert.ok(r.missing.includes("fine-art"), "the missing subject is named");
@@ -103,6 +96,18 @@ test("the disclaimer and the band notes are present and honest", () => {
   assert.ok(BAND_NOTES.commercial, "and the commercial mathematics note is there");
 });
 
+test("a practice sitting's length follows the board's own pace", async () => {
+  const mod = await import("../src/lib/cbt/config.ts");
+  const { naturalPracticeMinutes, presetFor } = mod;
+  const jamb = presetFor("jamb");
+  assert.equal(naturalPracticeMinutes(jamb, 10), 15, "ten questions: fifteen minutes");
+  assert.equal(naturalPracticeMinutes(jamb, 40), 30, "forty questions: half an hour");
+  assert.equal(naturalPracticeMinutes(jamb, 60), 45, "sixty questions: forty-five — never a 15-minute clock on a 60-question paper");
+  for (const n of jamb.practice.countOptions) {
+    assert.ok(jamb.practice.durationOptionsMinutes.includes(naturalPracticeMinutes(jamb, n)), `${n} questions maps to a real duration option`);
+  }
+});
+
 test("the picker groups by department and fills from a course chip", () => {
   const src = q(PICKER);
   assert.match(src, /JAMB_DEPARTMENTS/, "the department bands come from one source");
@@ -113,4 +118,5 @@ test("the picker groups by department and fills from a course chip", () => {
   assert.match(src, /SUBJECT_BAND_ORDER/, "the grid lists the band's subjects, in form order");
   assert.match(src, /setCourseId\(null\)/, "a manual click clears the course chip — the candidate's choice wins");
   assert.doesNotMatch(src, /subjects\s*\n?\s*\.filter\(\(s\) => !lockedSubject/, "the old unfiltered grid is gone");
+  assert.match(src, /naturalPracticeMinutes/, "and the length follows the board's pace");
 });

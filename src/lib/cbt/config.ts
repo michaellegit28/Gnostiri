@@ -54,6 +54,19 @@ export const CBT_BOARDS: Record<string, CbtBoardPreset> = {
 /** Boards that appear on the exam-select grid, in display order. */
 export const CBT_BOARD_ORDER = ["jamb"];
 
+/**
+ * The natural length of a practice sitting at the board's own pace — 180
+ * questions in 120 minutes is 40 seconds a question, so a sitting of N
+ * questions wants N x 40 seconds, rounded up to the nearest 5 minutes and
+ * lifted to the first offered option. Used to keep a 60-question paper from
+ * opening with a 15-minute timer: the timer runs once and auto-submits, so a
+ * silly default costs the candidate the whole sitting.
+ */
+export function naturalPracticeMinutes(preset: CbtBoardPreset, count: number): number {
+  const raw = Math.ceil((count * 40) / 60 / 5) * 5;
+  return preset.practice.durationOptionsMinutes.find((m) => m >= raw) ?? preset.practice.durationOptionsMinutes[0];
+}
+
 export function presetFor(code: string): CbtBoardPreset | null {
   return CBT_BOARDS[code.toLowerCase()] ?? null;
 }
