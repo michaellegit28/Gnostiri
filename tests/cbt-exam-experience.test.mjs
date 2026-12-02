@@ -96,8 +96,10 @@ test("the calculator sits at the top-right of the sitting and closes with Escape
 
 test("the picker serves exactly the subjects clicked, in both modes", () => {
   const src = q(STEP2);
-  // in practice every subject is fair game — English included
-  assert.match(src, /mode !== "simulation" \|\| !lockedSubject \|\| s\.topicId !== lockedSubject\.topicId/, "English is selectable in practice, pinned in simulation");
+  // in practice every subject is fair game — English included, and never
+  // filtered out of a practice sitting by the department bands
+  assert.match(src, /if \(mode === "simulation"\) return inBand;/, "a simulation keeps English pinned above the grid");
+  assert.match(src, /return \[\.\.\.inBand, lockedSubject\];/, "a practice grid puts English back in the list");
   // and the URL carries the clicks, not a rebuilt list
   assert.match(src, /: \[\.\.\.picked\]\.slice\(0, maxSlots\);/, "practice carries only the picks");
   assert.match(src, /\.\.\.\(lockedSubject \? \[lockedSubject\.topicId\] : \[\]\)/, "a simulation carries the compulsory subject first");

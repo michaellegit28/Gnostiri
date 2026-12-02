@@ -116,9 +116,10 @@ export async function descendantTopicIds(rootId: string): Promise<string[]> {
  * random.
  */
 const SUBJECT_DISPLAY_ORDER = [
-  "english", "mathematics", "physics", "chemistry", "biology", "economics", "government",
-  "agricultural-science", "commerce", "accounting", "geography", "literature-in-english",
-  "christian-religious-studies", "islamic-religious-studies",
+  "english", "mathematics", "physics", "chemistry", "biology", "agricultural-science",
+  "economics", "commerce", "accounting", "government", "literature-in-english",
+  "history", "geography", "christian-religious-studies", "islamic-religious-studies",
+  "fine-art",
 ];
 
 const displayRank = (topicId: string): number => {
