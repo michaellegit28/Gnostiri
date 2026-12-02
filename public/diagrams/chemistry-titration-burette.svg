@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M180 60 L180 100 L200 100 L200 300 L240 300 L240 100 L260 100 L260 60" stroke-width="3"/>
+<path d="M200 300 L200 320 L220 320 L220 300" stroke-width="2.5"/>
+<path d="M220 320 L220 360 L260 360 L260 320" stroke-width="3"/>
+<path d="M180 140 L260 140 M180 180 L260 180 M180 220 L260 220 M180 260 L260 260" stroke-width="1.5"/>
+<path d="M200 250 L260 250" stroke="#3b82f6" stroke-width="4"/>
+<path d="M235 60 L235 250" stroke="#1d4ed8" stroke-width="3"/>
+<path d="M240 250 L260 260 L240 270 Z" fill="#3b82f6" stroke="#3b82f6" stroke-width="0"/>
+<path d="M150 100 L150 360 L150 100" stroke-width="2.5"/>
+<path d="M150 100 L180 60" stroke-width="2.5"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="270" y="80">burette — run the acid to the endpoint</text>
+<text x="270" y="300" fill="#1d4ed8">meniscus at the endpoint</text>
+<text x="150" y="385">retort stand</text>
+<text x="280" y="350">conical flask</text>
+<text x="60" y="200">50.0 cm³</text>
+<text x="280" y="330">methyl orange — endpoint pink to yellow</text>
+
+</g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<rect x="170" y="120" width="300" height="150" rx="8" stroke-width="3"/>
+<path d="M170 195 L470 195" stroke="#b45309" stroke-width="3" stroke-dasharray="9 6"/>
+<rect x="200" y="140" width="60" height="110" fill="#cbd5e1" stroke-width="3"/>
+<rect x="380" y="140" width="60" height="110" fill="#e2e8f0" stroke-width="3"/>
+<path d="M230 140 L230 110 L230 140" stroke-width="2.5"/>
+<path d="M410 140 L410 110" stroke-width="2.5"/>
+<path d="M230 110 L410 110" stroke="#b45309" stroke-width="3"/>
+<path d="M230 250 L230 290" stroke-width="2.5"/>
+<path d="M410 250 L410 290" stroke-width="2.5"/>
+<path d="M150 290 L490 290" stroke-width="3"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="195" y="100" fill="#b45309">carbon anode (replaced — it burns away)</text>
+<text x="330" y="100" fill="#1d4ed8">steel cathode lining</text>
+<text x="150" y="215" fill="#b45309">molten cryolite — dissolves the alumina</text>
+<text x="150" y="330">the cell runs at about 950 °C</text>
+<text x="150" y="370">2Al₂O₃ → 4Al + 3O₂ at the electrodes</text>
+
+</g>
+</svg>

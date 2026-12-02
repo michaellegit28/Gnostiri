@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+<path d="M230 120 L410 120 L410 180 L320 320 L320 320 L230 180 Z" stroke-width="3"/>
+<path d="M230 180 L320 320 L410 180" stroke-width="2.5"/>
+<path d="M230 120 L230 90 L260 90 L260 120" stroke-width="3"/>
+<path d="M240 190 L310 300" stroke="#f472b6" stroke-width="4"/>
+<path d="M250 195 L315 300" stroke="#f472b6" stroke-width="2"/>
+<circle cx="275" cy="245" r="5" fill="#f472b6" stroke="#f472b6"/>
+<circle cx="290" cy="270" r="4" fill="#f472b6" stroke="#f472b6"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+<text x="430" y="150">conical flask</text>
+<text x="330" y="350" fill="#be185d">methyl orange — yellow in alkali, pink at the endpoint</text>
+<text x="150" y="80">swirl the flask as you add the acid — do not overshoot</text>
+<text x="150" y="380">the endpoint is the FIRST permanent colour change</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<rect x="180" y="110" width="280" height="190" rx="10" stroke-width="3"/>
+<circle cx="230" cy="150" r="14" stroke-width="2"/>
+<circle cx="270" cy="150" r="14" stroke-width="2"/>
+<circle cx="310" cy="150" r="14" stroke-width="2"/>
+<circle cx="350" cy="150" r="14" stroke-width="2"/>
+<circle cx="390" cy="150" r="14" stroke-width="2"/>
+<circle cx="230" cy="185" r="14" stroke-width="2"/>
+<circle cx="270" cy="185" r="14" stroke-width="2"/>
+<circle cx="310" cy="185" r="14" stroke-width="2"/>
+<circle cx="350" cy="185" r="14" stroke-width="2"/>
+<circle cx="390" cy="185" r="14" stroke-width="2"/>
+<circle cx="230" cy="220" r="14" stroke-width="2"/>
+<circle cx="270" cy="220" r="14" stroke-width="2"/>
+<circle cx="310" cy="220" r="14" stroke-width="2"/>
+<circle cx="350" cy="220" r="14" stroke-width="2"/>
+<circle cx="390" cy="220" r="14" stroke-width="2"/>
+<path d="M180 260 L460 260" stroke="#0ea5e9" stroke-width="3"/>
+<path d="M420 252 L432 260 L420 268 Z" fill="#0ea5e9" stroke="#0ea5e9" stroke-width="0"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="470" y="130">exhaust flow</text>
+<text x="490" y="265" fill="#0ea5e9">cleaned gas out</text>
+<text x="150" y="340">honeycomb ceramic coated with platinum/rhodium</text>
+<text x="150" y="370">2CO + 2NO → 2CO₂ + N₂ on the catalyst surface</text>
+
+</g>
+</svg>

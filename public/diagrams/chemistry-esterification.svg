@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<rect x="90" y="170" width="110" height="50" rx="6" fill="#e0f2fe" stroke-width="2.5"/>
+<rect x="250" y="170" width="90" height="50" rx="6" fill="#e0f2fe" stroke-width="2.5"/>
+<rect x="400" y="170" width="130" height="50" rx="6" fill="#dcfce7" stroke-width="2.5"/>
+<path d="M200 195 L250 195" stroke="#b45309" stroke-width="3"/>
+<path d="M242 186 L252 195 L242 204 Z" fill="#b45309" stroke="#b45309" stroke-width="0"/>
+<path d="M340 195 L400 195" stroke="#16a34a" stroke-width="3"/>
+<path d="M392 186 L402 195 L392 204 Z" fill="#16a34a" stroke="#16a34a" stroke-width="0"/>
+<text x="470" y="250" font-size="13" fill="#0f172a" stroke="none">+ H₂O</text>
+<path d="M95 240 L95 120 L90 120" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M95 120 L240 120 L250 120" stroke-width="2" stroke-dasharray="5 4"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="95" y="160">ethanoic acid</text>
+<text x="258" y="160">ethanol</text>
+<text x="405" y="160" fill="#16a34a">ethyl ethanoate</text>
+<text x="150" y="300" fill="#b45309">warming</text>
+<text x="330" y="300" fill="#16a34a">concentrated H₂SO₄ (catalyst)</text>
+<text x="90" y="370">esterification — the fruity smell of the ester is the test</text>
+
+</g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<rect x="180" y="60" width="120" height="290" rx="8" stroke-width="3"/>
+<path d="M180 60 L300 60" stroke-width="3"/>
+<path d="M180 210 L300 210" stroke="#3b82f6" stroke-width="4" stroke-dasharray="10 6"/>
+<circle cx="215" cy="95" r="7" fill="#0f172a"/>
+<circle cx="245" cy="115" r="7" fill="#0f172a"/>
+<circle cx="230" cy="140" r="7" fill="#0f172a"/>
+<circle cx="260" cy="170" r="7" fill="#0f172a"/>
+<circle cx="215" cy="95" r="7" stroke="#0f172a" stroke-width="1.5" fill="none"/>
+<circle cx="245" cy="115" r="7" stroke="#0f172a" stroke-width="1.5" fill="none"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="310" y="70">the solvent front — mark it before it reaches the top</text>
+<text x="310" y="205" fill="#1d4ed8">starting line</text>
+<text x="150" y="380">separated spots — the more soluble dye travelled further</text>
+<text x="330" y="300">chromatography chamber</text>
+
+</g>
+</svg>

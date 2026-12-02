@@ -52,6 +52,7 @@ const EXPECT = {
   biology: 200,
   economics: 200,
   government: 200,
+  chemistry: 200,
 };
 const DEFAULT_COUNT = 500;
 const ROOT = new URL("../../", import.meta.url).pathname;

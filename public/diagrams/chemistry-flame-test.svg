@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M280 200 L280 300" stroke-width="3"/>
+<path d="M280 200 L340 200 L340 215 L280 215" stroke-width="3"/>
+<circle cx="340" cy="225" r="8" fill="#94a3b8" stroke="#0f172a"/>
+<path d="M348 222 C 380 200, 400 180, 430 150" stroke-width="3"/>
+<path d="M430 150 C 445 175, 470 175, 490 150" stroke="#b45309" stroke-width="2.5"/>
+<circle cx="470" cy="140" r="6" fill="#fde68a" stroke="#b45309"/>
+<circle cx="490" cy="120" r="5" fill="#fde68a" stroke="#b45309"/>
+<circle cx="505" cy="145" r="4" fill="#fde68a" stroke="#b45309"/>
+<path d="M240 320 L400 320" stroke="#b45309" stroke-width="3"/>
+<path d="M250 320 C 270 290, 300 350, 320 330" stroke="#f97316" stroke-width="2.5"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="420" y="105" fill="#b45309">the platinum wire is cleaned between tests</text>
+<text x="150" y="200">nichrome/platinum wire</text>
+<text x="330" y="330">Bunsen flame — the hottest (blue) cone</text>
+<text x="150" y="370">a lilac flame proves potassium, brick-red proves calcium</text>
+
+</g>
+</svg>

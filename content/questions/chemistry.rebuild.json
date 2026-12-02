@@ -160,7 +160,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "a conical flask of sodium hydroxide with two drops of methyl orange at the endpoint with the acid from a burette, indicator changing from yellow to pink"
+  "imageSuggestion": "a conical flask of sodium hydroxide with two drops of methyl orange at the endpoint with the acid from a burette, indicator changing from yellow to pink",
+  "imageUrl": "/diagrams/chemistry-neutralisation.svg"
  },
  {
   "id": "rebuild-chemistry-stoichiometry-mole-q7",
@@ -863,7 +864,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "a laboratory preparation of chlorine with the gas jar"
+  "imageSuggestion": "a laboratory preparation of chlorine with the gas jar",
+  "imageUrl": "/diagrams/chemistry-chlorine-preparation.svg"
  },
  {
   "id": "rebuild-chemistry-acids-bases-salts-q8",
@@ -945,7 +947,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "a burette titration set-up with the meniscus at the endpoint"
+  "imageSuggestion": "a burette titration set-up with the meniscus at the endpoint",
+  "imageUrl": "/diagrams/chemistry-titration-burette.svg"
  },
  {
   "id": "rebuild-chemistry-acids-bases-salts-q11",
@@ -2134,7 +2137,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "the structural formula of ethanol (CH3CH2OH, displayed with all atoms and bonds labelled)"
+  "imageSuggestion": "the structural formula of ethanol (CH3CH2OH, displayed with all atoms and bonds labelled)",
+  "imageUrl": "/diagrams/chemistry-ethanol-structure.svg"
  },
  {
   "id": "rebuild-chemistry-organic-chemistry-q5",
@@ -2162,7 +2166,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "a reaction scheme arrow-pushing diagram for esterification (ethanoic acid plus ethanol to ethyl ethanoate and water)"
+  "imageSuggestion": "a reaction scheme arrow-pushing diagram for esterification (ethanoic acid plus ethanol to ethyl ethanoate and water)",
+  "imageUrl": "/diagrams/chemistry-esterification.svg"
  },
  {
   "id": "rebuild-chemistry-organic-chemistry-q6",
@@ -2460,7 +2465,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "a chromatography chamber with the solvent front and spots"
+  "imageSuggestion": "a chromatography chamber with the solvent front and spots",
+  "imageUrl": "/diagrams/chemistry-chromatography.svg"
  },
  {
   "id": "rebuild-chemistry-organic-chemistry-q17",
@@ -2812,7 +2818,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "a flame-test set-up with the platinum wire"
+  "imageSuggestion": "a flame-test set-up with the platinum wire",
+  "imageUrl": "/diagrams/chemistry-flame-test.svg"
  },
  {
   "id": "rebuild-chemistry-atomic-structure-periodic-table-q5",
@@ -4271,7 +4278,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "a catalytic converter cross-section with honeycomb ceramic and exhaust flow"
+  "imageSuggestion": "a catalytic converter cross-section with honeycomb ceramic and exhaust flow",
+  "imageUrl": "/diagrams/chemistry-catalytic-converter.svg"
  },
  {
   "id": "rebuild-chemistry-thermodynamics-kinetics-q9",
@@ -4920,7 +4928,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "a Hoffmann voltameter with two graduated tubes collecting hydrogen and oxygen"
+  "imageSuggestion": "a Hoffmann voltameter with two graduated tubes collecting hydrogen and oxygen",
+  "imageUrl": "/diagrams/chemistry-voltameter.svg"
  },
  {
   "id": "rebuild-chemistry-electrochemistry-q8",
@@ -4975,7 +4984,8 @@
   "sourceExam": "original-exam-style",
   "reviewStatus": "needs-human-review",
   "selfCheck": "passed",
-  "imageSuggestion": "an electrolytic cell for the extraction of aluminium with labelled anode/cathode"
+  "imageSuggestion": "an electrolytic cell for the extraction of aluminium with labelled anode/cathode",
+  "imageUrl": "/diagrams/chemistry-aluminium-cell.svg"
  },
  {
   "id": "rebuild-chemistry-electrochemistry-q10",
