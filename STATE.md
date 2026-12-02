@@ -1205,6 +1205,39 @@ then integration.
 **Still armed:** `prisma/owner-sql/20261201_delete_gse_jamb_questions.sql` — the owner runs it in the Supabase SQL editor before the new
 banks land (6,637 `Question` rows / 5,997 tags to go).
 
+## 2026-12-02 (round 5 — owner's colour question) — gold shipped as a CHOICE: Scholar Gold + Gold Leaf, selector swatches
+
+The owner asked whether gold should replace the electric blue, and what else would work on the navy
+ground. It ships as a choice rather than an opinion, because the accent is a token: **Scholar Gold**
+(dark) and **Gold Leaf** (light) are two new free themes that swap only the accent, and the whole site
+follows — `bg-primary`, `text-electric-text`, focus rings, the CBT surfaces — with zero component edits.
+Midnight Scholar and Paper White remain the defaults.
+
+The measured case for gold on this navy (#0A0F1E), taken off the rendered page in a browser:
+
+| metric | gold | electric (today) |
+|---|---|---|
+| CTA label on the fill | **11.65:1** | 5.20:1 |
+| button fill vs ground | **11.73** | 5.19 |
+| accent text vs ground | **13.32:1** | 10.59:1 |
+
+Two design rules the pair keeps: **links stay blue** (one warm identity accent + one cool utility accent,
+so gold does not come to mean everything and keeps earning its "premium" reading) and **gold stays gold**
+(`--gold`/`--gold-text` are one family with the accent). Gold Leaf is the bronze path — raw gold on white
+is 1.43:1, so the light partner uses #8A5A00 fills (5.93:1 with a white label) and #7A4A00 accent text
+(7.17:1), the same hue family at a passing weight.
+
+Other accents measured on the navy and ranked: teal #5EEAD4 (12.9), violet #B59AFF (8.2), coral #FB7185
+(7.1). Gold wins because it is the only one that pairs institutionally with navy and matches an exam
+product's achievement emotion — and each would ship the same way, one token block.
+
+The theme selector now renders three palette dots per theme (ground / accent / ink) instead of ten
+identical name buttons; the swatches are pinned to the CSS token blocks by a contract test, so a preview
+that drifts from the palette fails CI.
+
+State: main @ 11a7efb · queue empty · tsc 0 · lint clean · node --test 606 pass / 0 fail (701 tests) ·
+live board unchanged at 3,300 questions across 16 subjects.
+
 ## 2026-12-02 (round 4 — owner directives: departments, 300-question English, UI/UX sweep) — JAMB board COMPLETE at 3,300 questions
 
 **The picker is now organised the way a candidate registers** (owner brief): a department band selector (Science / Arts & Humanities / Commercial) above a course chip row. Picking a course FILLS the three free slots in the order the university lists them, every slot stays editable, a manual click clears the chip, and the panel shows what the course needs — including OR-groups ("Computer Science: Mathematics, Physics, Chemistry or Biology"). 21 courses in one map (`src/lib/cbt/jamb-combinations.ts`): Medicine, Nursing, Pharmacy, Physiology, Engineering, CS, Biochemistry, Microbiology, Geology, Statistics, Agriculture; Law, English & Literary Studies, History & International Studies, Religious Studies, Fine & Applied Arts, Mass Communication; Accounting, Business Administration, Banking & Finance, Marketing, Economics. Honesty rules: a requirement with no content is REPORTED, never substituted; the compulsory English card is never filtered out of a practice sitting; a disclaimer names the university's brochure as the authority; Geography notes its acceptance for Geology and Mathematics is declared the commercial core.
