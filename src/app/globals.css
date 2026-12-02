@@ -768,6 +768,29 @@ html.reduce-motion .gn-flame, html.lite-mode .gn-flame, html.lite .gn-flame { an
   color-scheme: dark;
 }
 
+/* Scholar Gold — the same navy ground, gold as the accent instead of electric
+   blue. Navy + gold is the institutional pairing (crests, medals, certificates),
+   and it is the more accessible direction on this ground: the accent text runs
+   13.3:1 against Midnight Scholar's 10.6:1, and navy ink on a gold fill runs
+   13.2:1 against 5.2:1 on blue, so primary buttons, focus rings and selected
+   states all get MORE legible, not less. Links stay blue on purpose: one warm
+   identity accent and one cool utility accent keeps gold from meaning
+   everything at once (and keeps it earning its "premium" reading). */
+[data-theme="scholar-gold"] {
+  --bg-deep: 5 8 18;        --bg: 10 15 30;        --surface: 26 35 50;    --surface-2: 38 49 72;
+  --border: 44 58 84;       --border-strong: 96 122 169;
+  --text: 226 232 240;      --text-muted: 148 163 184; --text-subtle: 116 131 155;
+  --text-placeholder: 148 163 184; --input-border: 96 122 169; --link: 147 197 253;
+  --text-disabled: 74 88 116; --muted-fill: 148 163 184; --ink: 226 232 240;
+  --primary: 245 196 82;    --primary-hover: 255 217 138; --on-primary: 8 16 34;
+  --electric: 232 178 58;   --electric-text: 255 209 122;
+  --gold: 255 209 122;      --gold-hover: 255 226 160; --gold-text: 255 209 122; --on-gold: 8 16 34;
+  --focus: 255 209 122;     --radius: 14px;
+  --glass-bg: rgb(26 35 50 / 0.72); --glass-border: rgb(226 232 240 / 0.14); --header-bg: rgb(10 15 30 / 0.72);
+  --aurora-1: rgb(245 196 82 / 0.16); --aurora-2: rgb(232 178 58 / 0.12); --aurora-3: rgb(147 197 253 / 0.08);
+  color-scheme: dark;
+}
+
 [data-theme="deep-forest"] {
   --bg-deep: 4 15 12;       --bg: 10 31 26;        --surface: 26 46 40;    --surface-2: 36 62 54;
   --border: 46 69 60;       --border-strong: 91 140 122;
@@ -879,6 +902,7 @@ html.reduce-motion .gn-flame, html.lite-mode .gn-flame, html.lite .gn-flame { an
    light vs dark. Listed AFTER the palette blocks so they win over the base
    :root defaults on ties. */
 [data-theme="midnight-scholar"],
+[data-theme="scholar-gold"],
 [data-theme="deep-forest"],
 [data-theme="solarized-dark"],
 [data-theme="high-contrast"] {

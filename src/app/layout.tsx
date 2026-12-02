@@ -97,7 +97,7 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var C={"midnight-scholar":"#0a0f1e","deep-forest":"#0a1f1a","solarized-dark":"#002b36","high-contrast":"#000000","paper-white":"#fafafa","warm-cream":"#fdf6e3","cool-slate":"#f1f5f9","solarized-light":"#fdf6e3"};var t=localStorage.getItem("gnostiri.theme");if(!C[t]){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"paper-white":"midnight-scholar"}document.documentElement.setAttribute("data-theme",t);var m=document.querySelectorAll('meta[name="theme-color"]');if(m.length){m.forEach(function(x){x.setAttribute("content",C[t])})}}catch(e){}`,
+            __html: `try{var C={"midnight-scholar":"#0a0f1e","scholar-gold":"#0a0f1e","deep-forest":"#0a1f1a","solarized-dark":"#002b36","high-contrast":"#000000","paper-white":"#fafafa","warm-cream":"#fdf6e3","cool-slate":"#f1f5f9","solarized-light":"#fdf6e3"};var t=localStorage.getItem("gnostiri.theme");if(!C[t]){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"paper-white":"midnight-scholar"}document.documentElement.setAttribute("data-theme",t);var m=document.querySelectorAll('meta[name="theme-color"]');if(m.length){m.forEach(function(x){x.setAttribute("content",C[t])})}}catch(e){}`,
           }}
         />
         <ServiceWorker />

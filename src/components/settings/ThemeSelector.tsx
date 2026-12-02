@@ -55,7 +55,15 @@ export default function ThemeSelector({ premium }: { premium: boolean }) {
                       : "border-line bg-surface/50 text-muted hover:border-primary/50 hover:text-ink"
                   } ${locked ? "cursor-not-allowed opacity-60" : ""}`}
                 >
-                  <span>{theme.name}</span>
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    {/* the palette, before the name — a colour is chosen by looking */}
+                    <span className="flex shrink-0 gap-1" aria-hidden>
+                      <span className="h-3.5 w-3.5 rounded-full border border-line" style={{ background: theme.swatch.bg }} />
+                      <span className="h-3.5 w-3.5 rounded-full border border-line" style={{ background: theme.swatch.accent }} />
+                      <span className="h-3.5 w-3.5 rounded-full border border-line" style={{ background: theme.swatch.ink }} />
+                    </span>
+                    <span className="truncate">{theme.name}</span>
+                  </span>
                   {locked ? <Crown className="h-4 w-4 shrink-0" aria-hidden /> : null}
                 </button>
               );
