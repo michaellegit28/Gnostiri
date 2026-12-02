@@ -1205,6 +1205,22 @@ then integration.
 **Still armed:** `prisma/owner-sql/20261201_delete_gse_jamb_questions.sql` — the owner runs it in the Supabase SQL editor before the new
 banks land (6,637 `Question` rows / 5,997 tags to go).
 
+## 2026-12-02 (round 6 — owner: "make it real, not a 1990s platform") — React Bits wave 1 live, countdown primitive, gradient contrast bug caught
+
+**The brief**: Gnostiri should feel like a premium product, not a 1990s site — and the owner suggested live animated video. I browsed React Bits (215+ free animated components, MIT + Commons Clause, free for commercial use) and took the **zero-dependency variants**: 34 components copied in as source importing only React and their own CSS. No gsap, no motion, no icon pack, no new npm package.
+
+**Wave 1, live**: GlowPanel (edge glow in our tokens, so it follows the theme — gold in Scholar Gold) on the JAMB board page's subject cards · GradientText on the exam-centre hero accent · StatCounter on the exam-centre total (3,300) and every subject card · Countdown replacing the study plan's "N days to exam" · LaunchStrip on the signed-out landing, wired to NEXT_PUBLIC_LAUNCH_AT and silent until a date is announced.
+
+**The countdown primitive** (src/components/ui/Countdown.tsx) — digit-roll days/hours/minutes/seconds for anything scheduled. Three rules pinned by tests: remaining time is computed after mount so a ticking clock can never hydration-mismatch; the digits are aria-hidden decoration while a labelled role="timer" carries the spoken form ("3 days, 4 hours, 12 minutes"); and no intro spin or motion blur, so it rides the library's own prefers-reduced-motion path. Plus src/lib/motion.ts, which reads prefers-reduced-motion AND html.lite-mode via MutationObserver so Lite Mode takes effect live.
+
+**A real accessibility bug caught by the new test**: the hero's gradient stops used --primary, a BUTTON-FILL token — 4.08:1 on Solarized Dark, 3.74:1 on Cool Slate. Gradient text is painted with background-clip:text and a transparent fill, so it is invisible to an ordinary contrast check. The stops are now the three TEXT steps (worst case 5.42:1), pinned per-theme by tests/gradient-text-contrast.test.mjs, which resolves stops through real CSS inheritance (theme block -> shared accent group -> :root).
+
+**On "why don't we integrate live animated videos"** — answered with numbers, not taste: a 1080p looping MP4 is 2-8 MB, which on a mid-range Android on mobile data is seconds of blank screen and real money spent, it cannot be themed or resized without re-encoding, and autoplay is policy-gated. Canvas/CSS motion gives the same premium feel for ~0 bytes and scales to any screen. Where video IS right: one short, muted, poster-first hero loop on the landing only (preload=none, disabled on save-data), and lesson content later — that is content, not chrome. React Bits' own Background Studio can render any of these backgrounds to a looping MP4/WebM if the owner wants that exact look on one surface.
+
+**Live verification**: hero h1 intact as real DOM text, all 16 subject counts exposed to screen readers (300 for Use of English), 5 rolling digit slots animating, LCP 396ms, 16KB transferred, 0 long tasks, 0 JS errors — the motion costs nothing measurable.
+
+State: queue empty · tsc 0 · lint clean · node --test 618 pass / 0 fail (713 tests) · audit-banks 16 banks PASS · live bank 3,300 questions / 16 subjects / 61 figures.
+
 ## 2026-12-02 (round 5 — owner's colour question) — gold shipped as a CHOICE: Scholar Gold + Gold Leaf, selector swatches
 
 The owner asked whether gold should replace the electric blue, and what else would work on the navy
