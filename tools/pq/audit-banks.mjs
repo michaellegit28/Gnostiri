@@ -62,6 +62,7 @@ const EXPECT = {
   "islamic-religious-studies": 200,
   geography: 200,
   "literature-in-english": 200,
+  accounting: 200,
 };
 const DEFAULT_COUNT = 500;
 const ROOT = new URL("../../", import.meta.url).pathname;
