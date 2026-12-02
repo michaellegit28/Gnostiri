@@ -13,6 +13,7 @@ export type ThemeId =
   | "solarized-dark"
   | "high-contrast"
   | "paper-white"
+  | "gold-leaf"
   | "warm-cream"
   | "cool-slate"
   | "solarized-light";
@@ -52,6 +53,9 @@ export const THEMES: ThemeDefinition[] = [
   { id: "solarized-dark", name: "Solarized Dark", mode: "dark", metaColor: "#002b36", premium: true, swatch: { bg: "#002B36", accent: "#268BD2", ink: "#E4E9EC" } },
   { id: "high-contrast", name: "High Contrast", mode: "dark", metaColor: "#000000", premium: true, swatch: { bg: "#000000", accent: "#FFFFFF", ink: "#FFFFFF" } },
   { id: "paper-white", name: "Paper White", mode: "light", metaColor: "#fafafa", premium: false, swatch: { bg: "#FAFAFA", accent: "#4F46E5", ink: "#1E293B" } },
+  // The light-mode partner of Scholar Gold: the bronze path, because raw gold
+  // on white is 1.43:1 and cannot carry a theme on its own.
+  { id: "gold-leaf", name: "Gold Leaf", mode: "light", metaColor: "#fafafa", premium: false, swatch: { bg: "#FAFAFA", accent: "#8A5A00", ink: "#1E293B" } },
   { id: "warm-cream", name: "Warm Cream", mode: "light", metaColor: "#fdf6e3", premium: true, swatch: { bg: "#FDF6E3", accent: "#C2410C", ink: "#3C3018" } },
   { id: "cool-slate", name: "Cool Slate", mode: "light", metaColor: "#f1f5f9", premium: true, swatch: { bg: "#F1F5F9", accent: "#0284C7", ink: "#0F172A" } },
   { id: "solarized-light", name: "Solarized Light", mode: "light", metaColor: "#fdf6e3", premium: true, swatch: { bg: "#FDF6E3", accent: "#268BD2", ink: "#586E75" } },

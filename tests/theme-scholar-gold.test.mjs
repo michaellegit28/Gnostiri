@@ -53,6 +53,32 @@ test("gold is the more accessible accent on this navy ground", () => {
   assert.ok(contrast(hex("electric-text"), bg) > contrast(mHex, bg), "gold out-contrasts electric on the navy ground");
 });
 
+test("the light partner is the BRONZE path — raw gold cannot carry a light theme", () => {
+  // gold on white is 1.43:1, so the light theme must step the accent down to
+  // bronze. This is the rule the whole light partner exists to satisfy.
+  const leaf = CSS.match(/\[data-theme="gold-leaf"\][\s\S]*?color-scheme: light;/);
+  assert.ok(leaf, "the light theme exists");
+  const tok = (block, name) => {
+    const m = new RegExp(`--${name}:\\s*(\\d+)\\s+(\\d+)\\s+(\\d+)`).exec(block);
+    return m ? "#" + [m[1], m[2], m[3]].map((c) => Number(c).toString(16).padStart(2, "0")).join("") : null;
+  };
+  const bg = tok(leaf[0], "bg");
+  const accent = tok(leaf[0], "primary");
+  const accentText = tok(leaf[0], "electric-text");
+  const label = tok(leaf[0], "on-primary");
+  assert.equal(bg.toUpperCase(), "#FAFAFA");
+  // the DARK partner's gold is the thing that cannot go on white
+  assert.ok(contrast(hex("primary"), "#FFFFFF") < 4.5, "raw gold on white would fail AA — which is why this theme is bronze");
+  assert.ok(contrast(label, accent) >= 4.5, `the white label on the bronze fill clears AA (${contrast(label, accent).toFixed(2)}:1)`);
+  assert.ok(contrast(accentText, bg) >= 4.5, `bronze accent text clears AA on white (${contrast(accentText, bg).toFixed(2)}:1)`);
+  assert.ok(contrast(accent, bg) >= 3, "and the fill clears UI contrast");
+  // it must still read as the same family as the dark partner, not a new colour
+  const darkAccent = hex("primary").toUpperCase();
+  const lightAccent = accent.toUpperCase();
+  const hue = (h) => { const [r, g, b] = h.replace("#", "").match(/../g).map((x) => parseInt(x, 16) / 255); const max = Math.max(r, g, b), min = Math.min(r, g, b); if (max === min) return 0; const d = max - min; const h0 = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4; return (h0 * 60) % 360; };
+  assert.ok(Math.abs(hue(darkAccent) - hue(lightAccent)) < 25, `same hue family (${hue(darkAccent).toFixed(0)}° vs ${hue(lightAccent).toFixed(0)}°)`);
+});
+
 test("links stay blue: one warm identity accent, one cool utility accent", () => {
   const link = hex("link");
   const electric = hex("electric");
