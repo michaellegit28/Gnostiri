@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="24" y="30" font-size="17" font-weight="700" stroke="none" fill="#0f172a">Four drawing media, four kinds of mark</text>
+
+<g font-size="13" fill="#0f172a" stroke="none">
+<text x="60" y="70" font-weight="700">Graphite pencil</text>
+<text x="215" y="70" font-weight="700">Willow charcoal</text>
+<text x="370" y="70" font-weight="700">Ink and pen</text>
+<text x="520" y="70" font-weight="700">Pastel</text>
+</g>
+
+<g stroke="#334155" stroke-width="2">
+<path d="M60 110 L130 110 M60 126 L140 126 M60 142 L152 142 M60 158 L168 158 M60 174 L186 174 M60 190 L204 190" stroke-width="3"/>
+<path d="M225 190 L245 190 M235 190 L229 182 M225 190 L227 198 M232 194 L239 186" stroke-width="3"/>
+<path d="M224 174 L248 174 M236 174 L232 164" stroke-width="3"/>
+<path d="M60 230 L120 230" stroke-width="0.6"/>
+<path d="M60 246 L150 246" stroke-width="0.8"/>
+</g>
+
+<g stroke="#0f172a" stroke-width="2.5">
+<path d="M380 110 L450 110 M380 128 L470 128 M390 146 L480 146"/>
+<path d="M380 164 L440 164 M382 168 L382 192 M392 168 L392 196 M402 168 L402 186 M412 168 L412 200"/>
+<path d="M380 210 L480 210" stroke-dasharray="3 7"/>
+</g>
+
+<g stroke-linecap="round">
+<path d="M525 120 L565 120" stroke="#f43f5e" stroke-width="10"/>
+<path d="M525 140 L565 140" stroke="#f59e0b" stroke-width="10"/>
+<path d="M525 160 L565 160" stroke="#22c55e" stroke-width="10"/>
+<path d="M525 180 L565 180" stroke="#3b82f6" stroke-width="10"/>
+<path d="M528 200 L562 200" stroke="#a855f7" stroke-width="12" opacity="0.5"/>
+</g>
+
+<g font-size="12" fill="#475569" stroke="none">
+<text x="60" y="288">controlled, greys by pressure</text>
+<text x="215" y="288">dusty, lifts back off</text>
+<text x="370" y="288">unforgiving, line only</text>
+<text x="520" y="288">dry, dusty colour</text>
+</g>
+
+<path d="M30 310 L610 310" stroke-width="1" stroke="#cbd5e1"/>
+<text x="24" y="344" font-size="13" stroke="none" fill="#475569">graphite and charcoal DRAW with tone; ink commits to line; pastel lays colour on top</text>
+<text x="24" y="366" font-size="13" stroke="none" fill="#475569">fixative keeps charcoal and pastel on the page — without it a page sheds when touched</text>
+</g>
+</svg>

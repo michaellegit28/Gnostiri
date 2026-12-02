@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="24" y="30" font-size="17" font-weight="700" stroke="none" fill="#0f172a">Figure proportion — the head as the unit</text>
+
+<g stroke="#0f172a" stroke-width="2.5" fill="none">
+<circle cx="250" cy="66" r="24"/>
+<path d="M250 78 L250 138"/>
+<path d="M250 92 L214 126 M250 92 L286 126"/>
+<path d="M250 138 L236 196 M250 138 L266 196"/>
+<path d="M236 196 L236 258 M266 196 L266 258"/>
+<path d="M250 204 L214 240 M250 204 L286 240"/>
+<path d="M250 258 L238 324 M250 258 L262 324"/>
+<path d="M214 240 L214 286 M286 240 L286 286"/>
+</g>
+
+<path d="M226 90 L286 90 M226 138 L286 138 M226 162 L286 162 M226 198 L286 198 M226 234 L286 234 M226 258 L286 258 M226 291 L286 291 M226 324 L286 324"
+ stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M286 66 L286 90" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+<g font-size="13" fill="#0f172a" stroke="none">
+<text x="296" y="72">1 head</text>
+<text x="296" y="96">chin</text>
+<text x="296" y="142">nipple line</text>
+<text x="296" y="166">navel</text>
+<text x="296" y="202">pubic bone</text>
+<text x="296" y="238">mid-thigh</text>
+<text x="296" y="262">knee</text>
+<text x="296" y="295">mid-shin</text>
+<text x="296" y="328">sole</text>
+</g>
+
+<text x="430" y="120" font-size="14" font-weight="700" stroke="none" fill="#0f172a">The canon of eight</text>
+<text x="430" y="146" font-size="12" stroke="none" fill="#475569">the navel sits at the 5th</text>
+<text x="430" y="164" font-size="12" stroke="none" fill="#475569">unit, the knee at the 7th,</text>
+<text x="430" y="182" font-size="12" stroke="none" fill="#475569">the mid-thigh at the 6th</text>
+
+<text x="430" y="220" font-size="14" font-weight="700" stroke="none" fill="#0f172a">Split the head into thirds</text>
+<text x="430" y="246" font-size="12" stroke="none" fill="#475569">hairline / brow / nose base,</text>
+<text x="430" y="264" font-size="12" stroke="none" fill="#475569">then the chin level</text>
+<text x="430" y="282" stroke="none" fill="#475569" font-size="12">with the ear base</text>
+
+<text x="24" y="386" font-size="13" stroke="none" fill="#475569">a real person is nearer seven and a half heads — the ideal eight is a drawing convention, not a measurement</text>
+</g>
+</svg>

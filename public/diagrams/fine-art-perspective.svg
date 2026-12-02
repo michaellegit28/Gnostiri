@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="24" y="30" font-size="17" font-weight="700" stroke="none" fill="#0f172a">One-, two- and three-point perspective</text>
+
+<g font-size="13" fill="#0f172a" stroke="none" font-weight="700">
+<text x="70" y="72">ONE point</text>
+<text x="290" y="72">TWO points</text>
+<text x="500" y="72">THREE points</text>
+</g>
+
+<path d="M40 260 L200 260" stroke="#94a3b8" stroke-width="1.5"/>
+<circle cx="120" cy="258" r="4" fill="#dc2626"/>
+<text x="150" y="252" font-size="11" stroke="none" fill="#dc2626">VP</text>
+<path d="M70 110 L70 260 M170 110 L170 260 M70 110 L170 110 M70 260 L170 110 M70 260 L118 258 M70 260 L120 258" stroke="#0f172a" stroke-width="2"/>
+<path d="M170 110 L170 110" stroke-width="2"/>
+<path d="M118 258 L170 110 M118 258 L70 110" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="60" y="286" font-size="11" stroke="none" fill="#475569">one vanishing point</text>
+<text x="56" y="304" font-size="11" stroke="none" fill="#475569">on the horizon</text>
+
+<path d="M230 260 L430 260" stroke="#94a3b8" stroke-width="1.5"/>
+<circle cx="290" cy="258" r="4" fill="#dc2626"/>
+<circle cx="380" cy="258" r="4" fill="#dc2626"/>
+<path d="M300 130 L300 258 M380 130 L380 258 M300 130 L380 130" stroke="#0f172a" stroke-width="2"/>
+<path d="M290 258 L380 130 M290 258 L300 130 M380 258 L300 130 M380 258 L380 130 M290 258 L380 258" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="272" y="286" font-size="11" stroke="none" fill="#475569">two points, left and right</text>
+<text x="272" y="304" font-size="11" stroke="none" fill="#475569">of the corner</text>
+
+<path d="M470 300 L600 300" stroke="#94a3b8" stroke-width="1.5"/>
+<circle cx="500" cy="296" r="4" fill="#dc2626"/>
+<circle cx="580" cy="296" r="4" fill="#dc2626"/>
+<circle cx="540" cy="120" r="4" fill="#dc2626"/>
+<path d="M510 190 L510 296 M570 190 L570 296 M510 190 L570 190" stroke="#0f172a" stroke-width="2"/>
+<path d="M500 296 L570 190 M500 296 L510 190 M580 296 L510 190 M580 296 L570 190 M540 120 L510 190 M540 120 L570 190 M540 120 L510 190 M540 120 L570 190" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="470" y="330" font-size="11" stroke="none" fill="#475569">the third point sits above or</text>
+<text x="470" y="348" font-size="11" stroke="none" fill="#475569">below — looking up or down</text>
+
+<path d="M24 60 L616 60" stroke-width="1" stroke="#cbd5e1"/>
+<text x="24" y="386" font-size="13" stroke="none" fill="#475569">vanishing points always sit on the horizon, which is the artist's eye level — not the edge of the paper</text>
+</g>
+</svg>

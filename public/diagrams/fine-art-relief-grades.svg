@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="24" y="30" font-size="17" font-weight="700" stroke="none" fill="#0f172a">How far does the form leave the slab?</text>
+
+<g font-size="13" fill="#0f172a" stroke="none" font-weight="700">
+<text x="80" y="80">HIGH relief</text>
+<text x="290" y="80">LOW relief</text>
+<text x="490" y="80">SUNKEN relief</text>
+</g>
+
+<rect x="60" y="120" width="140" height="26" fill="#d6d3d1" stroke="#57534e" stroke-width="2"/>
+<path d="M110 120 L110 96 L138 120 Z" fill="#a8a29e" stroke="#57534e" stroke-width="2"/>
+<path d="M138 120 L138 104 L166 120 Z" fill="#a8a29e" stroke="#57534e" stroke-width="2"/>
+<path d="M166 120 L166 92 L188 120 Z" fill="#a8a29e" stroke="#57534e" stroke-width="2"/>
+<text x="80" y="176" font-size="12" stroke="none" fill="#475569">heads project well</text>
+<text x="80" y="194" font-size="12" stroke="none" fill="#475569">beyond the slab edge</text>
+<text x="80" y="216" font-size="12" stroke="none" fill="#57534e">shadows are deep</text>
+
+<rect x="270" y="120" width="140" height="26" fill="#d6d3d1" stroke="#57534e" stroke-width="2"/>
+<path d="M320 120 L320 110 L338 120 Z" fill="#a8a29e" stroke="#57534e" stroke-width="2"/>
+<path d="M340 120 L340 106 L358 120 Z" fill="#a8a29e" stroke="#57534e" stroke-width="2"/>
+<path d="M360 120 L360 108 L378 120 Z" fill="#a8a29e" stroke="#57534e" stroke-width="2"/>
+<text x="288" y="176" font-size="12" stroke="none" fill="#475569">forms rise only</text>
+<text x="288" y="194" font-size="12" stroke="none" fill="#475569">slightly above</text>
+<text x="288" y="216" font-size="12" stroke="none" fill="#57534e">the surface</text>
+
+<rect x="480" y="120" width="140" height="26" fill="#d6d3d1" stroke="#57534e" stroke-width="2"/>
+<path d="M530 120 L530 130 L548 120 Z" fill="#78716c" stroke="#57534e" stroke-width="2"/>
+<path d="M550 120 L550 132 L568 120 Z" fill="#78716c" stroke="#57534e" stroke-width="2"/>
+<path d="M570 120 L570 126 L588 120 Z" fill="#78716c" stroke="#57534e" stroke-width="2"/>
+<text x="498" y="176" font-size="12" stroke="none" fill="#475569">the forms are cut</text>
+<text x="498" y="194" font-size="12" stroke="none" fill="#475569">INTO the slab</text>
+<text x="498" y="216" font-size="12" stroke="none" fill="#57534e">shadow sits inside</text>
+
+<path d="M30 250 L610 250" stroke-width="1" stroke="#cbd5e1"/>
+<text x="24" y="286" font-size="13" stroke="none" fill="#475569">Egyptian relief is mostly sunken; Benin plaques are high relief; coin faces are the lowest of all</text>
+<text x="24" y="316" font-size="13" stroke="none" fill="#475569">relief is read by light and shadow, so the depth of the cut decides how a figure reads</text>
+<text x="24" y="344" font-size="13" stroke="none" fill="#0f172a">in the round (sculpture in the round) means the work is free-standing — viewable from every side</text>
+</g>
+</svg>

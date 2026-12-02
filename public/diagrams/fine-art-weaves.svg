@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="24" y="30" font-size="17" font-weight="700" stroke="none" fill="#0f172a">Three basic weaves</text>
+
+<g font-size="13" fill="#0f172a" stroke="none" font-weight="700">
+<text x="70" y="74">PLAIN weave</text>
+<text x="280" y="74">TWILL weave</text>
+<text x="490" y="74">SATIN weave</text>
+</g>
+
+<g stroke="#334155" stroke-width="2">
+<rect x="60" y="90" width="160" height="160" fill="none"/>
+<path d="M60 110 L220 110 M60 130 L220 130 M60 150 L220 150 M60 170 L220 170 M60 190 L220 190 M60 210 L220 210 M60 230 L220 230"/>
+<path d="M80 90 L80 250 M100 90 L100 250 M120 90 L120 250 M140 90 L140 250 M160 90 L160 250 M180 90 L180 250 M200 90 L200 250"/>
+<path d="M80 110 L100 110 M80 130 L100 130 M100 150 L120 150 M100 170 L120 170 M120 190 L140 190 M120 210 L140 210 M140 230 L160 230 M140 190 L160 190 M160 210 L180 210 M160 250 L180 250 M180 130 L200 130 M180 230 L200 230"/>
+</g>
+<text x="60" y="278" font-size="11" stroke="none" fill="#475569">one over, one under</text>
+<text x="60" y="296" font-size="11" stroke="none" fill="#475569">the simplest interlace</text>
+
+<g stroke="#334155" stroke-width="2">
+<rect x="270" y="90" width="160" height="160" fill="none"/>
+<path d="M270 110 L430 110 M270 130 L430 130 M270 150 L430 150 M270 170 L430 170 M270 190 L430 190 M270 210 L430 210 M270 230 L430 230"/>
+<path d="M290 90 L290 250 M310 90 L310 250 M330 90 L330 250 M350 90 L350 250 M370 90 L370 250 M390 90 L390 250 M410 90 L410 250"/>
+<path d="M290 110 L310 110 M310 130 L330 130 M330 150 L350 150 M350 170 L370 170 M370 190 L390 190 M390 210 L410 210" stroke="#dc2626" stroke-width="3"/>
+</g>
+<text x="270" y="278" font-size="11" stroke="none" fill="#475569">the over-one step shifts</text>
+<text x="270" y="296" font-size="11" stroke="none" fill="#475569">by one thread each row</text>
+<text x="270" y="316" font-size="11" stroke="none" fill="#dc2626">the diagonal is the tell</text>
+
+<g stroke="#334155" stroke-width="2">
+<rect x="480" y="90" width="140" height="160" fill="none"/>
+<path d="M480 110 L620 110 M480 130 L620 130 M480 150 L620 150 M480 170 L620 170 M480 190 L620 190 M480 210 L620 210 M480 230 L620 230"/>
+<path d="M500 90 L500 250 M520 90 L520 250 M540 90 L540 250 M560 90 L560 250 M580 90 L580 250 M600 90 L600 250"/>
+<path d="M500 110 L520 110 M500 170 L520 170 M540 130 L560 130 M540 190 L560 190 M580 150 L600 150 M580 210 L600 210" stroke="#16a34a" stroke-width="3"/>
+</g>
+<text x="480" y="278" font-size="11" stroke="none" fill="#475569">long floats, few</text>
+<text x="480" y="296" font-size="11" stroke="none" fill="#475569">bindings — it shines</text>
+
+<path d="M24 60 L616 60" stroke-width="1" stroke="#cbd5e1"/>
+<text x="24" y="346" font-size="13" stroke="none" fill="#475569">warp runs lengthwise on the loom, weft crosses it — every woven structure is a pattern of which thread goes over which</text>
+<text x="24" y="384" font-size="13" stroke="none" fill="#0f172a">Aso-oke strips are woven on a narrow loom and joined edge to edge</text>
+</g>
+</svg>
