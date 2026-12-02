@@ -107,6 +107,16 @@ test("the picker serves exactly the subjects clicked, in both modes", () => {
   assert.match(src, /mode === "simulation" \? chosenCount >= maxSlots : chosenCount >= 1/, "and a partial paper cannot be started");
 });
 
+test("the AI tutor never appears during a live sitting", () => {
+  // integrity, not polish: an "Ask anything" panel on the exam page would hand
+  // a candidate answers mid-paper
+  const pill = q("src/components/chrome/TutorPill.tsx");
+  assert.match(pill, /"\/cbt\/session"/, "the pill hides on the sitting route");
+  // and it is still one tap away everywhere else
+  assert.match(pill, /"\/study"/, "but never hidden from study");
+  assert.match(pill, /"\/quiz"/, "or a quiz reader");
+});
+
 test("the question stage keeps the navigation and the question close", () => {
   const src = q(RUNNER);
   assert.match(src, /flex-1 px-4 py-3">/, "the stage padding is tight (py-3, not py-6)");

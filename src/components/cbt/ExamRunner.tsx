@@ -182,7 +182,7 @@ export default function ExamRunner({ paper }: { paper: CbtSessionPaper }) {
                   role="tab"
                   aria-selected={i === subjectIdx}
                   onClick={() => { setSubjectIdx(i); setQIdx(0); setPaperTab("objective"); }}
-                  className={`gn-motion shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${
+                  className={`gn-motion inline-flex min-h-[32px] shrink-0 items-center rounded-full px-3 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${
                     i === subjectIdx ? "bg-primary text-on-primary hover:bg-primary-hover" : "border border-line bg-surface-2 text-slate-300 hover:border-primary/50 hover:text-white"
                   }`}
                 >
@@ -295,7 +295,7 @@ export default function ExamRunner({ paper }: { paper: CbtSessionPaper }) {
             type="button"
             onClick={() => setGridOpen((v) => !v)}
             aria-expanded={gridOpen}
-            className="gn-motion flex w-full items-center justify-between rounded-xl border border-line bg-bg px-4 py-2 text-xs font-semibold text-slate-300 transition-colors hover:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]"
+            className="gn-motion flex min-h-[40px] w-full items-center justify-between rounded-xl border border-line bg-bg px-4 py-2 text-xs font-semibold text-slate-300 transition-colors hover:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]"
           >
             <span className="flex items-center gap-2"><Grid3X3 className="h-4 w-4 text-electric-text" aria-hidden /> Question navigator</span>
             <span>{gridOpen ? "Hide" : "Show"}</span>
