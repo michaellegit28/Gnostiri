@@ -7,6 +7,7 @@
  * Answers live in React state mirrored to sessionStorage; grading happens
  * server-side on submit — this component never sees the answer key.
  */
+import SimpleCalculator from "@/components/exam/SimpleCalculator";
 import QuestionFigure from "@/components/exam/QuestionFigure";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -174,7 +175,11 @@ export default function ExamRunner({ paper }: { paper: CbtSessionPaper }) {
       <header className="sticky top-0 z-20 border-b border-line bg-bg/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur">
         <div className="mx-auto max-w-2xl">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 gap-1 overflow-x-auto" role="tablist" aria-label="Subjects">
+            {/* the simple calculator lives at the top-left of the sitting */}
+            <div className="relative shrink-0">
+              <SimpleCalculator />
+            </div>
+            <div className="flex min-w-0 flex-wrap gap-1" role="tablist" aria-label="Subjects">
               {activePaper.subjects.map((s, i) => (
                 <button
                   key={s.topicId}
@@ -229,11 +234,11 @@ export default function ExamRunner({ paper }: { paper: CbtSessionPaper }) {
       </header>
 
       {/* Question stage */}
-      <div className="mx-auto w-full max-w-2xl flex-1 px-4 py-6">
+      <div className="mx-auto w-full max-w-2xl flex-1 px-4 py-3">
         {activeQ && (
           <article aria-live="polite">
             {activeQ.hint && (
-              <p className={`mb-3 rounded-xl border border-line bg-bg px-4 py-2.5 text-xs leading-relaxed ${CBT.muted}`}>
+              <p className={`mb-2 rounded-xl border border-line bg-bg px-4 py-2 text-xs leading-relaxed ${CBT.muted}`}>
                 Hint: {activeQ.hint}
               </p>
             )}
@@ -295,7 +300,7 @@ export default function ExamRunner({ paper }: { paper: CbtSessionPaper }) {
           </button>
 
           {gridOpen && (
-            <div className="mt-2 grid max-h-28 grid-cols-7 gap-1.5 overflow-y-auto sm:grid-cols-10" role="group" aria-label="Question grid">
+            <div className="mt-2 grid grid-cols-7 gap-1.5 sm:grid-cols-10" role="group" aria-label="Question grid">
               {activeQuestions.map((q, i) => {
                 const a = answers[q.id];
                 const isCurrent = i === activeIdx;

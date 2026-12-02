@@ -69,6 +69,7 @@ model User {
   analyticsEvents       AnalyticsEvent[]
   downloads             Download[]
   contentRequests       ContentRequest[]
+  questionSetDrafts     QuestionSetDraft[]
 
   // Battle Plan — per-lane goals, dates and generated plans (rules for HS, AI for University)
   battlePlans           BattlePlan[]
@@ -892,6 +893,31 @@ model ExaminationPaper {
 
 // Board tags attach curriculum questions to exam boards: the tier for that
 // board and which blueprint papers the question may appear in.
+// A contributed question set awaiting review (the board-registration flow).
+// PRIVATE to its uploader: no public read path exists — every query is scoped
+// by userId, or by the admin review gate. Nothing reaches the live catalogue
+// from here: an admin promotes a draft, which is the only path in.
+model QuestionSetDraft {
+  id                String    @id @default(cuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title             String
+  proposedBoardSlug String
+  proposedBoardName String    @default("")
+  subjectSlug       String
+  status            String    @default("submitted") // 'submitted' | 'approved' | 'rejected'
+  rowCount          Int       @default(0)
+  rows              Json
+  reviewNote        String?
+  reviewedBy        String?
+  reviewedAt        DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([status, createdAt])
+}
+
 model QuestionBoardTag {
   id            String       @id @default(cuid())
   questionId    String

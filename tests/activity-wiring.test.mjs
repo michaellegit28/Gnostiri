@@ -35,6 +35,8 @@ const POST_ROUTES = walk(API)
 // Routes that complete no learning and so have no streak to advance.
 // Each entry is a deliberate decision, not a gap.
 const NOT_LEARNING = [
+  "question-sets",                 // contributing a question set — authoring, not completing learning
+  "question-sets/[id]/promote",    // admin promotion of a contributed set — ops, not learning
   "admin/alignments/import",       // admin CSV import
   "admin/launch-tokens/generate",  // ops token mint
   "alignments/flag",               // content flag

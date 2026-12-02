@@ -18,7 +18,12 @@ export interface CbtBoardPreset {
   maxSubjectSlots: number;
   /** Locked first slot (JAMB: Use of English is compulsory). */
   lockedFirstSubject?: { slug: string; title: string };
-  sim: { questionsPerSubject: number; durationMinutes: number } | null;
+  sim: {
+    questionsPerSubject: number;
+    /** The locked first subject's own count (JAMB: Use of English is 60). */
+    firstSubjectQuestions?: number;
+    durationMinutes: number;
+  } | null;
   practice: { countOptions: number[]; durationOptionsMinutes: number[] };
   scoring: ScoringModel;
   theoryCapable: boolean;
@@ -33,7 +38,9 @@ export const CBT_BOARDS: Record<string, CbtBoardPreset> = {
     tagline: "Nigeria's university entrance exam — 4 subjects, one sitting.",
     maxSubjectSlots: 4,
     lockedFirstSubject: { slug: "english", title: "Use of English" },
-    sim: { questionsPerSubject: 40, durationMinutes: 60 },
+    // Board-true: the JAMB UTME sitting is 180 questions (Use of English 60 +
+    // three subjects x 40) in 120 minutes, scored out of 400.
+    sim: { questionsPerSubject: 40, firstSubjectQuestions: 60, durationMinutes: 120 },
     practice: { countOptions: [10, 25, 40], durationOptionsMinutes: [15, 30, 60] },
     scoring: { kind: "jamb-scale", subjects: 4, scaledPerSubject: 100, maxTotal: 400, passMark: 140 },
     theoryCapable: false,
