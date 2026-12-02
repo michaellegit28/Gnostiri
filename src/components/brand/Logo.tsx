@@ -1,23 +1,20 @@
 /**
- * LogoMark — the Gnostiri mark: a geometric "G" whose upper terminal fires
- * upward. Knowledge ascending. Two elements only: a 290° ring (the book's
- * curve) and a solid arrowhead — solid, not stroked, so it stays crisp at 16px.
- * The primary CTA, the favicon and the hero all draw from the same refined
- * brass-gold scale (see globals.css: 60/30/10).
+ * Logo — the Gnostiri identity, and the one place app code imports it from.
+ *
+ * The MARK itself now lives in ./marks (three authored directions, one deployed
+ * by a single constant). LogoMark stays the export every caller already
+ * imports, so moving the identity is a one-line change in marks.tsx and nothing
+ * else in the app has to know.
+ *
+ * The brand constants below are the ONE documented exception to the zero-hex
+ * bar: globals.css is the APP palette, but a brand artifact is painted as flat
+ * colour rather than app chrome — the WhatsApp win card rasterises to PNG, an
+ * outbound email cannot read custom properties, a PWA manifest is metadata, a
+ * provider's mark is trademark-locked. Every value an artifact needs lives in
+ * ./brand-constants and is re-exported from HERE: one source, one meaning, no
+ * colour scattered across libs and routes.
  */
 
-import { BRAND_GOLD, BRAND_GOLD_LIGHT } from "./brand-constants";
-
-/* ── Brand constants ────────────────────────────────────────────────────────
-   The mark's constants — the ONE documented exception to the zero-hex bar,
-   standing next to the LogoMark's own strokes below. globals.css is the APP
-   palette; a brand artifact is painted as flat colour rather than app chrome
-   (the WhatsApp win card rasterises to PNG, an outbound email cannot read
-   custom properties, a PWA manifest is metadata, a provider's mark is
-   trademark-locked), so every value an artifact needs lives in ./brand-constants
-   and is re-exported from HERE: app code imports the brand constants from
-   Logo.tsx, the mark's home — one source, one meaning, no colour scattered
-   across libs and routes. */
 export {
   BRAND_BG_DEEP,
   BRAND_CREAM,
@@ -37,36 +34,10 @@ export {
   GOOGLE_G_YELLOW,
 } from "./brand-constants";
 
-const RING = "M34.5 17A14 14 0 1 0 34.5 33";
-const BAR = "M34.5 33L26.5 33";
-const SHAFT = "M34.5 17L40 11.5";
-const HEAD = "M40 9.2L34.6 14.6L41.6 15.4Z";
-const GOLD = BRAND_GOLD;
+export { MARKS, ACTIVE_MARK, MARK_INK, type MarkId } from "./marks";
+export { ActiveMark as LogoMark } from "./marks";
 
-export function LogoMark({ size = 32, className }: { size?: number; className?: string }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 48 48"
-      fill="none"
-      role="img"
-      aria-label="Gnostiri"
-      className={`shrink-0 ${className ?? ""}`}
-    >
-      <defs>
-        <linearGradient id="gnostiri-mark" x1="0" y1="48" x2="48" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor={GOLD} />
-          <stop offset="100%" stopColor={BRAND_GOLD_LIGHT} />
-        </linearGradient>
-      </defs>
-      <path d={RING} stroke="url(#gnostiri-mark)" strokeWidth="5" strokeLinecap="round" />
-      <path d={BAR} stroke="url(#gnostiri-mark)" strokeWidth="5" strokeLinecap="round" />
-      <path d={SHAFT} stroke="url(#gnostiri-mark)" strokeWidth="5" strokeLinecap="round" />
-      <path d={HEAD} fill="url(#gnostiri-mark)" />
-    </svg>
-  );
-}
+import { ActiveMark as LogoMark } from "./marks";
 
 export default function Logo({
   size = 32,

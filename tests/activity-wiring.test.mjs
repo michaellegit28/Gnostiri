@@ -60,6 +60,7 @@ const NOT_LEARNING = [
   "library/[id]/adopt",            // adopt artifact
   "mastery/subscribe",             // opt into mastery
   "notifications",                 // mark read
+  "profile/avatar",                // account settings — a picture is not a learning event
   "payments/checkout",
   "payments/webhook/[provider]",
   "practice/ai-mark",              // marking helper, no attempt row

@@ -1,9 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="10" fill="#D4AF37"/>
-  <g stroke="#09090B" stroke-width="5" stroke-linecap="round" fill="none">
-    <path d="M34.5 17A14 14 0 1 0 34.5 33"/>
-    <path d="M34.5 33L26.5 33"/>
-    <path d="M34.5 17L40 11.5"/>
-  </g>
-  <path d="M40 9.2L34.6 14.6L41.6 15.4Z" fill="#09090B"/>
+  <!-- Gnostiri — the Terminal mark. Authored to match src/components/brand/marks.tsx:
+       a solid G whose terminal is cut into an upward beak. Solid fills survive
+       the 16px tab where the previous thin-stroke ring went soft, and this is
+       the same geometry the app renders, so the tab and the product agree. -->
+  <defs>
+    <linearGradient id="gn" x1="0" y1="48" x2="48" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5A623"/>
+      <stop offset="100%" stop-color="#F0BE5F"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="11" fill="var(--gn-bg, #0A0F1E)"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" fill="url(#gn)" d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36Zm0 8.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19Z"/>
+  <rect x="24" y="20.5" width="15" height="7" rx="3.5" fill="url(#gn)"/>
+  <rect x="33.5" y="21" width="10.5" height="6" rx="3" fill="url(#gn)"/>
+  <path fill="url(#gn)" d="M37.5 14.2a3.4 3.4 0 0 1 5.2 4.3l-3.1 3.6a3.4 3.4 0 0 1-5.3-4.2l3.2-3.7Z"/>
 </svg>

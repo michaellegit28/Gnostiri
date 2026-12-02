@@ -4,6 +4,7 @@ import { Coins, Crown, RotateCcw, Settings, Trophy } from "lucide-react";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
 import { hasPremiumAccess } from "@/lib/entitlements";
+import Avatar from "@/components/ui/Avatar";
 
 export const dynamic = "force-dynamic";
 
@@ -25,11 +26,16 @@ export default async function ProfilePage() {
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-8 md:py-12">
-      <p className="text-[11px] uppercase tracking-[0.3em] text-electric-text">Profile</p>
-      <h1 className="mt-3 font-serif text-3xl font-bold text-slate-100 md:text-4xl">
-        {user.name ?? user.email ?? "Your account"}
-      </h1>
-      <p className="mt-2 text-sm text-muted">{user.email ?? ""}</p>
+      <div className="flex items-center gap-5">
+        <Avatar src={user.avatar} name={user.name} email={user.email} size="xl" editable />
+        <div>
+          <p className="text-[11px] uppercase tracking-[0.3em] text-electric-text">Profile</p>
+          <h1 className="mt-3 font-serif text-3xl font-bold text-slate-100 md:text-4xl">
+            {user.name ?? user.email ?? "Your account"}
+          </h1>
+          <p className="mt-2 text-sm text-muted">{user.email ?? ""}</p>
+        </div>
+      </div>
       {profile?.currentDomain && (
         <p className="mt-2 text-sm text-muted">
           Learning lane: <span className="font-semibold text-ink">{profile.currentDomain === "university" ? "University" : profile.currentDomain === "highschool" ? "High School" : profile.currentDomain}</span>
