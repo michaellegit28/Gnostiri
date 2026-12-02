@@ -1205,6 +1205,25 @@ then integration.
 **Still armed:** `prisma/owner-sql/20261201_delete_gse_jamb_questions.sql` — the owner runs it in the Supabase SQL editor before the new
 banks land (6,637 `Question` rows / 5,997 tags to go).
 
+## 2026-12-02 (round 4 — owner directives: departments, 300-question English, UI/UX sweep) — JAMB board COMPLETE at 3,300 questions
+
+**The picker is now organised the way a candidate registers** (owner brief): a department band selector (Science / Arts & Humanities / Commercial) above a course chip row. Picking a course FILLS the three free slots in the order the university lists them, every slot stays editable, a manual click clears the chip, and the panel shows what the course needs — including OR-groups ("Computer Science: Mathematics, Physics, Chemistry or Biology"). 21 courses in one map (`src/lib/cbt/jamb-combinations.ts`): Medicine, Nursing, Pharmacy, Physiology, Engineering, CS, Biochemistry, Microbiology, Geology, Statistics, Agriculture; Law, English & Literary Studies, History & International Studies, Religious Studies, Fine & Applied Arts, Mass Communication; Accounting, Business Administration, Banking & Finance, Marketing, Economics. Honesty rules: a requirement with no content is REPORTED, never substituted; the compulsory English card is never filtered out of a practice sitting; a disclaimer names the university's brochure as the authority; Geography notes its acceptance for Geology and Mathematics is declared the commercial core.
+
+**Use of English is 300 questions** (owner: 60 x 5 = 300) — five full papers with no repeat. The other subjects stay at 200 (40 x 5). The seeder's title map no longer overwrites the board-true name: the root seeds as "Use of English". A 60-question sitting is now a practice option (counts 10/25/40/60) and its length follows the board's own pace (40 s a question → 60 questions default to 45 minutes, not 15).
+
+**History and Fine Art are built and live** (200 each) — they were the two course chips carrying a "content coming" tag. No chip in the grouping needs a substitute subject any more. Thirteen hand-drawn fine-art figures (contrapposto, colour wheel, balance types, proportion, drawing media, perspective, lost-wax casting, relief grades, CMYK vs RGB, letter anatomy, weaves, adire eleko, wall-label anatomy) join the twelve geography figures and the thirty-six science figures.
+
+**A browser audit at phone width found and fixed** (chromium in the Vercel sandbox):
+- ten EMPTY topic nodes were listed as drillable rows on the board page (five "-full-syllabus" placeholders, five legacy slugs) — deleted from the database; the page lists only topics that carry questions;
+- tap targets below a finger: breadcrumbs 20px, topic and Quiz links 16-24px — now 36px, and the subject card's Open action is a 44px button; the footer settings link was 16px;
+- 10px small-caps labels on the board page — now 11px;
+- **the AI tutor floated on the sitting itself** — an "Ask anything" panel mid-paper is an exam-integrity leak, the same class as the answer key leaving the server. Hidden from /cbt/session (review and results stay open to it);
+- the navigator toggle 34px → 40px and the subject tabs 28px → 32px.
+
+**Live:** 3,300 questions across 16 subjects and 135 topics, 61 hand-drawn figures. Every subject and topic serves a practice sitting; Use of English serves a 60-question practice and the 60-question slot in the simulation; the board page reads "3,300 practice questions across 16 subjects and 135 topics".
+
+State: main @ 3f4aa3d · queue empty · tsc 0 · lint clean · node --test 600 pass / 0 fail (695 tests) · audit-banks 16 banks PASS · pq family 9/9. All 3,300 rows are needs-human-review.
+
 ## 2026-12-02 (round 3 — owner feedback completed) — JAMB subject list COMPLETE: 2,800 questions, 14 subjects, all live
 
 **The bug the owner reported** ("there is a problem selecting subjects, please check all subjects selected on click
