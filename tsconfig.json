@@ -1,6 +1,10 @@
 {
   "compilerOptions": {
     "target": "es5",
+    /* Iterating ImageData, NodeList and string spreads in the copied animation
+       components needs this; without it tsc fails on third-party source we do
+       not want to hand-patch. */
+    "downlevelIteration": true,
     "lib": [
       "dom",
       "dom.iterable",
