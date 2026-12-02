@@ -1205,6 +1205,45 @@ then integration.
 **Still armed:** `prisma/owner-sql/20261201_delete_gse_jamb_questions.sql` — the owner runs it in the Supabase SQL editor before the new
 banks land (6,637 `Question` rows / 5,997 tags to go).
 
+## 2026-12-02 (round 2 — owner feedback) — clicked-subjects bug fixed; calculator top-right + opaque; 1,600 live; six more banks authoring
+
+**The bug the owner reported** — "there is a problem selecting subjects, please check all subjects selected on
+click actually render the clicked subjects". Root cause: `buildCbtSession`'s simulation branch ignored the
+`subjects` it was handed and rebuilt every paper from the board's own list, so clicking Mathematics, Physics
+and Chemistry still served English + Chemistry + Economics + Mathematics. The builder now serves the clicked
+ids as-is; the board's own ordering is only a fallback for a bare API call that names no subjects. Two
+sibling defects fixed with it: a practice sitting gave slot one the board's 60-question English count and
+the rest the chosen count (60+10+10) — `firstCount` is simulation-only now; and Use of English could
+never be practised (it was pinned and filtered out of the grid in both modes) — it is selectable in
+practice, and a simulation must be the board's full four-subject paper before Start is offered.
+
+**The calculator** — moved from the header's top-left to the top-right (owner request) and its panel is
+opaque now (`bg-bg`, no `backdrop-blur`): a see-through calculator over a live question let the answer
+options show straight through.
+
+**Verified in a real browser** (new capability: Termux cannot run a desktop chromium, so E2E now runs in
+the Vercel sandbox `gnostiri-e2e` — chromium 159 + playwright 1.56):
+- clicked tabs render exactly `["English Language","Mathematics","Physics","Chemistry"]` at 60/40/40/40
+  with a 2:00:00 timer; zero page errors
+- calculator button box `{x:940, y:12}` on a 1280 viewport (top-right corner); panel
+  `backgroundColor rgb(250,250,250)`, `backdrop none`; 12×12 = 144; Escape closes
+- navigator 40 cells open → 0 hidden → 40 shown
+- the practice grid now includes English Language, and practice on English serves a paper
+- API paths: practice with three subjects = 10 each (was 60+10+10); a bare simulation = English 60 +
+  Math/Phys/Chem 40 in 120 min; a hand-named two-subject simulation is served exactly as asked
+
+**The subject picker** — now lists subjects in the conventional JAMB registration order instead of by raw
+bank size, so twelve equal 200-question banks no longer come back in an arbitrary database order.
+
+**In flight** — six questions-lane authors drafting the remaining JAMB banks (commerce, accounting,
+geography, literature-in-english, christian-religious-studies, islamic-religious-studies — 200 each, with
+figures where geography's map work needs them), to be seeded through `tools/pq/seed-rebuild.mjs`, which
+now hangs every subject root off the board root (the `parentId: null` bug that made the four subjects
+seeded earlier invisible to the CBT picker until they were patched by hand).
+
+State: main @ 0dd7239 · queue empty · tsc 0 · lint clean · node --test 589/0 (684) · 1,600 questions live
+across 8 subjects.
+
 ## 2026-12-02 — platform-wide IA/junk audit: clean; premium downloads gated; CBT figures fixed
 
 **Audit of record (2026-12-02).** The owner's standing directive was a site-wide audit for UI, junk text and gated-lane issues.
