@@ -6,10 +6,15 @@ import TutorPanel from "./TutorPanel";
 
 /**
  * TutorPill — the AI Tutor is one tap away, everywhere except where it
- * would cover task bars (tutor itself, study and quiz readers).
- * Opens the floating companion panel in place.
+ * would cover task bars (tutor itself, study and quiz readers) or where it
+ * would break the sitting it sits in.
+ *
+ * /cbt/session is a live examination: an "Ask anything" panel there would
+ * hand a candidate answers mid-paper, so the pill is gone for the whole
+ * sitting — the same reason the answer key never leaves the server.
+ * Review and results stay open to it: by then the paper is submitted.
  */
-const HIDDEN_PREFIXES = ["/tutor", "/study", "/quiz"];
+const HIDDEN_PREFIXES = ["/tutor", "/study", "/quiz", "/cbt/session"];
 
 export default function TutorPill() {
   const pathname = usePathname() ?? "";
