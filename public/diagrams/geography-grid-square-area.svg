@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2" stroke-linecap="round">
+
+<text x="24" y="30" font-size="16" font-weight="700" stroke="none" fill="#0f172a">Measuring the lake on squared tracing paper — 1 cm squares</text>
+
+<g stroke="#cbd5e1" stroke-width="1">
+<path d="M40 60 L480 60 M40 95 L480 95 M40 130 L480 130 M40 165 L480 165 M40 200 L480 200 M40 235 L480 235 M40 270 L480 270 M40 305 L480 305 M40 340 L480 340"/>
+<path d="M75 60 L75 340 M110 60 L110 340 M145 60 L145 340 M180 60 L180 340 M215 60 L215 340 M250 60 L250 340 M285 60 L285 340 M320 60 L320 340 M355 60 L355 340 M390 60 L390 340 M425 60 L425 340 M460 60 L460 340"/>
+</g>
+
+<path d="M145 95 C175 60 240 60 285 95 C320 125 355 165 355 200 C355 235 320 270 285 270 C240 270 215 235 180 235 C145 235 145 165 145 95 Z"
+ fill="#38bdf8" fill-opacity="0.25" stroke="#0284c7" stroke-width="2.5"/>
+
+<g fill="#0ea5e9" fill-opacity="0.35" stroke="#0284c7" stroke-width="1.5">
+<rect x="145" y="130" width="35" height="35"/><rect x="180" y="165" width="35" height="35"/>
+<rect x="215" y="200" width="35" height="35"/><rect x="250" y="165" width="35" height="35"/>
+<rect x="285" y="130" width="35" height="35"/><rect x="320" y="200" width="35" height="35"/>
+</g>
+
+<path d="M510 320 L560 320 M510 314 L510 326 M560 314 L560 326" stroke-width="2.5"/>
+<text x="512" y="302" font-size="12" stroke="none" fill="#0f172a">0 — 200 m</text>
+<text x="505" y="344" font-size="12" stroke="none" fill="#0f172a">1 cm = 200 m</text>
+
+<g font-size="13" fill="#0f172a" stroke="none">
+<text x="500" y="90">42 whole squares</text>
+<text x="500" y="112">8 half squares</text>
+<text x="500" y="134">hatched = half</text>
+<text x="500" y="170" font-weight="700">total 46 cm²</text>
+<text x="500" y="196">46 × (200 m)²</text>
+<text x="500" y="218" font-weight="700">= 1.84 km²</text>
+</g>
+<text x="40" y="372" font-size="13" stroke="none" fill="#475569">count whole squares first, halve the part-covered ones, then square the ground distance each square stands for</text>
+</g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="24" y="30" font-size="16" font-weight="700" stroke="none" fill="#0f172a">A Lagos street after heavy rain — where the water cannot go</text>
+
+<rect x="60" y="70" width="130" height="170" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+<path d="M80 260 L80 150 M110 260 L110 150 M140 260 L140 150 M170 260 L170 150" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="80" y="180" width="30" height="34" fill="#bae6fd" stroke="#0369a1" stroke-width="1.5"/>
+<rect x="140" y="180" width="30" height="34" fill="#bae6fd" stroke="#0369a1" stroke-width="1.5"/>
+<text x="76" y="64" font-size="12" stroke="none" fill="#0f172a">houses</text>
+
+<rect x="450" y="70" width="130" height="170" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+<path d="M470 260 L470 150 M500 260 L500 150 M530 260 L530 150 M560 260 L560 150" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="470" y="180" width="30" height="34" fill="#bae6fd" stroke="#0369a1" stroke-width="1.5"/>
+<rect x="530" y="180" width="30" height="34" fill="#bae6fd" stroke="#0369a1" stroke-width="1.5"/>
+
+<path d="M190 240 L450 240 L450 260 L190 260 Z" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
+<path d="M190 240 L450 230" stroke="#0f172a" stroke-width="2.5" stroke-dasharray="10 6"/>
+
+<rect x="195" y="228" width="250" height="26" fill="#38bdf8" fill-opacity="0.5" stroke="#0369a1" stroke-width="1.5"/>
+
+<path d="M300 196 L300 130" stroke="#2563eb" stroke-width="3"/>
+<path d="M300 130 l-6 14 l12 0 z" fill="#2563eb"/>
+<text x="312" y="140" font-size="12" stroke="none" fill="#2563eb">heavy rain</text>
+
+<path d="M255 260 L255 316 L345 316 L345 260" stroke="#0f172a" stroke-width="2.5"/>
+<g fill="#a16207" fill-opacity="0.7" stroke="#713f12" stroke-width="1">
+<circle cx="268" cy="300" r="9"/><rect x="288" y="292" width="20" height="16" rx="3"/>
+<circle cx="322" cy="302" r="8"/>
+</g>
+<text x="200" y="336" font-size="12" stroke="none" fill="#713f12">storm drain blocked with refuse</text>
+
+<path d="M255 290 L190 290" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M190 290 l12 -6 l0 12 z" fill="#dc2626"/>
+<path d="M345 290 L410 290" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M410 290 l-12 -6 l0 12 z" fill="#dc2626"/>
+<text x="404" y="286" font-size="12" stroke="none" fill="#dc2626">water seeking a way out</text>
+
+<text x="24" y="380" font-size="13" stroke="none" fill="#475569">rainfall intensity is high, but the flooding lasts because the drains and canals are built over or choked</text>
+</g>
+</svg>

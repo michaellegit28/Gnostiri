@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="24" y="30" font-size="16" font-weight="700" stroke="none" fill="#0f172a">The ITCZ and its rain belt — January against July</text>
+
+<path d="M300 380 L300 120" stroke-width="1" stroke="#94a3b8"/>
+<path d="M300 120 C250 120 210 130 175 140 C140 150 120 150 100 145 C85 141 78 135 80 130 C90 122 130 118 170 112 C215 105 260 100 300 100"
+ fill="#fde68a" stroke="#a16207" stroke-width="2"/>
+<path d="M300 380 C260 372 215 360 180 342 C150 326 135 300 130 275 C126 255 128 240 134 228 C150 200 190 195 220 205 C255 216 280 245 290 280 C296 305 300 345 300 380 Z"
+ fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+<path d="M300 120 C330 118 355 126 380 140 C400 152 410 172 408 195 C405 225 385 250 360 270 C335 290 315 320 308 360 C306 372 304 378 300 380"
+ fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+<path d="M300 100 C340 96 385 100 425 112 C470 126 510 150 545 175 C565 190 575 205 570 218 C563 234 540 238 515 232 C480 224 445 205 410 180 C375 155 340 135 300 128"
+ fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+
+<path d="M370 300 L370 200" stroke-width="2.5" stroke="#94a3b8"/>
+<text x="378" y="300" font-size="11" stroke="none" fill="#64748b">Lake Chad</text>
+
+<path d="M120 250 L120 178" stroke-width="3" stroke="#dc2626" stroke-dasharray="8 6"/>
+<text x="60" y="170" font-size="13" stroke="none" fill="#dc2626">ITCZ, January</text>
+<text x="60" y="188" font-size="11" stroke="none" fill="#dc2626">near the coast</text>
+
+<path d="M420 152 L420 76" stroke-width="3" stroke="#dc2626" stroke-dasharray="8 6"/>
+<text x="430" y="72" font-size="13" stroke="none" fill="#dc2626">ITCZ, July</text>
+<text x="430" y="90" font-size="11" stroke="none" fill="#dc2626">near 20° N</text>
+
+<path d="M150 210 L188 186" stroke="#2563eb" stroke-width="3"/>
+<path d="M188 186 l-14 2 l8 -10 z" fill="#2563eb"/>
+<text x="96" y="232" font-size="12" stroke="none" fill="#2563eb">SW monsoon, July</text>
+
+<path d="M470 96 L432 118" stroke="#0ea5e9" stroke-width="3"/>
+<path d="M432 118 l14 -1 l-9 9 z" fill="#0ea5e9"/>
+<text x="480" y="120" font-size="12" stroke="none" fill="#0ea5e9">NE harmattan, January</text>
+
+<g font-size="13" fill="#0f172a" stroke="none">
+<text x="90" y="326">Guinea coast</text>
+<text x="255" y="278">Jos</text>
+<text x="470" y="250">Sahara</text>
+</g>
+<text x="24" y="372" font-size="13" stroke="none" fill="#475569">the belt follows the sun north, so the north gets its wettest month in July and the south has two wet seasons</text>
+</g>
+</svg>

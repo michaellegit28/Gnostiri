@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="24" y="30" font-size="16" font-weight="700" stroke="none" fill="#0f172a">One seismic trace — the gap between the two arrivals</text>
+
+<path d="M70 120 L560 120" stroke-width="2"/>
+<g stroke="#0f172a" stroke-width="1.5">
+<path d="M90 112 L90 128"/><path d="M170 112 L170 128"/><path d="M250 112 L250 128"/>
+<path d="M330 112 L330 128"/><path d="M410 112 L410 128"/><path d="M490 112 L490 128"/>
+</g>
+<g font-size="12" fill="#0f172a" stroke="none" text-anchor="middle">
+<text x="90" y="106">0</text><text x="170" y="106">10</text><text x="250" y="106">20</text>
+<text x="330" y="106">30</text><text x="410" y="106">40</text><text x="490" y="106">50</text>
+</g>
+<text x="546" y="148" font-size="12" stroke="none" fill="#475569">seconds</text>
+
+<path d="M80 260 L560 260" stroke-width="2"/>
+<g stroke="#0f172a" stroke-width="1.5">
+<path d="M90 252 L90 268"/><path d="M170 252 L170 268"/><path d="M250 252 L250 268"/>
+<path d="M330 252 L330 268"/><path d="M410 252 L410 268"/><path d="M490 252 L490 268"/>
+</g>
+
+<path d="M80 120 L250 120 L258 108 L266 132 L274 120 L560 120" stroke="#dc2626" stroke-width="2.5"/>
+<text x="272" y="106" font-size="13" stroke="none" fill="#dc2626" font-weight="700">P wave arrives</text>
+
+<path d="M80 260 L410 260 L420 236 L430 288 L440 260 L560 260" stroke="#2563eb" stroke-width="2.5"/>
+<text x="446" y="246" font-size="13" stroke="none" fill="#2563eb" font-weight="700">S wave arrives</text>
+
+<path d="M250 60 L250 340" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 5"/>
+<path d="M410 60 L410 340" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 5"/>
+<path d="M250 320 L410 320" stroke="#0f172a" stroke-width="2"/>
+<text x="288" y="346" font-size="13" stroke="none" fill="#0f172a">S lag = 40 s</text>
+
+<g font-size="13" fill="#0f172a" stroke="none">
+<text x="70" y="186">P: 8 km/s</text>
+<text x="70" y="208">S: 4 km/s</text>
+<text x="70" y="236" font-weight="700">8t = 4(t + 40) → t = 40 s</text>
+<text x="70" y="382">distance = 8 × 40 = 320 km to the epicentre</text>
+</g>
+<text x="330" y="382" font-size="13" stroke="none" fill="#0f172a" font-weight="700">distance = 8 × 40 = 320 km</text>
+</g>
+</svg>

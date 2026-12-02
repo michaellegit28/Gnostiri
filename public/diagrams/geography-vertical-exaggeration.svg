@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="30" y="34" font-size="17" font-weight="700" stroke="none" fill="#0f172a">The same scarp, two vertical scales (horizontal scale fixed at 1:50,000)</text>
+
+<text x="60" y="72" font-size="14" stroke="none" fill="#0f172a">A — true shape, vertical scale = horizontal scale</text>
+<path d="M60 150 L180 150 L240 138 L330 138 L400 150 L560 150" stroke-width="2.5"/>
+<path d="M60 150 L560 150" stroke-width="1" stroke="#64748b"/>
+<text x="205" y="128" font-size="13" stroke="none" fill="#0f172a">scarp foot ▲ 400 m</text>
+<text x="330" y="128" font-size="13" stroke="none" fill="#0f172a">plateau ▲ 430 m</text>
+<text x="60" y="172" font-size="12" stroke="none" fill="#475569">vertical exaggeration = 1</text>
+
+<text x="60" y="222" font-size="14" stroke="none" fill="#0f172a">B — same horizontal scale, vertical scale 1:1,000</text>
+<path d="M60 330 L180 330 L240 90 L330 90 L400 330 L560 330" stroke-width="2.5"/>
+<path d="M60 330 L560 330" stroke-width="1" stroke="#64748b"/>
+<path d="M240 90 L240 330 M330 90 L330 330" stroke-width="1" stroke-dasharray="4 4" stroke="#94a3b8"/>
+<text x="205" y="80" font-size="13" stroke="none" fill="#0f172a">scarp foot ▲ 400 m</text>
+<text x="330" y="80" font-size="13" stroke="none" fill="#0f172a">plateau ▲ 430 m</text>
+<text x="470" y="250" font-size="12" stroke="none" fill="#b91c1c">30 m rise drawn 240 mm tall</text>
+<text x="60" y="360" font-size="12" stroke="none" fill="#475569">vertical exaggeration = 50 — relief is visible, but the slope looks far steeper than it is</text>
+</g>
+</svg>
