@@ -41,7 +41,10 @@ export const CBT_BOARDS: Record<string, CbtBoardPreset> = {
     // Board-true: the JAMB UTME sitting is 180 questions (Use of English 60 +
     // three subjects x 40) in 120 minutes, scored out of 400.
     sim: { questionsPerSubject: 40, firstSubjectQuestions: 60, durationMinutes: 120 },
-    practice: { countOptions: [10, 25, 40], durationOptionsMinutes: [15, 30, 60] },
+    // 60 is in the list because Use of English now carries a 300-question bank:
+    // a full 60-question paper is a practice sitting in its own right, five
+    // times over, with no question repeated.
+    practice: { countOptions: [10, 25, 40, 60], durationOptionsMinutes: [15, 30, 45, 60] },
     scoring: { kind: "jamb-scale", subjects: 4, scaledPerSubject: 100, maxTotal: 400, passMark: 140 },
     theoryCapable: false,
     status: "live",

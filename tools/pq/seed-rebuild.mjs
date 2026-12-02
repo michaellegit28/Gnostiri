@@ -74,7 +74,7 @@ const MAP = {
 };
 
 const SUBJECT_TITLES = {
-  mathematics: "Mathematics", english: "English Language", physics: "Physics", biology: "Biology",
+  mathematics: "Mathematics", english: "Use of English", physics: "Physics", biology: "Biology",
   chemistry: "Chemistry", "agricultural-science": "Agricultural Science", economics: "Economics",
   government: "Government", commerce: "Commerce", accounting: "Accounting", geography: "Geography",
   "literature-in-english": "Literature in English",
