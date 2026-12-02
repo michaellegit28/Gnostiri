@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="120" y="120" font-size="26" font-family="monospace" fill="#0f172a" stroke="none">CH₃—CH₂—OH</text>
+<circle cx="130" cy="160" r="9" stroke-width="2.5"/>
+<circle cx="250" cy="160" r="9" stroke-width="2.5"/>
+<circle cx="370" cy="160" r="12" fill="#fee2e2" stroke-width="2.5"/>
+<path d="M139 160 L241 160" stroke-width="2"/>
+<path d="M259 160 L358 160" stroke-width="2"/>
+<path d="M130 160 L130 140 M130 160 L130 180 M250 160 L250 140 M250 160 L250 180" stroke-width="2"/>
+<path d="M370 160 L370 135" stroke-width="2.5"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="110" y="205">every atom is drawn and every bond is labelled — the displayed formula</text>
+<text x="110" y="235">ethanol: the alcohol homologous series, CₙH₂ₙ₊₁OH</text>
+<text x="395" y="150" fill="#b91c1c">the —OH group is what makes it an alcohol</text>
+<text x="110" y="120" font-size="14">molecular formula C₂H₆O</text>
+
+</g>
+</svg>

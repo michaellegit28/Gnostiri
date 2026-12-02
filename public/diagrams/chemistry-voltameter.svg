@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<rect x="200" y="90" width="240" height="200" rx="8" stroke-width="3"/>
+<path d="M280 90 L280 150 L380 150 L380 90" stroke-width="3"/>
+<path d="M280 150 L280 240 M380 240 L380 150" stroke-width="3"/>
+<path d="M280 190 L380 190" stroke="#3b82f6" stroke-width="3"/>
+<path d="M280 230 L380 230" stroke="#ef4444" stroke-width="3"/>
+<path d="M240 90 L240 60 L330 60 L330 90" stroke-width="3"/>
+<path d="M330 90 L280 90 M240 90 L240 60" stroke-width="2.5"/>
+<circle cx="236" cy="56" r="9" fill="#94a3b8" stroke="#0f172a"/>
+<circle cx="336" cy="56" r="9" fill="#94a3b8" stroke="#0f172a"/>
+<path d="M236 65 L236 90 M336 65 L336 90" stroke-width="2.5"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="390" y="120" fill="#ef4444">hydrogen — twice the volume</text>
+<text x="390" y="200" fill="#1d4ed8">oxygen</text>
+<text x="150" y="50">acidulated water</text>
+<text x="200" y="340">Hoffmann voltameter — the 2 : 1 volume ratio proves water is H₂O</text>
+
+</g>
+</svg>

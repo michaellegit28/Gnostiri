@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M150 200 L150 260 L250 260 L250 200 Z" stroke-width="3"/>
+<path d="M150 260 L150 290 L250 290 L250 260" stroke-width="2.5"/>
+<path d="M250 240 L330 240 L330 200" stroke-width="2.5"/>
+<rect x="330" y="130" width="70" height="70" fill="#ecfccb" stroke-width="3"/>
+<path d="M200 200 L200 180 L230 180 L230 200" stroke-width="2.5"/>
+<path d="M330 240 L330 210 L330 240" stroke-width="2.5"/>
+<path d="M150 290 L150 320" stroke-width="2.5"/>
+<path d="M120 320 L180 320" stroke-width="3"/>
+<path d="M140 320 L140 360 M160 320 L160 360" stroke="#b45309" stroke-width="2.5"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="150" y="120">MnO₂ + concentrated HCl</text>
+<text x="330" y="120" fill="#65a30d">gas jar of chlorine (upward delivery)</text>
+<text x="270" y="230">delivery tube</text>
+<text x="150" y="385">warmed gently — not boiled dry</text>
+
+</g>
+</svg>

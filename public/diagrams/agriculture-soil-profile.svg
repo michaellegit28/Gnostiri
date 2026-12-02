@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<rect x="140" y="110" width="360" height="40" fill="#a37b4f" stroke-width="2.5"/>
+<rect x="140" y="150" width="360" height="90" fill="#6b4a2f" stroke-width="2.5"/>
+<rect x="140" y="240" width="360" height="80" fill="#c2a27a" stroke-width="2.5"/>
+<rect x="140" y="320" width="360" height="50" fill="#9c8a6e" stroke-width="2.5"/>
+<path d="M170 180 L190 180 M240 190 L260 190 M330 175 L350 175" stroke="#0f172a" stroke-width="1.5"/>
+<path d="M500 110 L530 110 M500 195 L530 195 M500 280 L530 280 M500 345 L530 345" stroke-width="2"/>
+<path d="M200 320 L200 360 M300 320 L300 360" stroke-width="2.5"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="540" y="115">O — litter</text>
+<text x="540" y="200" fill="#3f2a17">A — dark, humus-rich</text>
+<text x="540" y="285" fill="#8a6b45">B — pale, leached</text>
+<text x="540" y="350">C — weathered parent rock</text>
+<text x="140" y="390">a tropical profile is thin on top — most nutrients are in the A horizon</text>
+
+</g>
+</svg>

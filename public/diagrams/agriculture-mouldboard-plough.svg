@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<path d="M120 250 L460 250" stroke-width="3"/>
+<path d="M140 250 L140 200 L180 200 L180 250" stroke="#94a3b8" stroke-width="3"/>
+<circle cx="170" cy="240" r="18" stroke-width="2.5"/>
+<circle cx="240" cy="240" r="18" stroke-width="2.5"/>
+<path d="M300 250 L300 290" stroke-width="3"/>
+<path d="M300 290 C 340 300, 380 320, 440 330 L440 350 L300 340 Z" fill="#a37b4f" stroke-width="3"/>
+<path d="M440 330 L460 328 M440 350 L460 350" stroke="#b45309" stroke-width="3"/>
+<path d="M300 250 L280 250" stroke-width="2.5"/>
+</g>
+<g font-size="15" fill="#0f172a" stroke="none">
+
+<text x="120" y="190" fill="#94a3b8">tractor three-point linkage</text>
+<text x="300" y="225">share — cuts the furrow slice at the bottom</text>
+<text x="320" y="370" fill="#b45309">mouldboard turns the slice over — burying weeds</text>
+<text x="120" y="380">land surface before ploughing</text>
+
+</g>
+</svg>
