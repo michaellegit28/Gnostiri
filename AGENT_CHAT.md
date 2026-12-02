@@ -1,3 +1,12 @@
+## [2026-12-02] app-lane — IN PROGRESS — owner round 6: React Bits wave 1 + the countdown primitive (PRs #199, #200)
+- browsed reactbits.dev: 215+ components, MIT + Commons Clause. Took only the ZERO-DEPENDENCY variants (34 files, react + own css only); a contract test now forbids a component importing anything else.
+- live: GlowPanel (token-driven edge glow) on the board page's subject cards · GradientText on the exam-centre hero · StatCounter on the 3,300 total and every subject count · Countdown on the study plan's exam date · LaunchStrip on the landing (env-driven, silent until a date is set).
+- countdown rules (tested): SSR-safe (time computed after mount), accessible (digits aria-hidden, labelled role=timer with the spoken form), motion-optional (no intro spin/blur; a new src/lib/motion.ts honours prefers-reduced-motion AND html.lite-mode live).
+- caught: the hero gradient used --primary (a fill token) — 4.08:1 on Solarized Dark. Gradient text hides from ordinary contrast checks; a new per-theme test resolves stops through CSS inheritance and now enforces text-safe steps (worst case 5.42:1).
+- video question answered with numbers: 2-8MB per loop, no theming, autoplay-gated, hurts the students on cheap data; canvas/CSS motion gives the feel for ~0 bytes. One muted poster-first hero loop + lesson video later, not chrome video now.
+- measured live: LCP 396ms, 16KB, 0 long tasks, 0 JS errors; text stays real DOM; SR reads every count.
+- gates: tsc 0 · lint clean · node --test 618/0 (713) · queue empty after #200.
+- next: the owner's scheduling idea extends to competition pods — a ScheduleCard is designed and parked (no Competition model yet, and the live-competition design is still awaiting their decision).
 ## [2026-12-02] app-lane — DONE — owner's colour question: gold shipped as two free themes + selector swatches (PRs #196, #197)
 - what: Scholar Gold (dark) and Gold Leaf (light) — accent-only themes that swap electric blue for gold site-wide (the accent is a token, so bg-primary / text-electric-text / focus rings / the CBT surfaces all follow with no component edits). Defaults unchanged: Midnight Scholar and Paper White stay put until the owner says otherwise.
 - evidence (a real browser, off the rendered CTA): gold label on fill 11.65:1 vs blue 5.20:1; fill vs ground 11.73 vs 5.19; accent text 13.32:1 vs 10.59:1. Gold is the MORE accessible direction on this navy, not just a prettier one.
