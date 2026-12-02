@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="24" y="30" font-size="16" font-weight="700" stroke="none" fill="#0f172a">A rift valley — two normal faults dipping towards each other</text>
+
+<path d="M60 110 L240 200 L240 330 L60 330 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+<path d="M400 200 L580 110 L580 330 L400 330 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+<path d="M240 200 L400 200 L400 330 L240 330 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+
+<path d="M240 200 L400 200" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M240 200 L240 330" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M400 200 L400 330" stroke="#0f172a" stroke-width="2.5"/>
+
+<path d="M150 110 L246 206" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M490 110 L394 206" stroke="#dc2626" stroke-width="2.5"/>
+<text x="120" y="146" font-size="12" stroke="none" fill="#dc2626">fault</text>
+<text x="500" y="146" font-size="12" stroke="none" fill="#dc2626">fault</text>
+
+<path d="M96 96 L150 96" stroke="#dc2626" stroke-width="3"/>
+<path d="M150 96 l-12 -6 l0 12 z" fill="#dc2626"/>
+<path d="M544 96 L490 96" stroke="#dc2626" stroke-width="3"/>
+<path d="M490 96 l12 -6 l0 12 z" fill="#dc2626"/>
+<text x="160" y="86" font-size="12" stroke="none" fill="#dc2626">tension pulls the sides apart</text>
+
+<g font-size="13" fill="#0f172a" stroke="none">
+<text x="252" y="252" font-weight="700">rift floor</text>
+<text x="252" y="272">dropped block</text>
+<text x="252" y="304">East African Rift</text>
+<text x="70" y="200" font-weight="700">escarpment</text>
+<text x="470" y="200" font-weight="700">escarpment</text>
+</g>
+<text x="60" y="372" font-size="13" stroke="none" fill="#475569">the centre sinks between the two faults while the shoulders stay up — the valleys are long, flat and dammed by lavas</text>
+</g>
+</svg>

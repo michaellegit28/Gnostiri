@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" fill="none">
+
+<text x="24" y="30" font-size="16" font-weight="700" stroke="none" fill="#0f172a">Gradient between two bench marks — 1:50,000, 50 m contours</text>
+
+<g stroke="#a3774f" stroke-width="2" fill="none">
+<path d="M50 300 C120 292 180 292 240 280 C300 268 360 250 420 232 C470 216 520 196 580 168"/>
+<path d="M50 336 C120 330 180 326 240 312 C300 298 360 276 420 254 C470 236 520 212 580 180"/>
+<path d="M50 372 C120 366 180 360 240 346 C300 332 360 308 420 284 C470 264 520 236 580 200"/>
+<path d="M50 264 C120 254 180 256 240 244 C300 232 360 214 420 196 C470 182 520 158 580 128"/>
+<path d="M50 228 C120 218 180 218 240 206 C300 194 360 174 420 156 C470 142 520 116 580 86"/>
+<path d="M50 192 C120 182 180 180 240 168 C300 156 360 136 420 118 C470 104 520 78 580 48"/>
+</g>
+
+<path d="M150 250 L470 120" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 5"/>
+
+<path d="M150 250 l7 -14 h-14 z" fill="#0f172a"/>
+<text x="120" y="288" font-size="13" stroke="none" fill="#0f172a">BM Y ▲ 320 m</text>
+<text x="130" y="304" font-size="11" stroke="none" fill="#475569">grid 296 106</text>
+<path d="M470 120 l7 -14 h-14 z" fill="#0f172a"/>
+<text x="440" y="100" font-size="13" stroke="none" fill="#0f172a">BM X ▲ 620 m</text>
+<text x="450" y="86" font-size="11" stroke="none" fill="#475569">grid 296 118</text>
+
+<path d="M60 370 L140 370 M60 364 L60 376 M140 364 L140 376" stroke-width="2.5"/>
+<text x="66" y="390" font-size="12" stroke="none" fill="#0f172a">6 cm on the map = 3,000 m on the ground</text>
+
+<path d="M500 330 L560 330 M500 324 L500 336 M560 324 L560 336" stroke-width="2.5"/>
+<text x="512" y="316" font-size="12" stroke="none" fill="#0f172a">1 : 50,000</text>
+
+<g font-size="13" fill="#0f172a" stroke="none">
+<text x="500" y="130" font-weight="700">vertical interval</text>
+<text x="500" y="152">620 − 320 = 300 m</text>
+<text x="500" y="188" font-weight="700">gradient</text>
+<text x="500" y="210">300 / 3,000 = 1 in 10</text>
+</g>
+<text x="50" y="70" font-size="12" stroke="none" fill="#475569">every contour here is 50 m above the next — the fall is read from the bench marks, not the contours</text>
+</g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="24" y="30" font-size="16" font-weight="700" stroke="none" fill="#0f172a">The survey district — a very young population</text>
+
+<path d="M320 60 L320 340" stroke="#94a3b8" stroke-width="1.5"/>
+
+<path d="M320 62 L268 62 L214 122 L214 202 L268 262 L320 262 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#0369a1" stroke-width="2"/>
+<path d="M320 62 L372 62 L426 122 L426 202 L372 262 L320 262 Z" fill="#f472b6" fill-opacity="0.3" stroke="#9d174d" stroke-width="2"/>
+<path d="M320 262 L286 262 L286 322 L320 322 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#0369a1" stroke-width="2"/>
+<path d="M320 262 L354 262 L354 322 L320 322 Z" fill="#f472b6" fill-opacity="0.3" stroke="#9d174d" stroke-width="2"/>
+<path d="M320 322 L306 322 L306 344 L320 344 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#0369a1" stroke-width="2"/>
+<path d="M320 322 L334 322 L334 344 L320 344 Z" fill="#f472b6" fill-opacity="0.3" stroke="#9d174d" stroke-width="2"/>
+
+<path d="M214 122 L214 202 M268 262 L268 122" stroke="#0369a1" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M268 262 L214 202" stroke="#0369a1" stroke-width="1" stroke-dasharray="4 4"/>
+
+<text x="60" y="80" font-size="13" stroke="none" fill="#0f172a">base = 0–14</text>
+<text x="60" y="104" font-size="12" stroke="none" fill="#475569">46% — the widest band</text>
+<text x="60" y="140" font-size="13" stroke="none" fill="#0f172a">middle = 15–64</text>
+<text x="60" y="164" font-size="12" stroke="none" fill="#475569">50% — the working ages</text>
+<text x="60" y="200" font-size="13" stroke="none" fill="#0f172a">top = 65+</text>
+<text x="60" y="224" font-size="12" stroke="none" fill="#475569">4% — barely visible</text>
+
+<g font-size="13" fill="#0f172a" stroke="none" text-anchor="middle">
+<text x="256" y="196">46%</text>
+<text x="384" y="196">46%</text>
+<text x="320" y="298">50%</text>
+<text x="320" y="338">4%</text>
+</g>
+<text x="24" y="374" font-size="13" stroke="none" fill="#475569">dependency ratio = (46 + 4) / 50 × 100 = 100 — one dependent for every worker</text>
+</g>
+</svg>

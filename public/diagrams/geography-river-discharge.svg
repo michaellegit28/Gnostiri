@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="24" y="30" font-size="16" font-weight="700" stroke="none" fill="#0f172a">The Ogun gauging reach at Abeokuta — discharge = area × velocity</text>
+
+<path d="M140 360 L140 150 L500 150 L500 360" stroke-width="2" stroke="#94a3b8" stroke-dasharray="6 4"/>
+
+<path d="M120 130 C180 120 240 138 320 136 C400 134 460 120 520 128 L560 128" stroke-width="2.5"/>
+<path d="M560 128 L560 150 L140 150 L140 128" fill="#38bdf8" fill-opacity="0.3" stroke="#0284c7" stroke-width="2"/>
+
+<path d="M140 128 L210 300 L430 300 L500 128" fill="#7dd3fc" fill-opacity="0.35" stroke="#0369a1" stroke-width="2"/>
+
+<path d="M210 300 L430 300" stroke-width="1" stroke="#0369a1"/>
+
+<path d="M300 240 L380 240" stroke="#dc2626" stroke-width="3"/>
+<path d="M380 240 l-14 -6 l0 12 z" fill="#dc2626"/>
+<text x="392" y="236" font-size="13" stroke="none" fill="#dc2626">1.6 m/s</text>
+
+<path d="M150 128 L150 96 M150 96 L144 104 M150 96 L156 104" stroke-width="2"/>
+<text x="158" y="92" font-size="12" stroke="none" fill="#0f172a">staff gauge</text>
+
+<g font-size="14" fill="#0f172a" stroke="none">
+<text x="60" y="200" font-weight="700">width 30 m</text>
+<text x="60" y="224">mean depth 2.5 m</text>
+<text x="60" y="258" font-weight="700">area = 30 × 2.5</text>
+<text x="60" y="282">= 75 m²</text>
+<text x="400" y="330" font-weight="700">discharge = 75 × 1.6</text>
+<text x="400" y="352" font-weight="700">= 120 m³/s</text>
+</g>
+<text x="120" y="382" font-size="12" stroke="none" fill="#475569">the shaded trapezoid is the cross-section the water actually occupies</text>
+</g>
+</svg>
