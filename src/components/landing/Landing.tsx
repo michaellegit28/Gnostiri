@@ -3,6 +3,10 @@ import { BookOpen, GraduationCap, Trophy, Sparkles, FileText, Library, Award } f
 import HeroVisual from "@/components/brand/HeroVisual";
 import MiniQuizDemo from "@/components/landing/MiniQuizDemo";
 import LaunchStrip from "./LaunchStrip";
+import LandingCta from "./LandingHero";
+import GradientText from "@/components/bits/GradientText";
+import GlowPanel from "@/components/ui/GlowPanel";
+import StatCounter from "@/components/ui/StatCounter";
 
 /**
  * The signed-out home. One job: say what Gnostiri is — a global learning and
@@ -12,11 +16,26 @@ import LaunchStrip from "./LaunchStrip";
  * a signed-out visitor is never pushed into an auth-gated route.
  */
 
-const NUMBERS = [
-  { figure: "5,997", label: "JAMB questions, machine-verified" },
-  { figure: "22", label: "university courses, authored" },
-  { figure: "6", label: "rank tiers, Initiate to Paragon" },
-];
+interface LandingNumbers {
+  jambQuestions: number;
+  universityCourses: number;
+  rankTiers: number;
+}
+
+/**
+ * The hero's figures, passed in from the server page so the most public surface
+ * we own never states a number the database disagrees with. The old hardcoded
+ * "5,997" was still on the page after the rebuild banks were re-seeded — the
+ * real bank is smaller, and a public claim that outruns the truth is exactly
+ * the kind of copy this repo does not ship.
+ */
+function numbersFrom(live: LandingNumbers) {
+  return [
+    { figure: live.jambQuestions.toLocaleString(), label: "JAMB questions, machine-verified" },
+    { figure: String(live.universityCourses), label: "university courses, authored" },
+    { figure: String(live.rankTiers), label: "rank tiers, Initiate to Paragon" },
+  ];
+}
 
 const PILLARS = [
   { Icon: BookOpen, title: "Study", line: "University courses, high-school syllabuses, discovery trails and your PDF desk." },
@@ -27,7 +46,8 @@ const PILLARS = [
   { Icon: Award, title: "My Learning", line: "Your dashboard: daily mission, streaks, mastery, revision and achievements." },
 ];
 
-export default function Landing() {
+export default function Landing({ numbers }: { numbers: LandingNumbers }) {
+  const NUMBERS = numbersFrom(numbers);
   return (
     <main className="mx-auto w-full max-w-5xl px-5">
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
@@ -44,7 +64,11 @@ export default function Landing() {
           </div>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-electric-text">A global learning ecosystem</p>
           <h1 className="mt-5 max-w-3xl font-serif text-5xl font-bold leading-[1.02] tracking-tight text-ink md:text-7xl">
-            Learn anything. Prove everything. One platform.
+            Learn anything.{" "}
+            <GradientText colors={["rgb(var(--electric-text))", "rgb(var(--gold-text))", "rgb(var(--cyan-text))"]} animationSpeed={10}>
+              Prove everything.
+            </GradientText>{" "}
+            One platform.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted">
             Six pillars, one account: study full courses, practise real examinations,
@@ -52,12 +76,7 @@ export default function Landing() {
             and share what you know — with your progress tracked end to end. Free to start.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Link
-              href="/login"
-              className="inline-flex min-h-[52px] items-center rounded-xl bg-primary px-8 text-base font-semibold text-on-primary shadow-[var(--shadow-lift)] transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              Create your free account
-            </Link>
+            <LandingCta>Create your free account</LandingCta>
             <Link
               href="/study"
               className="inline-flex min-h-[52px] items-center rounded-xl border border-line-strong px-6 text-sm font-semibold text-ink transition-colors hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -68,13 +87,17 @@ export default function Landing() {
           <dl className="mt-12 grid gap-5 border-t border-line pt-5 sm:grid-cols-3">
             {NUMBERS.map((item) => (
               <div key={item.label}>
-                <dd className="font-serif text-4xl font-bold tabular-nums text-electric-text">{item.figure}</dd>
+                <dd className="font-serif text-4xl font-bold tabular-nums text-electric-text">
+                  {/^[\d,]+$/.test(item.figure) ? <StatCounter value={Number(item.figure.replace(/,/g, ""))} /> : item.figure}
+                </dd>
                 <dt className="mt-1 text-sm text-muted">{item.label}</dt>
               </div>
             ))}
           </dl>
         </div>
-        <MiniQuizDemo />
+        <GlowPanel className="[&>div]:!bg-transparent [&>div]:!shadow-none">
+          <MiniQuizDemo />
+        </GlowPanel>
       </section>
 
       {/* The launch countdown — nothing until a date is announced. */}

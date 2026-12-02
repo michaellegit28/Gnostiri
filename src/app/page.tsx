@@ -16,6 +16,7 @@ import {
   type LearningDomain,
 } from "@/lib/learning-domain";
 import { learningDomainFromCookies } from "@/lib/learning-domain-server";
+import { countBoardQuestionsDirect } from "@/lib/board-bank";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +36,18 @@ export default async function Home() {
   const user = await getCurrentUser();
 
   if (!user) {
+    // The hero's figures are read from the bank, not remembered: the landing
+    // page is the most public surface we own, and it must never state a number
+    // the database disagrees with.
+    const jamb = await prisma.examination.findUnique({
+      where: { slug: "jamb" },
+      select: { id: true, code: true },
+    });
+    const [jambQuestions, universityCourses] = await Promise.all([
+      jamb ? countBoardQuestionsDirect(jamb.code.toLowerCase(), jamb.id) : Promise.resolve(0),
+      prisma.course.count({ where: { domain: "university" } }),
+    ]);
+
     return (
       <div className="flex min-h-screen flex-col font-sans">
         <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-5">
@@ -49,7 +62,7 @@ export default async function Home() {
             Sign in
           </Link>
         </header>
-        <Landing />
+        <Landing numbers={{ jambQuestions, universityCourses, rankTiers: 6 }} />
       </div>
     );
   }
