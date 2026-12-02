@@ -10,6 +10,7 @@ import { join } from "node:path";
 
 const ROOT = join(fileURLToPath(import.meta.url), "..", "..");
 const BITS = join(ROOT, "src/components/bits");
+const q = (rel) => readFileSync(join(ROOT, rel), "utf8");
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const installed = new Set([
   ...Object.keys(pkg.dependencies ?? {}),
@@ -55,4 +56,12 @@ test("the app's own motion switch gates the JS-driven effects", () => {
   assert.match(hook, /prefers-reduced-motion/, "the hook reads the OS setting");
   assert.match(hook, /lite-mode/, "and the app's Lite Mode class");
   assert.match(hook, /MutationObserver/, "watching the class, so toggling Lite Mode takes effect live");
+});
+test("the count-up number inherits its type scale instead of redefining it", () => {
+  // Counter defaults to a 100px font. Unset, the landing's figure row rendered
+  // 65px digits and pushed 69px of horizontal scroll onto a 390px phone.
+  const stat = q("src/components/ui/StatCounter.tsx");
+  assert.match(stat, /fontSize="inherit"/, "the digits take the parent's font size");
+  assert.match(stat, /fontWeight="inherit"/, "and its weight");
+  assert.match(stat, /inline-flex/, "and stay inline, so they cannot stretch the row");
 });
