@@ -5,6 +5,17 @@ import { useRouter } from "next/navigation";
 import { Check, Lock, Timer } from "lucide-react";
 import { CBT } from "@/lib/cbt/ui";
 import type { CbtSubjectOption } from "@/lib/cbt/data";
+import {
+  BAND_NOTES,
+  COMBINATION_DISCLAIMER,
+  JAMB_COURSES,
+  JAMB_DEPARTMENTS,
+  resolveCombination,
+  SUBJECT_BAND_ORDER,
+  subjectSlugOf,
+  titleCaseSlug,
+  type DepartmentId,
+} from "@/lib/cbt/jamb-combinations";
 
 interface Props {
   boardCode: string;
@@ -46,6 +57,9 @@ export default function Step2Client({
   const [practiceCount, setPracticeCount] = useState(practiceRules.countOptions[0]);
   const [practiceMinutes, setPracticeMinutes] = useState(practiceRules.durationOptionsMinutes[0]);
   const [starting, setStarting] = useState(false);
+  // the department band and the course chip the candidate is looking at
+  const [band, setBand] = useState<DepartmentId>("science");
+  const [courseId, setCourseId] = useState<string | null>(null);
 
   const lockedSubject = useMemo(
     () => (lockedFirst ? subjects.find((s) => /english/i.test(s.topicId)) ?? null : null),
@@ -72,6 +86,8 @@ export default function Step2Client({
 
   function toggle(topicId: string) {
     if (subjectDisabled(topicId)) return;
+    // a manual choice beats the course chip: the candidate wins
+    setCourseId(null);
     setPicked((prev) =>
       prev.includes(topicId) ? prev.filter((t) => t !== topicId) : [...prev, topicId].slice(0, openSlots)
     );
@@ -80,6 +96,35 @@ export default function Step2Client({
   function subjectDisabled(topicId: string) {
     if (mode === "simulation") return picked.length >= openSlots && !picked.includes(topicId);
     return picked.length >= maxSlots && !picked.includes(topicId);
+  }
+
+  // the subjects the chosen department shows, in registration order. The
+  // compulsory subject is never filtered out of a practice sitting — English
+  // is a practice subject like any other once the paper is not the board's.
+  const bandSubjects = useMemo(() => {
+    const order = SUBJECT_BAND_ORDER[band];
+    const inBand = subjects
+      .filter((s) => order.includes(subjectSlugOf(s.topicId)))
+      .sort((a, b) => order.indexOf(subjectSlugOf(a.topicId)) - order.indexOf(subjectSlugOf(b.topicId)));
+    if (mode === "simulation") return inBand; // English is pinned above the grid
+    if (inBand.some((s) => s.topicId === lockedSubject?.topicId) || !lockedSubject) return inBand;
+    return [...inBand, lockedSubject];
+  }, [band, subjects, mode, lockedSubject]);
+
+  const bandCourses = useMemo(() => JAMB_COURSES.filter((c) => c.department === band), [band]);
+  const activeCourse = useMemo(() => JAMB_COURSES.find((c) => c.id === courseId) ?? null, [courseId]);
+  const activeCombination = useMemo(
+    () => (activeCourse ? resolveCombination(activeCourse, subjects.map((s) => s.topicId)) : null),
+    [activeCourse, subjects]
+  );
+
+  /** A course chip fills the free slots; every one stays editable afterwards. */
+  function applyCourse(id: string) {
+    const course = JAMB_COURSES.find((c) => c.id === id);
+    if (!course) return;
+    const resolved = resolveCombination(course, subjects.map((s) => s.topicId));
+    setCourseId(course.id);
+    setPicked(resolved.ids.slice(0, openSlots));
   }
 
   const start = () => {
@@ -136,6 +181,79 @@ export default function Step2Client({
         </p>
       </section>
 
+      {/* Course combinations — the route the candidate is aiming at */}
+      <section className={`${CBT.panel} p-5`} aria-labelledby="course-h">
+        <h2 id="course-h" className="font-serif text-lg font-bold text-slate-100">Course requirements</h2>
+        <p className={`mt-1 text-xs ${CBT.faint}`}>
+          Pick a department, then a course — its subjects fill the slots below, and you can change any of them afterwards.
+        </p>
+
+        <div role="radiogroup" aria-label="Department" className="mt-3 grid gap-2 sm:grid-cols-3">
+          {JAMB_DEPARTMENTS.map((d) => (
+            <button
+              key={d.id}
+              type="button"
+              role="radio"
+              aria-checked={band === d.id}
+              onClick={() => setBand(d.id)}
+              className={`gn-motion min-h-[44px] rounded-xl border px-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                band === d.id
+                  ? "border-primary bg-primary/15 text-electric-text"
+                  : "border-line bg-surface-2 text-slate-200 hover:border-primary/50 hover:text-white"
+              }`}
+            >
+              {d.label}
+            </button>
+          ))}
+        </div>
+        <p className={`mt-1.5 text-[11px] ${CBT.faint}`}>{JAMB_DEPARTMENTS.find((d) => d.id === band)?.blurb}</p>
+        {BAND_NOTES[band] && <p className={`mt-1 text-[11px] text-subtle`}>{BAND_NOTES[band]}</p>}
+
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {bandCourses.map((c) => {
+            const needsMore = resolveCombination(c, subjects.map((s) => s.topicId)).missing.length > 0;
+            return (
+              <li key={c.id}>
+                <button
+                  type="button"
+                  aria-pressed={courseId === c.id}
+                  onClick={() => applyCourse(c.id)}
+                  className={`gn-motion flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${
+                    courseId === c.id
+                      ? "border-primary bg-primary/15 text-electric-text"
+                      : "border-line bg-surface-2 text-slate-200 hover:border-primary/50 hover:text-white"
+                  }`}
+                >
+                  {c.name}
+                  {needsMore && <span className={CBT.faint}>· content coming</span>}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        {activeCourse && activeCombination && (
+          <div className="mt-3 rounded-xl border border-primary/25 bg-primary/5 px-3 py-2">
+            <p className="text-xs leading-relaxed text-slate-300">
+              <strong className="text-slate-100">{activeCourse.name}</strong> needs {activeCombination.label}.
+              {activeCombination.missing.length > 0 && (
+                <> We have no {activeCombination.missing.slice(0, 2).map(titleCaseSlug).join(" or ")} questions yet — choose another subject for that slot.</>
+              )}
+              {activeCourse.note && <span className="block mt-0.5 text-subtle">{activeCourse.note}</span>}
+            </p>
+            <button
+              type="button"
+              onClick={() => { setCourseId(null); setPicked([]); }}
+              className="mt-1.5 text-[11px] font-semibold text-subtle underline hover:text-slate-200"
+            >
+              Clear the combination
+            </button>
+          </div>
+        )}
+
+        <p className="mt-2 text-[11px] text-subtle">{COMBINATION_DISCLAIMER}</p>
+      </section>
+
       {/* The paper, live */}
       <section className={`${CBT.panel} p-5`} aria-labelledby="subjects-h">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -168,11 +286,7 @@ export default function Step2Client({
               : `Pick up to ${maxSlots} subjects (${Math.max(maxSlots - picked.length, 0)} left)`}
           </p>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {subjects
-              // in a simulation the compulsory subject is pinned above, so it
-              // is not repeated in the grid; in practice every subject —
-              // English included — is fair game
-              .filter((s) => mode !== "simulation" || !lockedSubject || s.topicId !== lockedSubject.topicId)
+            {bandSubjects
               .map((s) => {
                 const on = picked.includes(s.topicId);
                 const off = subjectDisabled(s.topicId);
