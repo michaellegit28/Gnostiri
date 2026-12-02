@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="24" y="30" font-size="17" font-weight="700" stroke="none" fill="#0f172a">Contrapposto — the weight leg, and the plumb line</text>
+
+<g stroke="#0f172a" stroke-width="2.5" fill="none">
+<circle cx="300" cy="72" r="26"/>
+<path d="M300 98 L300 170"/>
+<path d="M300 170 L268 246 M300 170 L332 246"/>
+<path d="M268 246 L262 352 M332 246 L338 352"/>
+<path d="M300 112 L246 150 M300 112 L354 146"/>
+<path d="M246 150 L242 214 M354 146 L358 210"/>
+</g>
+
+<path d="M300 40 L300 360" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="308" y="56" font-size="13" stroke="none" fill="#dc2626">plumb line from the head</text>
+
+<path d="M268 246 C286 246 300 252 300 170" stroke="#16a34a" stroke-width="2.5" fill="none"/>
+<text x="196" y="196" font-size="13" stroke="none" fill="#16a34a">weight leg</text>
+<text x="196" y="216" font-size="11" stroke="none" fill="#15803d">carries the body</text>
+<path d="M300 170 C338 176 348 210 332 246" stroke="#0ea5e9" stroke-width="2.5" fill="none"/>
+<text x="366" y="196" font-size="13" stroke="none" fill="#0ea5e9">free leg</text>
+<text x="366" y="216" font-size="11" stroke="none" fill="#0369a1">relaxed, slightly bent</text>
+
+<path d="M232 352 L368 352" stroke-width="2.5"/>
+<text x="24" y="386" font-size="13" stroke="none" fill="#475569">the shoulders tip one way and the hips the other, so the plumb line appears to curve through the spine</text>
+</g>
+</svg>

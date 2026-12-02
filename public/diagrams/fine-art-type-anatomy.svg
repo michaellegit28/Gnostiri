@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="Inter, system-ui, sans-serif">
+<rect width="640" height="400" fill="#ffffff"/>
+<g stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round">
+
+<text x="24" y="30" font-size="17" font-weight="700" stroke="none" fill="#0f172a">The parts of a letter — measured against its own height lines</text>
+
+<path d="M120 60 L120 300" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M120 100 L520 100" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M120 180 L520 180" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M120 300 L520 300" stroke="#64748b" stroke-width="1.5"/>
+
+<g fill="none" stroke="#0f172a" stroke-width="3">
+<path d="M160 100 L160 300"/>
+<path d="M160 100 C210 100 250 150 250 190 C250 240 210 300 160 300"/>
+<path d="M160 190 L250 190" stroke-width="3"/>
+</g>
+<g fill="none" stroke="#0f172a" stroke-width="3">
+<path d="M360 100 L360 300"/>
+<path d="M360 100 C420 100 470 140 470 190 C470 240 420 300 360 300"/>
+<path d="M360 300 L470 300" stroke-width="3"/>
+</g>
+
+<g font-size="13" fill="#0f172a" stroke="none">
+<text x="400" y="76" fill="#0ea5e9">cap height / ascender</text>
+<text x="400" y="156" fill="#16a34a">x-height</text>
+<text x="400" y="204">baseline</text>
+<text x="400" y="322" fill="#64748b">descender line</text>
+</g>
+
+<g font-size="12" fill="#475569" stroke="none">
+<text x="160" y="336">bowl</text>
+<text x="196" y="336">stem</text>
+<text x="330" y="336">ear</text>
+<text x="372" y="336">bowl</text>
+</g>
+<text x="24" y="384" font-size="13" stroke="none" fill="#475569">the first letter rises only to x-height; the second keeps its bowl below it and drops past the baseline</text>
+</g>
+</svg>
