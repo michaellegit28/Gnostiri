@@ -1205,6 +1205,24 @@ then integration.
 **Still armed:** `prisma/owner-sql/20261201_delete_gse_jamb_questions.sql` — the owner runs it in the Supabase SQL editor before the new
 banks land (6,637 `Question` rows / 5,997 tags to go).
 
+## 2026-12-03 (round 9 — owner: delete the dead React Bits; run the design arena in parallel)
+
+**The parallel lane worked, and the boundary held.** The design-arena agent delivered PR #214 — "Redraw the Terminal mark; fix the landing CTA, hero hydration and exam clock" — in its own worktree while the account/billing lane sat idle. No merge conflict, no broken contract test, no second logo system. The frozen file set and the one-mark rule in `.opencode/agent/design-arena.md` did their job.
+
+**It found two real bugs I had missed:**
+1. `window.matchMedia("(pointer: fine)").matches` read during render made the server ship a bare `<a>` and the client a two-div magnet — **the hero failed hydration on every desktop**. Fixed by reading after mount. Measured live: `hydration errors: NONE`.
+2. `bg-ink` under `text-slate-100` painted the closing CTA's headline **in the panel's own colour**, so the closing CTA vanished in every theme. Fixed to `gn-card` + `--ink`. Measured live across all six themes: worst case **10.63:1**.
+
+**The mark was redrawn, not replaced.** `ACTIVE_MARK` is still `terminal`; the beak is now seated as a round cap with the spark of understanding at the G's open shoulder. It iterates `TerminalMark` in place rather than adding a second drawing path, and `public/icon.svg` was updated to the same geometry — which keeps #206's fix alive instead of drifting away from it again. The cap's gradient is the brand gradient pulled back through the cap's own transform, so there is no tonal step at the join.
+
+**Verified live in chromium** (Playwright, Vercel sandbox): 36 mark renders on /brand at widths 16/24/32/40/48/96, the spark drawn and legible at 16px, /login and /brand drawing identical geometry, zero JS errors on every page.
+
+**Two honest notes on the verification itself.** My first theme sweep reported `paper-white` for all six themes — I had used the wrong localStorage key (`gnostiri-theme`; it is `gnostiri.theme`). Left alone that would have been a false "all themes pass". The re-run with the correct key is the result above. And a contract test now pins both fixes, because the existing tests only asserted the magnet *uses* `pointer: fine`, never *when* it reads it.
+
+**The deletion:** 20 unused React Bits components and their 10 stylesheets, **13,310 lines → 1,438**. Only 4 were ever imported. `BorderGlow` ships no reduced-motion guard of its own, so the test now pins that `GlowPanel` — its sole caller — hands it `useMotionOK()`; that gate is load-bearing and cannot be lost by accident.
+
+State: main @ e9db30d (+ this round) · queue empty · tsc 0 · lint 0 warnings · node --test 653 pass / 0 fail.
+
 ## 2026-12-03 (round 8 — owner: audit against premium quality; React Bits Pro App UI blocks)
 
 **Phase 2 of the brief cannot be delivered, and that is the first finding.** It asks for React Bits Pro components installed via `npx shadcn@latest add @react-bits/<Component>-TS-TW`, with the registry configured in `components.json`. Verified: **`components.json` does not exist in the repo**, and the React Bits Pro registry 404s (`/r/index.json`, `/r/signin-01-TS-TW.json`). No commands were invented. This is the third licence wall after untitledui's avatar and React Bits Pro's own Pro tier — the pattern is that anything registry-gated is unavailable here, and building from our own components is what works.
