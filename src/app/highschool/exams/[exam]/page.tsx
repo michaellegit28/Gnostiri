@@ -403,7 +403,7 @@ export default async function ExamBoardPage({ params }: BoardPageProps) {
             href={`/highschool/practice/${examination.slug}`}
             className={`flex flex-col justify-between gap-3 rounded-xl border p-6 transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
               hasPractice
-                ? "border-teal-500/30 bg-gradient-to-br from-teal-950/40 via-slate-900 to-slate-900 hover:border-teal-400/60"
+                ? "border-teal-500/30 bg-gradient-to-br from-teal-500/10 via-slate-900 to-slate-900 hover:border-teal-400/60"
                 : "border-slate-800 bg-slate-900/60 hover:border-slate-700"
             }`}
           >

@@ -166,7 +166,7 @@ export default function CreateCupForm({
   return (
     <form onSubmit={onSubmit} className="space-y-5 rounded-2xl border border-line bg-surface p-6 md:p-8">
       {!initialEligible && reasons.length > 0 && (
-        <div className="rounded-xl border border-rose-500/30 bg-rose-950/30 p-4 text-sm" role="alert">
+        <div className="rounded-xl border border-rose-500/30 bg-rose-500/20 p-4 text-sm" role="alert">
           <p className="inline-flex items-center gap-2 font-semibold text-rose-200">
             <AlertTriangle className="h-4 w-4" aria-hidden />
             You are not eligible to host yet

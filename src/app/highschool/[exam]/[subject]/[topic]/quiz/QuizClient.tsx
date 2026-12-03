@@ -373,7 +373,7 @@ export default function QuizClient({
               </div>
             )}
             {isWeakTopic ? (
-              <div className="bg-rose-950/20 border border-rose-500/30 rounded-xl p-4 flex items-start gap-3 text-rose-200">
+              <div className="bg-rose-500/20 border border-rose-500/30 rounded-xl p-4 flex items-start gap-3 text-rose-200">
                 <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-rose-300 text-sm">Weak Topic Identified</div>
@@ -383,7 +383,7 @@ export default function QuizClient({
                 </div>
               </div>
             ) : (
-              <div className="bg-emerald-950/20 border border-emerald-500/30 rounded-xl p-4 flex items-start gap-3 text-emerald-200">
+              <div className="bg-emerald-500/20 border border-emerald-500/30 rounded-xl p-4 flex items-start gap-3 text-emerald-200">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-emerald-300 text-sm">Strong Performance</div>
@@ -570,8 +570,8 @@ export default function QuizClient({
               <div
                 className={`p-4 rounded-xl border flex items-start gap-3 ${
                   selectedOption?.trim().toLowerCase() === (currentQuestion.correctAnswer || "").trim().toLowerCase()
-                    ? "bg-emerald-950/30 border-emerald-500/40 text-emerald-200"
-                    : "bg-rose-950/30 border-rose-500/40 text-rose-200"
+                    ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-200"
+                    : "bg-rose-500/20 border-rose-500/40 text-rose-200"
                 }`}
               >
                 {selectedOption?.trim().toLowerCase() === (currentQuestion.correctAnswer || "").trim().toLowerCase() ? (

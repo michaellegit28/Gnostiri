@@ -191,7 +191,7 @@ export default function TutorPanel({ onClose }: TutorPanelProps) {
         <button
           type="submit"
           disabled={busy || !input.trim()}
-          className="min-h-[48px] shrink-0 rounded-full bg-primary px-5 text-sm font-semibold text-primary-on hover:bg-primary-hover transition-colors disabled:opacity-40"
+          className="min-h-[48px] shrink-0 rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover transition-colors disabled:opacity-40"
         >
           Send
         </button>

@@ -73,10 +73,21 @@ export default function QuestionSearch({ domain }: { domain: LearningDomain }) {
           type="search"
           value={q}
           onChange={(event) => setQ(event.target.value)}
-          placeholder={`Search ${domainLabel(domain)} questions — try "photosynthesis"`}
           aria-label={`Search ${domainLabel(domain)} questions`}
-          className="min-h-[48px] w-full rounded-xl border border-line bg-bg pl-10 pr-3 text-sm text-ink placeholder:text-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="min-h-[48px] w-full rounded-xl border border-line bg-bg pl-10 pr-3 text-base text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm"
         />
+        {/* The hint is an overlay, not a placeholder, so the example can drop
+            below sm where it never fit. text-base on mobile keeps iOS from
+            zooming the page on focus. */}
+        {!q && (
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 left-10 right-3 flex items-center overflow-hidden whitespace-nowrap text-base text-subtle sm:text-sm"
+          >
+            Search {domainLabel(domain)} questions
+            <span className="hidden sm:inline">&nbsp;— try “photosynthesis”</span>
+          </span>
+        )}
       </div>
 
       {error ? (

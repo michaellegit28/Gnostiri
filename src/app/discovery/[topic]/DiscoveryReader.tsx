@@ -443,7 +443,7 @@ export default function DiscoveryReader({
             </p>
             <Link
               href={`/tutor?domain=extras&topicId=${encodeURIComponent(topicId)}`}
-              className="mt-5 inline-flex items-center gap-2 min-h-[48px] px-5 py-2.5 rounded-lg bg-primary text-primary-on font-semibold text-sm hover:bg-primary-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="mt-5 inline-flex items-center gap-2 min-h-[48px] px-5 py-2.5 rounded-lg bg-primary text-on-primary font-semibold text-sm hover:bg-primary-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <MessageSquare className="w-4 h-4" />
               Ask the tutor
@@ -502,7 +502,7 @@ export default function DiscoveryReader({
           {hasQuiz && (
             <Link
               href={`/discovery/${topicId}/quiz`}
-              className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-lg bg-primary text-primary-on font-semibold text-sm hover:bg-primary-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-lg bg-primary text-on-primary font-semibold text-sm hover:bg-primary-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <HelpCircle className="w-4 h-4" />
               Test yourself

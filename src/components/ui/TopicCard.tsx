@@ -71,7 +71,7 @@ export default function TopicCard({
           />
         </div>
       )}
-      <span className="mt-5 inline-flex min-h-[44px] items-center gap-2 self-start rounded-lg border border-line bg-surface/10 px-4 py-2 text-sm font-semibold text-slate-100 transition-colors group-hover:border-transparent group-hover:bg-primary group-hover:text-primary-on">
+      <span className="mt-5 inline-flex min-h-[44px] items-center gap-2 self-start rounded-lg border border-line bg-surface/10 px-4 py-2 text-sm font-semibold text-slate-100 transition-colors group-hover:border-transparent group-hover:bg-primary group-hover:text-on-primary">
         {cta}
         <ArrowRight className="w-4 h-4" />
       </span>

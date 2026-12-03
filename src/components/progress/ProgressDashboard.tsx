@@ -62,7 +62,7 @@ export default function ProgressDashboard({ domain }: { domain: LearningDomain }
 
   if (error) {
     return (
-      <div className="p-4 rounded-xl bg-rose-950/30 border border-rose-500/30 text-sm flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+      <div className="p-4 rounded-xl bg-rose-500/20 border border-rose-500/30 text-sm flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
         <p role="alert" className="text-red-300">{error}</p>
         <button
           type="button"

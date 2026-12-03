@@ -143,7 +143,7 @@ export default function UploadForm() {
       </button>
 
       {error && (
-        <p role="alert" className="flex items-start gap-2 rounded-lg border border-amber-600/40 bg-amber-950/20 p-3 text-sm text-amber-300">
+        <p role="alert" className="flex items-start gap-2 rounded-lg border border-amber-600/40 bg-amber-500/10 p-3 text-sm text-amber-300">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           {error}
         </p>
