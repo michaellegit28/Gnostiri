@@ -1,11 +1,11 @@
 "use client";
 
-import { FormEvent, Suspense, useState } from "react";
+import { FormEvent, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { signInWithEmail, signInWithGoogle, signUpWithEmail, friendlyAuthError } from "@/lib/auth";
 import { GnostiriLogo } from "@/components/logo/GnostiriLogo";
 import { PasswordField } from "@/components/auth/PasswordField";
+import { useQueryParam } from "@/lib/query-param";
 import { GOOGLE_G_BLUE, GOOGLE_G_GREEN, GOOGLE_G_RED, GOOGLE_G_YELLOW } from "@/components/brand/Logo";
 
 /**
@@ -58,16 +58,15 @@ const LINK_ERRORS: Record<string, string> = {
   auth_failed: "Sign-in didn't complete. Try again, or use your email and password.",
 };
 
-function LoginPageContent() {
-  const searchParams = useSearchParams();
+export default function LoginPage() {
+  // Read after mount — see lib/query-param. The form must be in the server
+  // HTML, not behind a loading shell.
+  const errorCode = useQueryParam("error");
   const [mode, setMode] = useState<"signin" | "signup">("signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [country, setCountry] = useState("NG");
-  const [error, setError] = useState(() => {
-    const code = searchParams?.get("error");
-    return code ? LINK_ERRORS[code] ?? "" : "";
-  });
+  const [error, setError] = useState(() => (errorCode ? LINK_ERRORS[errorCode] ?? "" : ""));
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [accepted, setAccepted] = useState(false);
@@ -269,28 +268,5 @@ function LoginPageContent() {
         </p>
       </div>
     </main>
-  );
-}
-
-// useSearchParams needs a Suspense boundary above it during prerendering; the
-// shell is static chrome that renders immediately, which is the right
-// fallback here. (Same pattern as src/app/tutor/page.tsx.)
-export default function LoginPage() {
-  return (
-    <Suspense
-      fallback={
-        <main className="min-h-screen bg-transparent p-6 text-slate-100">
-          <div className="gn-shadow mx-auto mt-10 max-w-md space-y-6 rounded-2xl border border-line bg-surface p-7">
-            <GnostiriLogo
-              markClassName="w-8 h-8 text-gold"
-              wordClassName="font-serif text-xl font-bold text-gold"
-            />
-            <p className="text-sm text-muted">Loading&hellip;</p>
-          </div>
-        </main>
-      }
-    >
-      <LoginPageContent />
-    </Suspense>
   );
 }

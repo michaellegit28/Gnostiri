@@ -123,3 +123,35 @@ test("the legal pages do not promise what the code cannot keep", () => {
   assert.match(terms, /needs-human-review/, "they are honest that questions are not examiner-certified");
   assert.match(terms, /not yet legally reviewed|Owner note/, "and the owner is told review is outstanding");
 });
+test("the pages that convert a visitor render their form in the server HTML", () => {
+  // The bug this pins: useSearchParams() inside a client component that Next.js
+  // statically prerenders makes the framework render the SUSPENSE FALLBACK on
+  // the server. The route still returns 200, the build still succeeds, every
+  // source-reading test still passes — and the page has no form in it.
+  // /tutor, /login and /pricing all had it. The login form and the paywall
+  // were invisible to anyone without JavaScript, and to everyone on first paint.
+  for (const page of [
+    "src/app/login/page.tsx",
+    "src/app/pricing/page.tsx",
+    "src/app/tutor/page.tsx",
+  ]) {
+    const src = q(page);
+    assert.doesNotMatch(src, /useSearchParams\(/, `${page} must not collapse to a loading shell`);
+    assert.doesNotMatch(src, /<Suspense/, `${page} must not hide its content behind one`);
+  }
+
+  // The hook that replaced it reads the parameter after mount, so the form is
+  // in the server HTML and the redirect value still arrives.
+  const hook = q("src/lib/query-param.ts");
+  assert.match(hook, /useEffect\(/, "the read happens after mount");
+  assert.match(hook, /window\.location\.search/, "from the real URL, not the build-time one");
+});
+
+test("the login form is what a visitor sees — no loading shell", () => {
+  const login = q("src/app/login/page.tsx");
+  assert.match(login, /<PasswordField/, "the password field is in the component");
+  assert.match(login, /type="email"/, "the email input is in the component");
+  assert.match(login, /Continue with Google/, "and the provider button");
+  // The component is exported directly — nothing wraps it in a fallback.
+  assert.match(login, /export default function LoginPage\(\) \{/, "no Suspense boundary between them");
+});
