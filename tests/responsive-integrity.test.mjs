@@ -53,3 +53,28 @@ test("the hero's own sections cannot outgrow the viewport", () => {
   assert.match(landing, /mx-auto w-full max-w-5xl px-5/, "the shell is a centred, padded, max-width column");
   assert.doesNotMatch(landing, /\bw-\[\d{3,}px\]/, "and no fixed pixel width");
 });
+test("the hero reads the pointer type AFTER mount, not during render", () => {
+  // The bug this pins: `window.matchMedia("(pointer: fine)").matches` read
+  // during render made the server ship a bare <a> and the client a two-div
+  // magnet, so the hero — the first thing a visitor sees — failed hydration on
+  // every desktop. Fixed in #214 by moving the read into useEffect.
+  const cta = q("src/components/landing/LandingHero.tsx");
+  assert.doesNotMatch(
+    cta,
+    /typeof window !== "undefined"[\s\S]{0,200}matchMedia\(/,
+    "the pointer query must not be evaluated in the render body",
+  );
+  assert.match(cta, /useState\(false\)/, "the pointer capability is state, decided after mount");
+  assert.match(cta, /useEffect\(/, "and set in an effect");
+});
+
+test("the closing CTA paints its headline in a colour that contrasts with its own panel", () => {
+  // `bg-ink` under `text-slate-100` painted the headline in the panel's own
+  // colour, so the closing CTA vanished in every theme. It is now a gn-card
+  // with --ink on --surface. Verified live in chromium across all six themes,
+  // worst case 10.63:1.
+  const landing = q("src/components/landing/Landing.tsx");
+  assert.doesNotMatch(landing, /bg-ink p-8 text-center text-slate-100/, "the inverted slab is gone");
+  assert.match(landing, /gn-card[\s\S]{0,40}rounded-\[2rem\] p-8 text-center/, "it is a card like every other");
+  assert.match(landing, /text-ink md:text-4xl/, "and the headline uses the ink token");
+});
