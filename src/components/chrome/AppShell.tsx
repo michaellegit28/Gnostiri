@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Command, Menu, X } from "lucide-react";
 import AccretionEmblem from "@/components/brand/AccretionEmblem";
 import useDialogFocus from "@/components/ui/useDialogFocus";
+import Avatar from "@/components/ui/Avatar";
 import LaneDropdown from "@/components/chrome/LaneDropdown";
 import MenuAccordion from "@/components/chrome/MenuAccordion";
 import FeatureTour from "@/components/onboarding/FeatureTour";
@@ -167,6 +168,29 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 </MenuAccordion>
               ))}
           </nav>
+
+          {/* Who you are — the picture beside the account links, so the menu is
+              recognisably yours rather than a generic list. */}
+          {user && (
+            <Link
+              href="/profile"
+              onClick={() => setMenu(false)}
+              className="gn-motion mb-1 flex min-h-[44px] items-center gap-3 rounded-xl border border-line bg-surface/40 px-3 py-2 transition-colors hover:border-primary/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <Avatar
+                src={(user.user_metadata?.avatar_url as string | undefined) ?? null}
+                name={(user.user_metadata?.full_name as string | undefined) ?? null}
+                email={user.email ?? null}
+                size="sm"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold text-ink">
+                  {(user.user_metadata?.full_name as string | undefined) ?? user.email ?? "Your account"}
+                </span>
+                <span className="block truncate text-xs text-muted">View profile</span>
+              </span>
+            </Link>
+          )}
 
           {/* Account — flat, pinned to the bottom of the extended panel, no dropdown, no duplicates. */}
           <div className="mt-2 space-y-0.5 border-t border-line pt-3">
