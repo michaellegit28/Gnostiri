@@ -33,6 +33,10 @@ const SHARED_OK = new Set([
   "/pricing", // account utility
   "/profile", // account utility
   "/settings", // account utility
+  "/billing", // account utility — a Prime subscription is not a lane: a High
+  // School subscriber and a University subscriber have the same receipts, the
+  // same renewal and the same cancel path. Deliberate addition: the fourth
+  // account utility, not a new kind of shared surface.
 ]);
 
 function rawNavItems() {
@@ -78,7 +82,7 @@ test("Discovery is the ONLY shared study surface; everything else is per-lane", 
   const sharedStudy = navItems().filter(({ audience }) => audience === "shared");
   assert.deepEqual(
     sharedStudy.map((i) => i.href).sort(),
-    ["/", "/discovery", "/notifications", "/pricing", "/profile", "/settings", "/study"],
+    ["/", "/billing", "/discovery", "/notifications", "/pricing", "/profile", "/settings", "/study"],
     "only Discovery crosses lanes among study surfaces — the rest are entry points or account utilities",
   );
   // Per-lane surfaces appear once per lane (zone + bottom tab), never shared.

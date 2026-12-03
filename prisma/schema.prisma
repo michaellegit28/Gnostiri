@@ -52,6 +52,10 @@ model User {
   launchTokens LaunchToken[]
   contentReports ContentReport[]
 
+  // Billing — charges and the invoices built from them
+  payments Payment[]
+  invoices Invoice[]
+
   // App shell: notifications, Merit League, rewards
   notifications        Notification[]
   notificationPref     NotificationPreference?
@@ -122,6 +126,10 @@ model Subscription {
   billingPeriod String     @default("monthly") // 'monthly' | 'annual' | 'term'
   currency     String?     // ISO 4217 the subscriber paid in (prices live in src/lib/plans.ts)
   amountCents  Int?        // amount actually charged, in the smallest currency unit
+
+  /// Every charge ever confirmed for this subscription. One Subscription row is
+  /// mutable state; this is the history the /billing page renders.
+  payments Payment[]
 }
 
 // Phase 8: product analytics events (session/mission/question/streak/paywall).
@@ -561,6 +569,93 @@ model PaymentEvent {
   eventId   String   @unique
   provider  String
   createdAt DateTime @default(now())
+}
+
+// ── Billing ─────────────────────────────────────────────────────────────────
+// PaymentEvent above is a WEBHOOK IDEMPOTENCY LEDGER — eventId + provider and
+// nothing else. It exists so a replayed provider callback cannot grant premium
+// twice. It deliberately carries no amount, no currency and no user link,
+// because it is not a payment record and never was one.
+//
+// These two models are the actual billing record: one row per charge, and one
+// row per invoice document. Before these existed, a subscriber's only view of
+// what they had paid was the single mutable Subscription row — which each new
+// charge simply overwrote, so there was no history at all.
+
+/// One charge, as confirmed by a provider webhook. `providerRef` is the
+/// provider's own transaction identifier and is unique, so a replayed callback
+/// cannot create a second row for the same money.
+model Payment {
+  id             String        @id @default(cuid())
+  userId         String
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscriptionId String?
+  subscription   Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  /// 'stripe' | 'paystack' | 'razorpay' — whichever provider took the money.
+  provider       String
+  /// The provider's transaction/session id. Unique: this is the idempotency key
+  /// for the charge, distinct from PaymentEvent.eventId (which keys the callback).
+  providerRef    String        @unique
+  /// Amount actually charged, in the currency's smallest unit (kobo, pesewas,
+  /// cents, paisa) — exactly what src/lib/plans.ts prices and the provider took.
+  amountCents    Int
+  currency       String
+  /// 'pending' | 'paid' | 'failed' | 'refunded'
+  status         String        @default("paid")
+  billingPeriod  String        @default("monthly")
+  /// What was bought, as the student should see it: "Gnostiri Prime — monthly".
+  description    String?
+  paidAt         DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  invoice Invoice?
+
+  @@index([userId, paidAt])
+  @@index([subscriptionId])
+}
+
+/// The invoice document a subscriber can look at and download. The money lives
+/// on Payment; this is the presentation and the tax breakdown.
+model Invoice {
+  id        String  @id @default(cuid())
+  /// Human-readable reference, e.g. "GN-202612-7F3K9Q". Unique.
+  number    String  @unique
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  paymentId String? @unique
+  payment   Payment? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  /// 'paid' | 'open' | 'void'
+  status String @default("paid")
+
+  currency      String
+  /// What was charged, before tax.
+  subtotalCents Int
+  /// Tax line. 0 when no rate is known for the country — never invented.
+  vatCents      Int      @default(0)
+  totalCents    Int
+  /// Tax rate in basis points, e.g. 750 = 7.5%. 0 means "not recorded".
+  vatRateBps    Int      @default(0)
+  /// e.g. "VAT (Nigeria)". Null when no rate was recorded.
+  vatLabel      String?
+  /// The line items the invoice was built from, so the breakdown is auditable
+  /// rather than recomputed from a total that has no derivation.
+  lineItems     Json?
+
+  issuedAt DateTime  @default(now())
+  dueAt    DateTime?
+
+  billedToName    String?
+  billedToEmail   String
+  billedToCountry String?
+  /// Set when PDF generation exists. Null until then — and the UI says so
+  /// rather than offering a download that 404s.
+  pdfUrl          String?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, issuedAt])
 }
 
 // =====================================================================
