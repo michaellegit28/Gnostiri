@@ -7,9 +7,10 @@
  * the same idea family and the same brass-gold scale as the app palette
  * (src/components/brand/brand-constants.ts).
  *
- *   A · TERMINAL — a solid G whose terminal is cut into an upward beak.
- *     Solid fills survive small sizes where strokes do not; the cut is the
- *     distinctive silhouette. Deployed by default.
+ *   A · TERMINAL — a solid G with a round terminal, and the spark of
+ *     understanding at its open shoulder. Solid fills survive small sizes
+ *     where strokes do not; the spark is the distinctive silhouette.
+ *     Deployed by default.
  *   B · LEVELS — three ascending bars, the shortest at the bottom.
  *     The product's actual loop: study, practise, prove.
  *   C · CODEX — an open book with the spark of understanding above it.
@@ -33,18 +34,44 @@ function Defs({ id }: { id: string }) {
 }
 
 /* ── A · TERMINAL ─────────────────────────────────────────────────────────── */
+/**
+ * The G's upper terminal is the authored beak path — the pill the first
+ * version floated at the ring's shoulder — rotated onto the bowl's tangent and
+ * scaled to the stroke, so it seats as a clean round cap and the silhouette
+ * keeps the one move that made this direction distinctive.
+ *
+ * A gradient is painted in the *element's* user space, so the cap's transform
+ * would drag the brand gradient along with it and leave a tonal step where the
+ * cap meets the bowl. The cap therefore fills from a second gradient whose
+ * vector is the same one pulled back through that transform: on screen the two
+ * fills are identical, and the join is invisible at any size.
+ */
+const TERMINAL_CAP = "translate(24.15 11.48) rotate(10) scale(0.9236 1.2585) rotate(49.2) translate(-38.5 -18.2)";
+const TERMINAL_CAP_FILL = "translate(38.5 18.2) rotate(-49.2) scale(1.0827 0.7946) rotate(-10) translate(-24.15 -11.48)";
+
 export function TerminalMark({ size = 32, className }: { size?: number | string; className?: string }) {
   const id = gradientId("terminal");
+  const capId = `${id}-cap`;
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none" role="img" aria-label="Gnostiri" className={`shrink-0 ${className ?? ""}`}>
-      <Defs id={id} />
-      {/* the bowl: a solid annulus, so the silhouette reads at any size */}
-      <path fillRule="evenodd" clipRule="evenodd" fill={`url(#${id})`} d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36Zm0 8.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19Z" />
-      {/* the bar, closing the G on the right */}
-      <rect x="24" y="20.5" width="15" height="7" rx="3.5" fill={`url(#${id})`} />
-      {/* the terminal, cut into an upward beak — the one distinctive move */}
-      <path fill={`url(#${id})`} d="M37.5 14.2a3.4 3.4 0 0 1 5.2 4.3l-3.1 3.6a3.4 3.4 0 0 1-5.3-4.2l3.2-3.7Z" />
-      <rect x="33.5" y="21" width="10.5" height="6" rx="3" fill={`url(#${id})`} />
+      <defs>
+        <linearGradient id={id} x1="0" y1="48" x2="48" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={BRAND_GOLD} />
+          <stop offset="100%" stopColor={BRAND_GOLD_LIGHT} />
+        </linearGradient>
+        <linearGradient id={capId} x1="0" y1="48" x2="48" y2="0" gradientUnits="userSpaceOnUse" gradientTransform={TERMINAL_CAP_FILL}>
+          <stop offset="0%" stopColor={BRAND_GOLD} />
+          <stop offset="100%" stopColor={BRAND_GOLD_LIGHT} />
+        </linearGradient>
+      </defs>
+      {/* the bowl: a solid ring sector, open at the upper right */}
+      <path fillRule="evenodd" clipRule="evenodd" fill={`url(#${id})`} d="M24.89 7.3A19.5 19.5 0 1 0 41 26.5L32.5 26.5A11 11 0 1 1 23.41 15.67Z" />
+      {/* the bar, closing the G on the right — its outer edge is the bowl's own arc */}
+      <path fill={`url(#${id})`} d="M21.5 22.75H40.64A19.5 19.5 0 0 1 40.64 30.25H21.5a3.75 3.75 0 0 1 0-7.5Z" />
+      {/* the terminal — the beak, seated as a round cap on the bowl */}
+      <path fill={`url(#${capId})`} transform={TERMINAL_CAP} d="M37.5 14.2a3.4 3.4 0 0 1 5.2 4.3l-3.1 3.6a3.4 3.4 0 0 1-5.3-4.2l3.2-3.7Z" />
+      {/* the spark of understanding, at the G's open shoulder */}
+      <path fill={`url(#${id})`} d="M39.5 1.3Q40.81 8.19 47.7 9.5Q40.81 10.81 39.5 17.7Q38.19 10.81 31.3 9.5Q38.19 8.19 39.5 1.3Z" />
     </svg>
   );
 }
@@ -79,7 +106,7 @@ export function CodexMark({ size = 32, className }: { size?: number | string; cl
 
 /** Every direction, so the picker and the preview render the same source. */
 export const MARKS = {
-  terminal: { component: TerminalMark, name: "Terminal", note: "A solid G whose terminal is cut into an upward beak. Solid fills stay legible at 16px where strokes do not." },
+  terminal: { component: TerminalMark, name: "Terminal", note: "A solid G with a round terminal and the spark of understanding at its open shoulder. Solid fills stay legible at 16px where strokes do not." },
   levels: { component: LevelsMark, name: "Levels", note: "Three ascending bars — study, practise, prove — with the top one lifting off the stack." },
   codex: { component: CodexMark, name: "Codex", note: "An open book with the spark of understanding above it." },
 } as const;

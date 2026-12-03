@@ -58,9 +58,17 @@ export interface CountdownProps {
   compact?: boolean;
   /** Called once, when the countdown reaches zero. */
   onComplete?: () => void;
+  /**
+   * The server's clock when it rendered, in epoch ms. A server component passes
+   * it so the first client render paints the digits the HTML already shows.
+   * Without it the digits wait for the mount tick — a clock that reads
+   * Date.now() twice (server, then hydration) disagrees with itself whenever a
+   * second boundary falls between the two.
+   */
+  now?: number;
 }
 
-export default function Countdown({ to, label, className = "", compact = false, onComplete }: CountdownProps) {
+export default function Countdown({ to, label, className = "", compact = false, onComplete, now }: CountdownProps) {
   const target = useMemo(() => (to instanceof Date ? to.getTime() : typeof to === "number" ? to : new Date(to).getTime()), [to]);
   const [remaining, setRemaining] = useState<number | null>(null);
   const [fired, setFired] = useState(false);
@@ -79,7 +87,10 @@ export default function Countdown({ to, label, className = "", compact = false, 
   }, [remaining, fired, onComplete]);
 
   const value = breakdown(remaining ?? target - Date.now());
-  const units = compact && value.days === 0 ? UNITS.slice(1) : UNITS;
+  // What the digits show. After mount that is the live value; before it, the
+  // server's instant when one was passed, and nothing when it was not.
+  const shown = remaining !== null ? value : now === undefined ? null : breakdown(target - now);
+  const units = compact && shown !== null && shown.days === 0 ? UNITS.slice(1) : UNITS;
 
   return (
     <div className={`flex items-end gap-2 ${className}`} data-testid="countdown" data-target={new Date(target).toISOString()}>
@@ -89,16 +100,21 @@ export default function Countdown({ to, label, className = "", compact = false, 
       {units.map((unit, index) => (
         <span key={unit.key} className="flex items-end gap-2" aria-hidden="true">
           <span className="flex flex-col items-center">
-            <Counter
-              value={value[unit.key]}
-              fontSize={34}
-              fontWeight={700}
-              duration={0.45}
-              stagger={0.05}
-              intro={false}
-              motionBlur={false}
-              textColor="rgb(var(--text))"
-            />
+            {shown ? (
+              <Counter
+                value={shown[unit.key]}
+                fontSize={34}
+                fontWeight={700}
+                duration={0.45}
+                stagger={0.05}
+                intro={false}
+                motionBlur={false}
+                textColor="rgb(var(--text))"
+              />
+            ) : (
+              // The digit box, held open until the clock starts.
+              <span className="h-[41px]" />
+            )}
             <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-subtle">{unit.label}</span>
           </span>
           {index < units.length - 1 && <span className="pb-5 text-xl font-bold text-subtle">:</span>}

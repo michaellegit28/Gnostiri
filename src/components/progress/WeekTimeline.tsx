@@ -46,17 +46,17 @@ export default function WeekTimeline({ domain }: { domain: LearningDomain }) {
     return (
       <section
         aria-labelledby="week-timeline-title"
-        className="rounded-2xl border border-slate-800 bg-slate-900 p-6"
+        className="gn-card rounded-2xl p-6"
       >
-        <h2 id="week-timeline-title" className="text-lg font-serif font-semibold text-slate-100">
+        <h2 id="week-timeline-title" className="text-lg font-serif font-semibold text-ink">
           This week&apos;s revision
         </h2>
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 text-sm text-muted">
           University revision follows your courses&apos; spaced-repetition schedule — no exam countdown plan here.
         </p>
         <Link
           href="/university/revision"
-          className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-gold underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-electric-text underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           Open revision →
         </Link>
@@ -67,30 +67,30 @@ export default function WeekTimeline({ domain }: { domain: LearningDomain }) {
   return (
     <section
       aria-labelledby="week-timeline-title"
-      className="rounded-2xl border border-slate-800 bg-slate-900 p-6"
+      className="gn-card rounded-2xl p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="week-timeline-title" className="text-lg font-serif font-semibold text-slate-100">
+        <h2 id="week-timeline-title" className="text-lg font-serif font-semibold text-ink">
           This week&apos;s plan
         </h2>
         <Link
           href="/study-plan"
-          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-gold underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-electric-text underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           View full plan →
         </Link>
       </div>
 
       {failed ? (
-        <p role="status" className="mt-4 text-sm text-slate-400">
+        <p role="status" className="mt-4 text-sm text-muted">
           Your week is unavailable right now — nothing is inferred after a failed read.
         </p>
       ) : week === null ? (
-        <p role="status" aria-busy="true" className="mt-4 text-sm text-slate-400">
+        <p role="status" aria-busy="true" className="mt-4 text-sm text-muted">
           Loading your week…
         </p>
       ) : week.length === 0 ? (
-        <p className="mt-4 text-sm text-slate-400">
+        <p className="mt-4 text-sm text-muted">
           No plan yet — build one and your week fills in here.
         </p>
       ) : (
@@ -103,7 +103,7 @@ export default function WeekTimeline({ domain }: { domain: LearningDomain }) {
                 aria-label={`${day.label}: ${
                   day.complete ? "complete" : day.current ? "current stop" : day.count ? `${day.count} planned` : "no stop"
                 }`}
-                className="flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-lg text-[10px] font-semibold text-slate-400 transition-colors hover:bg-slate-800 hover:text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-lg text-[10px] font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <span
                   aria-hidden="true"
@@ -113,8 +113,8 @@ export default function WeekTimeline({ domain }: { domain: LearningDomain }) {
                       : day.current
                         ? "border-gold bg-gold motion-safe:animate-pulse"
                         : day.count
-                          ? "border-gold/60 bg-slate-950"
-                          : "border-slate-600 bg-slate-950"
+                          ? "border-gold/60 bg-bg"
+                          : "border-line-strong bg-bg"
                   }`}
                 />
                 <span>{day.label}</span>

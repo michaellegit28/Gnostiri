@@ -1,17 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
   <!-- Gnostiri — the Terminal mark. Authored to match src/components/brand/marks.tsx:
-       a solid G whose terminal is cut into an upward beak. Solid fills survive
-       the 16px tab where the previous thin-stroke ring went soft, and this is
-       the same geometry the app renders, so the tab and the product agree. -->
+       a solid G with a round terminal and the spark of understanding at its open
+       shoulder. Solid fills survive the 16px tab where a thin-stroke ring went soft,
+       and this is the same geometry the app renders, so the tab and the product agree.
+       The cap's gradient is the brand gradient pulled back through the cap's own
+       transform, so the two fills meet without a tonal step. -->
   <defs>
     <linearGradient id="gn" x1="0" y1="48" x2="48" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#F5A623"/>
       <stop offset="100%" stop-color="#F0BE5F"/>
     </linearGradient>
+    <linearGradient id="gnc" x1="0" y1="48" x2="48" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="translate(38.5 18.2) rotate(-49.2) scale(1.0827 0.7946) rotate(-10) translate(-24.15 -11.48)">
+      <stop offset="0%" stop-color="#F5A623"/>
+      <stop offset="100%" stop-color="#F0BE5F"/>
+    </linearGradient>
   </defs>
   <rect width="48" height="48" rx="11" fill="var(--gn-bg, #0A0F1E)"/>
-  <path fill-rule="evenodd" clip-rule="evenodd" fill="url(#gn)" d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36Zm0 8.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19Z"/>
-  <rect x="24" y="20.5" width="15" height="7" rx="3.5" fill="url(#gn)"/>
-  <rect x="33.5" y="21" width="10.5" height="6" rx="3" fill="url(#gn)"/>
-  <path fill="url(#gn)" d="M37.5 14.2a3.4 3.4 0 0 1 5.2 4.3l-3.1 3.6a3.4 3.4 0 0 1-5.3-4.2l3.2-3.7Z"/>
+  <!-- the mark, seated in the tile with the breathing room an app icon needs:
+       the same geometry the component draws, scaled about its own centre -->
+  <g transform="translate(24 24) scale(0.82) translate(-24.85 -23.65)">
+    <path fill-rule="evenodd" clip-rule="evenodd" fill="url(#gn)" d="M24.89 7.3A19.5 19.5 0 1 0 41 26.5L32.5 26.5A11 11 0 1 1 23.41 15.67Z"/>
+    <path fill="url(#gn)" d="M21.5 22.75H40.64A19.5 19.5 0 0 1 40.64 30.25H21.5a3.75 3.75 0 0 1 0-7.5Z"/>
+    <path fill="url(#gnc)" transform="translate(24.15 11.48) rotate(10) scale(0.9236 1.2585) rotate(49.2) translate(-38.5 -18.2)" d="M37.5 14.2a3.4 3.4 0 0 1 5.2 4.3l-3.1 3.6a3.4 3.4 0 0 1-5.3-4.2l3.2-3.7Z"/>
+    <path fill="url(#gn)" d="M39.5 1.3Q40.81 8.19 47.7 9.5Q40.81 10.81 39.5 17.7Q38.19 10.81 31.3 9.5Q38.19 8.19 39.5 1.3Z"/>
+  </g>
 </svg>

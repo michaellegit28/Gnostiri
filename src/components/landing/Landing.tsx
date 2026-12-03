@@ -122,19 +122,29 @@ export default function Landing({ numbers }: { numbers: LandingNumbers }) {
       </section>
 
       {/* ── Closing CTA ──────────────────────────────────────────────────── */}
-      <section className="mt-16 rounded-[2rem] bg-ink p-8 text-center text-slate-100 md:p-14">
-        <h2 className="font-serif text-3xl font-bold tracking-tight md:text-4xl">
-          Your first quiz is one tap away.
-        </h2>
-        <p className="mx-auto mt-4 max-w-md text-slate-300">
-          Free account, no card. Start with real questions in your subject, then grow into courses, AI help and the league.
-        </p>
-        <Link
-          href="/login"
-          className="mt-8 inline-flex min-h-[52px] items-center rounded-xl bg-primary px-8 text-base font-semibold text-on-primary shadow-[var(--shadow-lift)] transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        >
-          Create your free account
-        </Link>
+      {/* A surface panel, not an inverted slab: bg-ink under text-slate-100
+          painted the headline in the panel's own colour, so it disappeared in
+          every theme. The edge and shadow come from gn-card like every other
+          card; the glow is decorative only. */}
+      <section className="gn-card relative overflow-hidden rounded-[2rem] p-8 text-center md:p-14">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[28rem] max-w-full -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
+        />
+        <div className="relative">
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-ink md:text-4xl">
+            Your first quiz is one tap away.
+          </h2>
+          <p className="mx-auto mt-4 max-w-md text-muted">
+            Free account, no card. Start with real questions in your subject, then grow into courses, AI help and the league.
+          </p>
+          <Link
+            href="/login"
+            className="mt-8 inline-flex min-h-[52px] items-center rounded-xl bg-primary px-8 text-base font-semibold text-on-primary shadow-[var(--shadow-lift)] transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            Create your free account
+          </Link>
+        </div>
       </section>
     </main>
   );
