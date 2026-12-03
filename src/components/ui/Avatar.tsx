@@ -86,6 +86,10 @@ export default function Avatar({ src, name, email, size = "md", editable = false
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? "Could not save that picture.");
       setUrl(data.publicUrl);
+      // Mirror into the auth metadata so every signed-in surface — the menu, the
+      // bottom tab bar — sees the picture without a new endpoint or a reload.
+      // AuthContext listens for auth-state changes, so this re-renders the shell.
+      await supabase.auth.updateUser({ data: { avatar_url: data.publicUrl } });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Upload failed.");
     } finally {

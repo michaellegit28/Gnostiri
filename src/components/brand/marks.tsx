@@ -33,7 +33,7 @@ function Defs({ id }: { id: string }) {
 }
 
 /* ── A · TERMINAL ─────────────────────────────────────────────────────────── */
-export function TerminalMark({ size = 32, className }: { size?: number; className?: string }) {
+export function TerminalMark({ size = 32, className }: { size?: number | string; className?: string }) {
   const id = gradientId("terminal");
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none" role="img" aria-label="Gnostiri" className={`shrink-0 ${className ?? ""}`}>
@@ -50,7 +50,7 @@ export function TerminalMark({ size = 32, className }: { size?: number; classNam
 }
 
 /* ── B · LEVELS ───────────────────────────────────────────────────────────── */
-export function LevelsMark({ size = 32, className }: { size?: number; className?: string }) {
+export function LevelsMark({ size = 32, className }: { size?: number | string; className?: string }) {
   const id = gradientId("levels");
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none" role="img" aria-label="Gnostiri" className={`shrink-0 ${className ?? ""}`}>
@@ -65,7 +65,7 @@ export function LevelsMark({ size = 32, className }: { size?: number; className?
 }
 
 /* ── C · CODEX ────────────────────────────────────────────────────────────── */
-export function CodexMark({ size = 32, className }: { size?: number; className?: string }) {
+export function CodexMark({ size = 32, className }: { size?: number | string; className?: string }) {
   const id = gradientId("codex");
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none" role="img" aria-label="Gnostiri" className={`shrink-0 ${className ?? ""}`}>
@@ -89,7 +89,7 @@ export type MarkId = keyof typeof MARKS;
 /** The deployed mark. One constant moves the whole product's identity. */
 export const ACTIVE_MARK: MarkId = "terminal";
 
-export function ActiveMark({ size = 32, className }: { size?: number; className?: string }) {
+export function ActiveMark({ size = 32, className }: { size?: number | string; className?: string }) {
   const Mark = MARKS[ACTIVE_MARK].component;
   return <Mark size={size} className={className} />;
 }

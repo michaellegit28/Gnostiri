@@ -1,10 +1,18 @@
 /**
  * Gnostiri logo system — one geometric family, hand-drawn SVG.
- * Master mark: an open book whose pages rise into a spark (knowledge dawn).
- * Section marks share the same 24×24 stroke language (1.8px, round caps)
- * with a per-section accent. No dependencies, no image downloads —
- * crisp at favicon size and free on every page.
+ *
+ * The MASTER MARK is the deployed brand mark (src/components/brand/marks.tsx) —
+ * there used to be two competing marks in this repo: an orbit ring drawn here,
+ * and the brand G in brand/Logo.tsx. The login page and the launch page drew
+ * the orbit while the header drew the brand G, so the product did not agree
+ * with itself about its own face. One mark now, chosen by a single constant,
+ * rendered through the same ActiveMark everywhere.
+ *
+ * Section marks keep their own 24×24 stroke language (1.8px, round caps) with a
+ * per-section accent — those are functional glyphs, not the logo.
  */
+
+import { ActiveMark } from "@/components/brand/marks";
 
 export type MarkVariant =
   | "school"
@@ -21,22 +29,11 @@ interface MarkProps {
   accent?: string;
 }
 
-/** Master Gnostiri monogram — a dotted orbit ring around a gold nucleus.
- *  Minimal, premium, legible from favicon to hero. */
-export function GnostiriMark({ className = "w-8 h-8", accent = "rgb(var(--gold))" }: MarkProps) {
-  const dots = Array.from({ length: 12 }, (_, i) => {
-    const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
-    return { x: 12 + 8.4 * Math.cos(a), y: 12 + 8.4 * Math.sin(a) };
-  });
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      {dots.map((d, i) => (
-        <circle key={i} cx={d.x} cy={d.y} r={i % 3 === 0 ? 1.05 : 0.8} fill="currentColor" opacity={i % 3 === 0 ? 0.95 : 0.6} />
-      ))}
-      <circle cx="12" cy="12" r="2.4" fill={accent} />
-      <circle cx="12" cy="12" r="4.1" stroke={accent} strokeWidth="0.7" opacity="0.45" />
-    </svg>
-  );
+/** Master Gnostiri mark — the deployed brand mark, sized by the caller's classes. */
+export function GnostiriMark({ className = "w-8 h-8" }: MarkProps) {
+  // size="100%" lets the caller's utility class own the box, the way the old
+  // orbit ring did — no caller had to change
+  return <ActiveMark size="100%" className={className} />;
 }
 
 /** Full lockup: tile mark + serif wordmark. */

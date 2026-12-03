@@ -50,6 +50,17 @@ test("the profile page makes the picture editable and shows the real identity", 
   assert.match(page, /src=\{user\.avatar\}/, "and it shows the stored picture when there is one");
 });
 
+test("the picture reaches every signed-in surface without a new endpoint", () => {
+  // The upload mirrors into auth metadata, so AuthContext (which already
+  // listens for auth-state changes) picks it up in the menu and the tab bar.
+  const avatar = q(AVATAR);
+  assert.match(avatar, /supabase\.auth\.updateUser\(\{ data: \{ avatar_url/, "the upload is mirrored into the session");
+  const shell = q("src/components/chrome/AppShell.tsx");
+  assert.match(shell, /<Avatar/, "the menu renders the avatar");
+  assert.match(shell, /href="\/profile"/, "and it goes to the profile");
+  assert.match(shell, /user\.user_metadata\?\.avatar_url/, "reading the metadata the upload wrote");
+});
+
 test("three authored marks, one deployed, and one constant moves the whole product", () => {
   const marks = q(MARKS);
   for (const dir of ["Terminal", "Levels", "Codex"]) {
@@ -72,4 +83,34 @@ test("the icon and the component are the same mark (they used to disagree)", () 
   assert.match(icon, /M37\.5 14\.2a3\.4 3\.4/, "the beak is in the icon");
   const marks = q(MARKS);
   assert.match(marks, /M37\.5 14\.2a3\.4 3\.4/, "and in the component");
+});
+
+test("the product has ONE mark — the logo system can't draw a second one", () => {
+  // The repo briefly carried two faces: the brand G (brand/Logo.tsx) and an orbit
+  // ring drawn in logo/GnostiriLogo.tsx. The login page drew the orbit while the
+  // header drew the G. One now, and the second cannot come back unnoticed.
+  const logo = q("src/components/logo/GnostiriLogo.tsx");
+  assert.match(logo, /import \{ ActiveMark \} from "@\/components\/brand\/marks"/, "the lockup renders the deployed mark");
+  assert.match(logo, /<ActiveMark size="100%"/, "sized by the caller's classes, as the old orbit was");
+  assert.doesNotMatch(logo, /Array\.from\(\{ length: 12 \}/, "the orbit ring's dots are gone");
+  assert.doesNotMatch(logo, /cx=\{12\} cy=\{12\} r=\{2\.4\}/, "and its nucleus with them — no second mark is drawn here");
+  assert.match(logo, /export function GnostiriMark/, "the NAME survives, so no caller had to change");
+  // every lockup caller still compiles against the same props — which is exactly
+  // one page today (login). The rest import the module for SectionMarks.
+  assert.match(q("src/app/login/page.tsx"), /<GnostiriLogo/, "login uses the one lockup");
+  for (const page of ["src/app/launch/page.tsx", "src/app/discovery/page.tsx", "src/app/study-plan/page.tsx", "src/app/highschool/exams/[exam]/page.tsx"]) {
+    const src = q(page);
+    assert.match(src, /<SectionMark/, `${page} draws section glyphs, not the logo`);
+    assert.doesNotMatch(src, /<GnostiriLogo/, `${page} needs no lockup change`);
+  }
+});
+
+test("a caller may size the mark by CSS class, not only by number", () => {
+  const marks = q(MARKS);
+  // every mark, and the ActiveMark wrapper that feeds them
+  for (const fn of ["TerminalMark", "LevelsMark", "CodexMark", "ActiveMark"]) {
+    assert.match(marks, new RegExp(`export function ${fn}\\(\\{ size = 32, className \\}: \\{ size\\?: number \\| string;`), `${fn} accepts a CSS length`);
+  }
+  // and the SVG width/height pass the value straight through
+  assert.match(marks, /<svg width=\{size\} height=\{size\}/, "a string size lands on the element unharmed");
 });
