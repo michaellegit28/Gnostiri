@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Coins, Crown, RotateCcw, Settings, Trophy } from "lucide-react";
+import { Coins, Crown, Receipt, RotateCcw, Settings, Trophy } from "lucide-react";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
 import { hasPremiumAccess } from "@/lib/entitlements";
@@ -55,12 +55,25 @@ export default async function ProfilePage() {
             ? "Prime is active — paid cups, the full Desk pipeline and premium tutor access are open."
             : "Prime opens the full Desk pipeline, premium cups and the whole library."}
         </p>
-        <Link
-          href="/pricing"
-          className="gn-motion mt-5 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-6 font-semibold text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]"
-        >
-          {premium ? "Manage membership" : "See Gnostiri Prime"}
-        </Link>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Link
+            href={premium ? "/billing" : "/pricing"}
+            className="gn-motion inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-6 font-semibold text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]"
+          >
+            {premium ? "Manage membership" : "See Gnostiri Prime"}
+          </Link>
+          {/* "Manage membership" used to link back to /pricing — the paywall,
+              not the account. There is now a page that actually manages it. */}
+          {premium && (
+            <Link
+              href="/billing"
+              className="gn-motion inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-line px-6 font-semibold text-slate-300 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <Receipt className="h-4 w-4" aria-hidden />
+              Billing & receipts
+            </Link>
+          )}
+        </div>
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">

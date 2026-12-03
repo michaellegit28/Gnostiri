@@ -18,6 +18,7 @@ import {
   FileBadge,
   Bell,
   Upload,
+  Receipt,
   type LucideIcon,
 } from "lucide-react";
 import { isVisibleForAudience, type LearningDomain, type NavAudience } from "@/lib/learning-domain";
@@ -122,6 +123,11 @@ export const NAV_ZONES: NavZone[] = [
     label: "Account",
     items: [
       { href: "/pricing", label: "Gnostiri Prime", icon: Crown, audience: "shared" },
+      // Billing — only a subscriber can have anything to see here, so this is
+      // the same door for everyone and the page itself says "free plan" when
+      // there is nothing to bill. A hidden /billing nobody can reach is worth
+      // nothing, which is how it shipped for a day.
+      { href: "/billing", label: "Billing & receipts", icon: Receipt, audience: "shared" },
       { href: "/profile", label: "Profile", icon: GraduationCap, audience: "shared" },
       { href: "/settings", label: "Settings", icon: Settings, audience: "shared" },
     ],
