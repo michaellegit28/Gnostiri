@@ -1,23 +1,25 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useDomain } from "@/context/DomainContext";
 import { DEFAULT_LEARNING_DOMAIN, domainHome, domainLabel } from "@/lib/learning-domain";
 import { formatPrimePrice } from "@/lib/plans";
+import { useQueryParam } from "@/lib/query-param";
 
 /**
  * Prime is one membership that covers the student's own lane plus the shared
  * workspace. The page never advertises the other lane's content — a High
  * School session sees High School copy, a University session sees University.
  */
-function PricingPageContent() {
+export default function PricingPage() {
   const { user } = useAuth();
   const { learningDomain } = useDomain();
-  const searchParams = useSearchParams();
-  const payment = searchParams.get("payment");
+  // Read after mount — the whole page must be in the server HTML, which
+  // The next/navigation search hook in a prerendered client component would
+  // have collapsed the whole page to a loading shell.
+  const payment = useQueryParam("payment");
   const [period, setPeriod] = useState<"monthly" | "annual">("monthly");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -159,14 +161,5 @@ function PricingPageContent() {
         </section>
       </div>
     </main>
-  );
-}
-
-// useSearchParams needs a Suspense boundary above it during prerendering.
-export default function PricingPage() {
-  return (
-    <Suspense fallback={<main className="min-h-screen bg-transparent px-5 py-8 text-slate-100 md:p-12" />}>
-      <PricingPageContent />
-    </Suspense>
   );
 }
