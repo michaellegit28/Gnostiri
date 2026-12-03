@@ -1205,6 +1205,26 @@ then integration.
 **Still armed:** `prisma/owner-sql/20261201_delete_gse_jamb_questions.sql` — the owner runs it in the Supabase SQL editor before the new
 banks land (6,637 `Question` rows / 5,997 tags to go).
 
+## 2026-12-03 (round 8 — owner: audit against premium quality; React Bits Pro App UI blocks)
+
+**Phase 2 of the brief cannot be delivered, and that is the first finding.** It asks for React Bits Pro components installed via `npx shadcn@latest add @react-bits/<Component>-TS-TW`, with the registry configured in `components.json`. Verified: **`components.json` does not exist in the repo**, and the React Bits Pro registry 404s (`/r/index.json`, `/r/signin-01-TS-TW.json`). No commands were invented. This is the third licence wall after untitledui's avatar and React Bits Pro's own Pro tier — the pattern is that anything registry-gated is unavailable here, and building from our own components is what works.
+
+**Full 9-module audit: `docs/ui-audit-2026-12-03.md`.** Headline: much of the brief was already built (Google SSO with the trademark-accurate G and no GitHub/Apple anywhere; the monthly/annual toggle; tiered plan data sitting unused in `plans.ts`). What was missing was not rough but **absent**, and two gaps were serious.
+
+1. **The account was not leavable.** `signOut` was exported from lib/auth with no caller anywhere in src. A student on a shared phone had no way to leave their account.
+2. **There was no password recovery at all.** `requestPasswordReset` and `friendlyAuthError` were written and imported by zero files.
+3. Checkout's `success_url` was hard-coded to `/university` for Stripe and Paystack, and nothing handled `payment=success` — a High-School buyer who paid was dropped into the wrong lane on a page that acknowledged nothing.
+4. Sign-up took no consent, and neither `/terms` nor `/privacy` existed.
+5. Three honesty bugs: the providers billed "Gnostiri Premium" for a product sold as "Prime"; `/pricing` claimed payments were "finishing owner-side" on a button calling a fully wired checkout route; raw Supabase error text reached students.
+
+**#210 fixed a defect #209 caused, found by curling the deployed HTML.** `useSearchParams()` in a prerendered client component makes Next.js render the **Suspense fallback on the server** — so the live `/login` served zero inputs and "Loading…". The route returned 200, the build succeeded, tsc was 0, lint was 0, and all 649 contract tests passed, because they read the *source*, not the rendered page. `/tutor` had the identical bug before I touched anything. Replaced with `src/lib/query-param.ts` (reads after mount, page stays in the server HTML) and pinned by a test that greps the source — which then caught a false positive on my own comment, which is the test doing its job.
+
+**Verified live in chromium** (Playwright, Vercel sandbox): login renders its form; the password reveal toggles `password` → `text`; the recovery link appears in sign-in mode; pricing renders its CTA and toggle; **both payment states render**; `/tutor` renders its input and heading.
+
+**Blocked on schema before any UI is honest:** Support (no SupportTicket model), Feedback (zero models — a rating widget storing nothing is a lie), billing (`PaymentEvent` is a webhook-idempotency ledger with no amount, no currency, no userId — it cannot back a history UI), favourites (`UserFavourite`), roles (no `role` column on User).
+
+State: main @ 9a6dddb (+ this round) · queue empty · tsc 0 · lint 0 warnings · node --test 651 pass / 0 fail.
+
 ## 2026-12-03 (round 7 — owner: new logo, profile pictures, "make it real") — mark rebuilt, avatars live
 
 **The tool question, answered honestly.** For a logo, a generated image is the wrong instrument: it is raster, so it goes soft at the 16px a browser tab renders, it cannot recolour per theme, and it reads like every other generated mark. The mark is authored vector (src/components/brand/marks.tsx), the same way the 61 figures in the banks were authored.
