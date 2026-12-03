@@ -1,5 +1,22 @@
 /** @type {import('next').NextConfig} */
+
+// Profile pictures live in this project's own Supabase Storage. Naming the
+// origin here is what lets next/image optimise them (and is what removed the
+// last no-img-element lint warning): a foreign storage host is not accepted,
+// so a URL from anywhere else cannot be rendered through the optimiser.
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const storageHost = supabaseUrl ? new URL(supabaseUrl).hostname : undefined;
+
 const nextConfig = {
+  ...(storageHost
+    ? {
+        images: {
+          remotePatterns: [
+            { protocol: "https", hostname: storageHost, pathname: "/storage/v1/object/public/**" },
+          ],
+        },
+      }
+    : {}),
   async redirects() {
     return [
       { source: "/curriculum", destination: "/highschool/study", permanent: true },

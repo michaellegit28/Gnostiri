@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { Camera } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -100,7 +101,7 @@ export default function Avatar({ src, name, email, size = "md", editable = false
   return (
     <span className={`relative inline-flex shrink-0 ${className}`} style={{ width: px, height: px }}>
       {url ? (
-        <img
+        <Image
           src={url}
           alt={name ? `${name}'s profile picture` : "Your profile picture"}
           width={px}

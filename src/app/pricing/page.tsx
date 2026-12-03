@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useDomain } from "@/context/DomainContext";
 import { DEFAULT_LEARNING_DOMAIN, domainHome, domainLabel } from "@/lib/learning-domain";
@@ -12,9 +13,11 @@ import { formatPrimePrice } from "@/lib/plans";
  * workspace. The page never advertises the other lane's content — a High
  * School session sees High School copy, a University session sees University.
  */
-export default function PricingPage() {
+function PricingPageContent() {
   const { user } = useAuth();
   const { learningDomain } = useDomain();
+  const searchParams = useSearchParams();
+  const payment = searchParams.get("payment");
   const [period, setPeriod] = useState<"monthly" | "annual">("monthly");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -42,7 +45,11 @@ export default function PricingPage() {
       const res = await fetch("/api/payments/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ period }),
+        body: JSON.stringify({
+          period,
+          // Come back to THIS lane after paying, not a hard-coded /university.
+          next: domainHome(domain),
+        }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
@@ -62,6 +69,37 @@ export default function PricingPage() {
         >
           ← {lane}
         </Link>
+
+        {/* The post-payment state. Before this, a student who had just paid
+            landed on /university?payment=success — a page that rendered no
+            success state at all, so the only acknowledgement of their money
+            was silence. */}
+        {payment === "success" && (
+          <div
+            role="status"
+            className="gn-motion space-y-1 rounded-xl border border-teal-500/40 bg-teal-500/10 p-4"
+          >
+            <p className="font-semibold text-teal-200">Payment received — Prime is active.</p>
+            <p className="text-sm text-slate-300">
+              Unlimited tutor, adaptive study plans, saved downloads and completion certificates
+              are switched on. If anything still looks locked, sign out and back in once — that
+              re-reads your access.
+            </p>
+          </div>
+        )}
+
+        {payment === "cancelled" && (
+          <div
+            role="status"
+            className="gn-motion space-y-1 rounded-xl border border-line bg-surface p-4"
+          >
+            <p className="font-semibold text-slate-100">No charge was made.</p>
+            <p className="text-sm text-muted">
+              You closed the payment window before finishing. Nothing was taken — pick a plan
+              again whenever you&rsquo;re ready.
+            </p>
+          </div>
+        )}
 
         <header className="space-y-3">
           <p className="text-[11px] uppercase tracking-[0.3em] text-electric-text">Membership</p>
@@ -111,9 +149,24 @@ export default function PricingPage() {
               {error}
             </p>
           )}
-          <p className="mt-3 text-xs text-muted">Payments are finishing owner-side; this button activates once keys are live.</p>
+          {/* Honest, not aspirational: Paystack is live for NG/GH/KE, so the
+              truth is "you can pay now" — not the old copy that said the
+              button was inert while it called a fully wired checkout route. */}
+          <p className="mt-3 text-xs text-muted">
+            Card, bank transfer and mobile money through Paystack. Your card details go straight to
+            the provider — Gnostiri never sees or stores them.
+          </p>
         </section>
       </div>
     </main>
+  );
+}
+
+// useSearchParams needs a Suspense boundary above it during prerendering.
+export default function PricingPage() {
+  return (
+    <Suspense fallback={<main className="min-h-screen bg-transparent px-5 py-8 text-slate-100 md:p-12" />}>
+      <PricingPageContent />
+    </Suspense>
   );
 }

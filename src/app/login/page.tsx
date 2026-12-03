@@ -1,9 +1,11 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, Suspense, useState } from "react";
 import Link from "next/link";
-import { signInWithEmail, signInWithGoogle, signUpWithEmail } from "@/lib/auth";
+import { useSearchParams } from "next/navigation";
+import { signInWithEmail, signInWithGoogle, signUpWithEmail, friendlyAuthError } from "@/lib/auth";
 import { GnostiriLogo } from "@/components/logo/GnostiriLogo";
+import { PasswordField } from "@/components/auth/PasswordField";
 import { GOOGLE_G_BLUE, GOOGLE_G_GREEN, GOOGLE_G_RED, GOOGLE_G_YELLOW } from "@/components/brand/Logo";
 
 /**
@@ -45,14 +47,30 @@ const COUNTRIES = [
   ["EU", "Europe"],
 ] as const;
 
-export default function LoginPage() {
+/**
+ * Codes that arrive on the URL rather than from a form submit — an expired
+ * reset link, a failed OAuth exchange. Each needs a sentence a person can act
+ * on, not a raw code.
+ */
+const LINK_ERRORS: Record<string, string> = {
+  link_expired: "That reset link has expired. Request a new one below.",
+  link_invalid: "That link wasn't valid. Request a new one below.",
+  auth_failed: "Sign-in didn't complete. Try again, or use your email and password.",
+};
+
+function LoginPageContent() {
+  const searchParams = useSearchParams();
   const [mode, setMode] = useState<"signin" | "signup">("signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [country, setCountry] = useState("NG");
-  const [error, setError] = useState("");
+  const [error, setError] = useState(() => {
+    const code = searchParams?.get("error");
+    return code ? LINK_ERRORS[code] ?? "" : "";
+  });
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
+  const [accepted, setAccepted] = useState(false);
 
   // Supabase Auth: the session lives in cookies written by the client SDK.
   // The app's Prisma User row is created lazily on the first server render.
@@ -88,7 +106,7 @@ export default function LoginPage() {
         await afterAuth(false);
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not authenticate");
+      setError(friendlyAuthError(e instanceof Error ? e.message : "Could not authenticate"));
     } finally {
       setBusy(false);
     }
@@ -102,7 +120,7 @@ export default function LoginPage() {
       await signInWithGoogle();
     } catch (e) {
       setBusy(false);
-      setError(e instanceof Error ? e.message : "Could not authenticate");
+      setError(friendlyAuthError(e instanceof Error ? e.message : "Could not authenticate"));
     }
   }
 
@@ -138,17 +156,25 @@ export default function LoginPage() {
               className="mt-2 min-h-12 w-full rounded-lg border border-line bg-bg px-3 focus:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             />
           </label>
-          <label className="block text-sm">
-            Password
-            <input
-              type="password"
-              minLength={6}
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="mt-2 min-h-12 w-full rounded-lg border border-line bg-bg px-3 focus:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            />
-          </label>
+          <PasswordField
+            id="password"
+            label="Password"
+            autoComplete={mode === "signup" ? "new-password" : "current-password"}
+            minLength={6}
+            value={password}
+            onChange={setPassword}
+          />
+
+          {mode === "signin" && (
+            <div className="flex justify-end">
+              <Link
+                href="/login/forgot"
+                className="gn-motion rounded text-xs text-slate-400 transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                Forgot your password?
+              </Link>
+            </div>
+          )}
           {mode === "signup" && (
             <label className="block text-sm">
               Country
@@ -165,9 +191,32 @@ export default function LoginPage() {
               </select>
             </label>
           )}
+
+          {mode === "signup" && (
+            <label className="flex items-start gap-3 text-sm text-slate-300">
+              <input
+                type="checkbox"
+                checked={accepted}
+                onChange={(e) => setAccepted(e.target.checked)}
+                className="gn-motion mt-0.5 h-5 w-5 shrink-0 rounded border-line bg-bg accent-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              />
+              <span>
+                I agree to the{" "}
+                <Link href="/terms" className="underline transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  Terms
+                </Link>{" "}
+                and{" "}
+                <Link href="/privacy" className="underline transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  Privacy Policy
+                </Link>
+                , including how Gnostiri stores my study progress.
+              </span>
+            </label>
+          )}
+
           <button
             type="submit"
-            disabled={busy}
+            disabled={busy || (mode === "signup" && !accepted)}
             aria-busy={busy}
             className="gn-motion min-h-12 w-full rounded-lg bg-primary font-semibold text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
           >
@@ -220,5 +269,28 @@ export default function LoginPage() {
         </p>
       </div>
     </main>
+  );
+}
+
+// useSearchParams needs a Suspense boundary above it during prerendering; the
+// shell is static chrome that renders immediately, which is the right
+// fallback here. (Same pattern as src/app/tutor/page.tsx.)
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-transparent p-6 text-slate-100">
+          <div className="gn-shadow mx-auto mt-10 max-w-md space-y-6 rounded-2xl border border-line bg-surface p-7">
+            <GnostiriLogo
+              markClassName="w-8 h-8 text-gold"
+              wordClassName="font-serif text-xl font-bold text-gold"
+            />
+            <p className="text-sm text-muted">Loading&hellip;</p>
+          </div>
+        </main>
+      }
+    >
+      <LoginPageContent />
+    </Suspense>
   );
 }
