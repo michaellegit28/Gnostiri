@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Magnet from "@/components/bits/Magnet";
 import { useMotionOK } from "@/lib/motion";
@@ -15,10 +16,19 @@ import { useMotionOK } from "@/lib/motion";
  */
 export default function LandingCta({ children }: { children: React.ReactNode }) {
   const motionOK = useMotionOK();
-  const finePointer =
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(pointer: fine)").matches;
+  // The pointer type is only knowable in the browser. Reading it during render
+  // made the server ship a bare link and the client a two-div magnet, so the
+  // hero failed hydration on every desktop. Decide after mount instead: the
+  // first paint is the link in both, and the magnet attaches a frame later.
+  const [finePointer, setFinePointer] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia?.("(pointer: fine)");
+    if (!query) return undefined;
+    const apply = () => setFinePointer(query.matches);
+    apply();
+    query.addEventListener?.("change", apply);
+    return () => query.removeEventListener?.("change", apply);
+  }, []);
 
   if (!motionOK || !finePointer) {
     return (

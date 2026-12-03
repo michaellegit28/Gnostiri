@@ -217,6 +217,7 @@ export default async function TodaysPath({ userId }: { userId: string }) {
             label="Time to your exam"
             compact
             className="scale-90 origin-left"
+            now={now.getTime()}
           />
         </div>
       ) : null}
@@ -258,12 +259,12 @@ export default async function TodaysPath({ userId }: { userId: string }) {
         <>
           {overdue.length > 0 ? (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/40 bg-warning/10 px-5 py-4">
-              <p className="text-sm font-semibold text-amber-100">
+              <p className="text-sm font-semibold text-amber-200">
                 You have {overdue.length} {overdue.length === 1 ? "task" : "tasks"} to catch up on.
               </p>
               <Link
                 href="/study-plan"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-warning/50 px-4 text-sm font-semibold text-amber-200 transition-colors hover:text-amber-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-warning/50 px-4 text-sm font-semibold text-amber-200 transition-colors hover:text-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 Review overdue
                 <ArrowRight className="h-4 w-4" aria-hidden />
