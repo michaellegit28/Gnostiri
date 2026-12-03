@@ -66,6 +66,31 @@ which is why the shell itself often shows an empty `DATABASE_URL`. Any command n
 source `.env` explicitly (`set -a; . ./.env; set +a`). `VERCEL_TOKEN` is kept for CLI/API use, not MCP.
 Playwright needs browsers: `npx playwright install chromium`.
 
+## Parallel lanes — the design-arena rule (added 2026-12-03)
+
+Two lanes now run at once. **The design-arena lane owns presentation; the
+account/billing lane owns behaviour.** They work in separate worktrees and never
+in the same file set.
+
+**Frozen for design-arena** (these carry contract tests that grep their source,
+so even a reformat is a red build): `src/app/login/**`, `src/app/pricing/**`,
+`src/app/tutor/**`, `src/lib/auth.ts`, `src/lib/query-param.ts`,
+`src/lib/motion.ts`, `src/app/api/**`, `prisma/**`, `tests/**`.
+
+**The logo rule, because it has already been broken twice:** `ACTIVE_MARK` in
+`src/components/brand/marks.tsx` is the single switch. A lane may change its
+value and iterate the three directions. A lane may **not** create a component
+that draws the mark by any other means — `GnostiriLogo.tsx` is the only lockup,
+and a test pins the old orbit ring as absent.
+
+Full lane definition: `.opencode/agent/design-arena.md`.
+
+**The rule that matters most:** a green build proves nothing about a rendered
+page. PR #209 shipped with tsc 0, lint 0, 649/649 tests passing — and the live
+`/login` served zero inputs, because `useSearchParams()` collapsed it to a
+Suspense fallback. Before saying done on any page, **curl the deployed URL and
+confirm the content is in the HTML.**
+
 ## Skills (`.opencode/skills/`)
 dual-version-question-banks · sm2-spaced-repetition · assessment-items · prisma-supabase-pooler ·
 nextjs-repo-conventions · qa-gates · study-content-accessibility · seo-public-pages ·
