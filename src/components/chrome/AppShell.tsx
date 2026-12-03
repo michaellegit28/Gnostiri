@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Command, Menu, X } from "lucide-react";
+import { Command, LogOut, Menu, X } from "lucide-react";
 import AccretionEmblem from "@/components/brand/AccretionEmblem";
 import useDialogFocus from "@/components/ui/useDialogFocus";
 import Avatar from "@/components/ui/Avatar";
@@ -20,6 +20,7 @@ import {
 } from "./nav-model";
 import { useDomain } from "@/context/DomainContext";
 import { useAuth } from "@/context/AuthContext";
+import { signOut } from "@/lib/auth";
 import { DEFAULT_LEARNING_DOMAIN, learningDomainFromPathname } from "@/lib/learning-domain";
 import { trackAnalyticsEvent } from "@/lib/analytics-client";
 
@@ -199,6 +200,28 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               ?.items.map((item) => (
                 <MenuLink key={item.href} item={item} pathname={pathname} onNavigate={() => setMenu(false)} />
               ))}
+
+            {/* Sign out. `signOut` was exported from lib/auth for months with
+                no caller anywhere in src — a signed-in student had no way to
+                leave their account on a shared phone. */}
+            {user && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMenu(false);
+                  void (async () => {
+                    await signOut();
+                    // Full navigation, not router.push: the AuthProvider must
+                    // re-read a session that no longer exists.
+                    window.location.assign("/");
+                  })();
+                }}
+                className="gn-motion flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 text-left text-sm text-slate-300 transition-colors hover:bg-surface/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
+                Sign out
+              </button>
+            )}
           </div>
         </div>
       )}
