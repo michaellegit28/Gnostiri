@@ -19,10 +19,8 @@ test("every vendored component that sizes a layer itself clips it", () => {
   // 390px viewport.
   const glow = q("src/components/bits/BorderGlow.tsx");
   assert.match(glow, /relative grid isolate overflow-hidden border/, "the glow panel clips its own layer");
-  const surface = q("src/components/bits/SpotlightCard.tsx");
-  assert.match(surface, /overflow-hidden/, "the spotlight card clips");
-  // and the ones that only use inset-0 layers need no clip, but must not grow
-  for (const f of ["GradientText", "StarBorder"]) {
+  // The other survivors size nothing by hand.
+  for (const f of ["GradientText", "Counter", "Magnet"]) {
     const src = q(`src/components/bits/${f}.tsx`);
     assert.ok(!/style\.width\s*=|width:\s*\$\{/.test(src) || src.includes("overflow-hidden"), `${f} sizes nothing by hand`);
   }

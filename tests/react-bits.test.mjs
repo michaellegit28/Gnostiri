@@ -46,9 +46,25 @@ test("no component needs a package we do not already ship", () => {
 });
 
 test("the copied components ship their reduced-motion guards", () => {
-  // 21 of 34 had one at copy time; the count may only grow
-  const guarded = files.filter((f) => readFileSync(join(BITS, f), "utf8").includes("prefers-reduced-motion"));
-  assert.ok(guarded.length >= 10, `expected the animation components to respect reduced motion — ${guarded.length} do`);
+  // 20 of the 34 copied files were WebGL/canvas/shader backgrounds imported by
+  // nothing. They were deleted (13,310 lines -> 1,438); the four the app
+  // actually renders stayed. So the floor is now "every one that animates on
+  // a timer", checked against the survivors rather than a copy-time headcount.
+  const guardable = files.filter((f) => f.endsWith(".tsx"));
+  const unguarded = guardable.filter(
+    (f) => !readFileSync(join(BITS, f), "utf8").includes("prefers-reduced-motion"),
+  );
+  // The one survivor that animates without its own guard is BorderGlow — and
+  // its only caller must hand it the app's gate, or Lite Mode stops working.
+  for (const f of unguarded) {
+    if (f === "BorderGlow.tsx") {
+      const panel = q("src/components/ui/GlowPanel.tsx");
+      assert.match(panel, /useMotionOK\(\)/, "GlowPanel reads the app's motion gate");
+      assert.match(panel, /animated=\{motionOK\}/, "and passes it to the glow's sweep");
+      continue;
+    }
+    assert.fail(`${f} animates without a reduced-motion guard and has no gated caller`);
+  }
 });
 
 test("the app's own motion switch gates the JS-driven effects", () => {
