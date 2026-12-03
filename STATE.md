@@ -1205,6 +1205,24 @@ then integration.
 **Still armed:** `prisma/owner-sql/20261201_delete_gse_jamb_questions.sql` — the owner runs it in the Supabase SQL editor before the new
 banks land (6,637 `Question` rows / 5,997 tags to go).
 
+## 2026-12-03 (round 7 — owner: new logo, profile pictures, "make it real") — mark rebuilt, avatars live
+
+**The tool question, answered honestly.** For a logo, a generated image is the wrong instrument: it is raster, so it goes soft at the 16px a browser tab renders, it cannot recolour per theme, and it reads like every other generated mark. The mark is authored vector (src/components/brand/marks.tsx), the same way the 61 figures in the banks were authored.
+
+**Three directions, one deployed, all viewable at /brand** (16 / 24 / 32 / 48 / 96px on both the midnight and cream grounds — 36 mark renders, gradient live, zero JS errors):
+· TERMINAL (deployed) — a solid G whose terminal is cut into an upward beak. Solid fills survive small sizes where strokes do not; the cut is the distinctive silhouette.
+· LEVELS — three ascending bars: study, practise, prove.
+· CODEX — an open book with the spark of understanding above it.
+ACTIVE_MARK is the single constant that moves the header, the tab icon, the login page and every surface; Logo.tsx remains the one import surface.
+
+**Two real brand defects found and fixed while doing it:**
+1. public/icon.svg was a DIFFERENT design from the app's mark (navy G on flat gold vs the gradient ring) — the tab and the product disagreed about the product's own face. Same geometry now, pinned by a test.
+2. The repo carried TWO competing logo systems: the brand G (brand/Logo.tsx) and an orbit ring drawn in logo/GnostiriLogo.tsx, with login/launch drawing one and the header the other. GnostiriMark now renders the deployed ActiveMark at the caller's CSS size, so nothing else changed and the second mark cannot come back unnoticed.
+
+**Profile pictures.** The User model already had an avatar column, so this was wiring, not schema: Avatar (initials from the name or the email's local part, a stable per-person hue, editable with a camera affordance — a person is never a generic person icon), a type/size-validated upload to Supabase Storage, and POST /api/profile/avatar as the authority on WHICH url may become an avatar (our origin, our bucket, and the path must contain the caller's own uid — so no hotlinking someone else's picture and no tracking pixel wearing an avatar's clothes). The upload mirrors into auth metadata, so the menu avatar appears everywhere without a new endpoint. Bucket + RLS armed in prisma/owner-sql/20261203_avatar_storage.sql for the owner to run.
+
+State: main @ 6905758 (+ this round) · queue empty · tsc 0 · lint clean · node --test 635 pass / 0 fail (730 tests).
+
 ## 2026-12-02 (round 6 — owner: "make it real, not a 1990s platform") — React Bits wave 1 live, countdown primitive, gradient contrast bug caught
 
 **The brief**: Gnostiri should feel like a premium product, not a 1990s site — and the owner suggested live animated video. I browsed React Bits (215+ free animated components, MIT + Commons Clause, free for commercial use) and took the **zero-dependency variants**: 34 components copied in as source importing only React and their own CSS. No gsap, no motion, no icon pack, no new npm package.
