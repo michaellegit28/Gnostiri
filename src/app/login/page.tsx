@@ -124,16 +124,58 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-transparent p-6 text-slate-100">
-      <div className="gn-shadow mx-auto mt-10 max-w-md space-y-6 rounded-2xl border border-line bg-surface p-7">
-        <Link href="/" className="gn-motion rounded text-sm text-slate-400 transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          &#8592; Home
-        </Link>
+    <main className="relative min-h-screen overflow-hidden bg-transparent text-slate-100">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(1200px 600px at 12% 8%, rgba(245,158,11,0.13), transparent 58%), radial-gradient(900px 500px at 88% 90%, rgba(59,130,246,0.12), transparent 55%)",
+        }}
+      />
+      <div className="relative mx-auto grid min-h-screen w-full max-w-6xl lg:grid-cols-[1.05fr_1fr]">
+        {/* Brand panel — the product's reason to exist, shown beside the task */}
+        <aside className="relative hidden flex-col justify-between overflow-hidden border-r border-line/60 bg-[#0B1220]/80 p-10 lg:flex xl:p-14">
+          <GnostiriLogo
+            markClassName="h-10 w-10 text-gold"
+            wordClassName="font-serif text-2xl font-bold text-gold"
+          />
+          <div className="max-w-md">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-electric-text">Study that compounds</p>
+            <h2 className="mt-4 font-serif text-4xl font-bold leading-[1.15] text-slate-100 xl:text-5xl">
+              Walk in underprepared.<br />Walk out board-ready.
+            </h2>
+            <p className="mt-5 text-base leading-7 text-slate-300">
+              Past papers, timed drills, an AI tutor that explains the why — and a plan that re-plans itself around the gaps you actually have.
+            </p>
+            <ul className="mt-8 space-y-3 text-sm text-slate-300">
+              <li className="flex items-start gap-3">
+                <CheckIcon />
+                <span>2,800 JAMB questions across 16 subjects, linked to the syllabus</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckIcon />
+                <span>Full 180-minute CBT simulations, marked and broken down per topic</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckIcon />
+                <span>Your progress syncs across every device you sign in on</span>
+              </li>
+            </ul>
+          </div>
+          <p className="text-xs text-slate-500">GSE &middot; JAMB &middot; WAEC — study companion, not the exam body.</p>
+        </aside>
 
-        <GnostiriLogo
-          markClassName="w-8 h-8 text-gold"
-          wordClassName="font-serif text-xl font-bold text-gold"
-        />
+        <section className="flex items-center justify-center p-6 sm:p-10">
+          <div className="gn-shadow w-full max-w-md space-y-6 rounded-2xl border border-line bg-surface p-7">
+            <Link href="/" className="gn-motion inline-flex min-h-[44px] items-center rounded text-sm text-slate-400 transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              &#8592; Home
+            </Link>
+
+            <GnostiriLogo
+              markClassName="h-8 w-8 text-gold lg:hidden"
+              wordClassName="font-serif text-xl font-bold text-gold lg:hidden"
+            />
 
         <div>
           <h1 className="font-serif text-3xl font-bold text-slate-100">
@@ -201,11 +243,11 @@ export default function LoginPage() {
               />
               <span>
                 I agree to the{" "}
-                <Link href="/terms" className="underline transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <Link href="/terms" className="underline underline-offset-2 transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                   Terms
                 </Link>{" "}
                 and{" "}
-                <Link href="/privacy" className="underline transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <Link href="/privacy" className="underline underline-offset-2 transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                   Privacy Policy
                 </Link>
                 , including how Gnostiri stores my study progress.
@@ -261,12 +303,31 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => setMode(mode === "signup" ? "signin" : "signup")}
-            className="gn-motion rounded font-semibold text-slate-400 underline transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="gn-motion inline-flex min-h-[44px] items-center rounded font-semibold text-slate-400 underline transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {mode === "signup" ? "Sign in" : "Create an account"}
           </button>
-        </p>
+          </p>
+          </div>
+        </section>
       </div>
     </main>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg
+      className="mt-0.5 h-5 w-5 shrink-0 text-teal-400"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
   );
 }
