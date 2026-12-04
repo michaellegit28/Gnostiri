@@ -135,7 +135,10 @@ export default function LoginPage() {
       />
       <div className="relative mx-auto grid min-h-screen w-full max-w-6xl lg:grid-cols-[1.05fr_1fr]">
         {/* Brand panel — the product's reason to exist, shown beside the task */}
-        <aside className="relative hidden flex-col justify-between overflow-hidden border-r border-line/60 bg-[#0B1220]/80 p-10 lg:flex xl:p-14">
+        {/* bgDeep (not a hardcoded hex): in light themes --text is dark ink, so a
+            fixed dark panel would put dark-on-dark copy at 1.3:1. Token panel
+            keeps text-slate-100 (--text) legible in all 6 themes. */}
+        <aside className="relative hidden flex-col justify-between overflow-hidden border-r border-line/60 bg-bgDeep/80 p-10 lg:flex xl:p-14">
           <GnostiriLogo
             markClassName="h-10 w-10 text-gold"
             wordClassName="font-serif text-2xl font-bold text-gold"

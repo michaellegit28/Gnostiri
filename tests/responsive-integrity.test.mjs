@@ -90,46 +90,10 @@ test("the auth screen earns the width of a desktop — split brand panel + form"
 });
 
 
-test("the auth screen earns the width of a desktop — split brand panel + form", () => {
+test("the auth brand panel rides a theme token, never a hardcoded hex panel", () => {
   const login = q("src/app/login/page.tsx");
-  assert.match(login, /<aside/, "desktop shows a brand panel, not a mobile card on a giant canvas");
-  assert.match(login, /<aside[^>]*className="[^"]*\bhidden\b[^"]*\blg:flex\b/, "the brand panel is decorative context, not a mobile requirement");
-  assert.match(login, /aria-hidden/, "the decorative glow is hidden from assistive tech");
-  assert.match(login, /min-h-screen/, "the page still fills the viewport");
-});
-
-
-test("the auth screen earns the width of a desktop — split brand panel + form", () => {
-  const login = q("src/app/login/page.tsx");
-  assert.match(login, /<aside/, "desktop shows a brand panel, not a mobile card on a giant canvas");
-  assert.match(login, /<aside[^>]*className="[^"]*\bhidden\b[^"]*\blg:flex\b/, "the brand panel is decorative context, not a mobile requirement");
-  assert.match(login, /aria-hidden/, "the decorative glow is hidden from assistive tech");
-  assert.match(login, /min-h-screen/, "the page still fills the viewport");
-});
-
-
-test("the auth screen earns the width of a desktop — split brand panel + form", () => {
-  const login = q("src/app/login/page.tsx");
-  assert.match(login, /<aside/, "desktop shows a brand panel, not a mobile card on a giant canvas");
-  assert.match(login, /<aside[^>]*className="[^"]*\bhidden\b[^"]*\blg:flex\b/, "the brand panel is decorative context, not a mobile requirement");
-  assert.match(login, /aria-hidden/, "the decorative glow is hidden from assistive tech");
-  assert.match(login, /min-h-screen/, "the page still fills the viewport");
-});
-
-
-test("the auth screen earns the width of a desktop — split brand panel + form", () => {
-  const login = q("src/app/login/page.tsx");
-  assert.match(login, /<aside/, "desktop shows a brand panel, not a mobile card on a giant canvas");
-  assert.match(login, /<aside[^>]*className="[^"]*\bhidden\b[^"]*\blg:flex\b/, "the brand panel is decorative context, not a mobile requirement");
-  assert.match(login, /aria-hidden/, "the decorative glow is hidden from assistive tech");
-  assert.match(login, /min-h-screen/, "the page still fills the viewport");
-});
-
-
-test("the auth screen earns the width of a desktop — split brand panel + form", () => {
-  const login = q("src/app/login/page.tsx");
-  assert.match(login, /<aside/, "desktop shows a brand panel, not a mobile card on a giant canvas");
-  assert.match(login, /<aside[^>]*className="[^"]*\bhidden\b[^"]*\blg:flex\b/, "the brand panel is decorative context, not a mobile requirement");
-  assert.match(login, /aria-hidden/, "the decorative glow is hidden from assistive tech");
-  assert.match(login, /min-h-screen/, "the page still fills the viewport");
+  const aside = login.match(/<aside[^>]*className="([^"]*)"/);
+  assert.ok(aside, "the brand panel exists");
+  assert.doesNotMatch(aside[1], /bg-\[#/, "a fixed hex panel puts themed --text ink dark-on-dark in light themes (measured 1.28:1 on paper-white)");
+  assert.match(aside[1], /\bbg-bgDeep\b/, "the panel is --bg-deep, so text-slate-100 (--text) stays legible in all 6 themes");
 });
