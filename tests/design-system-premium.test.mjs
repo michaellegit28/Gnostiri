@@ -64,3 +64,26 @@ test("lists and hero titles carry the requested motion and type", () => {
   assert.match(STUDY_PAGE, /gn-title-gradient/);
   assert.match(PRACTICE_PAGE, /gn-title-gradient/);
 });
+test("a disabled primary CTA uses the disabled INK, not the disabled GREY", () => {
+  // The trap, measured on the live site in Chromium: fading a filled CTA with
+  // opacity crushes its ink, so the label disappears. Dropping the accent for
+  // --surface-2 fixes the fill — but pairing it with --text-disabled collapses
+  // the label again, because that token is tuned for --bg and --surface-2 is the
+  // ELEVATED surface. Measured on --surface-2, per theme:
+  //
+  //   theme            --text-disabled   --text-muted
+  //   midnight-scholar      1.82            5.07
+  //   paper-white           2.34            6.92
+  //   solarized-dark        1.91            4.81
+  //   scholar-gold          1.82            5.07
+  //   gold-leaf             2.34            6.92
+  //   cool-slate            2.08            6.15
+  //
+  // --text-disabled fails 4.5:1 in ALL SIX and is worse than the original bug in
+  // four. --text-muted clears 4.5:1 in all six, worst case 4.81.
+  const rule = CSS.match(/button\.bg-primary:disabled\s*\{[^}]*\}/);
+  assert.ok(rule, "the disabled primary rule exists");
+  assert.match(rule[0], /background-color:\s*rgb\(var\(--surface-2\)\)/, "it drops the accent fill");
+  assert.match(rule[0], /color:\s*rgb\(var\(--text-muted\)\)/, "and inks the label with the muted step");
+  assert.doesNotMatch(rule[0], /--text-disabled/, "never the grey that fails on an elevated surface");
+});

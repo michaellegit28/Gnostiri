@@ -27,5 +27,5 @@ export const CBT = {
   gridCell:
     "flex h-10 w-full items-center justify-center rounded-lg border text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
   stickyBar: "sticky bottom-0 z-20 border-t border-line bg-bg/95 backdrop-blur px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]",
-  timerLow: "border-rose-500/40 bg-rose-950/40 text-rose-200",
+  timerLow: "border-rose-500/40 bg-rose-500/20 text-rose-200",
 } as const;

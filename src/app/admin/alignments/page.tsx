@@ -6,9 +6,9 @@ import CsvImporter from "./CsvImporter";
 export const dynamic = "force-dynamic";
 
 function pill(tier: string) {
-  if (tier === "core") return "bg-emerald-100 text-emerald-800 border border-emerald-300";
-  if (tier === "elective") return "bg-amber-50 text-amber-800 border border-amber-300";
-  return "bg-red-50 text-red-700 border border-red-200 opacity-75";
+  if (tier === "core") return "bg-emerald-500/10 text-emerald-300 border border-emerald-500/40";
+  if (tier === "elective") return "bg-amber-500/10 text-amber-300 border border-amber-500/40";
+  return "bg-red-500/10 text-red-300 border border-red-500/40";
 }
 
 export default async function AdminAlignmentsPage({ searchParams }: { searchParams: { region?: string; board?: string; dept?: string; tier?: string } }) {
@@ -81,7 +81,7 @@ export default async function AdminAlignmentsPage({ searchParams }: { searchPara
                         {(["core", "elective", "excluded"] as const).filter((t) => t !== a.tier).map((t) => (
                           <form key={t} action={updateAlignment}><input type="hidden" name="id" value={a.id} /><input type="hidden" name="tier" value={t} /><button className="text-xs px-2 py-1 border border-slate-700 rounded" type="submit">→{t}</button></form>
                         ))}
-                        <form action={deleteAlignment}><input type="hidden" name="id" value={a.id} /><button className="text-xs px-2 py-1 border border-red-800 text-red-300 rounded" type="submit">Delete</button></form>
+                        <form action={deleteAlignment}><input type="hidden" name="id" value={a.id} /><button className="text-xs px-2 py-1 border border-red-500/40 text-red-300 rounded" type="submit">Delete</button></form>
                       </div>
                     </td>
                   </tr>

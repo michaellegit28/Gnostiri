@@ -223,7 +223,7 @@ export default function BracketCupClient({ competitionId }: { competitionId: str
 
       {phase === "submitted" && (
         <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6">
-          <h2 className="font-serif text-xl font-bold text-emerald-100">Round recorded</h2>
+          <h2 className="font-serif text-xl font-bold text-emerald-200">Round recorded</h2>
           <p className="mt-2 text-sm text-emerald-200">
             Your accuracy: {result?.accuracy === null || result?.accuracy === undefined ? "pending" : `${Math.round(result.accuracy * 100)}%`}.
             The winner shows once both racers have submitted.

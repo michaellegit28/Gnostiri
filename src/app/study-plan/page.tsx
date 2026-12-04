@@ -254,7 +254,7 @@ export default function StudyPlanPage() {
           </section>
         ) : (
           <div className="space-y-8">
-            <section className="relative overflow-hidden rounded-2xl border border-gold/30 bg-gradient-to-b from-amber-950/40 via-slate-900 to-slate-900 p-6 md:p-8">
+            <section className="relative overflow-hidden rounded-2xl border border-gold/30 bg-gradient-to-b from-amber-500/10 via-slate-900 to-slate-900 p-6 md:p-8">
               <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-3">
                   <CalendarDays className="w-8 h-8 text-gold" />

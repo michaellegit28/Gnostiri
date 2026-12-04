@@ -126,7 +126,7 @@ export default function Landing({ numbers }: { numbers: LandingNumbers }) {
           painted the headline in the panel's own colour, so it disappeared in
           every theme. The edge and shadow come from gn-card like every other
           card; the glow is decorative only. */}
-      <section className="gn-card relative overflow-hidden rounded-[2rem] p-8 text-center md:p-14">
+      <section className="gn-card relative mt-16 overflow-hidden rounded-[2rem] p-8 text-center md:p-14">
         <div
           aria-hidden
           className="pointer-events-none absolute -top-24 left-1/2 h-48 w-[28rem] max-w-full -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"

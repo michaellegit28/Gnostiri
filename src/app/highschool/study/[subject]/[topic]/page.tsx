@@ -17,9 +17,9 @@ export const dynamic = "force-dynamic";
 export const revalidate = 60;
 
 function pill(tier: string) {
-  if (tier === "core") return "bg-emerald-100 text-emerald-800 border border-emerald-300";
+  if (tier === "core") return "bg-emerald-500/10 text-emerald-300 border border-emerald-500/40";
   if (tier === "elective") return "bg-gold/10 text-gold border border-gold/30";
-  return "bg-red-50 text-red-700 border border-red-200 opacity-75";
+  return "bg-red-500/10 text-red-300 border border-red-500/40";
 }
 
 function anchorFor(text: string, n: number): string {

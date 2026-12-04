@@ -80,7 +80,7 @@ function ProgressBar({ label, detail, ratio }: { label: string; detail: string; 
 
 function EligibilityPanel({ eligibility }: { eligibility: LeagueEligibility }) {
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+    <section className="gn-card rounded-2xl p-6">
       <div className="flex items-center gap-2 text-electric-text">
         <Crown className="h-5 w-5" aria-hidden />
         <h2 className="font-serif text-xl font-bold text-slate-100">Create-cup eligibility</h2>
@@ -101,7 +101,7 @@ function EligibilityPanel({ eligibility }: { eligibility: LeagueEligibility }) {
           You are eligible to host a Merit League cup.
         </p>
       ) : (
-        <ul className="mt-5 space-y-1.5 text-sm text-slate-300" aria-label="Eligibility blockers">
+        <ul id="eligibility-blockers" className="mt-5 space-y-1.5 text-sm text-slate-300" aria-label="Eligibility blockers">
           {eligibility.reasons.map((reason) => (
             <li key={reason} className="flex items-start gap-2">
               <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400" aria-hidden />
@@ -111,10 +111,17 @@ function EligibilityPanel({ eligibility }: { eligibility: LeagueEligibility }) {
         </ul>
       )}
 
-        <Link
-          href="/league/create"
-          className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary px-6 font-semibold text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        >
+      {/* The destination explains the requirements either way, so the action is
+          only the primary one when the viewer can actually host. */}
+      <Link
+        href="/league/create"
+        aria-describedby={eligibility.eligible ? undefined : "eligibility-blockers"}
+        className={
+          eligibility.eligible
+            ? "mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary px-6 font-semibold text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            : "mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-700 px-6 font-semibold text-slate-200 transition-colors hover:border-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        }
+      >
         <PlusCircle className="h-4 w-4" aria-hidden />
         Create a cup
       </Link>
@@ -126,7 +133,7 @@ function SeasonBanner({ season }: { season: { name: string; status: string; ends
   return (
     <section className="rounded-2xl border border-electric/30 bg-gradient-to-r from-electric/15 via-slate-900 to-slate-950 p-6 md:p-8">
       <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-electric-text">Global Ranking season</p>
-      <h2 className="mt-2 font-serif text-3xl font-bold text-slate-100">
+      <h1 className="mt-2 font-serif text-3xl font-bold text-slate-100">
         {season ? (
           <>
             {season.name} <span className="text-electric-text">{season.status === "active" ? "is live" : season.status}</span>
@@ -134,7 +141,7 @@ function SeasonBanner({ season }: { season: { name: string; status: string; ends
         ) : (
           "No ranking season is open"
         )}
-      </h2>
+      </h1>
       <p className="mt-2 inline-flex items-center gap-2 text-sm text-slate-400">
         <CalendarRange className="h-4 w-4 text-electric-text" aria-hidden />
         {season
@@ -292,7 +299,7 @@ export default async function LeagueLobby() {
         {user && eligibility ? (
           <EligibilityPanel eligibility={eligibility} />
         ) : (
-          <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 text-center">
+          <section className="gn-card rounded-2xl p-6 text-center">
             <h2 className="font-serif text-xl font-bold text-slate-100">Join the Merit League</h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">
               Sign in to see your create-cup eligibility, host a cup, and open private cups from an invite link.

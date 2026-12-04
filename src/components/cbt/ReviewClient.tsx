@@ -63,8 +63,8 @@ export default function ReviewClient() {
                       <li
                         key={oi}
                         className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${
-                          isKey ? "border-emerald-500/40 bg-emerald-950/20 text-emerald-100"
-                          : isChosen ? "border-rose-500/40 bg-rose-950/20 text-rose-100"
+                          isKey ? "border-emerald-500/40 bg-emerald-500/20 text-emerald-200"
+                          : isChosen ? "border-rose-500/40 bg-rose-500/20 text-rose-200"
                           : "border-line text-slate-400"
                         }`}
                       >
