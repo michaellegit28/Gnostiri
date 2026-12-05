@@ -39,7 +39,10 @@ export default function FeatureTour() {
   useEffect(() => {
     if (!open) return;
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      // Escape dismisses for good — it marks the tour as seen. Closing it
+      // without persisting made the modal reappear on the very next
+      // navigation, which is exactly the friction the tour should never add.
+      if (event.key === "Escape") dismiss();
     }
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);

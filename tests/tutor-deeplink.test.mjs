@@ -35,7 +35,7 @@ test("the tutor page reads the question param after mount (never the banned hook
 
 test("the tutor API degrades honestly when no AI provider is configured", () => {
   const route = q("src/app/api/tutor/route.ts");
-  assert.match(route, /if \(!apiKey\) return NextResponse\.json\(\{ error: "Tutor is not configured yet[^"]*", notConfigured: true \}, \{ status: 503 \}\)/, "missing key is a 503 with notConfigured, never a thrown 500");
+  assert.match(route, /if \(!apiKey\) return NextResponse\.json\(\{ error: "Tutor is not configured yet[^"]*", notConfigured: true, providerUnavailable: false \}, \{ status: 503 \}\)/, "missing key is a 503 with notConfigured, never a thrown 500");
   assert.match(route, /loadQuestionContext/, "GET/POST load the question under review");
   assert.match(route, /questionContextText/, "the model receives the question, options, key, and marking guide as context");
   assert.match(route, /marking guide \(use it point-by-point for theory\/practical items\)/, "theory/practical items are marked against the examiner's guide");
