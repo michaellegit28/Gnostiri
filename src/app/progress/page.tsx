@@ -12,6 +12,7 @@ import {
 import LeagueStatusWidget from "@/components/dashboard/LeagueStatusWidget";
 import RecentAchievements from "@/components/dashboard/RecentAchievements";
 import ProgressDashboard from "@/components/progress/ProgressDashboard";
+import WeakSpotsDrillCard from "@/components/progress/WeakSpotsDrillCard";
 
 export const dynamic = "force-dynamic";
 
@@ -78,6 +79,9 @@ export default async function ProgressPage() {
 
         {/* Rings, weekly activity, accuracy trend, topics */}
         <ProgressDashboard domain={domain} />
+
+        {/* The drill door: only on the exam-board lane, only when weak spots exist */}
+        {domain === "highschool" && <WeakSpotsDrillCard userId={user.id} />}
 
         {/* Secondary motivators — the bottom of the page, never the top */}
         <section aria-labelledby="ranking-heading" className="space-y-6 border-t border-slate-800 pt-8">

@@ -7,6 +7,7 @@ import BattlePlanHero from "@/components/dashboard/TodaysPath";
 import UniversityToday from "@/components/dashboard/UniversityToday";
 import WeekTimeline from "@/components/progress/WeekTimeline";
 import HighSchoolMomentum from "@/components/dashboard/HighSchoolMomentum";
+import WeakSpotsToday from "@/components/dashboard/WeakSpotsToday";
 import Landing from "@/components/landing/Landing";
 import { LogoMark } from "@/components/brand/Logo";
 import AnalyticsBeacon from "@/components/dashboard/AnalyticsBeacon";
@@ -92,6 +93,8 @@ export default async function Home() {
                 compact row. It carries no action of its own — the plan hero
                 above stays the only "what now" on this screen. */}
             <HighSchoolMomentum userId={user.id} />
+            {/* One door to the weak-topic drill, only when weak spots exist. */}
+            <WeakSpotsToday userId={user.id} />
           </>
         )}
       </section>

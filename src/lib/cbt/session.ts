@@ -2,6 +2,7 @@
  * CBT session builder — shared by POST /api/cbt/session and the /cbt/session
  * server page, so both entry points produce identical papers.
  */
+import prisma from "@/lib/db";
 import { presetFor, type CbtMode } from "./config";
 import { boardSubjects, sampleSubjectQuestions, type CbtSessionPaper } from "./data";
 
@@ -12,7 +13,8 @@ export async function buildCbtSession(
   mode: CbtMode,
   subjects: string[] = [],
   count?: number,
-  minutesOverride?: number
+  minutesOverride?: number,
+  topicIds: string[] = []
 ): Promise<BuildResult> {
   const preset = presetFor(boardCode);
   if (!preset || preset.status !== "live") return { ok: false, error: "unknown or unavailable board", status: 400 };
@@ -23,6 +25,8 @@ export async function buildCbtSession(
   const chosen: string[] = [];
   let perSubject: number;
   let durationSec: number;
+  // subject topicId → its focus (weak) sub-topics, when a drill is requested
+  let focusBySubject: Map<string, string[]> | undefined;
 
   if (mode === "simulation" && preset.sim) {
     perSubject = preset.sim.questionsPerSubject;
@@ -54,7 +58,27 @@ export async function buildCbtSession(
   } else {
     const requested = subjects.filter((s) => /^[a-z0-9-]+$/.test(s)).slice(0, preset.maxSubjectSlots);
     if (!requested.length) return { ok: false, error: "subjects required for practice", status: 400 };
-    chosen.push(...requested);
+    // Weak-topic drill: when focus topics are supplied, keep only the chosen
+    // subjects that actually own at least one of them, and sample strictly
+    // within those topics — a drill must never silently widen back to the
+    // whole subject.
+    const focus = topicIds.filter((t) => /^[a-z0-9-]+$/.test(t));
+    if (focus.length) {
+      const rows = await prisma.topic.findMany({ where: { id: { in: focus } }, select: { id: true, parentId: true } });
+      const grouped = new Map<string, string[]>();
+      for (const r of rows) {
+        if (!r.parentId) continue;
+        const list = grouped.get(r.parentId) ?? [];
+        list.push(r.id);
+        grouped.set(r.parentId, list);
+      }
+      focusBySubject = grouped;
+      const kept = requested.filter((s) => grouped.has(s));
+      if (!kept.length) return { ok: false, error: "none of the focus topics belong to the selected subjects", status: 409 };
+      chosen.push(...kept);
+    } else {
+      chosen.push(...requested);
+    }
     perSubject = preset.practice.countOptions.includes(Number(count)) ? Number(count) : preset.practice.countOptions[0];
     durationSec = (minutesOverride && minutesOverride > 0 ? minutesOverride : perSubject * 75) * chosen.length;
   }
@@ -71,7 +95,7 @@ export async function buildCbtSession(
   for (let index = 0; index < chosen.length; index += 1) {
     const topicId = chosen[index];
     const count = index === 0 ? firstCount : perSubject;
-    const paper = await sampleSubjectQuestions(preset.code, topicId, count);
+    const paper = await sampleSubjectQuestions(preset.code, topicId, count, focusBySubject?.get(topicId));
     if (paper) built.push(paper);
   }
   if (!built.length) return { ok: false, error: "no questions available for the selected subjects", status: 409 };
