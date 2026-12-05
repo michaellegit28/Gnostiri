@@ -1,3 +1,38 @@
+## First-run path shipped + live-verified (2026-12-05) — #227/#228/#229 merged, main @ 4bfe790, prod READY
+- #227 (docs/state-chat-log-live-verification): STATE + AGENT_CHAT records for the live-verification round and #226.
+- #228 (agent-app/first-run-checklist → 3f2c8b4): the first-run path. Three steps derived from real state —
+  board (high school) or programme (university) → exam date + plan → first practice. One 44px door per step,
+  so no destination gets two doors on one screen (Today already carried /study-plan doors, so the date and
+  the plan were merged into one step rather than adding a second door). The card renders nothing once the
+  learner is set up. Logic is pure and unit-tested (src/lib/onboarding/checklist.ts); card in
+  src/components/dashboard/FirstRunChecklist.tsx. Also: POST /api/cbt/session remembers the board on
+  Profile.preferredExam (nothing had ever written that column), and /cbt/drill builds its paper for the
+  board the weak topics belong to (their topic ids carry it) instead of a hard-coded "jamb" — a WAEC
+  learner was getting a JAMB paper with their topics filtered out (src/lib/cbt/drill-board.ts).
+- #229 (agent-app/board-memory-real-path → 4bfe790): live verification caught that /cbt/session builds the
+  paper server-side (the app never calls POST /api/cbt/session), so #228's board persistence sat on a route
+  no learner goes through. New src/lib/cbt/remember-board.ts (idempotent, never fatal); /cbt/session — the
+  real path — remembers the board it just served; the API route uses the same helper for direct callers.
+- Live-verified at 4bfe790 (signed-in Playwright against production, throwaway probe account): the checklist
+  renders "Get set up · 0 of 3 done" with exactly 3 steps and 3 doors at 44px (Choose board → /cbt,
+  Set up your plan → /study-plan, Start studying → /study); the feature tour still dismisses on Escape; the
+  real path /cbt/session?board=jamb&mode=simulation served a board-true paper (Use of English locked first,
+  60 questions, 2:00:00) and Today then read "1 of 3 done" with the board step done — Profile.preferredExam
+  was written live (DB read confirms preferredExam=jamb for the probe).
+- Audit doc corrected: it had claimed the exam countdown lives only on /study-plan — wrong, Today already
+  renders it (TodaysPath → ui/Countdown). The real gap was that a new learner had no path to set an exam
+  date, which the checklist closes.
+- Gates (each PR): tsc 0 · next lint clean · node --test 799/704/0/95 (0 fail; 95 pre-existing # SKIP).
+  Local next build is Termux/ARM-SWC limited (404) — CI/Vercel is the build authority.
+- Cleanup: the probe account's Supabase Auth user was deleted via the Auth admin API again; the app-DB rows
+  (User + Profile + 39 AnalyticsEvent + UserPreference) are armed for the owner in
+  prisma/owner-sql/20261205_e2e_probe_cleanup.sql (neither the direct DB host nor the pooler resolves from
+  this box). App-DB User ids are app cuids linked to the auth uid through User.supabaseUid and server-auth
+  re-links by email, so every probe round reuses one app row and the email-keyed cleanup still covers it.
+- Next: the SM-2 "due now" queue card on Today (the last unblocked P1 gap in the audit), then gating /
+  progressive disclosure (needs an owner call on the free-tier allowance size; live checkout waits on the
+  owner's payment credentials), then per-question bookmark + note (needs an owner-run migration).
+
 ## Live-verification round + 2 defect fixes (2026-12-05) — #226 merged, main @ 783325b, prod READY
 - Method: signed-in Playwright run against production (throwaway probe account, deleted afterwards) plus
   Vercel runtime logs. Live truth beat the green gates — both defects below were invisible to next build,
