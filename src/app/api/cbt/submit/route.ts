@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
   const [idRows, topicSets] = await Promise.all([
     prisma.question.findMany({
       where: { id: { in: allIds } },
-      select: { id: true, topicId: true, options: true, correctAnswer: true, questionText: true },
+      select: { id: true, topicId: true, options: true, correctAnswer: true, questionText: true, type: true, markingGuide: true, explanation: true },
     }),
     Promise.all(papers.map((p) => descendantTopicIds(p.topicId))),
   ]);
@@ -78,6 +78,9 @@ export async function POST(req: NextRequest) {
     options: Prisma.JsonValue;
     correctAnswer: string;
     questionText: string;
+    type: string;
+    markingGuide: string | null;
+    explanation: string | null;
   };
   // Explicit tuple types + Array.from keep this compatible with the repo's ES5
   // TS target without needing downlevelIteration.
@@ -127,6 +130,11 @@ export async function POST(req: NextRequest) {
         questionText: row.questionText,
         correct: isCorrect,
         marked: Boolean(a?.marked),
+        // Carried so the review screen can show the examiner's marking guide
+        // for theory/practical items and hand the question to the tutor.
+        type: row.type,
+        markingGuide: row.markingGuide,
+        explanation: row.explanation,
       });
     }
     answeredCount += answered;
