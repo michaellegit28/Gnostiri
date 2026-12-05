@@ -154,6 +154,35 @@ html.lite img, html.lite video, html.lite canvas, html.lite .heavy-widget { disp
   }
 }
 
+/* The user's own "Reduce motion" switch (gnostiri.reduce-motion) applies the
+   same freeze via the .reduce-motion class on <html> — the layout bootstrap
+   adds it before first paint, so there is no motion flash. */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Reading comfort — text scale. Tailwind is rem-based, so one font-size on
+   <html> scales the whole interface proportionally. Applied pre-paint by the
+   layout bootstrap from gnostiri.text-scale. */
+html[data-text-scale="112"] { font-size: 112%; }
+html[data-text-scale="125"] { font-size: 125%; }
+
+/* Compact density — card padding steps down one notch. Tap targets are NEVER
+   touched: min-h-[44px] utilities are untouched by these rules, so the WCAG
+   2.5.8 target-size floor survives compact mode. */
+html[data-density="compact"] .p-10 { padding: 1.5rem; }
+html[data-density="compact"] .p-8 { padding: 1.25rem; }
+html[data-density="compact"] .p-7 { padding: 1.125rem; }
+html[data-density="compact"] .p-6 { padding: 1rem; }
+html[data-density="compact"] .p-5 { padding: 0.875rem; }
+html[data-density="compact"] .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+html[data-density="compact"] .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+
 /* ── Progress charts ───────────────────────────────────────────────────────
    The analytics dashboard's motion: bars rise, the trend line draws itself,
    content fades in. All of it collapses under the reduced-motion block above

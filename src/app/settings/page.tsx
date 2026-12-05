@@ -4,6 +4,8 @@ import { getCurrentUser } from "@/lib/server-auth";
 import { THEMES_ALL_FREE } from "@/lib/access";
 import { getEntitlements } from "@/lib/entitlements";
 import AppearanceControls from "@/components/settings/AppearanceControls";
+import ReadingPrefs from "@/components/settings/ReadingPrefs";
+import NotificationPrefs from "@/components/settings/NotificationPrefs";
 import { LogoMark } from "@/components/brand/Logo";
 import LearningPreferences from "@/components/settings/LearningPreferences";
 import LearningDomainControls from "@/components/settings/LearningDomainControls";
@@ -83,6 +85,22 @@ export default async function SettingsPage() {
             <LogoMark size={20} aria-hidden />
             The Gnostiri mark — see it at 16 to 96px
           </Link>
+        </section>
+        <section aria-labelledby="reading-settings">
+          <h2 id="reading-settings" className="font-serif text-xl font-bold text-ink">
+            Reading & display
+          </h2>
+          <div className="mt-4">
+            <ReadingPrefs />
+          </div>
+        </section>
+        <section aria-labelledby="notification-settings">
+          <h2 id="notification-settings" className="font-serif text-xl font-bold text-ink">
+            Notifications
+          </h2>
+          <div className="mt-4">
+            <NotificationPrefs />
+          </div>
         </section>
         <section aria-labelledby="tour-settings">
           <h2 id="tour-settings" className="font-serif text-xl font-bold text-ink">
