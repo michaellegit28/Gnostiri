@@ -1,3 +1,35 @@
+## Live-verification round + 2 defect fixes (2026-12-05) — #226 merged, main @ 783325b, prod READY
+- Method: signed-in Playwright run against production (throwaway probe account, deleted afterwards) plus
+  Vercel runtime logs. Live truth beat the green gates — both defects below were invisible to next build,
+  tsc, lint and the unit suite.
+- Defect 1 (tutor): production's configured provider answers 410 Gone (nvcf-error-source:
+  gateway_rejected) for every tutor request — Atria-Dawn's endpoint is retired. The route caught it and
+  answered a bare {"error":"Tutor unavailable"} 503 with no notConfigured, so the learner saw a red error
+  instead of the honest panel. Fixed: new src/lib/tutor/provider-status.ts classifies provider failures
+  (401/403/404/410 → notConfigured; 429/5xx/unreachable → providerUnavailable; always 503, never 500,
+  no provider internals in the message), the route answers with that body, a stream that dies mid-answer
+  emits the same error frame instead of a silent truncation, and the page shows the honest panel while
+  keeping the authored explanation + marking guide on screen. Provider swap stays config-only.
+- Defect 2 (onboarding): the first-sign-in feature tour closed on Escape without marking itself seen
+  (only the last slide has "Done"), so the aria-modal returned on the very next navigation. Escape now
+  dismisses for good.
+- Live-verified at 783325b: POST /api/tutor → 503 {notConfigured:true, providerUnavailable:true}; the
+  tutor page shows the honest "The AI tutor isn't connected yet" panel (no bare red error); the tour no
+  longer returns after Escape (gnostiri.feature-tour.seen written); the CBT deep-link still renders the
+  real question card. Also verified: /settings Reading & display + Notifications work end to end
+  (125% → html font-size 20px, Compact → data-density=compact, reminder switch → localStorage, values
+  survive reload); Today renders the reminder banner with an 85×44px "Open plan" door → /study-plan;
+  /cbt/drill shows the honest empty state; /api/health/auth is green.
+- Gates: tsc 0 · next lint clean · node --test 785/690/0/95 (0 fail; 95 pre-existing # SKIP). Local
+  next build is Termux/ARM-SWC limited (404) — CI/Vercel is the build authority.
+- Cleanup: the probe account's Supabase Auth user was deleted via the Auth admin API; the app-DB rows
+  (User + Profile only) are armed for the owner in prisma/owner-sql/20261205_e2e_probe_cleanup.sql
+  (neither the direct DB host nor the pooler resolves from this box).
+- Next (P1 tranche from the audit backlog): gating/progressive disclosure (free drill allowance + a
+  paywall that states exactly what is locked), first-run onboarding checklist (board → 4 subjects → exam
+  date → plan auto-builds), exam countdown on Today, per-question bookmark + note. Schema-dependent work
+  waits on the owner running migrations.
+
 ## Competitive audit + P0 trio shipped (2026-12-05) — main @ d81b3c5, prod READY
 - Competitive teardown (docs/competitive-audit-2026-12-05.md): Nigerian incumbents
   (myschool.ng — news-first IA, pay-per-activation codes, desktop CBT software;
