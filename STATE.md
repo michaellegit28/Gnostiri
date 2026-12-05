@@ -1,3 +1,43 @@
+## Competitive audit + P0 trio shipped (2026-12-05) — main @ d81b3c5, prod READY
+- Competitive teardown (docs/competitive-audit-2026-12-05.md): Nigerian incumbents
+  (myschool.ng — news-first IA, pay-per-activation codes, desktop CBT software;
+  passnownow — WP-theme IA debt) vs global benchmarks (Khan/Khanmigo, Quizlet, Anki,
+  Duolingo, Brilliant, Photomath, Notion). 10-item eliminate-list + adopt-and-elevate
+  table across 7 vectors: UI/UX, structuring, features, gating, design system, settings.
+  Bar is top-tier, not parity.
+- #222 (agent-app/cbt-weak-drill → 8c53d37): weak-topic drill. buildCbtSession /
+  sampleSubjectQuestions take focus topicIds; /cbt/drill (force-dynamic) lists weak topics
+  and starts a topics-scoped practice sitting (/cbt/session?...&topics=); one 44px door each
+  from Today (WeakSpotsToday) and /progress (WeakSpotsDrillCard). 5 contract tests.
+- #223 (agent-app/tutor-question-deeplink → 2cc67ba): CBT review → tutor deep-link.
+  Grading carries type/markingGuide/explanation into the report; non-MCQ items render the
+  examiner's marking guide; every item gets a 44px Explain-with-Atria link
+  (/tutor?question=<id>&domain=highschool); /api/tutor GET+POST accept questionId and inject
+  the question/options/key/marking guide as model context. Unconfigured AI = 503
+  notConfigured (never 500) with a plain-language panel naming OPENAI_API_KEY /
+  OPENAI_BASE_URL / OPENAI_TUTOR_MODEL — provider swap is config-only. 6 contract tests.
+- #224 (agent-app/settings-depth → d81b3c5): settings depth. Layout bootstrap applies
+  gnostiri.text-scale / gnostiri.density / reduce-motion / solid-bg pre-paint; 112%/125% rem
+  text scale; compact density steps card padding only (min-h-[44px] tap floor untouched);
+  /settings gains Reading & display (44px radio groups) + Notifications (44px switch, honest
+  "this device" label); Today mounts a once-a-day dismissible ReminderBanner. Device-local
+  v1 (same pattern as theme); server-side persistence is P1. 4 contract tests.
+- Owner directives (audit §8): GSE is not JAMB-only — boards serve theory + practical items;
+  the schema already carries Question.type / markingGuide / markingPoints / marks and every
+  board preset has theoryCapable, so the next boards (WAEC, Ghana) set theoryCapable: true +
+  their section config with no engine change. Atria-Dawn is not connected in production and
+  any AI provider may be configured later (env-only).
+- Gates (each PR): tsc 0 · next lint clean · node --test 777/682/0/95 (0 fail; 95 pre-existing
+  # SKIP). Local `next build` is Termux/ARM-SWC limited (404) — CI/Vercel is the build authority.
+- Live-verified on gnostiri.vercel.app at d81b3c5: /settings serves Reading & display +
+  Notifications + Practice reminder; /cbt/drill serves "Weak-topic drill"; /tutor?question=
+  renders the tutor shell; /api/tutor answers 401 signed-out (503 notConfigured behind auth).
+- P1 backlog: server-side preference persistence, onboarding/IA debt from the audit, gating
+  matrix pass, design-system consistency sweep, automation vector.
+- Owner blockers unchanged: prisma/owner-sql/20261203_avatar_storage.sql +
+  20261203_billing_records.sql to run; CRON_SECRET unset; secret rotation (chat-shared
+  PAT/Vercel/Supabase/Atria/Firebase); pooler DATABASE_URL swap; WAEC/Ghana board go-ahead.
+
 ## Battle Plan foundation (2026-11-26) — branch agent-app/battle-plan-schema
 - Tiered architecture begun: one shared /battle-plan nav item whose page toggles the lane.
   High School = rules-driven automated countdown (live, existing engine via /api/battle-plan +
