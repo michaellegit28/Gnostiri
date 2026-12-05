@@ -1,3 +1,9 @@
+## [2026-12-05] orchestrator — DONE — #218 + #219 merged; main @ fae14f9, prod READY
+- #218: /login split layout on desktop (brand aside + form, glow aria-hidden), 44px tap targets (← Home, mode toggle, footer appearance link), underline offsets. Pin test added.
+- #219: live browser probe caught a real contrast bug in #218 — the aside used a fixed bg-[#0B1220]/80 while text-slate-100 = --text is dark ink in light themes (headline 1.28:1 on paper-white). Panel now bg-bgDeep/80; re-measured live: paper-white 13.48:1, midnight-scholar 16.09:1, overflowX=0 at 1440 and 390, aside hidden on mobile, 0 console errors. Pin test: no bg-[# hex panel on the auth aside.
+- gates: tsc 0 · lint clean · node --test 762/667/0/95. Screenshots: sandbox /tmp/e2e/login2-*.png.
+- next: owner-side SQL (avatar storage, billing records) still armed in prisma/owner-sql/; WAEC/Ghana board awaiting go-ahead.
+
 ## [2026-12-02] app-lane — IN PROGRESS — owner round 6: React Bits wave 1 + the countdown primitive (PRs #199, #200)
 - browsed reactbits.dev: 215+ components, MIT + Commons Clause. Took only the ZERO-DEPENDENCY variants (34 files, react + own css only); a contract test now forbids a component importing anything else.
 - live: GlowPanel (token-driven edge glow) on the board page's subject cards · GradientText on the exam-centre hero · StatCounter on the 3,300 total and every subject count · Countdown on the study plan's exam date · LaunchStrip on the landing (env-driven, silent until a date is set).
