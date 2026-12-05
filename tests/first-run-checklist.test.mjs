@@ -107,7 +107,14 @@ test("the checklist card is on Today, with 44px doors, and hides itself when don
 });
 
 test("the board the learner actually sits is remembered", () => {
+  // The live path: /cbt/session builds the paper server-side (the API route
+  // is not what the app calls), so the board has to be remembered THERE.
+  const page = q("src/app/cbt/session/page.tsx");
+  assert.match(page, /rememberBoard/, "the page that serves the paper remembers the board");
+  assert.match(page, /getCurrentUser/, "the board is remembered for the signed-in learner");
+  const helper = q("src/lib/cbt/remember-board.ts");
+  assert.match(helper, /preferredExam/, "the board is written to the learner's profile");
+  assert.match(helper, /prisma\.profile\.upsert/, "through a profile upsert");
   const route = q("src/app/api/cbt/session/route.ts");
-  assert.match(route, /preferredExam/, "starting a sitting persists the board choice");
-  assert.match(route, /prisma\.profile\.upsert/, "the board is written to the learner's profile");
+  assert.match(route, /rememberBoard/, "the API route remembers it too, for direct callers");
 });

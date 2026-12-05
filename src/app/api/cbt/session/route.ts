@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { buildCbtSession } from "@/lib/cbt/session";
-import prisma from "@/lib/db";
+import { rememberBoard } from "@/lib/cbt/remember-board";
 import { getCurrentUser } from "@/lib/server-auth";
 
 /**
@@ -26,15 +26,7 @@ export async function POST(req: NextRequest) {
   const boardCode = (body.boardCode ?? "").trim().toLowerCase();
   if (boardCode) {
     const user = await getCurrentUser();
-    if (user) {
-      // A remembered board is a convenience, never a blocker: if the profile
-      // write fails, the paper still goes out.
-      await prisma.profile.upsert({
-        where: { userId: user.id },
-        create: { userId: user.id, preferredExam: boardCode },
-        update: { preferredExam: boardCode },
-      }).catch(() => null);
-    }
+    if (user) await rememberBoard(user.id, boardCode);
   }
 
   return NextResponse.json(result.paper);
