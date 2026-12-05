@@ -8,6 +8,7 @@ import UniversityToday from "@/components/dashboard/UniversityToday";
 import WeekTimeline from "@/components/progress/WeekTimeline";
 import HighSchoolMomentum from "@/components/dashboard/HighSchoolMomentum";
 import WeakSpotsToday from "@/components/dashboard/WeakSpotsToday";
+import ReminderBanner from "@/components/dashboard/ReminderBanner";
 import Landing from "@/components/landing/Landing";
 import { LogoMark } from "@/components/brand/Logo";
 import AnalyticsBeacon from "@/components/dashboard/AnalyticsBeacon";
@@ -80,6 +81,7 @@ export default async function Home() {
       <section aria-label="Today" className="space-y-6">
         <Greeting name={user.name} email={user.email} />
         <AnalyticsBeacon type="mission_viewed" meta={{ source: "dashboard", domain }} />
+        <ReminderBanner />
         {domain === "university" ? (
           <UniversityToday userId={user.id} />
         ) : (
