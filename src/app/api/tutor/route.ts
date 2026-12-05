@@ -7,6 +7,56 @@ import { hasPremiumAccess } from "@/lib/entitlements";
 
 const domains: AppDomain[] = ["highschool", "university", "extras"];
 
+/** Shape of a question handed to the tutor page / model as review context. */
+export interface TutorQuestionContext {
+  id: string;
+  type: string;
+  questionText: string;
+  options: string[];
+  correctAnswer: string;
+  explanation: string | null;
+  markingGuide: string | null;
+  subject: string;
+  topic: string;
+}
+
+async function loadQuestionContext(questionId: string): Promise<TutorQuestionContext | null> {
+  if (!/^[A-Za-z0-9_-]{6,64}$/.test(questionId)) return null;
+  const row = await prisma.question.findUnique({
+    where: { id: questionId },
+    select: {
+      id: true, type: true, questionText: true, options: true, correctAnswer: true,
+      explanation: true, markingGuide: true,
+      topic: { select: { title: true, parent: { select: { title: true } } } },
+    },
+  });
+  if (!row) return null;
+  return {
+    id: row.id,
+    type: row.type,
+    questionText: row.questionText,
+    options: Array.isArray(row.options) ? row.options.map(String) : [],
+    correctAnswer: row.correctAnswer,
+    explanation: row.explanation,
+    markingGuide: row.markingGuide,
+    subject: row.topic?.parent?.title ?? "General",
+    topic: row.topic?.title ?? "General",
+  };
+}
+
+/** Text form of the question, appended to the model's system context. */
+function questionContextText(q: TutorQuestionContext): string {
+  const parts = [
+    `Question under review (id ${q.id}, type ${q.type}) — subject: ${q.subject}, topic: ${q.topic}.`,
+    `Question: ${q.questionText.slice(0, 2000)}`,
+  ];
+  if (q.options.length) parts.push(`Options: ${q.options.map((o, i) => `${String.fromCharCode(65 + i)}) ${o}`).join(" | ").slice(0, 1500)}`);
+  parts.push(`Correct answer: ${q.correctAnswer.slice(0, 500)}`);
+  if (q.type !== "mcq" && q.markingGuide) parts.push(`Examiner's marking guide (use it point-by-point for theory/practical items): ${q.markingGuide.slice(0, 3000)}`);
+  if (q.explanation) parts.push(`Authored worked explanation (reference it, do not contradict it): ${q.explanation.slice(0, 2000)}`);
+  return parts.join("\n");
+}
+
 async function incrementDaily(userId: string, domain: AppDomain) {
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -47,7 +97,9 @@ export async function GET(req: NextRequest) {
   const session = await prisma.tutorSession.findFirst({ where: { userId: user.id, domain: domain as AppDomain, ...(topicId ? { topicId } : {}) }, orderBy: { createdAt: "desc" } });
   const count = await getDailyCount(user.id, domain as AppDomain);
   const messages = Array.isArray(session?.messages) ? session.messages : [];
-  return NextResponse.json({ messages, remaining: premium ? "unlimited" : Math.max(0, 5 - count) });
+  const questionId = req.nextUrl.searchParams.get("questionId");
+  const question = questionId ? await loadQuestionContext(questionId) : null;
+  return NextResponse.json({ messages, remaining: premium ? "unlimited" : Math.max(0, 5 - count), ...(question ? { question } : {}) });
 }
 
 export async function POST(req: NextRequest) {
@@ -70,13 +122,20 @@ export async function POST(req: NextRequest) {
     const topicId = typeof body.topicId === "string" ? body.topicId : undefined;
     const topic = topicId ? await prisma.topic.findFirst({ where: { id: topicId, domain }, include: { parent: true, lessons: { orderBy: { orderIndex: "asc" }, take: 1 } } }) : null;
     if (topicId && !topic) return NextResponse.json({ error: "Topic not found" }, { status: 404 });
+    // CBT review deep-link: the question under review rides along as context.
+    const questionId = typeof body.questionId === "string" ? body.questionId : undefined;
+    const question = questionId ? await loadQuestionContext(questionId) : null;
+    if (questionId && !question) return NextResponse.json({ error: "Question not found" }, { status: 404 });
     const prompt = typeof body.message === "string" ? body.message.trim().slice(0, 4000) : "";
     if (!prompt && action !== "study_plan") return NextResponse.json({ error: "Message required" }, { status: 400 });
     const apiKey = process.env.OPENAI_API_KEY;
-    if (!apiKey) return NextResponse.json({ error: "Tutor is not configured" }, { status: 503 });
+    // Honest 503, never a 500: the owner plugs in any OpenAI-compatible provider
+    // later (OPENAI_API_KEY + OPENAI_BASE_URL + OPENAI_TUTOR_MODEL) — no code change.
+    if (!apiKey) return NextResponse.json({ error: "Tutor is not configured yet — an AI provider can be connected later without a code change.", notConfigured: true }, { status: 503 });
     const history = Array.isArray(body.messages) ? body.messages.slice(-8).filter((m: any) => ["user", "assistant"].includes(m.role) && typeof m.content === "string").map((m: any) => ({ role: m.role, content: m.content.slice(0, 2000) })) : [];
     const context = topic ? `Current domain: ${domain}. Subject: ${topic.parent?.title || "General"}. Topic: ${topic.title}. Lesson: ${JSON.stringify(topic.lessons[0]?.content || {}).slice(0, 6000)}` : `Current domain: ${domain}.`;
-    const system = `You are Gnostiri Tutor. Teach only within the learner's educational curriculum. Do not browse the web. Politely decline harmful and non-educational requests. ${context} Use concise Markdown for explanations. For similar_question return a JSON object with questionText, options (string array), correctAnswer, explanation. For study_plan return a JSON object with items: an array of {subject, topic, duration, priority}.`;
+    const reviewContext = question ? `\n${questionContextText(question)}` : "";
+    const system = `You are Gnostiri Tutor. Teach only within the learner's educational curriculum. Do not browse the web. Politely decline harmful and non-educational requests. ${context}${reviewContext} Use concise Markdown for explanations. When a question is under review, explain it step by step and, for theory/practical items, assess against the examiner's marking guide point by point. For similar_question return a JSON object with questionText, options (string array), correctAnswer, explanation. For study_plan return a JSON object with items: an array of {subject, topic, duration, priority}.`;
     const client = new OpenAI({ apiKey, baseURL: process.env.OPENAI_BASE_URL || undefined });
     if (action === "similar_question" || action === "study_plan") {
       const result = await client.chat.completions.create({

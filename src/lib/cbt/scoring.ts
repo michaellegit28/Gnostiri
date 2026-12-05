@@ -27,7 +27,7 @@ export interface CbtReport {
   passed?: boolean;
   grade?: string;
   /** per-question outcome, drives the review page */
-  review: { questionId: string; subject: string; chosenIndex: number | null; correctIndex: number; correctText: string; options: string[]; questionText: string; correct: boolean; marked: boolean }[];
+  review: { questionId: string; subject: string; chosenIndex: number | null; correctIndex: number; correctText: string; options: string[]; questionText: string; correct: boolean; marked: boolean; type?: string; markingGuide?: string | null; explanation?: string | null }[];
   answeredCount: number;
   questionCount: number;
   durationUsedSec: number;

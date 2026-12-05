@@ -185,3 +185,23 @@ lives only on `/study-plan`, not on Today.
 
 Each ships as its own `agent-app/*` branch → PR → CI green → merge → live-verified,
 per the repo's standing rules.
+
+---
+
+## 8. Owner directives recorded 2026-12-05
+
+- **GSE is not JAMB-only, and boards serve theory + practical items.** The schema
+  already anticipates this — `Question.type` (default `mcq`), `markingGuide`,
+  `markingPoints`, `marks`, and a `theoryCapable` flag on every board preset
+  (`src/lib/cbt/config.ts`). Shipped with #223: grading carries type/markingGuide/
+  explanation into the review report; the review screen renders the examiner's
+  marking guide for non-MCQ items; the objective sampler still draws MCQs only;
+  the tutor deep-link sends the marking guide to the model for point-by-point
+  assessment. Next boards (WAEC, Ghana) set `theoryCapable: true` and their own
+  section config in the preset — no engine change.
+- **Atria-Dawn (the AI tutor) is not connected in production right now, and any AI
+  provider may be configured later.** The tutor API already answers **503
+  `notConfigured`** (never a 500) when `OPENAI_API_KEY` is unset; the tutor page
+  shows an honest "not connected yet" panel naming the env knobs
+  (`OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_TUTOR_MODEL`) and still renders
+  the authored explanation/marking guide. Provider swap is config-only.
