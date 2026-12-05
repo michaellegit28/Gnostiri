@@ -141,8 +141,15 @@ them, not assembled by them.
 **Gaps vs §4 (grep-verified):** the progress page has no "drill your weak topics"
 action; CBT results do not deep-link wrong answers into the tutor; settings has no
 density / text-scale / notification preferences; Today has no SM-2 "due now" queue
-card; no per-question bookmark/note surface in the Library flow; the exam countdown
-lives only on `/study-plan`, not on Today.
+card; no per-question bookmark/note surface in the Library flow.
+
+> **Correction (2026-12-05, after shipping #222/#224):** the claim above that "the
+> exam countdown lives only on `/study-plan`, not on Today" was wrong — Today
+> already renders the countdown to the plan's exam date through
+> `TodaysPath` (`src/components/dashboard/TodaysPath.tsx` → `ui/Countdown`). The
+> gap was never the countdown; it was that a new learner had no path to set an
+> exam date at all, which the #228 first-run checklist now closes. The other four
+> gaps were closed by #222 (drill), #223 (tutor deep-link) and #224 (settings).
 
 ## 6. Build backlog — mapped to the owner's seven vectors
 
@@ -205,3 +212,34 @@ per the repo's standing rules.
   shows an honest "not connected yet" panel naming the env knobs
   (`OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_TUTOR_MODEL`) and still renders
   the authored explanation/marking guide. Provider swap is config-only.
+
+---
+
+## 9. P1 tranche — first-run path shipped (#228)
+**The gap:** a new learner lands on Today with nothing chosen, nothing scheduled
+and nothing built, and the app never says so. Competitors front-load a short,
+honest "do this next" path; ours had the feature tour and nothing after it.
+
+**Shipped in #228 (schema-free, both lanes):**
+- **First-run checklist on Today** — three steps derived from real state (board
+  chosen → exam date set and plan built → first practice; the university lane
+  starts at the programme instead of the board), one 44px door per unfinished
+  step — no destination gets two doors on one screen — and nothing at all once
+  the learner is set up. Logic lives in
+  `src/lib/onboarding/checklist.ts` (pure, unit-tested), the card in
+  `src/components/dashboard/FirstRunChecklist.tsx`.
+- **Board persistence** — `POST /api/cbt/session` now remembers the board on
+  `Profile.preferredExam`, so the drill, the checklist and the plan agree with
+  the board the learner actually sits. Nothing wrote that column before.
+- **Drill board fix** — `/cbt/drill` builds its paper for the board the weak
+  topics belong to (their topic ids carry it), not a hard-coded "jamb"; a WAEC
+  learner was getting a JAMB paper with their topics filtered out.
+  `src/lib/cbt/drill-board.ts`.
+
+**Still open in P1:** the gating pass (free-tier drill allowance + a paywall
+that states exactly what is locked and why — needs a product call on the
+allowance size, and live checkout verification waits on the owner's payment
+credentials); per-question bookmark + note (needs a migration, and the app DB
+is unreachable from the build box — owner-side); SM-2 "due now" queue card.
+
+---

@@ -9,6 +9,7 @@ import WeekTimeline from "@/components/progress/WeekTimeline";
 import HighSchoolMomentum from "@/components/dashboard/HighSchoolMomentum";
 import WeakSpotsToday from "@/components/dashboard/WeakSpotsToday";
 import ReminderBanner from "@/components/dashboard/ReminderBanner";
+import FirstRunChecklist from "@/components/dashboard/FirstRunChecklist";
 import Landing from "@/components/landing/Landing";
 import { LogoMark } from "@/components/brand/Logo";
 import AnalyticsBeacon from "@/components/dashboard/AnalyticsBeacon";
@@ -82,6 +83,8 @@ export default async function Home() {
         <Greeting name={user.name} email={user.email} />
         <AnalyticsBeacon type="mission_viewed" meta={{ source: "dashboard", domain }} />
         <ReminderBanner />
+        {/* The learner's next step, until there is none: real state only. */}
+        <FirstRunChecklist userId={user.id} domain={domain === "university" ? "university" : "highschool"} />
         {domain === "university" ? (
           <UniversityToday userId={user.id} />
         ) : (

@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/server-auth";
 import { getWeakTopics } from "@/lib/progress";
 import { presetFor } from "@/lib/cbt/config";
 import { boardSubjects } from "@/lib/cbt/data";
+import { resolveDrillBoard } from "@/lib/cbt/drill-board";
 import { CBT } from "@/lib/cbt/ui";
 import {
   DEFAULT_LEARNING_DOMAIN,
@@ -53,7 +54,13 @@ export default async function CbtDrillPage() {
     );
   }
 
-  const boardCode = (profile?.preferredExam ?? "jamb").toLowerCase();
+  const weak = await getWeakTopics(user.id, "highschool");
+  // The drill follows the board the weak topics actually belong to (their
+  // topic ids carry it), then the board the learner last sat, then JAMB.
+  const boardCode = resolveDrillBoard(
+    weak.map((w) => w.examCode),
+    profile?.preferredExam
+  );
   const preset = presetFor(boardCode) ?? presetFor("jamb");
   if (!preset || preset.status !== "live") {
     return (
@@ -66,7 +73,6 @@ export default async function CbtDrillPage() {
     );
   }
 
-  const weak = await getWeakTopics(user.id, "highschool");
   if (!weak.length) {
     return (
       <main className="min-h-screen bg-transparent pb-28 text-slate-100">
