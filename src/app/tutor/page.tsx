@@ -40,6 +40,7 @@ export default function TutorPage() {
   const [upgrade, setUpgrade] = useState(false);
   const [error, setError] = useState("");
   const [notConfigured, setNotConfigured] = useState(false);
+  const [providerUnavailable, setProviderUnavailable] = useState(false);
   const [question, setQuestion] = useState<TutorQuestion | null>(null);
 
   useEffect(() => {
@@ -64,7 +65,7 @@ export default function TutorPage() {
     if ((!prompt && action !== "study_plan") || busy) return;
     const nextMessages: Message[] = [...messages, ...(prompt ? [{ role: "user" as const, content: prompt }] : [])];
     setMessages([...nextMessages, { role: "assistant", content: "" }]);
-    setInput(""); setBusy(true); setError(""); setNotConfigured(false);
+    setInput(""); setBusy(true); setError(""); setNotConfigured(false); setProviderUnavailable(false);
     try {
       const response = await fetch("/api/tutor", {
         method: "POST",
@@ -74,7 +75,11 @@ export default function TutorPage() {
       if (!response.ok) {
         const data = await response.json();
         setUpgrade(Boolean(data.upgrade));
+        // A provider failure is the honest "not connected / not answering"
+        // state, never a bare red error — the authored explanation and marking
+        // guide stay on screen.
         if (data.notConfigured) setNotConfigured(true);
+        if (data.providerUnavailable) setProviderUnavailable(true);
         throw new Error(data.error || "Tutor request failed");
       }
       const remainingHeader = response.headers.get("X-Tutor-Remaining");
@@ -88,7 +93,19 @@ export default function TutorPage() {
         for (const eventText of events) {
           const line = eventText.split("\n").find((item) => item.startsWith("data: "));
           if (!line || line === "data: [DONE]") continue;
-          try { answer += JSON.parse(line.slice(6)).token || ""; setMessages([...nextMessages, { role: "assistant", content: answer }]); } catch { /* ignore malformed event frame */ }
+          try {
+            const frame = JSON.parse(line.slice(6));
+            // A stream that dies mid-answer reports the same honest state
+            // instead of silently truncating.
+            if (frame?.error) {
+              if (frame.notConfigured) setNotConfigured(true);
+              if (frame.providerUnavailable) setProviderUnavailable(true);
+              setError(String(frame.error));
+              continue;
+            }
+            answer += frame.token || "";
+            setMessages([...nextMessages, { role: "assistant", content: answer }]);
+          } catch { /* ignore malformed event frame */ }
         }
       }
       setMessages([...nextMessages, { role: "assistant", content: answer }]);
@@ -167,14 +184,19 @@ export default function TutorPage() {
           </section>
         )}
 
-        {notConfigured && (
+        {(notConfigured || providerUnavailable) && (
           <aside role="status" className="rounded-xl border border-gold/40 bg-gold/10 p-4 text-sm text-slate-100">
-            <p className="flex items-center gap-2 font-semibold text-gold-text"><Sparkles className="h-4 w-4" aria-hidden /> The AI tutor isn&apos;t connected yet</p>
-            <p className="mt-1 text-slate-300">
-              Any OpenAI-compatible provider can be plugged in later (OPENAI_API_KEY, OPENAI_BASE_URL,
-              OPENAI_TUTOR_MODEL) with no code change — until then, the authored explanation and marking
-              guide above (when present) are still right here.
+            <p className="flex items-center gap-2 font-semibold text-gold-text">
+              <Sparkles className="h-4 w-4" aria-hidden />
+              {notConfigured ? "The AI tutor isn&apos;t connected yet" : "The AI tutor isn&apos;t answering right now"}
             </p>
+            <p className="mt-1 text-slate-300">
+              {notConfigured
+                ? "No AI provider is connected, so no answer was generated. Any OpenAI-compatible provider can be plugged in later (OPENAI_API_KEY, OPENAI_BASE_URL, OPENAI_TUTOR_MODEL) with no code change"
+                : "The provider we have configured isn't responding, so no answer was generated. Any OpenAI-compatible provider can be plugged in later (OPENAI_API_KEY, OPENAI_BASE_URL, OPENAI_TUTOR_MODEL) with no code change"}
+              {" "}— until then, the authored explanation and marking guide above (when present) are still right here.
+            </p>
+            {error && <p className="mt-2 text-slate-300">{error}</p>}
           </aside>
         )}
 
@@ -188,7 +210,7 @@ export default function TutorPage() {
           {!messages.length && <p className="text-slate-400">Ask for an explanation, an example, or help with a question.</p>}
         </section>
 
-        {error && !notConfigured && <p role="alert" className="text-red-300">{error}</p>}
+        {error && !(notConfigured || providerUnavailable) && <p role="alert" className="text-red-300">{error}</p>}
         {upgrade && <aside className="rounded-xl border border-gold/30 bg-gold/10 p-4">You have reached the free daily limit. <Link className="underline" href="/pricing">Explore Premium</Link></aside>}
 
         <div className="flex flex-wrap gap-2">

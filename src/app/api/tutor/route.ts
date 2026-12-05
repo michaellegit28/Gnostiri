@@ -4,6 +4,7 @@ import { AppDomain } from "@prisma/client";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
 import { hasPremiumAccess } from "@/lib/entitlements";
+import { classifyProviderFailure } from "@/lib/tutor/provider-status";
 
 const domains: AppDomain[] = ["highschool", "university", "extras"];
 
@@ -131,7 +132,7 @@ export async function POST(req: NextRequest) {
     const apiKey = process.env.OPENAI_API_KEY;
     // Honest 503, never a 500: the owner plugs in any OpenAI-compatible provider
     // later (OPENAI_API_KEY + OPENAI_BASE_URL + OPENAI_TUTOR_MODEL) — no code change.
-    if (!apiKey) return NextResponse.json({ error: "Tutor is not configured yet — an AI provider can be connected later without a code change.", notConfigured: true }, { status: 503 });
+    if (!apiKey) return NextResponse.json({ error: "Tutor is not configured yet — an AI provider can be connected later without a code change.", notConfigured: true, providerUnavailable: false }, { status: 503 });
     const history = Array.isArray(body.messages) ? body.messages.slice(-8).filter((m: any) => ["user", "assistant"].includes(m.role) && typeof m.content === "string").map((m: any) => ({ role: m.role, content: m.content.slice(0, 2000) })) : [];
     const context = topic ? `Current domain: ${domain}. Subject: ${topic.parent?.title || "General"}. Topic: ${topic.title}. Lesson: ${JSON.stringify(topic.lessons[0]?.content || {}).slice(0, 6000)}` : `Current domain: ${domain}.`;
     const reviewContext = question ? `\n${questionContextText(question)}` : "";
@@ -178,12 +179,28 @@ export async function POST(req: NextRequest) {
           await prisma.tutorSession.create({ data: { userId: user.id, domain, subjectId: topic?.parentId, topicId: topic?.id, context, messages: [...history, ...(prompt ? [{ role: "user", content: prompt }] : []), { role: "assistant", content: fullText }] } });
           controller.enqueue(encoder.encode("data: [DONE]\n\n"));
           controller.close();
-        } catch { controller.error(new Error("Tutor stream failed")); }
+        } catch (streamError) {
+          // A stream that dies mid-answer must still tell the learner the
+          // truth — a silent truncation looks like the tutor simply stopped
+          // thinking. Emit the same honest error frame, then close cleanly.
+          console.error("Tutor stream failed", streamError);
+          const failure = classifyProviderFailure(streamError);
+          controller.enqueue(encoder.encode(`data: ${JSON.stringify({ error: failure.error, notConfigured: failure.notConfigured, providerUnavailable: failure.providerUnavailable })}\n\n`));
+          controller.enqueue(encoder.encode("data: [DONE]\n\n"));
+          controller.close();
+        }
       },
     });
     return new Response(stream, { headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-cache, no-transform", Connection: "keep-alive", "X-Tutor-Remaining": premium ? "unlimited" : String(Math.max(0, 5 - dailyCount)) } });
   } catch (error) {
+    // A provider failure is upstream, not our bug: answer 503 with the honest
+    // state so the tutor page can explain it (and keep the authored
+    // explanation / marking guide on screen). Never a 500.
     console.error("Tutor request failed", error);
-    return NextResponse.json({ error: "Tutor unavailable" }, { status: 503 });
+    const failure = classifyProviderFailure(error);
+    return NextResponse.json(
+      { error: failure.error, notConfigured: failure.notConfigured, providerUnavailable: failure.providerUnavailable },
+      { status: failure.status },
+    );
   }
 }
