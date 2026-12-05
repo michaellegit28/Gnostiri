@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { presetFor } from "@/lib/cbt/config";
 import { buildCbtSession } from "@/lib/cbt/session";
+import { rememberBoard } from "@/lib/cbt/remember-board";
+import { getCurrentUser } from "@/lib/server-auth";
 import { CBT } from "@/lib/cbt/ui";
 import ExamRunner from "@/components/cbt/ExamRunner";
 
@@ -22,6 +24,14 @@ export default async function CbtSessionPage({ searchParams }: SessionPageProps)
   const topics = (searchParams?.topics ?? "").split(",").filter(Boolean);
 
   const result = await buildCbtSession(preset.code, mode, subjects, Number(searchParams?.count) || undefined, minutes, topics);
+
+  // The board the learner sat is remembered on their profile — this is the
+  // real path (the paper is built here, not through the API route), so this
+  // is where the weak-topic drill, the checklist and the plan learn it.
+  if (result.ok) {
+    const user = await getCurrentUser();
+    if (user) await rememberBoard(user.id, preset.code);
+  }
 
   if (!result.ok) {
     return (
