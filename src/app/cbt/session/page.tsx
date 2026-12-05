@@ -8,7 +8,7 @@ import ExamRunner from "@/components/cbt/ExamRunner";
 export const dynamic = "force-dynamic";
 
 interface SessionPageProps {
-  searchParams?: { board?: string; mode?: string; subjects?: string; count?: string; minutes?: string };
+  searchParams?: { board?: string; mode?: string; subjects?: string; count?: string; minutes?: string; topics?: string };
 }
 
 export default async function CbtSessionPage({ searchParams }: SessionPageProps) {
@@ -18,8 +18,10 @@ export default async function CbtSessionPage({ searchParams }: SessionPageProps)
   const mode = searchParams?.mode === "practice" ? "practice" : "simulation";
   const subjects = (searchParams?.subjects ?? "").split(",").filter(Boolean);
   const minutes = Number(searchParams?.minutes) || undefined;
+  // Weak-topic drill focus: exact sub-topics to sample within the subjects.
+  const topics = (searchParams?.topics ?? "").split(",").filter(Boolean);
 
-  const result = await buildCbtSession(preset.code, mode, subjects, Number(searchParams?.count) || undefined, minutes);
+  const result = await buildCbtSession(preset.code, mode, subjects, Number(searchParams?.count) || undefined, minutes, topics);
 
   if (!result.ok) {
     return (

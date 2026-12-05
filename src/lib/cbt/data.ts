@@ -152,13 +152,16 @@ export async function boardSubjects(code: string): Promise<CbtSubjectOption[]> {
   );
 }
 
-/** Sample n MCQs for a subject from the board tree — answers stay server-side. */
-export async function sampleSubjectQuestions(code: string, subjectTopicId: string, n: number): Promise<CbtSubjectPaper | null> {
+/** Sample n MCQs for a subject from the board tree — answers stay server-side.
+ *  When `onlyTopicIds` is given (weak-topic drill), the sample is drawn strictly
+ *  from those sub-topics of this subject — never from the whole subject. */
+export async function sampleSubjectQuestions(code: string, subjectTopicId: string, n: number, onlyTopicIds?: string[]): Promise<CbtSubjectPaper | null> {
   const root = await prisma.topic.findUnique({ where: { id: subjectTopicId }, select: { id: true, title: true } });
   if (!root || !root.id.startsWith(`${code}-`)) return null;
   const descendants = await descendantTopicIds(root.id);
+  const wanted = onlyTopicIds?.length ? descendants.filter((d) => onlyTopicIds.includes(d)) : descendants;
   const ids = await prisma.question.findMany({
-    where: { topicId: { in: descendants }, type: "mcq" },
+    where: { topicId: { in: wanted }, type: "mcq" },
     select: { id: true },
   });
   // Fisher–Yates over a copy, seeded by nothing (true random per session)
