@@ -34,6 +34,31 @@ export async function GET() {
     checks.supabaseKey = "unreachable";
   }
 
+  // The rate limiter. A rotated or wrong credential answers 401/403 here, and
+  // every limiter call answers "fail open, return 0" — which silently disables
+  // the free-tier daily tutor cap and tells every learner `remaining: 5`
+  // forever. Nothing else in the app notices. A real /ping is issued rather
+  // than an env-presence check, because a present-but-rejected credential is
+  // exactly the failure this probe exists to surface.
+  checks.upstash = "unconfigured";
+  {
+    const url = process.env.UPSTASH_REDIS_REST_URL;
+    const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+    if (url && token) {
+      checks.upstash = "unreachable";
+      try {
+        const res = await fetch(`${url}/ping`, {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: "no-store",
+        });
+        if (res.status === 401 || res.status === 403) checks.upstash = "rejected";
+        else if (res.ok) checks.upstash = "ok";
+      } catch {
+        checks.upstash = "unreachable";
+      }
+    }
+  }
+
   checks.userColumn = "missing";
   let dbErrorCode = "";
   let dbErrorDetail = "";
