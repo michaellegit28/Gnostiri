@@ -51,5 +51,5 @@ test("blank board codes are ignored rather than poisoning the paper", async () =
 test("the drill page resolves the board through the shared helper", () => {
   const drill = q("src/app/cbt/drill/page.tsx");
   assert.match(drill, /resolveDrillBoard/, "the page uses the shared resolver");
-  assert.match(drill, /weak\.map\(\(w\) => w\.examCode\)/, "the weak topics' boards are the input");
+  assert.match(drill, /review\.map\(\(item\) => item\.examCode\)/, "the review queue's boards are the input");
 });
