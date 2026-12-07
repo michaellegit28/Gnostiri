@@ -46,3 +46,7 @@ next-env.d.ts
 # external agent skills installed by `npx skills` — never commit (unvetted, full-permission)
 /.agents
 /skills-lock.json
+
+# local env backups (contain every secret) — never commit
+/.env*.bak
+/.env.hygiene-bak
