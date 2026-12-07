@@ -1,5 +1,6 @@
 import Link from "next/link";
 import prisma from "@/lib/db";
+import { getDueConcepts, type DueConcept } from "@/lib/spaced-repetition";
 import {
   ArrowRight,
   BookOpen,
@@ -9,6 +10,13 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
+
+/** "Due now", "Due yesterday", "N days overdue" — plain, never a vague label. */
+function overdueLabel(overdueDays: number): string {
+  if (overdueDays <= 0) return "Due now";
+  if (overdueDays === 1) return "Due yesterday";
+  return `${overdueDays} days overdue`;
+}
 
 /**
  * University Today — the University half of Home (IA rework: Home is
@@ -25,16 +33,32 @@ export default async function UniversityToday({ userId }: { userId: string }) {
   // Every block reads real rows; a failed read degrades honestly — nothing is
   // inferred and no number is fabricated.
   let dueCount = 0;
+  let dueList: DueConcept[] = [];
   let resume: { concept: { title: string; course: { slug: string; title: string } } } | null = null;
   let nextUp: { nextReviewDue: Date | null; concept: { title: string } } | null = null;
   let streak = 0;
   let programme: { name: string; _count: { enrollments: number } } | null = null;
   let circle: { name: string; capacity: number; _count: { members: number } } | null = null;
   let failed = false;
+  // The learner's spaced-repetition switch is honoured: with it off, no queue
+  // is scheduled and nothing is claimed to be due.
+  let srsEnabled = true;
 
   try {
-    const [due, resumeRow, nextRow, profile, enrolment, rank] = await Promise.all([
-    prisma.conceptMastery.count({ where: { userId, nextReviewDue: { lte: now } } }),
+    const preferences = await prisma.userPreference.findUnique({
+      where: { userId },
+      select: { srsEnabled: true },
+    });
+    srsEnabled = preferences?.srsEnabled ?? true;
+  } catch {
+    srsEnabled = true;
+  }
+
+  try {
+    const [due, resumeRow, nextRow, profile, enrolment, rank, concepts] = await Promise.all([
+    srsEnabled
+      ? prisma.conceptMastery.count({ where: { userId, nextReviewDue: { lte: now } } })
+      : Promise.resolve(0),
     prisma.conceptMastery.findFirst({
       where: { userId, status: { not: "mastered" }, lastReviewed: { not: null } },
       orderBy: { lastReviewed: "desc" },
@@ -66,9 +90,12 @@ export default async function UniversityToday({ userId }: { userId: string }) {
       },
     }),
     prisma.rankState.findUnique({ where: { userId }, select: { groupId: true } }),
+    // The queue itself, not just its size: the learner sees WHAT is due.
+    srsEnabled ? getDueConcepts(userId, 3) : Promise.resolve<DueConcept[]>([]),
   ]);
 
     dueCount = due;
+    dueList = concepts;
     resume = resumeRow;
     nextUp = nextRow;
     streak = profile?.streak ?? 0;
@@ -119,8 +146,9 @@ export default async function UniversityToday({ userId }: { userId: string }) {
     );
   }
 
-  const subtitle =
-    dueCount > 0
+  const subtitle = !srsEnabled
+    ? "Spaced repetition is off in your settings, so no review queue is scheduled."
+    : dueCount > 0
       ? `${dueCount} concept${dueCount === 1 ? "" : "s"} due for review today — the scheduler keeps them just in time.`
       : nextLabel
         ? `You're all caught up. Next up: ${nextUp?.concept.title ?? "your next concept"} on ${nextLabel}.`
@@ -166,6 +194,26 @@ export default async function UniversityToday({ userId }: { userId: string }) {
         )}
         <ArrowRight className="h-4 w-4" aria-hidden />
       </Link>
+
+      {dueList.length ? (
+        <div className="mt-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Due now</p>
+          <ul className="mt-2 space-y-1.5">
+            {dueList.map((item) => (
+              <li
+                key={item.conceptId}
+                className="flex items-baseline justify-between gap-3 rounded-xl border border-line bg-bg px-3 py-2"
+              >
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-semibold text-ink">{item.title}</span>
+                  <span className="block truncate text-xs text-muted">{item.courseTitle}</span>
+                </span>
+                <span className="shrink-0 text-xs text-muted">{overdueLabel(item.overdueDays)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {resume ? (

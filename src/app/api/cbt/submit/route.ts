@@ -5,6 +5,8 @@ import { presetFor } from "@/lib/cbt/config";
 import { gradeSubject, type CbtReport, type SubjectResult } from "@/lib/cbt/scoring";
 import { getCurrentUser } from "@/lib/server-auth";
 import { recordLearningActivity } from "@/lib/activity";
+import { summarizeTopicAccuracy } from "@/lib/review/cbt-progress";
+import { recordCbtTopicProgress } from "@/lib/review/record-cbt-progress";
 import { descendantTopicIds } from "@/lib/cbt/data";
 
 interface SubmitBody {
@@ -103,6 +105,8 @@ export async function POST(req: NextRequest) {
 
   const subjectResults: SubjectResult[] = [];
   const review: CbtReport["review"] = [];
+  // What the learner proved, per topic — the review queue reads this.
+  const answeredByTopic: { topicId: string; correct: boolean }[] = [];
   let answeredCount = 0;
 
   for (const paper of memberPapers) {
@@ -118,6 +122,7 @@ export async function POST(req: NextRequest) {
       if (chosenIndex !== null) answered++;
       const isCorrect = chosenIndex !== null && chosenIndex === correctIndex;
       if (isCorrect) correct++;
+      answeredByTopic.push({ topicId: row.topicId, correct: isCorrect });
       review.push({
         questionId: qid,
         subject: paper.title,
@@ -173,11 +178,16 @@ export async function POST(req: NextRequest) {
     durationUsedSec: Math.max(0, Math.min(Number(body.durationUsedSec) || 0, 24 * 3600)),
   };
 
-  // Best-effort attempt history is device-local (results UI reads the report
-  // from sessionStorage); nothing user-identifiable is persisted here.
+  // The paper and the answers are never persisted — the results UI reads the
+  // report from sessionStorage. What IS persisted is topic-level accuracy for
+  // a signed-in learner: without it a sitting taught the platform nothing, and
+  // the review queue and weak-topic drill could never fill from the main flow.
   // CBT is usable anonymously so a prospective student can sit a full sim
   // before signing up; the streak is recorded only when we know who they are.
   const cbtUser = await getCurrentUser();
-  if (cbtUser) await recordLearningActivity(cbtUser.id);
+  if (cbtUser) {
+    await recordCbtTopicProgress(cbtUser.id, summarizeTopicAccuracy(answeredByTopic));
+    await recordLearningActivity(cbtUser.id);
+  }
   return NextResponse.json(report);
 }

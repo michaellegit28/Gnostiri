@@ -37,24 +37,24 @@ test("/cbt/drill exists, is per-user (force-dynamic), and starts a topics-scoped
   assert.ok(existsSync(join(ROOT, drillPath)), "/cbt/drill page exists");
   const drill = q(drillPath);
   assert.match(drill, /export const dynamic = "force-dynamic"/, "drill is computed per user, never cached");
-  assert.match(drill, /getWeakTopics\(user\.id, "highschool"\)/, "weak topics come from the user's own progress rows");
+  assert.match(drill, /getTopicReviewQueue\(user\.id, "highschool"/, "the drill drills the learner's own review queue");
   assert.match(drill, /redirect\("\/login"\)/, "signed-out users are sent to login");
-  assert.match(drill, /topics: topicIds\.join\(","\)/, "the start link carries the exact weak topic ids");
+  assert.match(drill, /topics: topicIds\.join\(","\)/, "the start link carries the exact topic ids");
   assert.match(drill, /\/cbt\/session\?\$\{params\.toString\(\)\}/, "the drill starts a real CBT session");
-  assert.match(drill, /No weak spots yet/, "the empty state teaches instead of dead-ending");
+  assert.match(drill, /Nothing to review yet/, "the empty state teaches instead of dead-ending");
 });
 
-test("the drill door appears on Today and on /progress, 44px tappable", () => {
+test("the review-queue door appears on Today and on /progress, 44px tappable", () => {
   const home = q("src/app/page.tsx");
-  assert.match(home, /<WeakSpotsToday userId=\{user\.id\} \/>/, "Today carries the weak-spot strip");
-  const today = q("src/components/dashboard/WeakSpotsToday.tsx");
+  assert.match(home, /<ReviewQueueToday userId=\{user\.id\} \/>/, "Today carries the review queue");
+  const today = q("src/components/dashboard/ReviewQueueToday.tsx");
   assert.match(today, /href="\/cbt\/drill"/, "Today links to the drill");
   assert.match(today, /min-h-\[44px\]/, "the drill CTA keeps the 44px tap target");
-  assert.match(today, /if \(!weak\.length\) return null/, "no noise card when the picture is clean");
+  assert.match(today, /if \(!items\.length\) return null/, "no noise card when nothing needs review");
 
   const progress = q("src/app/progress/page.tsx");
-  assert.match(progress, /<WeakSpotsDrillCard userId=\{user\.id\} \/>/, "progress carries the drill card");
-  const card = q("src/components/progress/WeakSpotsDrillCard.tsx");
+  assert.match(progress, /<ReviewDrillCard userId=\{user\.id\} \/>/, "progress carries the review card");
+  const card = q("src/components/progress/ReviewDrillCard.tsx");
   assert.match(card, /href="\/cbt\/drill"/, "progress links to the drill");
   assert.match(card, /min-h-\[44px\]/, "the progress CTA keeps the 44px tap target");
 });
