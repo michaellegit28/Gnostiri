@@ -4,15 +4,17 @@
     "AGENTS.md"
   ],
   "experimental": {
-    "mcp_timeout": 60000
+    "mcp_timeout": 180000
   },
   "mcp": {
     "github": {
-      "type": "remote",
-      "url": "https://api.githubcopilot.com/mcp/",
-      "headers": {
-        "Authorization": "Bearer {env:GITHUB_TOKEN}"
-      }
+      "type": "local",
+      "command": [
+        "sh",
+        "-c",
+        "set -a; . ./.env; set +a; GITHUB_PERSONAL_ACCESS_TOKEN=\"$GITHUB_TOKEN\" exec node \"$HOME/.local/share/opencode/mcp-node/node_modules/@modelcontextprotocol/server-github/dist/index.js\""
+      ],
+      "enabled": true
     },
     "vercel": {
       "type": "remote",
@@ -28,55 +30,67 @@
       "command": [
         "sh",
         "-c",
-        "exec npx -y @modelcontextprotocol/server-postgres \"$DATABASE_URL\""
-      ]
+        "set -a; . ./.env; set +a; exec node \"$HOME/.local/share/opencode/mcp-node/node_modules/@modelcontextprotocol/server-postgres/dist/index.js\" \"$DATABASE_URL\""
+      ],
+      "enabled": true
     },
     "playwright": {
       "type": "local",
+      "enabled": false,
       "command": [
-        "npx",
-        "-y",
-        "@playwright/mcp@latest"
+        "sh",
+        "-c",
+        "exec node \"$HOME/.local/share/opencode/mcp-node/node_modules/@playwright/mcp/dist/index.js\""
+      ]
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "enabled": false,
+      "command": [
+        "sh",
+        "-c",
+        "exec node \"$HOME/.local/share/opencode/mcp-node/node_modules/chrome-devtools-mcp/dist/index.js\""
       ]
     },
     "sequential-thinking": {
       "type": "local",
       "command": [
-        "npx",
-        "-y",
-        "@modelcontextprotocol/server-sequential-thinking"
-      ]
+        "sh",
+        "-c",
+        "exec node \"$HOME/.local/share/opencode/mcp-node/node_modules/@modelcontextprotocol/server-sequential-thinking/dist/index.js\""
+      ],
+      "enabled": true
     },
     "memory": {
       "type": "local",
       "command": [
-        "npx",
-        "-y",
-        "@modelcontextprotocol/server-memory"
-      ]
+        "sh",
+        "-c",
+        "exec env MEMORY_FILE_PATH=\"$HOME/.local/share/opencode/memory/gnostiri.jsonl\" node \"$HOME/.local/share/opencode/mcp-node/node_modules/@modelcontextprotocol/server-memory/dist/index.js\""
+      ],
+      "enabled": true
+    },
+    "agentmemory": {
+      "type": "local",
+      "command": [
+        "sh",
+        "-c",
+        "exec node \"$HOME/.local/share/opencode/mcp-node/node_modules/@agentmemory/mcp/bin.mjs\""
+      ],
+      "enabled": true
     },
     "markitdown": {
       "type": "local",
+      "enabled": false,
       "command": [
         "/root/mcp-venvs/markitdown/bin/python3",
         "-m",
         "markitdown_mcp"
-      ],
-      "enabled": true
+      ]
     },
     "supabase": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@supabase/mcp-server-supabase@latest",
-        "--project-ref=djkdszhhajsakwpxaznu",
-        "--read-only"
-      ],
-      "environment": {
-        "SUPABASE_ACCESS_TOKEN": "{env:SUPABASE_ACCESS_TOKEN}"
-      },
-      "enabled": true
+      "type": "remote",
+      "url": "https://mcp.supabase.com/mcp?read_only=true"
     }
   }
 }
