@@ -110,3 +110,24 @@ test("every internal link resolves to a route that exists", () => {
     "/highschool/practice must have an index page — 4 breadcrumbs link to it"
   );
 });
+test("a page module exports ONLY page-metadata fields and default", () => {
+  // Regression: a stray named export on a page module makes Next's generated
+  // Page type reject the whole route — `Type error: Page "..." does not match
+  // the required types of a Next.js Page` — and it fails at BUILD time on
+  // Vercel, not in local tsc (which reports 0). Production was left serving the
+  // previous deployment because the failed one was never aliased.
+  const FIELDS = ["default", "dynamic", "revalidate", "metadata", "generateMetadata",
+                  "viewport", "generateViewport", "config", "generateStaticParams",
+                  "dynamicParams", "fetchCache", "preferredRegion", "runtime", "maxDuration"];
+  const pages = [
+    "src/app/highschool/practice/page.tsx",
+  ];
+  for (const p of pages) {
+    const src = q(p);
+    const exports = [...src.matchAll(/^export\s+(?:async\s+)?(?:function|const)\s+([A-Za-z_][A-Za-z0-9_]*)/gm)].map(m => m[1]);
+    const defaults = [...src.matchAll(/^export\s+default/gm)].length;
+    const stray = exports.filter(n => !FIELDS.includes(n));
+    assert.deepEqual(stray, [], `${p} exports stray module members: ${stray.join(", ")}`);
+    assert.equal(defaults, 1, `${p} must export exactly one default`);
+  }
+});
