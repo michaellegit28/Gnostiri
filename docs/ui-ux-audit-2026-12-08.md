@@ -20,12 +20,44 @@ The real problems are narrower and specific:
 
 | # | Problem | Scale | Evidence |
 |---|---|---|---|
-| **A** | The design-token system is bypassed everywhere | **1,559 class usages** | `text-slate-*` 1,381 · `bg-slate-*` 177 · `text-white` 51 (raw Tailwind palette instead of `text-ink`/`bg-surface`) |
+| **A** | ~~The design-token system is bypassed everywhere~~ **RETRACTED — see correction below** | ~~1,559~~ **0 real bypasses** | the slate scale is a *deliberate alias* onto the token scale, so these utilities are theme-aware |
 | **B** | No error boundaries | **1** `error.tsx` for 82 pages | any runtime throw renders a white-screen, not a recoverable state |
 | **C** | Mark-for-review is CBT-only | missing on the shared exam surface | `cbt/ExamRunner.tsx` has it; `exam/*` (14 components, 5 routes) does not |
 | **D** | Tablet is a stretched middle | `md:` 287 · `lg:` 25 · `xl:` 3 | mobile and desktop are designed; tablet inherits whichever it lands on |
 | **E** | Skeletons exist but are barely used | 2 files import `Skeleton` vs **21** `loading.tsx` routes | loading states are mostly spinners/blank, not skeletons |
 | **F** | Live verification is currently blocked | — | this box can't TLS to Vercel edge; sandbox stops at its timeout |
+
+---
+
+## Correction issued 2026-12-08 (gap A was wrong, and materially so)
+
+My first pass reported **1,559 class usages "bypassing the tokens"** (`text-slate-*` 1,381 ·
+`bg-slate-*` 177 · `text-white` 51). **That was wrong.** `tailwind.config.ts` aliases the whole
+slate scale onto the token scale, deliberately:
+
+```ts
+// Design tokens (globals.css). slate/white are aliased onto the zinc
+// token scale so every existing utility (text-slate-400, bg-slate-950/60,
+// border-white/10) is theme-aware in BOTH modes with zero component edits.
+```
+
+The proof is in `globals.css`: `--text-muted` is `170 184 211` in `[data-theme="dark"]` (line 238)
+and `83 97 123` in `[data-theme="light"]` (line 312). Two different values. And
+`slate.400 → rgb(var(--text-muted) / <alpha-value>)` (tailwind.config.ts:27).
+
+So **`text-slate-400` is not a hardcoded grey — it is the `--text-muted` token**, and it changes
+colour when the theme changes. There are 27 `[data-theme]` blocks and only 1 `dark:` usage in
+the whole component tree. **The design system is not bypassed. It is used, through an alias
+layer, exactly as the config comment describes.**
+
+This retracts the largest item from my recommended list and it was the one I called "the single
+highest-value change". It is not. A 1,559-class rewrite would have been enormous risk for
+approximately zero visual gain — the colours are already theme-aware. I was wrong, and the
+config comment I had not read told me so.
+
+**What remains true:** `text-slate-*` is *opaque* as a name — you cannot tell what it means
+without consulting the mapping. That is a genuine (much smaller) readability problem, not a
+theming problem, and it does not justify a mass rewrite.
 
 ---
 
