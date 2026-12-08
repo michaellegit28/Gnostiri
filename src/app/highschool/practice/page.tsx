@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ClipboardCheck, ChevronRight } from "lucide-react";
-import { EXAM_BANK, boardBySlug } from "@/lib/exam-bank";
+import { EXAM_BANK } from "@/lib/exam-bank";
 import { GSE } from "@/lib/exam-brand";
 import { CBT } from "@/lib/cbt/ui";
 
@@ -92,9 +92,4 @@ export default function PracticeBoardIndex() {
       </div>
     </main>
   );
-}
-
-/** Keeps the unused import honest if the board list is ever narrowed. */
-export function isPracticeBoard(slug: string): boolean {
-  return boardBySlug(slug) !== null;
 }
