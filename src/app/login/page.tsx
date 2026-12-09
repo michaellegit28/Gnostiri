@@ -242,15 +242,15 @@ export default function LoginPage() {
                 type="checkbox"
                 checked={accepted}
                 onChange={(e) => setAccepted(e.target.checked)}
-                className="gn-motion mt-0.5 h-5 w-5 shrink-0 rounded border-line bg-bg accent-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="gn-motion gn-hit-44 mt-0.5 h-5 w-5 shrink-0 rounded border-line bg-bg accent-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               />
               <span>
                 I agree to the{" "}
-                <Link href="/terms" className="underline underline-offset-2 transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <Link href="/terms" className="gn-hit-44 underline underline-offset-2 transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                   Terms
                 </Link>{" "}
                 and{" "}
-                <Link href="/privacy" className="underline underline-offset-2 transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <Link href="/privacy" className="gn-hit-44 underline underline-offset-2 transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                   Privacy Policy
                 </Link>
                 , including how Gnostiri stores my study progress.
