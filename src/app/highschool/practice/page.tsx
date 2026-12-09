@@ -84,7 +84,7 @@ export default function PracticeBoardIndex() {
 
         <p className="mt-8 text-xs text-subtle">
           Looking for a full timed exam?{" "}
-          <Link href="/cbt" className="text-electric-text hover:underline">
+          <Link href="/cbt" className="gn-hit-44 text-electric-text hover:underline">
             Timed CBT
           </Link>{" "}
           runs the board&rsquo;s real format and timing.

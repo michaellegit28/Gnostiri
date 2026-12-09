@@ -118,7 +118,7 @@ export default async function SettingsPage() {
           <li><kbd className="rounded border border-line-strong bg-surface-2 px-1.5 py-0.5 text-xs text-slate-300">Esc</kbd> — close menus and overlays</li>
         </ul>
       </div>
-      <Link href="/profile" className="gn-motion mt-8 inline-block rounded py-2 text-sm text-slate-400 transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <Link href="/profile" className="gn-motion mt-8 inline-flex min-h-[44px] items-center rounded py-2 text-sm text-slate-400 transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
         <span aria-hidden="true">← </span>Back to profile
       </Link>
     </main>

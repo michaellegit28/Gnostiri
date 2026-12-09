@@ -728,6 +728,25 @@ html.reduce-motion .gn-skel, html.lite-mode .gn-skel, html.lite .gn-skel { anima
    Individual components keep component-level durations; this is the floor. */
 .gn-motion { transition: transform 180ms ease-out, opacity 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out, box-shadow 180ms ease-out; }
 
+/* TAP TARGET — a visually small control that is still 44px to the finger.
+   Some targets have to stay small to look right: a breadcrumb link, a switch
+   track, a legal link in a sentence. Growing the BOX to 44px would push the
+   layout around — a 44px breadcrumb row would move every page's content
+   down — so the hit area is grown instead, with a pseudo-element that is a
+   real part of the target: clicking it clicks the control. */
+.gn-hit-44 { position: relative; }
+.gn-hit-44::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  min-width: 44px;
+  transform: translateY(-50%);
+  border-radius: inherit;
+}
+
 /* CELEBRATION — a tasteful one-shot pop for achievement reveals / badges.
    Never loops; disabled under reduced motion. */
 @keyframes gn-pop { 0% { transform: scale(0.85); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
