@@ -93,6 +93,16 @@ test("the drift moves every slice by the same amount, so the colours stay in ste
   );
 });
 
+test("the sweep runs on time since mount, not on the page's time origin", () => {
+  // The frame timestamp is absolute (milliseconds since the page's time
+  // origin). Keying the sweep to it means a slow load starts the ribbon
+  // halfway through its sweep, and scrolling it into view later picks up an
+  // arbitrary phase. The sweep has to start when the component starts.
+  assert.match(COMPONENT, /elapsed \+= dt/, "the elapsed time is accumulated");
+  assert.match(COMPONENT, /const cycle = elapsed \/ speed/, "and the cycle is built from it");
+  assert.doesNotMatch(COMPONENT, /now \/ 1000 \/ speed/, "not from the raw frame timestamp");
+});
+
 test("the fill is still real text, clipped to the glyphs", () => {
   assert.match(COMPONENT, /bg-clip-text/, "the fill is clipped to the glyphs, not an <img>");
   assert.match(COMPONENT, /data-gt-word[^>]*>\s*\{word\}/, "the words are real DOM text");

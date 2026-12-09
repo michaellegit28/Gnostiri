@@ -172,6 +172,7 @@ export default function GradientText({
     const speed = Math.max(0.2, animationSpeed);
     let raf = 0;
     let last = 0;
+    let elapsed = 0;
     let alive = true;
     let visible = true;
 
@@ -180,8 +181,13 @@ export default function GradientText({
       if (!alive) return;
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
+      elapsed += dt;
 
-      const cycle = now / 1000 / speed;
+      // The sweep runs on the time since THIS component started, not on the
+      // page's time origin: otherwise a slow load starts the ribbon halfway
+      // through its sweep, and scrolling it into view later would pick up an
+      // arbitrary phase.
+      const cycle = elapsed / speed;
       const swing = cycle % 2;
       const t = yoyo ? (swing < 1 ? swing : 2 - swing) : cycle % 1;
       paint(t * axisLengthRef.current);
@@ -205,7 +211,6 @@ export default function GradientText({
 
     paint(0);
     wake();
-
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
