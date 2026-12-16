@@ -34,7 +34,7 @@ test("every university page resolves access before it reads a course", () => {
   for (const file of PAGES) {
     const src = q(file);
 
-    const gateIndex = firstIndex(src, [/await\s+requireUniversityReader/, /await\s+getCurrentUser/]);
+    const gateIndex = firstIndex(src, [/await\s+requireUniversityReader/, /await\s+requireUniversityCourse/, /await\s+getCurrentUser/]);
     const dataIndex = firstIndex(src, [/await\s+prisma\.course\b/, /await\s+prisma\.courseLesson\b/]);
 
     assert.ok(

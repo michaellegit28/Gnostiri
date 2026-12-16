@@ -2,7 +2,7 @@ import { ExamHall } from "@/components/university/ExamHall";
 import prisma from "@/lib/db";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { requireUniversityReader } from "@/lib/university-access";
+import { requireUniversityCourse } from "@/lib/university-access";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default async function ExamPage({ params, searchParams }: PageProps) {
   const { mode } = await searchParams;
   const examMode = mode === "open" ? "open" : "timed";
 
-  await requireUniversityReader(`/university/${slug}/exams`);
+  await requireUniversityCourse(slug, `/university/${slug}/exams`);
   const course = await prisma.course.findFirst({
     where: { domain: "university", slug, isPublished: true },
     select: { id: true, title: true, code: true },

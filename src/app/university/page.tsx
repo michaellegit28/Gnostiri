@@ -1,9 +1,6 @@
-import Link from "next/link";
-import prisma from "@/lib/db";
-import { requireUniversityReader } from "@/lib/university-access";
-import { hasPremiumAccess } from "@/lib/entitlements";
-import { ArrowRight, BookOpen, GraduationCap, Notebook } from "lucide-react";
-import WaitlistForm from "@/components/university/WaitlistForm";
+import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/server-auth";
+import { resolveActiveCourseEnrollment } from "@/lib/university-course-access";
 
 export const dynamic = "force-dynamic";
 
@@ -14,230 +11,19 @@ export const metadata = {
 };
 
 /**
- * University index — the course index a student opens first.
+ * The university index is a DOOR, not a catalogue.
  *
- * Simple by design: a degree is the spine of the catalogue and is listed
- * subject by subject in teaching order (foundations → systems → clinical),
- * then the standalone foundation courses that do not belong to it. No
- * faculty grids, no marketing stack, no walls of empty cards — a course is
- * either open to study or it is not listed. Every count printed here is the
- * Prisma count computed above, never a remembered figure.
+ * A learner with an active course goes straight to it. A learner without one
+ * goes to the enrollment-choice door. The course catalogue deliberately does
+ * not render here once a course is active: "other courses are invisible" only
+ * becomes true if the index stops listing them.
  */
 export default async function UniversityIndexPage() {
-  const user = await requireUniversityReader("/university");
-  const premium = await hasPremiumAccess({ id: user.id, email: user.email });
+  const user = await getCurrentUser();
+  if (!user) redirect(`/login?next=/university`);
 
-  const courses = await prisma.course.findMany({
-    where: { domain: "university", isPublished: true },
-    include: {
-      lessons: { select: { id: true, estimatedMinutes: true } },
-      programme: { select: { name: true, degreeAwarded: true, slug: true } },
-      faculty: { select: { name: true, accent: true } },
-    },
-    orderBy: [{ level: "asc" }, { code: "asc" }, { title: "asc" }],
-  });
+  const enrollment = await resolveActiveCourseEnrollment(user.id);
+  if (!enrollment?.course) redirect("/university/choose");
 
-  // The MBBS degree is the catalogue spine: every subject seeded by the MBBS
-  // spine is attached to the MBBS programme. Anything else is a foundation
-  // course, listed after it.
-  const mbbs = courses.filter((c) => c.programmeId != null);
-  const foundation = courses.filter((c) => c.programmeId == null);
-
-  const doneMap = new Map<string, number>();
-  if (user) {
-    const done = await prisma.progress.findMany({
-      where: { userId: user.id, domain: "university", entityType: "courseLesson", status: "completed" },
-      select: { entityId: true },
-    });
-    const ids = new Set(done.map((d) => d.entityId));
-    for (const course of courses) {
-      doneMap.set(course.id, course.lessons.filter((l) => ids.has(l.id)).length);
-    }
-  }
-
-  const totalLessons = courses.reduce((sum, c) => sum + c.lessons.length, 0);
-  const degreeProgramme = mbbs[0]?.programme;
-
-  return (
-    <main className="min-h-screen bg-transparent text-slate-100">
-      <div className="mx-auto max-w-6xl px-6 py-12 md:py-16 space-y-14">
-        {/* Hero — one screen, one message */}
-        <header className="gn-aurora relative overflow-hidden rounded-3xl border border-white/10">
-          <div aria-hidden="true" className="gn-aurora-bar absolute inset-x-0 top-0 h-1.5" />
-          <div className="relative space-y-6 px-7 py-12 md:px-12 md:py-16">
-            <p className="inline-flex items-center gap-2 rounded-full border border-mod-uni-a/40 bg-mod-uni-a/10 px-3 py-1 text-xs font-semibold text-electric-text">
-              <GraduationCap className="h-4 w-4" aria-hidden />
-              Gnostiri University
-            </p>
-            <h1 className="max-w-3xl font-serif text-4xl font-bold tracking-tight md:text-6xl">
-              University
-            </h1>
-            <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-400">
-              <span className="flex items-center gap-1.5">
-                <GraduationCap className="h-3.5 w-3.5" aria-hidden /> {courses.length} course
-                {courses.length === 1 ? "" : "s"}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <BookOpen className="h-3.5 w-3.5" aria-hidden /> {totalLessons} lessons
-              </span>
-            </div>
-          </div>
-        </header>
-
-        {/* The degree — the catalogue spine */}
-        <section aria-labelledby="mbbs-heading" className="space-y-6">
-          <div className="space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-electric-text">
-              {degreeProgramme ? degreeProgramme.degreeAwarded : "The degree"}
-            </p>
-            <h2 id="mbbs-heading" className="font-serif text-3xl font-bold">
-              {degreeProgramme ? degreeProgramme.name : "Medicine & Surgery (MBBS)"}
-            </h2>
-          </div>
-
-          {mbbs.length === 0 ? (
-            <p className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 text-sm text-slate-400">
-              The degree catalogue is being prepared. Check back shortly.
-            </p>
-          ) : (
-            <ol className="space-y-3">
-              {mbbs.map((course, index) => {
-                const done = doneMap.get(course.id) ?? 0;
-                const minutes = course.lessons.reduce((s, l) => s + l.estimatedMinutes, 0);
-                return (
-                  <li key={course.id}>
-                    <Link
-                      href={`/university/${course.slug}`}
-                      className="group gn-motion gn-shadow gn-lift grid gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5 hover:border-mod-uni-a/40 hover:bg-white/[0.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary md:grid-cols-[auto_1fr_auto] md:items-center md:gap-6"
-                    >
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-mod-uni-a/30 bg-mod-uni-a/10 font-mono text-sm font-semibold text-electric-text">
-                        {course.code?.replace(/\s+\d+$/, "") ?? index + 1}
-                      </span>
-                      <span className="min-w-0">
-                          <span className="block font-serif text-lg font-bold text-slate-100 group-hover:text-electric-text">
-                          {course.title}
-                        </span>
-                        <span className="mt-1 block text-sm leading-relaxed text-slate-400">
-                          {course.department}
-                        </span>
-                        <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
-                          <span>{course.lessons.length} lessons</span>
-                          <span aria-hidden>·</span>
-                          <span>~{Math.max(1, Math.round(minutes / 60))}h</span>
-                          {course.credits != null && (
-                            <>
-                              <span aria-hidden>·</span>
-                              <span>{course.credits} credits</span>
-                            </>
-                          )}
-                        </span>
-                      </span>
-                      <span className="flex items-center gap-4">
-                        {user && (
-                          <span className="hidden w-28 sm:block">
-                            <span className="mb-1 block text-right text-[11px] text-slate-400">
-                              {done === 0 ? "Not started" : `${done} of ${course.lessons.length} done`}
-                            </span>
-                            <span
-                              className="block h-1.5 overflow-hidden rounded-full bg-slate-800"
-                              role="progressbar"
-                              aria-valuenow={course.lessons.length ? Math.round((done / course.lessons.length) * 100) : 0}
-                              aria-valuemin={0}
-                              aria-valuemax={100}
-                              aria-label={`${course.title} progress`}
-                            >
-                              <span
-                                className="block h-full rounded-full bg-mod-uni-a"
-                                style={{
-                                  width: `${course.lessons.length ? Math.round((done / course.lessons.length) * 100) : 0}%`,
-                                }}
-                              />
-                            </span>
-                          </span>
-                        )}
-                        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-electric-text">
-                          {premium ? "Open" : "Preview"}
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
-          )}
-        </section>
-
-        {/* Foundation courses — the standalone courses outside the degree */}
-        {foundation.length > 0 && (
-          <section aria-labelledby="foundation-heading" className="space-y-6">
-            <div className="space-y-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-violet-200">
-                Foundation courses
-              </p>
-              <h2 id="foundation-heading" className="font-serif text-3xl font-bold">
-                Foundation courses
-              </h2>
-            </div>
-            <ul className="grid gap-4 md:grid-cols-2">
-              {foundation.map((course) => {
-                const done = doneMap.get(course.id) ?? 0;
-                return (
-                  <li key={course.id}>
-                    <Link
-                      href={`/university/${course.slug}`}
-                      className="group gn-motion gn-shadow gn-lift flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-mod-uni-b/40 hover:bg-white/[0.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    >
-                      <span className="space-y-2">
-                        <span className="flex items-center gap-2">
-                          <Notebook className="h-4 w-4 text-violet-200" aria-hidden />
-                          <span className="font-mono text-xs tracking-[0.15em] text-violet-200">
-                            {course.code || course.department}
-                          </span>
-                        </span>
-                        <span className="block font-serif text-xl font-bold text-slate-100">
-                          {course.title}
-                        </span>
-                        {course.description && (
-                          <span className="block text-sm leading-relaxed text-slate-400 line-clamp-2">
-                            {course.description}
-                          </span>
-                        )}
-                      </span>
-                      <span className="flex items-center justify-between text-[11px] text-slate-400">
-                        <span>
-                          {course.lessons.length} lesson{course.lessons.length === 1 ? "" : "s"}
-                          {user && done > 0 ? ` · ${done} done` : ""}
-                        </span>
-                        <span className="font-semibold text-violet-200">Open →</span>
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        )}
-
-        {!premium && (
-          <aside
-            id="waitlist"
-            className="space-y-5 rounded-2xl border border-gold/30 bg-gold/[0.07] p-6 scroll-mt-24 md:p-8"
-          >
-            <div>
-              <strong className="font-serif text-xl text-amber-300">
-                {premium ? "New lessons, as they open" : "Study the whole catalogue"}
-              </strong>
-              <p className="mt-2 max-w-2xl text-sm text-slate-300">
-                {premium
-                  ? `${totalLessons} catalogue lessons are open to study. Leave an address and hear about each release.`
-                  : `Every lesson of the degree, the concept map behind it, and the competency transcript. Payments are not live yet — reserve your place instead.`}
-              </p>
-            </div>
-            <WaitlistForm />
-          </aside>
-        )}
-      </div>
-    </main>
-  );
+  redirect(`/university/${enrollment.course.slug}`);
 }
