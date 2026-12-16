@@ -76,6 +76,7 @@ const NOT_LEARNING = [
   "revalidate",                    // cache
   "study-plans",                   // notepad write
   "tutor",                         // chat turn
+  "university/enroll",            // enrollment setup, not a completed learning event
 ];
 
 const REQUIRED = POST_ROUTES.filter((r) => !NOT_LEARNING.includes(r));

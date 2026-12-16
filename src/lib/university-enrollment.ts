@@ -51,3 +51,54 @@ export function activeCourseKey(enrollment: EnrollmentRecord | null | undefined)
   if (!isEnrollmentActive(enrollment)) return null;
   return enrollment?.course?.id ?? enrollment?.course?.slug ?? null;
 }
+
+export type EnrollmentDecisionStatus = "enroll" | "already-enrolled" | "conflict" | "payment-required";
+
+export interface EnrollmentDecision {
+  allowed: boolean;
+  status: EnrollmentDecisionStatus;
+  message: string;
+}
+
+/**
+ * Whether this learner may be enrolled in the requested course.
+ *
+ * The rules are: an active course is idempotent for itself; a second
+ * different course is REFUSED until a controlled transfer workflow exists;
+ * university access is required; otherwise enrollment may proceed.
+ */
+export function evaluateEnrollmentRequest(
+  activeCourse: EnrollmentCourse | null | undefined,
+  requestedCourseSlugOrId: string,
+  hasUniversityAccess: boolean,
+): EnrollmentDecision {
+  const asActive = activeCourse
+    ? ({ id: "active", status: "active", course: activeCourse } satisfies EnrollmentRecord)
+    : null;
+
+  if (isEnrolledInCourse(asActive, requestedCourseSlugOrId)) {
+    return {
+      allowed: true,
+      status: "already-enrolled",
+      message: "This course is already active for this learner.",
+    };
+  }
+
+  if (activeCourse) {
+    return {
+      allowed: false,
+      status: "conflict",
+      message: "A controlled course transfer is required before switching courses.",
+    };
+  }
+
+  if (!hasUniversityAccess) {
+    return {
+      allowed: false,
+      status: "payment-required",
+      message: "University course access is required to enroll.",
+    };
+  }
+
+  return { allowed: true, status: "enroll", message: "This learner may enroll in this course." };
+}
