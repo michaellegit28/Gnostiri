@@ -40,7 +40,9 @@
     ".next/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    /* The UI prototype in prototype/ has its own tsconfig and dependencies. */
+    "prototype"
   ],
   "ts-node": {
     "compilerOptions": {

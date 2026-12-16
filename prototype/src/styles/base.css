@@ -1,0 +1,356 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   MERIDIAN — base and shared surfaces
+   Components are built from Tailwind utilities plus the four primitives below
+   (plate, eyebrow, hairline, skip-link). Anything more specific belongs in a
+   component, not here.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+/* MERIDIAN MATH — the ten operators that Inter, Inter Tight and JetBrains
+   Mono do not contain: → √ ∝ ≈ ≠ ≡ ≤ ≥ ⌈ ⌉. The outlines are drawn for this
+   system by tools/build-math-font.py, at the weight of Inter Regular and on
+   Inter's maths axis, with Inter's vertical metrics. unicode-range limits the
+   font to those code points, so it is fetched only by a page that uses one
+   and can never affect another character. */
+@font-face {
+  font-family: "Meridian Math";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url("../assets/meridian-math.woff2") format("woff2");
+  unicode-range: U+2192, U+221A, U+221D, U+2248, U+2260, U+2261, U+2264-2265, U+2308-2309;
+}
+
+@layer base {
+  :root {
+    --font-display: "Inter Tight Variable", "Meridian Math", "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Inter Variable", "Meridian Math", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono Variable", "Meridian Math", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  html {
+    height: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    height: 100%;
+    margin: 0;
+    background: rgb(var(--bg));
+    color: rgb(var(--text));
+    font-family: var(--font-body);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* One focus ring for the whole product: the theme's ink colour, 2px, offset.
+     It clears 3:1 on every surface by construction, so it never needs a
+     per-component colour. Never remove it; restyle the element instead. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--focus));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.35);
+    color: rgb(var(--text));
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Numerals that change in place (timers, scores, standings) must not jitter. */
+  .tabular,
+  time,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Thin, theme-aware scrollbars for the scrolling regions inside the frame. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--border-strong) / 0.6) transparent;
+  }
+}
+
+@layer components {
+  /* PLATE — the one card. A sheet with a hairline and a top-lit edge. */
+  .plate {
+    position: relative;
+    border-radius: var(--radius-md);
+    border: 1px solid rgb(var(--border));
+    background: rgb(var(--surface));
+    box-shadow: var(--shadow-plate);
+  }
+
+  .plate::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(180deg, var(--edge-light), transparent 40%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .plate-interactive {
+    transition:
+      transform var(--dur-fast) var(--ease-standard),
+      border-color var(--dur-fast) var(--ease-standard),
+      box-shadow var(--dur-fast) var(--ease-standard);
+  }
+
+  .plate-interactive:hover {
+    transform: translateY(-2px);
+    border-color: rgb(var(--border-strong) / 0.8);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .plate-interactive:active {
+    transform: translateY(0);
+  }
+
+  /* EYEBROW — the small mono label that names a section or a context. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--text-subtle));
+  }
+
+  .hairline {
+    border-top: 1px solid rgb(var(--border));
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 0.75rem;
+    top: -4rem;
+    z-index: 100;
+    border-radius: var(--radius-sm);
+    background: rgb(var(--surface-2));
+    color: rgb(var(--text));
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-overlay);
+    transition: top var(--dur-fast) var(--ease-standard);
+  }
+
+  .skip-link:focus {
+    top: 0.75rem;
+  }
+
+  /* ATMOSPHERE — the only decoration: a faint aurora and film grain behind the
+     shell. Both are removed by Lite mode. */
+  .atmosphere {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .atmosphere::before {
+    content: "";
+    position: absolute;
+    inset: -10% -10% auto -10%;
+    height: 62%;
+    background:
+      radial-gradient(55% 70% at 18% 0%, var(--aurora-a), transparent 72%),
+      radial-gradient(45% 60% at 88% 0%, var(--aurora-b), transparent 72%);
+  }
+
+  .atmosphere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* OVERLAY MOTION — a dialog slides up as a sheet on a phone and fades up when
+     it is centred; a side sheet slides in from the edge. The choice follows the
+     frame's width, like the layout itself. */
+  .dialog-panel,
+  .sheet-panel {
+    animation: sheet-up var(--dur-base) var(--ease-emphasized) both;
+  }
+
+  @container (min-width: 48rem) {
+    .dialog-panel {
+      animation-name: fade-up;
+    }
+
+    .sheet-panel {
+      animation-name: panel-in;
+    }
+  }
+
+  /* READING — long-form text (lessons, topics, library excerpts). */
+  .prose-meridian {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: rgb(var(--text));
+  }
+
+  .prose-meridian p + p {
+    margin-top: 1rem;
+  }
+
+  .prose-meridian ul,
+  .prose-meridian ol {
+    margin: 1rem 0;
+    padding-left: 1.375rem;
+  }
+
+  .prose-meridian ul {
+    list-style: disc;
+  }
+
+  .prose-meridian ol {
+    list-style: decimal;
+  }
+
+  .prose-meridian li + li {
+    margin-top: 0.4rem;
+  }
+
+  .prose-meridian li::marker {
+    color: rgb(var(--text-subtle));
+  }
+
+  .prose-meridian strong {
+    font-weight: 600;
+    color: rgb(var(--text));
+  }
+
+  .prose-meridian code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    border-radius: var(--radius-xs);
+    background: rgb(var(--surface-2));
+    padding: 0.1em 0.35em;
+  }
+
+  /* An exponent inside a code chip sits lower, so that it stays on the chip. */
+  .prose-meridian code sup {
+    top: -0.3em;
+  }
+}
+
+/* ── Keyframes ──────────────────────────────────────────────────────────────
+   Named here as well as in the Tailwind config so that component classes (the
+   overlay panels above) can use them without a utility.                        */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Lite mode ──────────────────────────────────────────────────────────────
+   For low-end devices and for anyone who finds blur and grain distracting.
+   Removes every backdrop filter, the atmosphere, and the glow shadows.        */
+[data-lite="true"] .atmosphere,
+[data-lite="true"] .plate::before {
+  display: none;
+}
+
+[data-lite="true"] * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+[data-lite="true"] .plate,
+[data-lite="true"] .plate-interactive:hover {
+  box-shadow: none;
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────────────────
+   Two triggers, one result: the OS setting (prefers-reduced-motion) and the
+   in-app "Reduce motion" switch (data-motion="reduced"). Movement stops;
+   meaning is never carried by animation alone.                                */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .plate-interactive:hover,
+  .plate-interactive:active {
+    transform: none;
+  }
+}
+
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+[data-motion="reduced"] .plate-interactive:hover,
+[data-motion="reduced"] .plate-interactive:active {
+  transform: none;
+}
