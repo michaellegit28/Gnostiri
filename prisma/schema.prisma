@@ -44,6 +44,7 @@ model User {
   studyPlans     StudyPlan[]
   paperAttempts  PaperAttempt[]
   enrollments    Enrollment[]
+  courseEnrollments CourseEnrollment[]
   conceptMastery ConceptMastery[]
   skillAttempts  SkillStationAttempt[]
   transcripts    CompetencyTranscript[]
@@ -487,6 +488,7 @@ model Course {
   certificates Certificate[]
   questions   CourseQuestion[]
   quizAttempts CourseQuizAttempt[]
+  courseEnrollments CourseEnrollment[]
   @@unique([domain, slug])
 
   // --- Phase 0 academic identity ---
@@ -715,6 +717,25 @@ model Enrollment {
   @@unique([userId, programmeId])
   @@index([userId])
   @@index([programmeId])
+}
+
+// A student's enrolled COURSE — the university course-specific environment.
+// This is not a "favourite" or a progress row: it is the door. The database
+// enforces ONE ACTIVE enrollment per user (see the partial unique index in the
+// migration), so "other courses are invisible" is a server fact, not a UI
+// decision. Ended rows are retained as history; they never grant access.
+model CourseEnrollment {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId  String
+  course    Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  status    String    @default("active") // 'active' | 'transferred' | 'withdrawn'
+  startedAt DateTime  @default(now())
+  endedAt   DateTime?
+  @@unique([userId, courseId])
+  @@index([userId])
+  @@index([courseId])
 }
 
 // Official benchmark a programme maps to (NUC BMAS, MDCN, GMC/WFME, COREN...).
