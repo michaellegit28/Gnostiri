@@ -1,5 +1,9 @@
 import prisma from "@/lib/db";
-import { type EnrollmentRecord } from "@/lib/university-enrollment";
+import {
+  evaluateCourseAccess,
+  type CourseAccessDecision,
+  type EnrollmentRecord,
+} from "@/lib/university-enrollment";
 
 /**
  * University course access — the DB-backed resolver.
@@ -43,4 +47,23 @@ export async function resolveActiveCourse(userId: string) {
   const enrollment = (await resolveActiveCourseEnrollment(userId)) as EnrollmentRecord | null;
   if (!enrollment || !enrollment.course) return null;
   return enrollment.course;
+}
+
+type ActiveEnrollment = NonNullable<Awaited<ReturnType<typeof resolveActiveCourseEnrollment>>>;
+
+export interface UniversityCourseAccessResult extends CourseAccessDecision {
+  enrollment: ActiveEnrollment | null;
+}
+
+/**
+ * One reusable seam for every university API route: resolve the caller's active
+ * enrollment, then compare it to the requested course id.
+ */
+export async function universityCourseAccess(
+  userId: string,
+  requestedCourseId: string,
+): Promise<UniversityCourseAccessResult> {
+  const enrollment = await resolveActiveCourseEnrollment(userId);
+  const decision = evaluateCourseAccess(enrollment?.course?.id ?? null, requestedCourseId);
+  return { ...decision, enrollment };
 }
