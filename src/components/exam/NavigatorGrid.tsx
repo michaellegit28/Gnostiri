@@ -1,9 +1,13 @@
 "use client";
 
-import { Flag } from "lucide-react";
+import { Bookmark } from "lucide-react";
 
 // NavigatorGrid — question navigator 1..N for the practice runner.
 // States never color-alone: every cell's aria-label carries its state text.
+//
+// The mark icon is a Bookmark, the same one OptionCard and the CBT runner
+// use for "mark for review" — one symbol for one meaning across the exam
+// surface.
 
 type NavigatorGridProps = {
   total: number;
@@ -51,7 +55,7 @@ export default function NavigatorGrid({
           >
             {i + 1}
             {flagged[i] === true && (
-              <Flag aria-hidden="true" className="ml-0.5 h-3 w-3" />
+              <Bookmark aria-hidden="true" className="ml-0.5 h-3 w-3" fill="currentColor" />
             )}
           </button>
         );

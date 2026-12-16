@@ -64,6 +64,7 @@ const NOT_LEARNING = [
   "payments/checkout",
   "payments/webhook/[provider]",
   "practice/ai-mark",              // marking helper, no attempt row
+  "practice/mark",                 // review-mark toggle, not a completion
   "practice/draft",                // draft save
   "practice/section/start",        // section start
   "practice/session",              // create a session

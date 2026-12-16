@@ -20,6 +20,7 @@ import {
 import ExamTimer from "@/components/exam/ExamTimer";
 import NavigatorGrid from "@/components/exam/NavigatorGrid";
 import OptionCard from "@/components/exam/OptionCard";
+import MarkForReviewButton from "@/components/exam/MarkForReviewButton";
 import QuestionFigure from "@/components/exam/QuestionFigure";
 
 interface Question {
@@ -137,6 +138,9 @@ export default function PracticeRunner({
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, Record<string, string | null>>>({});
   const [reveals, setReveals] = useState<Record<string, Reveal>>({});
+  // Mark for review. Keyed by question id, and persisted server-side with the
+  // attempt's answers, so the flag survives a reload.
+  const [marked, setMarked] = useState<Record<string, boolean>>({});
   // Reveal discipline: AFTER SUBMIT by default (exam-honest — no peeking),
   // switchable to instant for revision sessions (study mode).
   const [revealMode, setRevealMode] = useState<"submit" | "instant">("submit");
@@ -278,6 +282,40 @@ export default function PracticeRunner({
       ...prev,
       [section.sectionId]: { ...(prev[section.sectionId] ?? {}), [qid]: value },
     }));
+  }
+
+  /**
+   * Toggle the "mark for review" flag on a question.
+   *
+   * The flag is saved immediately, not at the end of the section: a learner
+   * who flags a question and then closes the tab must not lose the flag. The
+   * local state flips first so the control feels instant, and a failed save
+   * rolls it back rather than leaving the screen lying about what is stored.
+   */
+  async function toggleMark(questionId: string) {
+    if (!sessionId || !section) return;
+    const next = !(marked[questionId] === true);
+    setMarked((prev) => ({ ...prev, [questionId]: next }));
+    try {
+      const res = await fetch("/api/practice/mark", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionId,
+          sectionId: section.sectionId,
+          questionId,
+          marked: next,
+        }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        setMarked((prev) => ({ ...prev, [questionId]: !next }));
+        setError(data?.error || "Could not save the review mark");
+      }
+    } catch {
+      setMarked((prev) => ({ ...prev, [questionId]: !next }));
+      setError("Could not save the review mark — check your connection");
+    }
   }
 
   async function completeSection() {
@@ -473,7 +511,7 @@ export default function PracticeRunner({
             total={section.questions.length}
             current={questionIndex}
             answered={section.questions.map((q) => (sectionAnswers[q.id] ?? "") !== "")}
-            flagged={section.questions.map(() => false)}
+            flagged={section.questions.map((q) => marked[q.id] === true)}
             onSelect={(i) => setQuestionIndex(i)}
           />
 
@@ -502,6 +540,16 @@ export default function PracticeRunner({
 
             {section.questionType === "MCQ" ? (
               <div className="space-y-2">
+                {/* ONE review mark for the whole question, beside the options —
+                    never one per option. */}
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-xs text-slate-400">Mark it to come back during review.</p>
+                  <MarkForReviewButton
+                    questionNumber={questionIndex + 1}
+                    marked={marked[question.id] === true}
+                    onToggle={() => void toggleMark(question.id)}
+                  />
+                </div>
                 {question.options.map((option, oi) => {
                   const reveal = reveals[question.id];
                   const picked = sectionAnswers[question.id] === option;
