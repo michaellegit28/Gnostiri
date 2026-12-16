@@ -1,21 +1,26 @@
 /**
- * Gnostiri marks — three authored directions, one deployed.
+ * Gnostiri marks — one image mark, deployed, and three vector alternates.
  *
- * Hand-authored vector, for the reasons a generated image cannot serve: a mark
- * must stay crisp at 16px in a browser tab, recolour with the live theme, and
- * sit in one file with no raster payload. Every direction here is built from
- * the same idea family and the same brass-gold scale as the app palette
- * (src/components/brand/brand-constants.ts).
+ * The deployed mark is an image: the black hole, cut from one master by
+ * tools/build-brand-assets.mjs and seated on a dark tile so it reads on every
+ * ground. An image cannot be recoloured by the theme or scaled from a path, so
+ * it ships in two optical sizes — a tight crop for the 16–48px the app renders
+ * and the full crop above that — and the tab and app icons are rendered from
+ * the same master.
+ *
+ * The three vector directions stay as alternates. They were the deployed
+ * identity until 2026-12-16, and they are why this file is a catalogue at all:
+ * /brand renders every direction at real sizes, and one constant moves the
+ * product between them. Each is built from the same idea family and the same
+ * brass-gold scale as the app palette (brand-constants.ts).
  *
  *   A · TERMINAL — a solid G with a round terminal, and the spark of
  *     understanding at its open shoulder. Solid fills survive small sizes
  *     where strokes do not; the spark is the distinctive silhouette.
- *     Deployed by default.
  *   B · LEVELS — three ascending bars, the shortest at the bottom.
  *     The product's actual loop: study, practise, prove.
  *   C · CODEX — an open book with the spark of understanding above it.
- *
- * /brand renders all three at real sizes so the choice is made by looking.
+ *   D · ACCRETION — the image. Deployed.
  */
 
 import { BRAND_GOLD, BRAND_GOLD_LIGHT, BRAND_NAVY } from "./brand-constants";
@@ -104,8 +109,29 @@ export function CodexMark({ size = 32, className }: { size?: number | string; cl
   );
 }
 
+/* ── D · ACCRETION ────────────────────────────────────────────────────────── */
+/**
+ * The deployed mark: the black hole image on its tile. It is a raster, so it
+ * has no path to scale — the two optical sizes are rendered from the master
+ * (tools/build-brand-assets.mjs) and chosen here by the size the caller asks
+ * for. The tile is what lets one image serve both grounds: the glow reads on
+ * the dark themes, and on the light ones the tile carries it.
+ */
+const ACCRETION_SMALL = "/logo/gnostiri-mark-small.webp";
+const ACCRETION_LARGE = "/logo/gnostiri-mark.webp";
+
+export function AccretionMark({ size = 32, className }: { size?: number | string; className?: string }) {
+  const src = typeof size === "number" && size > 48 ? ACCRETION_LARGE : ACCRETION_SMALL;
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" role="img" aria-label="Gnostiri" className={`shrink-0 ${className ?? ""}`}>
+      <image href={src} x="0" y="0" width="48" height="48" />
+    </svg>
+  );
+}
+
 /** Every direction, so the picker and the preview render the same source. */
 export const MARKS = {
+  accretion: { component: AccretionMark, name: "Accretion", note: "The black hole image on its tile. A tight crop serves the 16–48px the app renders; the full crop serves anything larger." },
   terminal: { component: TerminalMark, name: "Terminal", note: "A solid G with a round terminal and the spark of understanding at its open shoulder. Solid fills stay legible at 16px where strokes do not." },
   levels: { component: LevelsMark, name: "Levels", note: "Three ascending bars — study, practise, prove — with the top one lifting off the stack." },
   codex: { component: CodexMark, name: "Codex", note: "An open book with the spark of understanding above it." },
@@ -113,8 +139,11 @@ export const MARKS = {
 
 export type MarkId = keyof typeof MARKS;
 
-/** The deployed mark. One constant moves the whole product's identity. */
-export const ACTIVE_MARK: MarkId = "terminal";
+/**
+ * The deployed mark. One constant moves every surface that renders ActiveMark;
+ * the tab and app icons are rendered from the same master, not from here.
+ */
+export const ACTIVE_MARK: MarkId = "accretion";
 
 export function ActiveMark({ size = 32, className }: { size?: number | string; className?: string }) {
   const Mark = MARKS[ACTIVE_MARK].component;

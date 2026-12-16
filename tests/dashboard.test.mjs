@@ -49,16 +49,18 @@ test("the study hub is a dedicated route carrying the lane doors and the tools",
   assert.match(grid, /min-h-\[132px\]/, "cards keep generous touch targets");
 });
 
-test("the logo mark is an SVG that carries the refined gold and stays simple", () => {
-  // the mark moved to ./marks (three authored directions); the guarantees are
-  // the same — inline SVG, the shared token, the gradient, and few enough
-  // paths to survive a 16px tab
+test("the deployed mark is the image, and the vector alternates stay simple", () => {
+  // the deployed mark is a raster on a tile, cut from one master by
+  // tools/build-brand-assets.mjs; the three vector directions stay as
+  // alternates and keep their guarantees — inline SVG, the shared token, the
+  // gradient, and few enough paths to survive a 16px tab
   const marks = q("src/components/brand/marks.tsx");
-  assert.match(marks, /<svg/, "inline SVG, crisp at any size");
+  assert.match(marks, /export const ACTIVE_MARK: MarkId = "accretion";/, "the image mark is deployed");
+  assert.match(marks, /<image href=\{src\}/, "and it is the image itself, not a redraw of it");
+  assert.match(marks, /<svg/, "the alternates are inline SVG, crisp at any size");
   assert.match(marks, /BRAND_GOLD\b/, "the refined brass gold comes from the shared token");
-  assert.match(marks, /linearGradient/, "the mark carries the brand gradient");
+  assert.match(marks, /linearGradient/, "the alternates carry the brand gradient");
   assert.ok((marks.match(/<path/g) ?? []).length <= 12, "no fine detail that dies at 16px");
-  // and every direction is authored, none of them raster or an <img>
   for (const dir of ["Terminal", "Levels", "Codex"]) {
     assert.match(marks, new RegExp(`export function ${dir}Mark`), `${dir} is authored`);
   }

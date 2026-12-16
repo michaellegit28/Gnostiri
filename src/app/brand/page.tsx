@@ -6,17 +6,20 @@ import GlowPanel from "@/components/ui/GlowPanel";
 
 export const metadata = {
   title: "Brand — Gnostiri",
-  description: "The Gnostiri mark: three authored directions, at the sizes they are actually used.",
+  description: "The Gnostiri mark: the deployed image and its vector alternates, at the sizes they are actually used.",
 };
 
 /**
  * Brand — the mark at its real sizes, in both themes, plus what the choice
  * actually means. A logo is a taste decision, so this page exists to make it
  * with your eyes: every direction at 16 (a tab), 24, 32, 48 and 96 (a hero),
- * on the dark and the light ground, with the favicon geometry beside it.
+ * on the dark and the light ground.
  *
  * The deployed mark is one constant in marks.tsx — switching is a one-word
- * change and a redeploy, so nothing here is a commitment.
+ * change and a redeploy, so nothing here is a commitment. The image direction
+ * is the exception in one respect: its tab and app icons are rendered from the
+ * master (tools/build-brand-assets.mjs), so they follow the image, not the
+ * constant.
  */
 
 const SIZES = [16, 24, 32, 48, 96];
@@ -36,8 +39,9 @@ export default function BrandPage() {
         </GradientText>
       </h1>
       <p className="mt-4 max-w-xl text-muted">
-        Three authored directions, hand-built as vector so they stay crisp in a 16px browser tab and recolour with the
-        live theme. <strong className="text-ink">{MARKS[ACTIVE_MARK].name}</strong> is deployed today.
+        The deployed mark is the black hole image, seated on a dark tile so it reads on every ground. Three
+        hand-built vector directions stay as alternates. <strong className="text-ink">{MARKS[ACTIVE_MARK].name}</strong>{" "}
+        is deployed today.
       </p>
 
       <div className="mt-10 space-y-8">
@@ -99,7 +103,9 @@ export default function BrandPage() {
         <p className="mt-1 text-sm text-muted">
           One constant — <code className="rounded bg-bg px-1.5 py-0.5 text-xs">ACTIVE_MARK</code> in{" "}
           <code className="rounded bg-bg px-1.5 py-0.5 text-xs">src/components/brand/marks.tsx</code> — moves the header,
-          the favicon, the login page and every surface at once. Nothing else in the app knows the mark&apos;s name.
+          the login page and every surface at once. The tab and app icons are rendered from the image&apos;s master by{" "}
+          <code className="rounded bg-bg px-1.5 py-0.5 text-xs">tools/build-brand-assets.mjs</code>, so they follow the
+          image rather than the constant.
         </p>
         <Link href="/settings" className="gn-motion mt-4 inline-flex min-h-[44px] items-center rounded-xl border border-line px-4 text-sm font-semibold text-ink transition-colors hover:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           Back to settings

@@ -61,28 +61,49 @@ test("the picture reaches every signed-in surface without a new endpoint", () =>
   assert.match(shell, /user\.user_metadata\?\.avatar_url/, "reading the metadata the upload wrote");
 });
 
-test("three authored marks, one deployed, and one constant moves the whole product", () => {
+test("one image mark and three vector alternates, one deployed, and one constant moves the whole product", () => {
   const marks = q(MARKS);
   for (const dir of ["Terminal", "Levels", "Codex"]) {
     assert.match(marks, new RegExp(`export function ${dir}Mark`), `${dir} is authored`);
   }
-  assert.match(marks, /export const ACTIVE_MARK: MarkId = "terminal";/, "Terminal is deployed");
+  assert.match(marks, /export function AccretionMark/, "the image mark is authored");
+  assert.match(marks, /export const ACTIVE_MARK: MarkId = "accretion";/, "Accretion is deployed");
   assert.match(marks, /export function ActiveMark/, "and it resolves through one function");
-  // solid fills, not thin strokes: a 16px tab is the floor, not the hero
-  assert.match(marks, /fillRule="evenodd"/, "the deployed mark is drawn solid");
+  // the deployed mark is a raster, so it has no path to scale: it must be the
+  // image itself, and it must ship a tight crop for the 16px tab
+  assert.match(marks, /<image href=\{src\}/, "the deployed mark is the image, not a redraw of it");
+  assert.match(marks, /gnostiri-mark-small\.webp/, "and a tight crop serves the 16px tab");
+  // the vector alternates stay solid fills, not thin strokes
+  assert.match(marks, /fillRule="evenodd"/, "the vector alternates are drawn solid");
   assert.ok(!/strokeWidth="5"/.test(marks), "no thin-stroke mark that dies at 16px");
   // and every caller still imports from one place
   assert.match(q(LOGO), /export \{ MARKS, ACTIVE_MARK, MARK_INK, type MarkId \} from "\.\/marks";/, "Logo stays the import surface");
 });
 
 test("the icon and the component are the same mark (they used to disagree)", () => {
-  const icon = q("public/icon.svg");
-  assert.match(icon, /fill-rule="evenodd"/, "the shipped icon uses the same solid geometry");
-  assert.match(icon, /#F5A623/, "the same brand gold");
-  // the beaked terminal is the distinctive move; it must appear in both
-  assert.match(icon, /M37\.5 14\.2a3\.4 3\.4/, "the beak is in the icon");
+  // public/icon.svg once drew a different design from the component. The icons
+  // are now rendered from the mark's master by tools/build-brand-assets.mjs, so
+  // the contract is the files themselves: PNGs of the declared size, a component
+  // that points at assets that exist, and a tab that points at the rendered icon.
+  const pngSize = (rel) => {
+    const buf = readFileSync(join(ROOT, rel));
+    assert.equal(buf.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `${rel} is a PNG`);
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  };
+  assert.deepEqual(pngSize("public/icon-32.png"), { width: 32, height: 32 }, "the tab icon is 32px");
+  assert.deepEqual(pngSize("public/icon-192.png"), { width: 192, height: 192 }, "the installed icon is 192px");
+  assert.deepEqual(pngSize("public/icon-512.png"), { width: 512, height: 512 }, "and 512px");
+  assert.deepEqual(pngSize("public/icon-maskable-512.png"), { width: 512, height: 512 }, "the maskable icon is 512px");
+  assert.deepEqual(pngSize("public/apple-touch-icon.png"), { width: 180, height: 180 }, "the Apple touch icon is 180px");
   const marks = q(MARKS);
-  assert.match(marks, /M37\.5 14\.2a3\.4 3\.4/, "and in the component");
+  const sources = [...new Set(marks.match(/\/logo\/gnostiri-mark[\w-]*\.webp/g) ?? [])];
+  assert.equal(sources.length, 2, "the component draws the two optical sizes of one image");
+  for (const src of sources) {
+    const buf = readFileSync(join(ROOT, "public" + src));
+    assert.equal(buf.subarray(0, 4).toString("ascii"), "RIFF", `${src} exists`);
+    assert.equal(buf.subarray(8, 12).toString("ascii"), "WEBP", `${src} is a WebP`);
+  }
+  assert.match(q("src/app/layout.tsx"), /url: "\/icon-32\.png"/, "the tab points at the rendered icon");
 });
 
 test("the product has ONE mark — the logo system can't draw a second one", () => {
@@ -108,7 +129,7 @@ test("the product has ONE mark — the logo system can't draw a second one", () 
 test("a caller may size the mark by CSS class, not only by number", () => {
   const marks = q(MARKS);
   // every mark, and the ActiveMark wrapper that feeds them
-  for (const fn of ["TerminalMark", "LevelsMark", "CodexMark", "ActiveMark"]) {
+  for (const fn of ["TerminalMark", "LevelsMark", "CodexMark", "AccretionMark", "ActiveMark"]) {
     assert.match(marks, new RegExp(`export function ${fn}\\(\\{ size = 32, className \\}: \\{ size\\?: number \\| string;`), `${fn} accepts a CSS length`);
   }
   // and the SVG width/height pass the value straight through
