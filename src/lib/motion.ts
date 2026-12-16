@@ -4,16 +4,20 @@ import { useEffect, useState } from "react";
 
 /**
  * Whether motion is allowed right now — the app's own switch, not the OS's
- * alone. Three things can turn motion off, and all three must be respected:
+ * alone. Four things can turn motion off, and all four must be respected:
  *
  *   1. `prefers-reduced-motion: reduce` (the OS, and the a11y floor)
- *   2. `html.lite-mode` (the app's explicit Lite Mode toggle — globals.css
- *      already silences CSS animations with it, but canvas/rAF loops are JS
- *      and need this check)
- *   3. a small-screen / low-power device we cannot detect from CSS at all
+ *   2. `html.reduce-motion` (the app's Reduce Motion setting — globals.css
+ *      silences CSS animations with it, but canvas/rAF loops are JS and need
+ *      this check)
+ *   3. `html.lite-mode` (the app's explicit Lite Mode toggle)
+ *   4. `html.lite` (the footer's shorter alias for the same choice)
  *
  * React Bits components ship with their own reduced-motion guards (21 of the
- * 34 we took have one); this hook is what lets them ALSO honour Lite Mode.
+ * 34 we took have one); this hook is what lets them ALSO honour the app's own
+ * switches. Missing `reduce-motion` here was a real defect: the Settings
+ * switch turned the CSS animations off but left the JS rAF loops — the
+ * hero's border glow — running.
  */
 export function useMotionOK(): boolean {
   const [ok, setOk] = useState(true);
@@ -23,8 +27,12 @@ export function useMotionOK(): boolean {
       const reduced =
         typeof window.matchMedia === "function" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const lite = document.documentElement.classList.contains("lite-mode");
-      setOk(!reduced && !lite);
+      const root = document.documentElement;
+      const appOff =
+        root.classList.contains("reduce-motion") ||
+        root.classList.contains("lite-mode") ||
+        root.classList.contains("lite");
+      setOk(!reduced && !appOff);
     };
     read();
     const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");

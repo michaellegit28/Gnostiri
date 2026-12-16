@@ -108,8 +108,10 @@ test("auth callback only redirects to same-site relative paths (no open redirect
 // ─── 4. secret-guarded admin tools stay guarded and fail-closed ───────────────
 
 test("secret-guarded tools fail CLOSED when the secret is unset", () => {
-  // `authorized()` requires BOTH a supplied secret AND a configured env secret,
+  // `hasOpsSecret` requires BOTH a supplied secret AND a configured env secret,
   // so an unset REVALIDATE_SECRET returns false for everyone — never a bypass.
+  // Routes must use that canonical helper rather than re-implementing a
+  // comparison (which historically drifted into URL secrets and === compares).
   const guarded = [
     "src/app/api/revalidate/route.ts",
     "src/app/api/admin/launch-tokens/generate/route.ts",
@@ -119,10 +121,22 @@ test("secret-guarded tools fail CLOSED when the secret is unset", () => {
     const src = read(path);
     assert.match(
       src,
-      /secret\s*&&\s*process\.env\.REVALIDATE_SECRET\s*&&/,
-      `${path} must require both a supplied secret and a configured REVALIDATE_SECRET (fail-closed)`,
+      /hasAdminOrOpsSecret\(/,
+      `${path} must authorize through the canonical fail-closed ops helper`,
     );
   }
+
+  const helper = read("src/lib/ops-secret.ts");
+  assert.match(
+    helper,
+    /const expected = process\.env\.REVALIDATE_SECRET/,
+    "the helper must read the configured secret",
+  );
+  assert.match(
+    helper,
+    /if \(!expected \|\| !supplied\) return false/,
+    "an unset secret or missing credential must fail closed",
+  );
 });
 
 test("payments webhook verifies the provider signature with a constant-time compare", () => {

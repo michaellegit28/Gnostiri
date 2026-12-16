@@ -146,22 +146,22 @@ export default async function LibraryPage({
             name="q"
             defaultValue={q}
             placeholder="Search by title…"
-            className="min-w-[12rem] flex-1 rounded-lg border border-line bg-bg px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-primary focus:outline-none"
+            className="min-h-[44px] min-w-[12rem] flex-1 rounded-lg border border-line bg-bg px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-primary focus:outline-none"
           />
           <input
             name="subject"
             defaultValue={subject}
             placeholder="Subject slug (e.g. biology)"
-            className="min-w-[10rem] rounded-lg border border-line bg-bg px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-primary focus:outline-none"
+            className="min-h-[44px] min-w-[10rem] rounded-lg border border-line bg-bg px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-primary focus:outline-none"
           />
           <button
             type="submit"
-            className="gn-motion rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]"
+            className="gn-motion min-h-[44px] rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]"
           >
             Search
           </button>
           {(q || subject) && (
-            <Link href="/library" className="gn-motion rounded text-sm text-cyan-300 underline-offset-2 hover:underline">
+            <Link href="/library" className="gn-motion gn-hit-44 rounded text-sm text-cyan-300 underline-offset-2 hover:underline">
               Clear filters
             </Link>
           )}

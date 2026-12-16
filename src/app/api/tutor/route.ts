@@ -70,7 +70,17 @@ async function incrementDaily(userId: string, domain: AppDomain) {
     body: JSON.stringify([["INCR", key], ["EXPIRE", key, 90000]]),
     cache: "no-store",
   });
-  if (!response.ok) return 0;
+  if (!response.ok) {
+    // Fail open — availability matters more than the cap — but never silently.
+    // A rotated or wrong credential lands here, and a bare `return 0` disables
+    // the free-tier cap invisibly: every learner is told `remaining: 5` forever
+    // and nobody is told anything is wrong. GET /api/health/auth reports
+    // `checks.upstash` so this is observable without reading logs.
+    console.error(
+      `[tutor-limiter] Upstash answered ${response.status} for the daily counter — the free-tier cap is NOT enforced`
+    );
+    return 0;
+  }
   const result = await response.json();
   return Number(result?.[0]?.result || 0);
 }
@@ -82,7 +92,12 @@ async function getDailyCount(userId: string, domain: AppDomain) {
   const date = new Date().toISOString().slice(0, 10);
   const key = `tutor:${userId}:${domain}:${date}`;
   const response = await fetch(`${url}/get/${encodeURIComponent(key)}`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
-  if (!response.ok) return 0;
+  if (!response.ok) {
+    console.error(
+      `[tutor-limiter] Upstash answered ${response.status} for the daily count read — the remaining-quota figure may be wrong`
+    );
+    return 0;
+  }
   const result = await response.json();
   return Number(result.result || 0);
 }

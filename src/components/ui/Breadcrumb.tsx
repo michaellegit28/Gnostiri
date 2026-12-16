@@ -32,7 +32,7 @@ export default function Breadcrumb({ items }: { items: Crumb[] }) {
             ) : (
               <Link
                 href={item.href}
-                className="transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="gn-hit-44 transition-colors hover:text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 {item.label}
               </Link>

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
-import { ChevronRight, Target, ExternalLink, CheckCircle2, XCircle } from "lucide-react";
+import { Bookmark, ChevronRight, Target, ExternalLink, CheckCircle2, XCircle } from "lucide-react";
 import { paperUrl } from "@/lib/papers";
 import { resolvePaper } from "@/lib/papers-resolve";
 
@@ -47,9 +47,15 @@ export default async function PaperReviewPage({ params }: ReviewPageProps) {
   }
 
   const answerByQuestion = new Map<string, string | null>();
+  const reviewedByQuestion = new Map<string, boolean>();
   if (latestAttempt && Array.isArray(latestAttempt.answers)) {
-    for (const entry of latestAttempt.answers as { questionId?: string; selectedAnswer?: string | null }[]) {
+    for (const entry of latestAttempt.answers as {
+      questionId?: string;
+      selectedAnswer?: string | null;
+      reviewed?: boolean;
+    }[]) {
       answerByQuestion.set(String(entry.questionId), entry.selectedAnswer ?? null);
+      reviewedByQuestion.set(String(entry.questionId), entry.reviewed === true);
     }
   }
 
@@ -129,10 +135,18 @@ export default async function PaperReviewPage({ params }: ReviewPageProps) {
                       <span className="text-slate-400 font-serif mr-2">Q{index + 1}.</span>
                       {question.questionText}
                     </h2>
-                    <span className="shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 bg-slate-800/80 px-2.5 py-1 rounded-md border border-slate-700/50">
-                      <Target className="w-3.5 h-3.5 text-electric-text" />
-                      {question.marks} mark{question.marks === 1 ? "" : "s"}
-                    </span>
+                    <div className="shrink-0 flex items-center gap-2">
+                      {reviewedByQuestion.get(question.id) && (
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-text bg-gold/15 px-2.5 py-1 rounded-md border border-gold/60">
+                          <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
+                          You marked this for review
+                        </span>
+                      )}
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 bg-slate-800/80 px-2.5 py-1 rounded-md border border-slate-700/50">
+                        <Target className="w-3.5 h-3.5 text-electric-text" />
+                        {question.marks} mark{question.marks === 1 ? "" : "s"}
+                      </span>
+                    </div>
                   </div>
                   <ul className="space-y-2">
                     {options.map((option) => (

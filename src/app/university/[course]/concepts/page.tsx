@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import prisma from "@/lib/db";
+import { requireUniversityReader } from "@/lib/university-access";
 import ConceptSpine from "@/components/university/ConceptSpine";
 import { ArrowLeft, Brain } from "lucide-react";
 
@@ -12,6 +13,7 @@ export const metadata = {
 };
 
 export default async function ConceptMapPage({ params }: { params: { course: string } }) {
+  await requireUniversityReader(`/university/${params.course}/concepts`);
   const course = await prisma.course.findFirst({
     where: { slug: params.course, domain: "university", isPublished: true },
     include: {

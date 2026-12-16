@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import prisma from "@/lib/db";
-import { getCurrentUser } from "@/lib/server-auth";
+import { requireUniversityReader } from "@/lib/university-access";
 import LessonRenderer from "@/components/university/LessonRenderer";
 import AddToRevision from "@/components/university/AddToRevision";
 import ContentReportTab from "@/components/ContentReportTab";
@@ -23,6 +23,9 @@ interface PageProps {
 
 export default async function LessonPage({ params }: PageProps) {
   const { course: courseSlug, lesson: lessonId } = await params;
+
+  // The lesson body must never be fetched before the caller is known.
+  const user = await requireUniversityReader(`/university/${courseSlug}/lessons/${lessonId}`);
 
   const course = await prisma.course.findFirst({
     where: { slug: courseSlug, domain: "university", isPublished: true },
@@ -81,7 +84,6 @@ export default async function LessonPage({ params }: PageProps) {
   const prevLabel = prevInModule ? "Previous lesson" : prevModuleGroup ? "Previous module" : null;
   const prevSub = prevInModule ? prevInModule.title : prevModuleGroup ? prevModuleGroup.title : null;
 
-  const user = await getCurrentUser();
   const conceptId = concept?.id;
   const completed = user
     ? await prisma.progress.findMany({

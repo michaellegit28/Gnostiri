@@ -4,7 +4,7 @@ import { presetFor } from "@/lib/cbt/config";
 import { buildCbtSession } from "@/lib/cbt/session";
 import { rememberBoard } from "@/lib/cbt/remember-board";
 import { getCurrentUser } from "@/lib/server-auth";
-import { CBT } from "@/lib/cbt/ui";
+import { CBT, sittingErrorCopy } from "@/lib/cbt/ui";
 import ExamRunner from "@/components/cbt/ExamRunner";
 
 export const dynamic = "force-dynamic";
@@ -34,12 +34,21 @@ export default async function CbtSessionPage({ searchParams }: SessionPageProps)
   }
 
   if (!result.ok) {
+    // The builder speaks in codes; the learner needs to know what to do next.
+    // These strings were rendered verbatim as a sentence — a learner landing
+    // here without subjects was told "subjects required for practice."
+    const copy = sittingErrorCopy(result.error, mode);
     return (
       <main className="min-h-screen bg-transparent text-slate-100">
         <div className="mx-auto max-w-2xl px-4 py-16 text-center md:px-6">
-          <h1 className={`${CBT.heading} text-2xl md:text-4xl`}>This sitting can&#39;t be built yet</h1>
-          <p className={`mx-auto mt-3 max-w-md text-sm ${CBT.muted}`}>{result.error}.</p>
-          <Link href={`/cbt/setup?board=${preset.code}`} className={`${CBT.ghostBtn} mt-8`}>Back to setup</Link>
+          <h1 className={`${CBT.heading} text-2xl md:text-4xl`}>{copy.title}</h1>
+          <p className={`mx-auto mt-3 max-w-md text-sm ${CBT.muted}`}>{copy.body}</p>
+          {copy.hint ? (
+            <p className={`mx-auto mt-2 max-w-md text-xs ${CBT.muted}`}>{copy.hint}</p>
+          ) : null}
+          <Link href={copy.ctaHref} className={`${CBT.primaryBtn} mt-8 max-w-xs`}>
+            {copy.cta}
+          </Link>
         </div>
       </main>
     );

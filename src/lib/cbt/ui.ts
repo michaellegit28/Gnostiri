@@ -29,3 +29,86 @@ export const CBT = {
   stickyBar: "sticky bottom-0 z-20 border-t border-line bg-bg/95 backdrop-blur px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]",
   timerLow: "border-rose-500/40 bg-rose-500/20 text-rose-200",
 } as const;
+
+/**
+ * Learner-facing copy for a sitting that could not be built.
+ *
+ * `buildCbtSession` answers in codes ("subjects required for practice") that
+ * are useful to the API and useless to a learner — those strings were being
+ * rendered verbatim as a sentence on /cbt/session, so a learner who arrived
+ * without subjects was told "subjects required for practice." and nothing
+ * about what to do.
+ *
+ * Every code the builder can return is mapped here, and an unmapped one still
+ * gets an honest sentence rather than a blank line. Pure, so it is testable
+ * without the DB.
+ */
+export interface SittingErrorCopy {
+  title: string;
+  body: string;
+  hint?: string;
+  cta: string;
+  ctaHref: string;
+}
+
+const PRACTICE_SUBJECTS: SittingErrorCopy = {
+  title: "Pick the subjects you want to practise",
+  body: "Choose at least one subject and we'll build a paper from it.",
+  hint: "Everything you answer is kept on your profile, so your weak topics show up on Today.",
+  cta: "Choose subjects",
+  ctaHref: "/cbt/setup",
+};
+
+export function sittingErrorCopy(code: string, mode: "practice" | "simulation" = "practice"): SittingErrorCopy {
+  switch (code) {
+    case "subjects required for practice":
+      return PRACTICE_SUBJECTS;
+    case "not enough subjects with content for a simulation":
+      return {
+        title: "This board needs more subjects for a full exam",
+        body: "A simulation runs the board's real subject combination, and not enough of them have questions yet.",
+        hint: "Practise a single subject now, or check back once more questions land.",
+        cta: "Choose subjects",
+        ctaHref: "/cbt/setup",
+      };
+    case "no questions available for the selected subjects":
+      return {
+        title: "No questions in those subjects yet",
+        body: "We couldn't find questions for the subjects you picked, so there is nothing to ask.",
+        hint: "Try another subject — the bank grows every week.",
+        cta: "Choose subjects",
+        ctaHref: "/cbt/setup",
+      };
+    case "none of the focus topics belong to the selected subjects":
+      return {
+        title: "Those review topics aren't part of this practice",
+        body: "The topics we would have drilled belong to different subjects, so a drill here would ask you about something else.",
+        cta: "Back to exam select",
+        ctaHref: "/cbt",
+      };
+    case "simulation not available for this board yet":
+      return {
+        title: "No full exam for this board yet",
+        body: "We can't run a timed simulation on this board until its papers are complete.",
+        hint: "Practice sittings work now.",
+        cta: "Practise instead",
+        ctaHref: "/cbt/setup",
+      };
+    case "unknown or unavailable board":
+      return {
+        title: "That exam board isn't available",
+        body: "This board isn't served yet — pick from the ones we have.",
+        cta: "Choose an exam board",
+        ctaHref: "/cbt",
+      };
+    default:
+      return mode === "simulation"
+        ? {
+            title: "This exam couldn't be set up right now",
+            body: "Something went wrong putting the paper together. Nothing was saved, so you can start again.",
+            cta: "Back to exam select",
+            ctaHref: "/cbt",
+          }
+        : PRACTICE_SUBJECTS;
+  }
+}

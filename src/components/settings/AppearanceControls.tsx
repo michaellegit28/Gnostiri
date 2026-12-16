@@ -80,7 +80,7 @@ function Switch({
         aria-checked={checked}
         aria-label={label}
         onClick={onChange}
-        className={`gn-motion relative h-7 w-12 shrink-0 rounded-full border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+        className={`gn-motion gn-hit-44 relative h-7 w-12 shrink-0 rounded-full border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
           checked ? "border-primary/60 bg-primary/30" : "border-line-strong bg-surface-2"
         }`}
       >

@@ -1,8 +1,7 @@
 import Link from "next/link";
 import prisma from "@/lib/db";
-import { getCurrentUser } from "@/lib/server-auth";
+import { requireUniversityReader } from "@/lib/university-access";
 import { hasPremiumAccess } from "@/lib/entitlements";
-import { UNIVERSITY_OPEN } from "@/lib/access";
 import { ArrowRight, BookOpen, GraduationCap, Notebook } from "lucide-react";
 import WaitlistForm from "@/components/university/WaitlistForm";
 
@@ -25,8 +24,8 @@ export const metadata = {
  * Prisma count computed above, never a remembered figure.
  */
 export default async function UniversityIndexPage() {
-  const user = await getCurrentUser();
-  const premium = user ? await hasPremiumAccess(user.id) : UNIVERSITY_OPEN;
+  const user = await requireUniversityReader("/university");
+  const premium = await hasPremiumAccess({ id: user.id, email: user.email });
 
   const courses = await prisma.course.findMany({
     where: { domain: "university", isPublished: true },

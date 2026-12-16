@@ -21,6 +21,10 @@ interface SubmitBody {
 /**
  * POST /api/cbt/submit — authoritative grading. The client never saw the
  * keys; everything it claims about correctness is recomputed here from the DB.
+ *
+ * A sitting may be anonymous, but the ANSWER KEY IS NOT: an anonymous caller
+ * gets scores only. The scheme, explanations and marking guides are revealed
+ * only once the caller is a known learner.
  */
 export async function POST(req: NextRequest) {
   let body: SubmitBody;
@@ -29,6 +33,11 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: "invalid JSON body" }, { status: 400 });
   }
+
+  // Resolved BEFORE anything is graded or looked up: the reveal boundary is a
+  // decision about the caller, not a filter applied to the output afterwards.
+  const cbtUser = await getCurrentUser();
+  const revealToCaller = Boolean(cbtUser);
 
   const preset = presetFor(body.boardCode ?? "");
   if (!preset) return NextResponse.json({ error: "unknown board" }, { status: 400 });
@@ -123,24 +132,27 @@ export async function POST(req: NextRequest) {
       const isCorrect = chosenIndex !== null && chosenIndex === correctIndex;
       if (isCorrect) correct++;
       answeredByTopic.push({ topicId: row.topicId, correct: isCorrect });
-      review.push({
-        questionId: qid,
-        subject: paper.title,
-        chosenIndex,
-        // Keys are revealed only for questions the candidate actually
-        // answered — a zero-effort submission must not return the scheme.
-        correctIndex: chosenIndex === null ? -1 : correctIndex < 0 ? 0 : correctIndex,
-        correctText: chosenIndex === null ? "" : row.correctAnswer,
-        options,
-        questionText: row.questionText,
-        correct: isCorrect,
-        marked: Boolean(a?.marked),
-        // Carried so the review screen can show the examiner's marking guide
-        // for theory/practical items and hand the question to the tutor.
-        type: row.type,
-        markingGuide: row.markingGuide,
-        explanation: row.explanation,
-      });
+      // Keys are revealed only for questions the candidate actually answered,
+      // and only to a resolved caller: a zero-effort submission must not return
+      // the scheme, and an anonymous request must not receive the scheme at all.
+      if (revealToCaller) {
+        review.push({
+          questionId: qid,
+          subject: paper.title,
+          chosenIndex,
+          correctIndex: chosenIndex === null ? -1 : correctIndex < 0 ? 0 : correctIndex,
+          correctText: chosenIndex === null ? "" : row.correctAnswer,
+          options,
+          questionText: row.questionText,
+          correct: isCorrect,
+          marked: Boolean(a?.marked),
+          // Carried so the review screen can show the examiner's marking guide
+          // for theory/practical items and hand the question to the tutor.
+          type: row.type,
+          markingGuide: row.markingGuide,
+          explanation: row.explanation,
+        });
+      }
     }
     answeredCount += answered;
     const g = gradeSubject(correct, paper.questionIds.length, preset.scoring);
@@ -178,13 +190,12 @@ export async function POST(req: NextRequest) {
     durationUsedSec: Math.max(0, Math.min(Number(body.durationUsedSec) || 0, 24 * 3600)),
   };
 
-  // The paper and the answers are never persisted — the results UI reads the
-  // report from sessionStorage. What IS persisted is topic-level accuracy for
-  // a signed-in learner: without it a sitting taught the platform nothing, and
-  // the review queue and weak-topic drill could never fill from the main flow.
-  // CBT is usable anonymously so a prospective student can sit a full sim
-  // before signing up; the streak is recorded only when we know who they are.
-  const cbtUser = await getCurrentUser();
+  // The paper and the answers are never persisted. Topic-level accuracy IS
+  // persisted for a signed-in learner: without it a sitting taught the
+  // platform nothing, and the review queue and weak-topic drill could never
+  // fill from the main flow. CBT remains usable anonymously so a prospective
+  // student can sit a full sim before signing up; only the score is anonymous,
+  // never the scheme.
   if (cbtUser) {
     await recordCbtTopicProgress(cbtUser.id, summarizeTopicAccuracy(answeredByTopic));
     await recordLearningActivity(cbtUser.id);

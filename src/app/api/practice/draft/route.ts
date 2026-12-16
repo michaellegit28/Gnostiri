@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import type { Prisma } from "@prisma/client";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
 import { buildRenderManifest } from "@/lib/exam-manifest";
+import { carryMarks } from "@/lib/exam/mark";
 
 export const dynamic = "force-dynamic";
 
@@ -83,9 +85,16 @@ export async function POST(req: NextRequest) {
       mergedAnswers.push({ ...entry, source: "draft" });
     }
   }
+  // The client sends the ANSWER only. Any review flag already stored on these
+  // entries is carried across, or the autosave would silently unflag every
+  // question the learner marked for review.
+  const answersWithMarks = carryMarks(existingAnswers, mergedAnswers);
+
   await prisma.practiceSession.update({
     where: { id: sessionId },
-    data: { answers: { ...stored, [sectionId]: mergedAnswers } },
+    data: {
+      answers: { ...stored, [sectionId]: answersWithMarks } as unknown as Prisma.InputJsonValue,
+    },
   });
 
   return NextResponse.json({ ok: true, saved: mergedAnswers.length, sectionId });
