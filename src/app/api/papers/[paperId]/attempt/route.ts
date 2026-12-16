@@ -6,16 +6,21 @@ import { recordLearningActivity } from "@/lib/activity";
 interface SubmittedAnswer {
   questionId: string;
   selectedAnswer: string | null;
+  // The review flag travels with the answer. It has nothing to do with
+  // correctness, so it is never validated against the answer.
+  marked?: boolean;
 }
 
 // Grade a paper attempt. Answers may be partial (timed auto-submit at zero),
 // but every provided answer must be one of the listed options. Marks come
 // from PaperQuestion.marks, so score/maxScore are in marks, not question
-// count. Attempts are saved to the signed-in user's account only — anonymous
-// preview visitors still get their results back unsaved.
+// count. The route is authenticated: a paper's correct answers and authored
+// explanations are never revealed to an anonymous caller.
 export async function POST(req: NextRequest, { params }: { params: { paperId: string } }) {
   try {
     const body = await req.json();
+    const user = await getCurrentUser();
+    if (!user) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
     const mode = body?.mode === "open" ? "open" : "timed";
     const durationSeconds = Math.min(Math.max(Number(body?.durationSeconds) || 0, 0), 86400);
     const submitted: SubmittedAnswer[] = Array.isArray(body?.answers) ? body.answers : [];
@@ -35,6 +40,14 @@ export async function POST(req: NextRequest, { params }: { params: { paperId: st
       submitted
         .map((entry) => [String(entry.questionId), entry.selectedAnswer == null ? null : String(entry.selectedAnswer).slice(0, 500)])
     );
+    // The review flag rides with the answer. It is the learner's own state
+    // and says nothing about correctness, so it is read straight off the
+    // submission and never validated against the answer.
+    const markedByQuestion = new Map(
+      submitted
+        .filter((entry) => entry?.marked === true)
+        .map((entry) => [String(entry.questionId), true])
+    );
     for (const question of questions) {
       const answer = byQuestion.get(question.id);
       if (answer != null && !(Array.isArray(question.options) && question.options.some((option) => String(option) === answer))) {
@@ -49,6 +62,7 @@ export async function POST(req: NextRequest, { params }: { params: { paperId: st
       return {
         questionId: question.id,
         selectedAnswer: answer,
+        reviewed: markedByQuestion.get(question.id) === true,
         correctAnswer: question.correctAnswer,
         earnedMarks: isCorrect ? question.marks : 0,
         marks: question.marks,
@@ -62,26 +76,24 @@ export async function POST(req: NextRequest, { params }: { params: { paperId: st
 
     let attemptId: string | null = null;
     let saved = false;
-    const user = await getCurrentUser();
-    if (user) {
-      const attempt = await prisma.paperAttempt.create({
-        data: {
-          userId: user.id,
-          paperId: paper.id,
-          mode,
-          score,
-          maxScore,
-          answers: results.map((result) => ({
-            questionId: result.questionId,
-            selectedAnswer: result.selectedAnswer,
-          })),
-          durationSeconds,
-        },
-      });
-      attemptId = attempt.id;
-      saved = true;
-      await recordLearningActivity(user.id);
-    }
+    const attempt = await prisma.paperAttempt.create({
+      data: {
+        userId: user.id,
+        paperId: paper.id,
+        mode,
+        score,
+        maxScore,
+        answers: results.map((result) => ({
+          questionId: result.questionId,
+          selectedAnswer: result.selectedAnswer,
+          reviewed: result.reviewed,
+        })),
+        durationSeconds,
+      },
+    });
+    attemptId = attempt.id;
+    saved = true;
+    await recordLearningActivity(user.id);
 
     return NextResponse.json({ score, maxScore, results, saved, attemptId });
   } catch (error) {
