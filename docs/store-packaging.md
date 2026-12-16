@@ -7,7 +7,7 @@ the three stores, and what each one actually requires.
 ## 0. What already ships
 
 - Web manifest (`src/app/manifest.ts`): standalone display, maskable icon, quick actions.
-- Icons in `public/`: `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, SVG source.
+- Icons in `public/`: `icon-32.png` (tab), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` — all rendered from the logo master by `tools/build-brand-assets.mjs`.
 - Service worker (`public/sw.js`) + `ServiceWorker` registration component.
 - Apple: `apple-touch-icon.png` + iOS viewport meta.
 

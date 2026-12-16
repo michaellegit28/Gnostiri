@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Command, LogOut, Menu, X } from "lucide-react";
-import AccretionEmblem from "@/components/brand/AccretionEmblem";
+import { LogoMark } from "@/components/brand/Logo";
 import useDialogFocus from "@/components/ui/useDialogFocus";
 import Avatar from "@/components/ui/Avatar";
 import LaneDropdown from "@/components/chrome/LaneDropdown";
@@ -125,7 +125,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         >
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2">
-              <AccretionEmblem size={22} />
+              <LogoMark size={22} />
               <span className="font-serif text-lg font-bold tracking-tight text-ink">Gnostiri</span>
             </span>
             <button
