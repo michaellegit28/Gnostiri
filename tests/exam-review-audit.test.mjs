@@ -18,24 +18,47 @@ const ROOT = join(import.meta.dirname, "..");
 const q = (rel) => readFileSync(join(ROOT, rel), "utf8");
 const has = (rel) => existsSync(join(ROOT, rel));
 
-test("the shared exam surface can mark a question for review", { skip: "NOT IMPLEMENTED YET — spec recorded, RED. Found by the route audit: mark-for-review exists only in cbt/ExamRunner.tsx. The attempt's answers Json already stores `marked` (schema line 926), so this is UI-only with no migration. Implement on OptionCard + NavigatorGrid + the paper-attempt and practice runners, then unskip." }, () => {
-  // The one control the learner actually presses.
-  assert.ok(has("src/components/exam/OptionCard.tsx"), "OptionCard is the answer surface");
-  const option = q("src/components/exam/OptionCard.tsx");
-  assert.match(
-    option,
-    /marked|forReview/i,
-    "OptionCard must carry a mark-for-review control — today only cbt/ExamRunner has one"
+test("the shared exam surface can mark a question for review", () => {
+  // One control for one question. It must NOT live inside OptionCard: that
+  // would render one mark button per option, which is both wrong and invalid
+  // when nested inside the option button.
+  assert.ok(
+    has("src/components/exam/MarkForReviewButton.tsx"),
+    "the shared mark control is its own component",
   );
+  const mark = q("src/components/exam/MarkForReviewButton.tsx");
+  assert.match(mark, /aria-pressed/, "the mark state is exposed to assistive tech");
+  assert.match(mark, /aria-label=/, "the control has a real accessible name");
+  assert.match(mark, /Bookmark/, "the mark icon is shared with the navigator");
 });
 
-test("the mark persists with the answer, so it survives a reload", { skip: "NOT IMPLEMENTED YET — spec recorded, RED. Same ticket as above." }, () => {
-  const option = q("src/components/exam/OptionCard.tsx");
+test("the mark persists with the answer, so it survives a reload", () => {
+  const option = q("src/components/exam/MarkForReviewButton.tsx");
   assert.match(
     option,
-    /onMark|onToggleMark|setMarked|toggleMark/i,
-    "marking must reach the attempt state, not be local-only UI"
+    /onToggle|onClick/i,
+    "marking must reach the attempt state, not be local-only UI",
   );
+
+  const practice = q("src/app/highschool/practice/[exam]/[topic]/PracticeRunner.tsx");
+  assert.match(practice, /\/api\/practice\/mark/, "practice marks are saved to the server");
+  assert.match(practice, /toggleMark|setMarked/, "and the runner keeps local state in step");
+
+  const attempt = q("src/app/highschool/exams/[exam]/[subject]/[paper]/take/AttemptClient.tsx");
+  assert.match(attempt, /marked:/, "paper attempts carry the flag in the submitted answers");
+
+  const route = q("src/app/api/papers/[paperId]/attempt/route.ts");
+  assert.match(route, /markedByQuestion/, "the grading route reads the flag back");
+  assert.match(route, /reviewed:/, "and returns it so the review screen can show it");
+});
+
+test("an answer autosave carries the review mark across", () => {
+  // Real bug found while wiring this: the autosave rebuilds a section's answers
+  // from the client's answer list, and the client sends the ANSWER only. An
+  // overwrite would silently unflag every marked question.
+  const draft = q("src/app/api/practice/draft/route.ts");
+  assert.match(draft, /carryMarks/, "the draft route must carry the mark across");
+  assert.match(draft, /carryMarks\(existingAnswers, mergedAnswers\)/, "from the stored answers into the merge");
 });
 
 test("flagged state is visible in the question navigator, not colour-only", () => {

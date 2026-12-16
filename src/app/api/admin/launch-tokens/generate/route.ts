@@ -1,22 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { mintLaunchTokens, TokenTier } from "@/lib/launch";
+import { hasAdminOrOpsSecret } from "@/lib/ops-auth";
 
 export const dynamic = "force-dynamic";
 
-// POST /api/admin/launch-tokens/generate?secret=<REVALIDATE_SECRET>
+// POST /api/admin/launch-tokens/generate
 // Owner tool: mint launch tokens under the hard caps (220 total, max 20
 // benefactor). Body: { count, country, tier, note? }. Returns the minted
-// codes + running totals. GET returns stats only. Guarded by the server
-// secret — same trust model as the seeder routes; rotate at completion.
-
-async function authorized(req: NextRequest): Promise<boolean> {
-  const secret = req.nextUrl.searchParams.get("secret");
-  return Boolean(secret && process.env.REVALIDATE_SECRET && secret === process.env.REVALIDATE_SECRET);
-}
+// codes + running totals. GET returns stats only.
+//
+// Auth: an authenticated ADMIN_EMAILS session OR
+// `Authorization: Bearer $REVALIDATE_SECRET` / `x-revalidate-secret`.
+// The secret is NEVER read from the query string — URLs leak into logs.
 
 export async function GET(req: NextRequest) {
-  if (!(await authorized(req))) return NextResponse.json({ error: "Not authorized" }, { status: 403 });
+  if (!(await hasAdminOrOpsSecret(req))) return NextResponse.json({ error: "Not authorized" }, { status: 403 });
   const grouped = await prisma.launchToken.groupBy({ by: ["country", "tier"], _count: { _all: true } });
   const used = await prisma.launchToken.count({ where: { usedById: { not: null } } });
   const total = await prisma.launchToken.count();
@@ -29,7 +28,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  if (!(await authorized(req))) return NextResponse.json({ error: "Not authorized" }, { status: 403 });
+  if (!(await hasAdminOrOpsSecret(req))) return NextResponse.json({ error: "Not authorized" }, { status: 403 });
   const body = await req.json().catch(() => null);
   const count = Number(body?.count);
   const country = String(body?.country || "");

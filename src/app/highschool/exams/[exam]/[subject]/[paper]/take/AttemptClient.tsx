@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Bookmark } from "lucide-react";
 import QuestionFigure from "@/components/exam/QuestionFigure";
 
 type Mode = "timed" | "open";
@@ -9,6 +10,9 @@ type Question = { id: string; questionText: string; options: string[]; imageUrl?
 type Result = {
   questionId: string;
   selectedAnswer: string | null;
+  // Whether the learner asked to come back to this question. Stored with the
+  // attempt so the review screen can show what they were unsure about.
+  reviewed?: boolean;
   correctAnswer: string;
   earnedMarks: number;
   marks: number;
@@ -46,6 +50,8 @@ export default function AttemptClient({
   questions,
 }: AttemptClientProps) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  // Mark for review. Travels with the attempt's answers when it is submitted.
+  const [marked, setMarked] = useState<Record<string, boolean>>({});
   const [results, setResults] = useState<Result[] | null>(null);
   const [score, setScore] = useState<number | null>(null);
   const [maxScore, setMaxScore] = useState<number | null>(null);
@@ -59,6 +65,9 @@ export default function AttemptClient({
   const submitted = useRef(false);
 
   const allAnswered = Object.keys(answers).length === questions.length;
+  // Every result carries the flag back, so the summary can say how many the
+  // learner wanted to revisit rather than leaving them to hunt for icons.
+  const reviewedCount = (results ?? []).filter((result) => result.reviewed).length;
 
   async function submitAnswers(auto = false) {
     if (submitted.current || busy) return;
@@ -74,7 +83,11 @@ export default function AttemptClient({
         body: JSON.stringify({
           mode,
           durationSeconds,
-          answers: questions.map((q) => ({ questionId: q.id, selectedAnswer: answers[q.id] ?? null })),
+          answers: questions.map((q) => ({
+            questionId: q.id,
+            selectedAnswer: answers[q.id] ?? null,
+            marked: marked[q.id] === true,
+          })),
         }),
       });
       const data = await response.json();
@@ -147,15 +160,46 @@ export default function AttemptClient({
                 {question.questionText}
               </h2>
               <QuestionFigure imageUrl={question.imageUrl} alt={question.questionText} className="mt-3" />
-              {result && (
-                <span className={`shrink-0 text-xs font-semibold px-2.5 py-1 rounded-md border ${
-                  result.isCorrect
-                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-                    : "border-rose-500/40 bg-rose-500/10 text-rose-300"
-                }`}>
-                  {result.isCorrect ? `${result.earnedMarks}/${result.marks}` : `0/${result.marks}`}
-                </span>
-              )}
+              <div className="flex shrink-0 items-center gap-2">
+                {result && (
+                  <>
+                    {result.reviewed && (
+                      <span className="hidden sm:inline-flex items-center gap-1 rounded-md border border-gold/60 bg-gold/15 px-2.5 py-1 text-xs font-semibold text-gold-text">
+                        <Bookmark aria-hidden="true" className="h-3.5 w-3.5" fill="currentColor" />
+                        Marked for review
+                      </span>
+                    )}
+                    <span className={`text-xs font-semibold px-2.5 py-1 rounded-md border ${
+                      result.isCorrect
+                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                        : "border-rose-500/40 bg-rose-500/10 text-rose-300"
+                    }`}>
+                      {result.isCorrect ? `${result.earnedMarks}/${result.marks}` : `0/${result.marks}`}
+                    </span>
+                  </>
+                )}
+                {/* Mark for review — the same control, and the same icon, as
+                    the practice runner and the CBT runner. The flag is stored
+                    with the attempt's answers when it is submitted. */}
+                <button
+                  type="button"
+                  onClick={() => setMarked((prev) => ({ ...prev, [question.id]: !prev[question.id] }))}
+                  aria-pressed={marked[question.id] === true}
+                  aria-label={
+                    marked[question.id]
+                      ? `Remove the review mark from question ${index + 1}`
+                      : `Mark question ${index + 1} for review`
+                  }
+                  title={marked[question.id] ? "Marked for review" : "Mark for review"}
+                  className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                    marked[question.id]
+                      ? "border-gold/60 bg-gold/15 text-gold-text"
+                      : "border-slate-700 bg-slate-900 text-slate-400 hover:border-slate-600 hover:text-slate-100"
+                  }`}
+                >
+                  <Bookmark aria-hidden="true" className="h-4 w-4" fill={marked[question.id] ? "currentColor" : "none"} />
+                </button>
+              </div>
             </div>
             {question.options.map((option) => {
               const isCorrectOption = result?.correctAnswer === option;
@@ -221,6 +265,11 @@ export default function AttemptClient({
               ? `${Math.round((score / maxScore) * 100)}% · ${mode === "timed" ? "timed attempt" : "open practice"}`
               : ""}
           </p>
+          {reviewedCount > 0 && (
+            <p className="text-sm text-gold-text">
+              {reviewedCount} question{reviewedCount === 1 ? "" : "s"} marked for review.
+            </p>
+          )}
           <p className="text-sm text-slate-400">
             {saved
               ? "Attempt saved to your account — visible in the marking scheme review."

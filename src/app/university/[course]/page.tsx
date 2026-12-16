@@ -1,9 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import prisma from "@/lib/db";
-import { getCurrentUser } from "@/lib/server-auth";
+import { requireUniversityReader } from "@/lib/university-access";
 import { hasPremiumAccess } from "@/lib/entitlements";
-import { UNIVERSITY_OPEN } from "@/lib/access";
 import { ArrowLeft, ArrowRight, Brain, Clock, Sparkles } from "lucide-react";
 import ModuleLessonNav, { type NavLesson, type NavModule } from "@/components/university/ModuleLessonNav";
 import ProgressOverview from "@/components/university/ProgressOverview";
@@ -30,6 +29,9 @@ export default async function CoursePage({
   searchParams?: { lite?: string };
 }) {
   const lite = searchParams?.lite === "1";
+  // Access is resolved before the course is read: the content must never be
+  // in memory before we know who is asking for it.
+  const user = await requireUniversityReader(`/university/${params.course}`);
   const course = await prisma.course.findFirst({
     where: { slug: params.course, domain: "university", isPublished: true },
     include: {
@@ -57,8 +59,7 @@ export default async function CoursePage({
   });
   if (!course) notFound();
 
-  const user = await getCurrentUser();
-  const premium = user ? await hasPremiumAccess(user.id) : UNIVERSITY_OPEN;
+  const premium = await hasPremiumAccess({ id: user.id, email: user.email });
 
   const totalMinutes = course.lessons.reduce((s, l) => s + l.estimatedMinutes, 0);
   const flatConcepts =

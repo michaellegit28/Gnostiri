@@ -13,18 +13,20 @@ import {
   tierInfo,
 } from "@/lib/ranking";
 import { findOrCreateGroup } from "@/lib/ranking-pool";
+import { hasAdminOrOpsSecret } from "@/lib/ops-auth";
 
 export const dynamic = "force-dynamic";
 
-// POST /api/ranking/season/close?secret=<REVALIDATE_SECRET>[&season=<slug>]
+// POST /api/ranking/season/close[?season=<slug>]
 //
 // Close a season of the global ladder: rank each tier's groups by average
 // member stars, engrave the top three per tier in the Hall of Fame, pay the
 // winners (a season-winner badge and 30 Prime days), then run promotion and
 // relegation and open the next season's groups.
 //
-// Owner tool, guarded by the same server secret as the launch-token mint
-// route — the secret only ever lives in the environment, never in the repo.
+// Auth: an authenticated ADMIN_EMAILS session OR
+// `Authorization: Bearer $REVALIDATE_SECRET` / `x-revalidate-secret`.
+// The secret is never read from the query string — URLs leak into logs.
 //
 // ── Idempotency ─────────────────────────────────────────────────────────────
 // The Hall of Fame is the guard: a tier that already has HallOfFameEntry rows
@@ -42,8 +44,7 @@ const DAY_MS = 86_400_000;
 const HALL_SIZE = 3;
 
 async function authorized(req: NextRequest): Promise<boolean> {
-  const secret = req.nextUrl.searchParams.get("secret");
-  return Boolean(secret && process.env.REVALIDATE_SECRET && secret === process.env.REVALIDATE_SECRET);
+  return hasAdminOrOpsSecret(req);
 }
 
 interface TierSummary {

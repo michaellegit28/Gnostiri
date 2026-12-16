@@ -1,19 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/lib/admin-auth";
+import { hasAdminOrOpsSecret } from "@/lib/ops-auth";
 
 export const dynamic = "force-dynamic";
 
 // On-demand revalidation for admin edits (Vercel instant propagation).
 // Called by admin actions or: POST /api/revalidate { topic?: slug, path?: string }
-// Auth: admin session OR REVALIDATE_SECRET bearer.
+// Auth: admin session OR the ops bearer secret.
 export async function POST(req: NextRequest) {
-  const secret = req.headers.get("x-revalidate-secret");
-  let authorized = secret && process.env.REVALIDATE_SECRET && secret === process.env.REVALIDATE_SECRET;
-  if (!authorized) {
-    const { authorized: adminOk } = await requireAdmin();
-    authorized = adminOk;
-  }
+  const authorized = await hasAdminOrOpsSecret(req);
   if (!authorized) return NextResponse.json({ error: "Not authorized" }, { status: 403 });
   try {
     const { path, topic } = await req.json().catch(() => ({}) as { path?: string; topic?: string });
