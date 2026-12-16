@@ -52,6 +52,39 @@ export function activeCourseKey(enrollment: EnrollmentRecord | null | undefined)
   return enrollment?.course?.id ?? enrollment?.course?.slug ?? null;
 }
 
+export type CourseAccessDecisionStatus = "allowed" | "not-enrolled" | "wrong-course";
+
+export interface CourseAccessDecision {
+  allowed: boolean;
+  status: CourseAccessDecisionStatus;
+  message: string;
+}
+
+/**
+ * Whether the requested course may be read by the learner whose active course
+ * this is. Premium alone is not enough: the active course IS the permission.
+ */
+export function evaluateCourseAccess(
+  activeCourseId: string | null | undefined,
+  requestedCourseId: string,
+): CourseAccessDecision {
+  if (!activeCourseId) {
+    return {
+      allowed: false,
+      status: "not-enrolled",
+      message: "Choose a university course to continue.",
+    };
+  }
+  if (activeCourseId !== requestedCourseId) {
+    return {
+      allowed: false,
+      status: "wrong-course",
+      message: "This course is not the learner's active course.",
+    };
+  }
+  return { allowed: true, status: "allowed", message: "Course access allowed." };
+}
+
 export type EnrollmentDecisionStatus = "enroll" | "already-enrolled" | "conflict" | "payment-required";
 
 export interface EnrollmentDecision {
