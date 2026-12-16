@@ -84,13 +84,23 @@ export async function deleteAlignment(formData: FormData) {
 }
 
 export async function flagAlignmentForReview(formData: FormData) {
-  // Educator-facing flag — any signed-in user may flag; logged to audit (no schema change needed)
-  const { user } = await requireAdmin();
+  // Governance gate, same as every other action in this file. A "use server"
+  // action is a public endpoint: an unauthenticated flag would let anyone
+  // write audit rows and spam the alignment review queue. If educator-facing
+  // flags are wanted later, they need their own action and their own
+  // authenticated actor — never this admin action with the gate removed.
+  const { user, authorized } = await requireAdmin();
+  if (!authorized || !user) throw new Error("Not authorized");
   const id = String(formData.get("id") || "");
   const reason = String(formData.get("reason") || "Flagged for review by educator").slice(0, 500);
   if (!id) throw new Error("id required");
   await prisma.alignmentAudit.create({
-    data: { alignmentId: id, actorEmail: user?.email || "anonymous", action: "flagged", newValue: { reason } as object },
+    data: {
+      alignmentId: id,
+      actorEmail: user.email,
+      action: "flagged",
+      newValue: { reason },
+    },
   });
   revalidatePath("/admin/alignments");
 }
