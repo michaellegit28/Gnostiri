@@ -19,8 +19,10 @@ const BankKind = {
   assessment: "assessment",
 };
 
-function bankSlices(tier) {
-  const university = { kind: "assessment", difficulty: null, take: 0 };
+function bankSlices(tier, domain = "highschool") {
+  if (domain === "university") {
+    return [{ kind: "assessment", difficulty: null, take: POOL_TARGET }];
+  }
   switch (tier) {
     case 1:
       return [{ kind: "question", difficulty: "easy", take: POOL_TARGET }];
@@ -34,17 +36,14 @@ function bankSlices(tier) {
     case 4:
       return [
         { kind: "question", difficulty: "medium", take: 36 },
-        { ...university, take: 24 },
+        { kind: "question", difficulty: "hard", take: 24 },
       ];
     case 5:
-      return [
-        { kind: "question", difficulty: "hard", take: 30 },
-        { ...university, take: 30 },
-      ];
+      return [{ kind: "question", difficulty: "hard", take: POOL_TARGET }];
     default:
       return [
-        { kind: "question", difficulty: "hard", take: 24 },
-        { ...university, take: 36 },
+        { kind: "question", difficulty: "hard", take: 48 },
+        { kind: "question", difficulty: "medium", take: 12 },
       ];
   }
 }
@@ -105,34 +104,43 @@ test("bankSlices: tier 3 uses only medium questions", () => {
   assert.equal(slices[0].take, 60);
 });
 
-test("bankSlices: tier 4 mixes medium questions with university assessments", () => {
+test("bankSlices: tier 4 hardens within the High School bank, no university assessments", () => {
   const slices = bankSlices(4);
   assert.equal(slices.length, 2);
   assert.equal(slices[0].kind, "question");
   assert.equal(slices[0].difficulty, "medium");
   assert.equal(slices[0].take, 36);
-  assert.equal(slices[1].kind, "assessment");
+  assert.equal(slices[1].kind, "question");
+  assert.equal(slices[1].difficulty, "hard");
   assert.equal(slices[1].take, 24);
 });
 
-test("bankSlices: tier 5 mixes hard questions with university assessments", () => {
+test("bankSlices: tier 5 uses only hard High School questions", () => {
   const slices = bankSlices(5);
-  assert.equal(slices.length, 2);
+  assert.equal(slices.length, 1);
   assert.equal(slices[0].kind, "question");
   assert.equal(slices[0].difficulty, "hard");
-  assert.equal(slices[0].take, 30);
-  assert.equal(slices[1].kind, "assessment");
-  assert.equal(slices[1].take, 30);
+  assert.equal(slices[0].take, POOL_TARGET);
 });
 
-test("bankSlices: tier 6 mixes hard questions with university assessments", () => {
+test("bankSlices: tier 6 mixes hard and medium High School questions", () => {
   const slices = bankSlices(6);
   assert.equal(slices.length, 2);
   assert.equal(slices[0].kind, "question");
   assert.equal(slices[0].difficulty, "hard");
-  assert.equal(slices[0].take, 24);
-  assert.equal(slices[1].kind, "assessment");
-  assert.equal(slices[1].take, 36);
+  assert.equal(slices[0].take, 48);
+  assert.equal(slices[1].kind, "question");
+  assert.equal(slices[1].difficulty, "medium");
+  assert.equal(slices[1].take, 12);
+});
+
+test("bankSlices: a university lane never borrows the highschool question bank", () => {
+  for (const tier of [1, 3, 5]) {
+    const slices = bankSlices(tier, "university");
+    assert.equal(slices.length, 1, `tier ${tier} stays in its own lane`);
+    assert.equal(slices[0].kind, "assessment");
+    assert.equal(slices[0].take, POOL_TARGET);
+  }
 });
 
 test("spreadCrossSubject: distributes entries round-robin across buckets", () => {
@@ -264,21 +272,24 @@ test("bankSlices: difficulty hardens with tier", () => {
   assert.equal(slices6[0].difficulty, "hard");
 });
 
-test("bankSlices: university assessments only in tiers 4-6", () => {
-  const slices1 = bankSlices(1);
-  const slices2 = bankSlices(2);
-  const slices3 = bankSlices(3);
-  const slices4 = bankSlices(4);
-  const slices5 = bankSlices(5);
-  const slices6 = bankSlices(6);
-  
-  const hasAssessment = (slices) => slices.some((s) => s.kind === "assessment");
-  assert.ok(!hasAssessment(slices1));
-  assert.ok(!hasAssessment(slices2));
-  assert.ok(!hasAssessment(slices3));
-  assert.ok(hasAssessment(slices4));
-  assert.ok(hasAssessment(slices5));
-  assert.ok(hasAssessment(slices6));
+test("bankSlices: a High School pool never draws university assessments", () => {
+  for (let tier = 1; tier <= 6; tier++) {
+    const slices = bankSlices(tier, "highschool");
+    assert.ok(
+      !slices.some((slice) => slice.kind === "assessment"),
+      `highschool tier ${tier} must stay in the highschool bank`,
+    );
+  }
+});
+
+test("bankSlices: a University pool uses assessment items at every tier", () => {
+  for (let tier = 1; tier <= 6; tier++) {
+    const slices = bankSlices(tier, "university");
+    assert.ok(
+      slices.length === 1 && slices[0].kind === "assessment",
+      `university tier ${tier} must stay in the university bank`,
+    );
+  }
 });
 
 test("spreadCrossSubject: deterministic ordering by insertion order", () => {

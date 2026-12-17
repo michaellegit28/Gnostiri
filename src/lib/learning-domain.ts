@@ -25,6 +25,18 @@ export function normalizeLearningDomain(value: unknown): LearningDomain | null {
   return value === "highschool" || value === "university" ? value : null;
 }
 
+/**
+ * A stored lane only matches the caller's resolved lane.
+ *
+ * The library lanes are highschool and university; "extras"/Discovery is a
+ * separate surface, so anything that is not one of these two lanes never
+ * matches a High School or University library session.
+ */
+export function isLaneMatch(artifactDomain: unknown, activeDomain: LearningDomain): boolean {
+  const artifact = normalizeLearningDomain(artifactDomain);
+  return artifact !== null && artifact === activeDomain;
+}
+
 export function learningDomainFromPathname(pathname: string): LearningDomain | null {
   const segment = pathname.split("/")[1] ?? "";
   return normalizeLearningDomain(segment);

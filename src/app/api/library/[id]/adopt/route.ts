@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
+import { resolveLearningDomain } from "@/lib/learning-domain-server";
+import { isLaneMatch } from "@/lib/learning-domain";
 import { scheduleTasks } from "@/lib/desk-pipeline";
 import { createNotification } from "@/lib/notify";
 
@@ -35,9 +37,11 @@ export async function POST(_req: NextRequest, { params }: RouteContext) {
 
   const document = await prisma.studyDocument.findUnique({
     where: { id: params.id },
-    select: { id: true, userId: true, title: true, contentHash: true, visibility: true, status: true },
+    select: { id: true, userId: true, title: true, contentHash: true, visibility: true, status: true, domain: true },
   });
-  if (!document || document.visibility !== "public") {
+
+  const lane = await resolveLearningDomain(user.id);
+  if (!document || document.visibility !== "public" || !isLaneMatch(document.domain, lane)) {
     return NextResponse.json({ error: "Artifact not found" }, { status: 404 });
   }
 

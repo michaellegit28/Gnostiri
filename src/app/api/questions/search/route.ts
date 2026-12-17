@@ -1,27 +1,39 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { AppDomain } from "@prisma/client";
+import { getCurrentUser } from "@/lib/server-auth";
+import { resolveLearningDomain } from "@/lib/learning-domain-server";
 
 export const dynamic = "force-dynamic";
 
 // Question search across the bank — the one primitive a study site genuinely
-// needs ("show me every question about photosynthesis"). Lane-scoped by the
-// domain parameter, so a High School session never sees University questions
-// (and vice versa). Results are capped: a search is a way in, not a dump.
+// needs ("show me every question about photosynthesis"). The lane comes from
+// the session, never from the query string: a requested lane may only agree
+// with the caller's resolved lane. Results are capped: a search is a way in,
+// not a dump.
 
 const MAX_RESULTS = 20;
 const MIN_QUERY = 2;
 
 export async function GET(req: NextRequest) {
   const q = (req.nextUrl.searchParams.get("q") ?? "").trim();
-  const domainParam = req.nextUrl.searchParams.get("domain");
-  const domain: AppDomain | undefined =
-    domainParam === "highschool" || domainParam === "university" || domainParam === "extras" ? domainParam : undefined;
+  const requestedDomain = req.nextUrl.searchParams.get("domain");
 
   if (q.length < MIN_QUERY) {
     return NextResponse.json({ results: [], total: 0, error: `Type at least ${MIN_QUERY} characters` });
   }
-  if (!domain) return NextResponse.json({ error: "Domain not found" }, { status: 404 });
+
+  // The signed-in lane is authoritative. An anonymous caller is kept on the
+  // free High School lane: no session means no caller-chosen University lane.
+  const user = await getCurrentUser();
+  const activeDomain = user ? await resolveLearningDomain(user.id) : "highschool";
+  const domain: AppDomain =
+    requestedDomain === "highschool" || requestedDomain === "university" || requestedDomain === "extras"
+      ? requestedDomain
+      : activeDomain;
+  if (domain !== activeDomain) {
+    return NextResponse.json({ error: "Domain not found" }, { status: 404 });
+  }
 
   try {
     const rows = await prisma.question.findMany({
