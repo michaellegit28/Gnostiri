@@ -1,4 +1,5 @@
 import prisma from "@/lib/db";
+import { parseEmailAllowlist } from "@/lib/email-allowlist";
 import { BRAND_GOLD, BRAND_LINE, BRAND_NAVY } from "../components/brand/brand-constants.ts";
 
 /**
@@ -23,6 +24,7 @@ export const NOTIFICATION_TYPES = [
   "artifact_reward",
   "season_result",
   "report_resolved",
+  "content_review",
 ] as const;
 
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
@@ -112,6 +114,37 @@ export async function createNotification(userId: string, input: NotificationInpu
       emailed,
     },
   });
+}
+
+/**
+ * Notify every allowlisted administrator about queued governance work.
+ *
+ * This is a fan-out THROUGH the single writer, never a second delivery path:
+ * muted types and quiet hours still apply to admins, and the email backup
+ * remains createNotification's job. It resolves ADMIN_EMAILS through the same
+ * parser the admin gate uses and fails closed when the allowlist is unset.
+ */
+export async function notifyAdmins(input: { title: string; body: string; href?: string | null }) {
+  const admins = parseEmailAllowlist(process.env.ADMIN_EMAILS);
+  if (admins.length === 0) return [];
+
+  const users = await prisma.user.findMany({
+    where: { email: { in: admins } },
+    select: { id: true },
+  });
+  if (users.length === 0) return [];
+
+  const created: Awaited<ReturnType<typeof createNotification>>[] = [];
+  for (const user of users) {
+    const row = await createNotification(user.id, {
+      type: "content_review",
+      title: input.title,
+      body: input.body,
+      href: input.href ?? null,
+    });
+    if (row) created.push(row);
+  }
+  return created;
 }
 
 /**

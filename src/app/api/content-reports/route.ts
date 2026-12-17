@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
 import { contentReportSchema } from "@/lib/content-reports";
+import { notifyAdmins } from "@/lib/notify";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,18 @@ export async function POST(req: NextRequest) {
     },
     select: { id: true },
   });
+
+  // A queued report should not wait silently for someone to open a page.
+  // Admin notification is best-effort: the learner's report is already stored.
+  try {
+    await notifyAdmins({
+      title: "A learner flagged content",
+      body: `${category} on ${targetType}${targetTitle ? ` — ${targetTitle}` : ""}`,
+      href: "/admin/content-reports",
+    });
+  } catch {
+    console.error("Failed to notify admins about a new content report");
+  }
 
   return NextResponse.json({ ok: true, id: report.id }, { status: 201 });
 }

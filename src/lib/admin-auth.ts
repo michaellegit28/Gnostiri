@@ -1,4 +1,5 @@
 import { getCurrentUser } from "@/lib/server-auth";
+import { parseEmailAllowlist } from "@/lib/email-allowlist";
 
 /**
  * Phase 3 admin gate — REUSES existing Supabase session auth (getCurrentUser).
@@ -8,10 +9,7 @@ import { getCurrentUser } from "@/lib/server-auth";
 export async function requireAdmin() {
   const user = await getCurrentUser();
   if (!user) return { user: null, authorized: false, reason: "Authentication required" as const };
-  const allowlist = (process.env.ADMIN_EMAILS || "")
-    .split(",")
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean);
+  const allowlist = parseEmailAllowlist(process.env.ADMIN_EMAILS);
   if (allowlist.length === 0) return { user, authorized: false, reason: "Admin access is not configured" as const };
   if (user.email && allowlist.includes(user.email.toLowerCase())) return { user, authorized: true, reason: "allowlisted" as const };
   return { user, authorized: false, reason: "Not an admin" as const };

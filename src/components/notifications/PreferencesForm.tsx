@@ -12,6 +12,7 @@ const TYPE_LABELS: Record<string, string> = {
   artifact_reward: "Artifact rewards",
   season_result: "Season results",
   report_resolved: "Report resolutions",
+  content_review: "Content review",
 };
 
 interface Preferences {
