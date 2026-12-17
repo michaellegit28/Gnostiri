@@ -300,14 +300,23 @@ model ContentReport {
   reporterId    String?
   reporter      User?     @relation(fields: [reporterId], references: [id], onDelete: SetNull)
   reporterEmail String?
-  status        String    @default("open") // 'open' | 'triaged' | 'fixed' | 'rejected'
+  status        String    @default("open") // 'open' | 'suspected' | 'triaged' | 'fixed' | 'rejected'
   createdAt     DateTime  @default(now())
   resolvedAt    DateTime?
   resolvedBy    String?
 
+  // Governance metadata. Severity is triage priority, not correctness; source
+  // records whether the finding came from a learner, AI review or a validator.
+  severity      String?   // 'blocker' | 'major' | 'minor' | 'info'
+  source        String    @default("learner-report") // 'learner-report' | 'ai-review' | 'validator'
+  suggestedFix  String?
+  evidence      Json?
+
   @@index([status, createdAt])
   @@index([targetType, targetId])
   @@index([reporterId])
+  @@index([severity, createdAt])
+  @@index([source, createdAt])
 }
 
 model Topic {
