@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
+import { resolveLearningDomain } from "@/lib/learning-domain-server";
 import { hasPremiumAccess } from "@/lib/entitlements";
 import { createNotification } from "@/lib/notify";
 
@@ -20,11 +21,15 @@ export async function GET(req: NextRequest) {
   }
 
   const user = await getCurrentUser();
+  const lane = await resolveLearningDomain(user?.id);
 
   const competition = code
     ? await prisma.competition.findUnique({ where: { inviteCode: code } })
     : await prisma.competition.findUnique({ where: { id: competitionId } });
   if (!competition) {
+    return NextResponse.json({ error: "This invite link is invalid or has expired" }, { status: 404 });
+  }
+  if (competition.domain !== lane) {
     return NextResponse.json({ error: "This invite link is invalid or has expired" }, { status: 404 });
   }
   if (!code && competition.visibility !== "public") {
@@ -113,6 +118,10 @@ export async function POST(req: NextRequest) {
     ? await prisma.competition.findUnique({ where: { inviteCode } })
     : await prisma.competition.findUnique({ where: { id: competitionId as string } });
   if (!competition) {
+    return NextResponse.json({ error: "This invite link is invalid or has expired" }, { status: 404 });
+  }
+  const lane = await resolveLearningDomain(user.id);
+  if (competition.domain !== lane) {
     return NextResponse.json({ error: "This invite link is invalid or has expired" }, { status: 404 });
   }
   if (!inviteCode && competition.visibility !== "public") {
