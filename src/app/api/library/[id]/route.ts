@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
+import { resolveLearningDomain } from "@/lib/learning-domain-server";
+import { isLaneMatch } from "@/lib/learning-domain";
 
 /**
  * /api/library/[id] — one shared artifact.
@@ -25,6 +27,7 @@ export async function GET(_req: NextRequest, { params }: RouteContext) {
     where: { id: params.id },
     select: {
       id: true,
+      domain: true,
       title: true,
       subjectSlug: true,
       pageCount: true,
@@ -38,7 +41,9 @@ export async function GET(_req: NextRequest, { params }: RouteContext) {
       _count: { select: { quizItems: true } },
     },
   });
-  if (!document || document.visibility !== "public") {
+
+  const lane = await resolveLearningDomain();
+  if (!document || document.visibility !== "public" || !isLaneMatch(document.domain, lane)) {
     return NextResponse.json({ error: "Artifact not found" }, { status: 404 });
   }
 

@@ -61,12 +61,17 @@ interface BankSlice {
 }
 
 /**
- * The tier's recipe: difficulty hardens with the tier, and tiers 4–6 mix in
- * university assessment-equivalent items (AssessmentItem), which is what makes
- * the upper ladder genuinely harder rather than merely longer.
+ * The tier's recipe. Lane first: a pool never crosses the study lanes. A
+ * High School ladder draws the highschool question bank; a University ladder
+ * draws published university AssessmentItems. Difficulty hardens with the tier
+ * inside the lane, so the upper tiers are harder without borrowing another
+ * lane's content.
  */
-function bankSlices(tier: number): BankSlice[] {
-  const university: BankSlice = { kind: "assessment", difficulty: null, take: 0 };
+function bankSlices(tier: number, domain: LearningDomain): BankSlice[] {
+  if (domain === "university") {
+    return [{ kind: "assessment", difficulty: null, take: POOL_TARGET }];
+  }
+
   switch (tier) {
     case 1:
       return [{ kind: "question", difficulty: "easy", take: POOL_TARGET }];
@@ -80,17 +85,14 @@ function bankSlices(tier: number): BankSlice[] {
     case 4:
       return [
         { kind: "question", difficulty: "medium", take: 36 },
-        { ...university, take: 24 },
+        { kind: "question", difficulty: "hard", take: 24 },
       ];
     case 5:
-      return [
-        { kind: "question", difficulty: "hard", take: 30 },
-        { ...university, take: 30 },
-      ];
+      return [{ kind: "question", difficulty: "hard", take: POOL_TARGET }];
     default:
       return [
-        { kind: "question", difficulty: "hard", take: 24 },
-        { ...university, take: 36 },
+        { kind: "question", difficulty: "hard", take: 48 },
+        { kind: "question", difficulty: "medium", take: 12 },
       ];
   }
 }
@@ -170,6 +172,7 @@ async function assessmentBank(): Promise<Bucketed[]> {
       isPublished: true,
       correctAnswer: { not: null },
       format: "sba",
+      course: { is: { domain: "university", isPublished: true } },
     },
     select: {
       id: true,
@@ -208,28 +211,31 @@ interface PoolCacheEntry {
   entries: ChampionshipPoolEntry[];
 }
 
-const poolCache = new Map<number, PoolCacheEntry>();
+const poolCache = new Map<string, PoolCacheEntry>();
 
 /**
- * The championship pool for a tier, ~60 cross-subject entries, cached in this
- * process per tier for 10 minutes (no schema, no external store — the pool is
- * a pure function of the bank, so a warm process and a cold one agree).
+ * The championship pool for a tier and lane, ~60 cross-subject entries, cached
+ * in this process per lane+tier for 10 minutes (no schema, no external store —
+ * the pool is a pure function of the lane and the bank, so a warm process and
+ * a cold one agree).
  */
-export async function championshipPool(tier: number): Promise<ChampionshipPoolEntry[]> {
-  const cached = poolCache.get(tier);
+export async function championshipPool(tier: number, domain: LearningDomain): Promise<ChampionshipPoolEntry[]> {
+  const cacheKey = `${domain}:${tier}`;
+  const cached = poolCache.get(cacheKey);
   if (cached && Date.now() - cached.at < POOL_TTL_MS) return cached.entries.slice();
 
   const entries: ChampionshipPoolEntry[] = [];
-  for (const slice of bankSlices(tier)) {
+  for (const slice of bankSlices(tier, domain)) {
     const rows = slice.kind === "question" ? await questionBank(slice.difficulty) : await assessmentBank();
     entries.push(...spreadCrossSubject(rows, slice.take));
   }
 
   // A tier must always be playable: if its recipe produced a thin pool (a stub
-  // bank, or a slice with no items), top it up from the widest easy source so
-  // a pod paper is never empty.
+  // bank, or a slice with no items), top it up from the SAME lane — never from
+  // the other lane's bank, which is how a High School pod used to receive
+  // university stems.
   if (entries.length < POOL_TARGET) {
-    const fallback = await questionBank("easy");
+    const fallback = domain === "university" ? await assessmentBank() : await questionBank("easy");
     entries.push(...spreadCrossSubject(fallback, POOL_TARGET - entries.length));
   }
 
@@ -241,7 +247,7 @@ export async function championshipPool(tier: number): Promise<ChampionshipPoolEn
     deduped.push(entry);
   }
 
-  poolCache.set(tier, { at: Date.now(), entries: deduped });
+  poolCache.set(cacheKey, { at: Date.now(), entries: deduped });
   return deduped.slice();
 }
 

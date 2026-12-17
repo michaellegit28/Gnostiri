@@ -12,11 +12,11 @@ const API = "src/app/api/questions/search/route.ts";
 const UI = "src/components/study/QuestionSearch.tsx";
 const PAGE = "src/app/study/page.tsx";
 
-test("the search is lane-scoped — a High School session never sees University questions", () => {
+test("the search is lane-scoped — the session decides, not the query string", () => {
   const src = q(API);
-  assert.match(src, /domain: AppDomain \| undefined/, "the domain is a parameter");
-  assert.match(src, /if \(!domain\) return NextResponse\.json\(\{ error: "Domain not found" \}, \{ status: 404 \}\);/, "and required");
-  assert.match(src, /where: \{[\s\S]{0,80}domain,/, "the query is scoped by it");
+  assert.match(src, /const activeDomain = user \? await resolveLearningDomain\(user\.id\) : "highschool"/, "the lane comes from the session");
+  assert.match(src, /if \(domain !== activeDomain\)[\s\S]*?404/, "a cross-lane request is refused");
+  assert.match(src, /where: \{[\s\S]{0,80}domain,/, "the query is scoped by that lane");
 });
 
 test("results are capped and the cap is reported", () => {

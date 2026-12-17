@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/server-auth";
 import { createNotification } from "@/lib/notify";
 import { buildChampionshipPaper, podAwardKey, podStars, rankPodMembers, tierFor, tierInfo } from "@/lib/ranking";
 import { championshipPool, resolveChampionshipKey } from "@/lib/ranking-pool";
+import { type LearningDomain } from "@/lib/learning-domain";
 import { recordLearningActivity } from "@/lib/activity";
 
 export const dynamic = "force-dynamic";
@@ -51,9 +52,21 @@ export async function POST(req: NextRequest, { params }: { params: { matchId: st
 
   const seat = await prisma.podMember.findUnique({
     where: { matchId_userId: { matchId: params.matchId, userId: user.id } },
-    include: { match: { select: { id: true, state: true, tier: true, windowClosesAt: true } } },
+    include: {
+      match: {
+        select: {
+          id: true,
+          state: true,
+          tier: true,
+          windowClosesAt: true,
+          group: { select: { season: { select: { domain: true } } } },
+        },
+      },
+    },
   });
   if (!seat) return NextResponse.json({ error: "Pod not found" }, { status: 404 });
+
+  const domain: LearningDomain = seat.match.group.season.domain === "university" ? "university" : "highschool";
 
   if (seat.match.state !== "open") {
     return NextResponse.json({ error: "This pod has settled" }, { status: 400 });
@@ -65,7 +78,7 @@ export async function POST(req: NextRequest, { params }: { params: { matchId: st
     return NextResponse.json({ error: "Answers required" }, { status: 400 });
   }
 
-  const pool = await championshipPool(seat.match.tier);
+  const pool = await championshipPool(seat.match.tier, domain);
   const paper = buildChampionshipPaper({ tier: seat.match.tier, seed: seat.seed, pool });
   if (paper.questions.length === 0) {
     return NextResponse.json({ error: "No questions are available for this tier" }, { status: 503 });

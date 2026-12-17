@@ -3,6 +3,7 @@ import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
 import { POD_WINDOW_SECONDS, buildChampionshipPaper, type ChampionshipPaper } from "@/lib/ranking";
 import { championshipPool } from "@/lib/ranking-pool";
+import { type LearningDomain } from "@/lib/learning-domain";
 
 export const dynamic = "force-dynamic";
 
@@ -29,11 +30,16 @@ export async function GET(_req: NextRequest, { params }: { params: { matchId: st
 
   const seat = await prisma.podMember.findUnique({
     where: { matchId_userId: { matchId: params.matchId, userId: user.id } },
-    include: { match: { include: { group: { select: { name: true } } } } },
+    include: {
+      match: {
+        include: { group: { select: { name: true, season: { select: { domain: true } } } } },
+      },
+    },
   });
   if (!seat) return NextResponse.json({ error: "Pod not found" }, { status: 404 });
 
   const match = seat.match;
+  const domain: LearningDomain = match.group.season.domain === "university" ? "university" : "highschool";
   const nowMs = Date.now();
   if (nowMs >= match.windowClosesAt.getTime()) {
     return NextResponse.json({ error: "This pod's window has closed" }, { status: 400 });
@@ -42,7 +48,7 @@ export async function GET(_req: NextRequest, { params }: { params: { matchId: st
     return NextResponse.json({ error: "This pod has settled" }, { status: 400 });
   }
 
-  const pool = await championshipPool(match.tier);
+  const pool = await championshipPool(match.tier, domain);
   const paper: ChampionshipPaper = buildChampionshipPaper({ tier: match.tier, seed: seat.seed, pool });
   if (paper.questions.length === 0) {
     return NextResponse.json({ error: "The championship pool for this tier is unavailable" }, { status: 503 });
