@@ -45,6 +45,8 @@ model User {
   paperAttempts  PaperAttempt[]
   enrollments    Enrollment[]
   courseEnrollments CourseEnrollment[]
+  courseTransfers CourseTransfer[] @relation("TransferRequester")
+  courseTransferApprovals CourseTransfer[] @relation("TransferApprover")
   conceptMastery ConceptMastery[]
   skillAttempts  SkillStationAttempt[]
   transcripts    CompetencyTranscript[]
@@ -489,6 +491,8 @@ model Course {
   questions   CourseQuestion[]
   quizAttempts CourseQuizAttempt[]
   courseEnrollments CourseEnrollment[]
+  transfersFrom CourseTransfer[] @relation("TransfersFrom")
+  transfersTo CourseTransfer[] @relation("TransfersTo")
   @@unique([domain, slug])
 
   // --- Phase 0 academic identity ---
@@ -736,6 +740,30 @@ model CourseEnrollment {
   @@unique([userId, courseId])
   @@index([userId])
   @@index([courseId])
+}
+
+// A controlled request to move a student from their active course to another.
+// Students never move themselves: a request is created, an ADMIN_EMAILS
+// administrator approves or rejects it, and only then does the enrollment
+// change. Both course ids are retained so the decision is auditable.
+model CourseTransfer {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation("TransferRequester", fields: [userId], references: [id], onDelete: Cascade)
+  fromCourseId String
+  fromCourse   Course    @relation("TransfersFrom", fields: [fromCourseId], references: [id], onDelete: Cascade)
+  toCourseId   String
+  toCourse     Course    @relation("TransfersTo", fields: [toCourseId], references: [id], onDelete: Cascade)
+  status       String    @default("requested") // 'requested' | 'approved' | 'rejected' | 'cancelled'
+  reason       String?
+  decisionNote String?
+  requestedAt  DateTime  @default(now())
+  decidedAt    DateTime?
+  approvedById String?
+  approver     User?     @relation("TransferApprover", fields: [approvedById], references: [id], onDelete: SetNull)
+  @@index([userId])
+  @@index([status])
+  @@index([approvedById])
 }
 
 // Official benchmark a programme maps to (NUC BMAS, MDCN, GMC/WFME, COREN...).
