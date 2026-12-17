@@ -77,6 +77,8 @@ const NOT_LEARNING = [
   "study-plans",                   // notepad write
   "tutor",                         // chat turn
   "university/enroll",            // enrollment setup, not a completed learning event
+  "university/transfer",         // course-change request, not a completed learning event
+  "admin/course-transfers/[id]/decision", // admin governance decision, not learning
 ];
 
 const REQUIRED = POST_ROUTES.filter((r) => !NOT_LEARNING.includes(r));
