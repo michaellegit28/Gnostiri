@@ -15,6 +15,7 @@ const TYPE_LABELS: Record<string, string> = {
   artifact_reward: "Artifact reward",
   season_result: "Season result",
   report_resolved: "Report resolved",
+  content_review: "Content review",
 };
 
 function dayKey(d: Date): string {

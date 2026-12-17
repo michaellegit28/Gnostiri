@@ -3,6 +3,7 @@ import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
 import { resolveActiveCourseEnrollment } from "@/lib/university-course-access";
 import { evaluateTransferRequest } from "@/lib/course-transfer";
+import { notifyAdmins } from "@/lib/notify";
 
 export const dynamic = "force-dynamic";
 
@@ -57,6 +58,17 @@ export async function POST(req: NextRequest) {
     },
     select: { id: true, status: true, requestedAt: true, toCourseId: true },
   });
+
+  // A queued transfer should not wait silently for someone to open a page.
+  try {
+    await notifyAdmins({
+      title: "A course transfer needs review",
+      body: `${active.course.title} → ${target.title}`,
+      href: "/admin/review",
+    });
+  } catch {
+    console.error("Failed to notify admins about a course transfer request");
+  }
 
   return NextResponse.json({ requested: true, transfer }, { status: 201 });
 }

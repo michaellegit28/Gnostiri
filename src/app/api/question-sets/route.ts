@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/server-auth";
 import { hasPremiumAccess } from "@/lib/entitlements";
 import { validateQuestionSet, type CleanQuestion } from "@/lib/question-set-validator";
+import { notifyAdmins } from "@/lib/notify";
 import prisma from "@/lib/db";
 
 /**
@@ -91,6 +92,17 @@ export async function POST(req: NextRequest) {
       rows: rows as unknown as object,
     },
   });
+
+  // A queued contribution should not wait silently for someone to open a page.
+  try {
+    await notifyAdmins({
+      title: "A question set is awaiting review",
+      body: `${title} · proposed ${boardSlug}`,
+      href: "/admin/question-sets",
+    });
+  } catch {
+    console.error("Failed to notify admins about a new question set");
+  }
 
   return NextResponse.json(
     {

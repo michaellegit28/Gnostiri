@@ -34,6 +34,7 @@ const NOTIFICATION_TYPES = [
   "artifact_reward",
   "season_result",
   "report_resolved",
+  "content_review",
 ];
 
 test("the single writer and the email backup are both exported", () => {
@@ -74,7 +75,7 @@ test("the writer honours muted types and quiet hours itself", () => {
   assert.match(inAppWriter, /emailOptIn/, "email backup is opt-in");
 });
 
-test("the eight known types are the closed list", () => {
+test("the known types are the closed list", () => {
   for (const type of NOTIFICATION_TYPES) {
     assert.ok(SRC.includes(`"${type}"`), `type ${type} must be a known type`);
   }
