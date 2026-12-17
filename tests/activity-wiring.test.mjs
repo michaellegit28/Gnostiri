@@ -79,6 +79,7 @@ const NOT_LEARNING = [
   "university/enroll",            // enrollment setup, not a completed learning event
   "university/transfer",         // course-change request, not a completed learning event
   "admin/course-transfers/[id]/decision", // admin governance decision, not learning
+  "admin/content/questions/[targetId]/revert", // content restoration, not learning
 ];
 
 const REQUIRED = POST_ROUTES.filter((r) => !NOT_LEARNING.includes(r));
