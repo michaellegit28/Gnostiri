@@ -1,60 +1,62 @@
-import type { ReactNode } from "react";
-import { ParamsProvider, match, useRoute, type Params } from "./lib/router";
-import { Home } from "./screens/Home";
-import { HSLibrary, HSLibraryItem, DiscoveryLibrary, DiscoveryLibraryItem, UniversityLibrary, UniversityLibraryItem } from "./screens/Library";
+import type { ComponentType, ReactNode } from "react";
+import { CAPABILITIES, DIVISIONS, capPath } from "./data/registry";
+import type { CapabilityId, DestId } from "./data/types";
+import { match, useRoute, type Params } from "./lib/router";
+import { DivisionHome } from "./screens/DivisionHome";
+import { FrontDoor } from "./screens/FrontDoor";
 import { NotFound } from "./screens/NotFound";
 import { Settings } from "./screens/Settings";
 import { System } from "./screens/System";
-import { DiscoveryHome } from "./screens/discovery/Home";
-import { Explore } from "./screens/discovery/Explore";
-import { Paths } from "./screens/discovery/Paths";
-import { Topic, TopicLesson } from "./screens/discovery/Topic";
-import { HSHome } from "./screens/highschool/Home";
-import { League } from "./screens/highschool/League";
-import { Mock } from "./screens/highschool/Mock";
-import { Practice } from "./screens/highschool/Practice";
-import { Community } from "./screens/university/Community";
-import { Course } from "./screens/university/Course";
-import { Courses } from "./screens/university/Courses";
-import { Hall } from "./screens/university/Hall";
-import { Lesson } from "./screens/university/Lesson";
-import { Today } from "./screens/university/Today";
+import { AssessWorkspace } from "./screens/workspaces/Assess";
+import { KnowledgeWorkspace } from "./screens/workspaces/Knowledge";
+import { LectureWorkspace } from "./screens/workspaces/Lecture";
+import { NotesWorkspace } from "./screens/workspaces/Notes";
+import { PdfWorkspace } from "./screens/workspaces/Pdf";
+import { ProfessorWorkspace } from "./screens/workspaces/Professor";
+import { QuestionsWorkspace } from "./screens/workspaces/Questions";
+import { ResearchWorkspace } from "./screens/workspaces/Research";
+import { TutorWorkspace } from "./screens/workspaces/Tutor";
 
 /* ─────────────────────────────────────────────────────────────────────────────
    ROUTES
-   The whole route table in one place. Each entry maps one-to-one onto a
-   Next.js route in the production app (see IMPLEMENTATION_NOTES.md), so the
-   prototype's URLs are the URLs the product would ship with.
+   The whole route table in one place, generated from the registry:
+
+     /                     the front door: choose a division
+     /:division            the briefing for that division
+     /:division/:cap       one of the nine workspaces, in that division's voice
+     /settings             account, appearance, accessibility
+     /system               the live design system
+
+   A capability is the same workspace in every division, so the table is 3
+   divisions × 9 capabilities rather than a list of 27 screens. In the
+   production app each row maps onto a Next.js route under the same path (see
+   IMPLEMENTATION_NOTES.md).
    ──────────────────────────────────────────────────────────────────────────── */
+
+const WORKSPACES: Record<CapabilityId, ComponentType<{ dest: DestId }>> = {
+  tutor: TutorWorkspace,
+  professor: ProfessorWorkspace,
+  pdf: PdfWorkspace,
+  lecture: LectureWorkspace,
+  notes: NotesWorkspace,
+  research: ResearchWorkspace,
+  questions: QuestionsWorkspace,
+  assess: AssessWorkspace,
+  knowledge: KnowledgeWorkspace,
+};
 
 type RouteDef = { pattern: string; render: () => ReactNode };
 
 export const ROUTES: RouteDef[] = [
-  { pattern: "/", render: () => <Home /> },
+  { pattern: "/", render: () => <FrontDoor /> },
 
-  { pattern: "/highschool", render: () => <HSHome /> },
-  { pattern: "/highschool/practice", render: () => <Practice /> },
-  { pattern: "/highschool/mock", render: () => <Mock /> },
-  { pattern: "/highschool/league", render: () => <League /> },
-  { pattern: "/highschool/library", render: () => <HSLibrary /> },
-  { pattern: "/highschool/library/:id", render: () => <HSLibraryItem /> },
-
-  { pattern: "/university", render: () => <Today /> },
-  { pattern: "/university/courses", render: () => <Courses /> },
-  { pattern: "/university/course/:code", render: () => <Course /> },
-  { pattern: "/university/course/:code/lesson/:id", render: () => <Lesson /> },
-  { pattern: "/university/library", render: () => <UniversityLibrary /> },
-  { pattern: "/university/library/:id", render: () => <UniversityLibraryItem /> },
-  { pattern: "/university/community", render: () => <Community /> },
-  { pattern: "/university/hall", render: () => <Hall /> },
-
-  { pattern: "/discovery", render: () => <DiscoveryHome /> },
-  { pattern: "/discovery/explore", render: () => <Explore /> },
-  { pattern: "/discovery/topic/:slug", render: () => <Topic /> },
-  { pattern: "/discovery/topic/:slug/lesson/:id", render: () => <TopicLesson /> },
-  { pattern: "/discovery/paths", render: () => <Paths /> },
-  { pattern: "/discovery/library", render: () => <DiscoveryLibrary /> },
-  { pattern: "/discovery/library/:id", render: () => <DiscoveryLibraryItem /> },
+  ...DIVISIONS.flatMap((d): RouteDef[] => [
+    { pattern: d.home, render: () => <DivisionHome dest={d.id} /> },
+    ...CAPABILITIES.map((c): RouteDef => {
+      const Workspace = WORKSPACES[c.id];
+      return { pattern: capPath(d.id, c.id), render: () => <Workspace dest={d.id} /> };
+    }),
+  ]),
 
   { pattern: "/settings", render: () => <Settings /> },
   { pattern: "/system", render: () => <System /> },
@@ -64,7 +66,7 @@ export function Routes() {
   const route = useRoute();
   for (const def of ROUTES) {
     const params: Params | null = match(def.pattern, route.segments);
-    if (params) return <ParamsProvider value={params}>{def.render()}</ParamsProvider>;
+    if (params) return def.render();
   }
   return <NotFound />;
 }

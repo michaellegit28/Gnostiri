@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Contrast audit for the Meridian token file.
+// Contrast audit for the Accretion token file.
 //   node tools/contrast.mjs            → prints a report, exits 1 on any failure
 //   node tools/contrast.mjs --markdown → prints the table used in DESIGN_SYSTEM.md
 //
@@ -77,7 +77,8 @@ function check(theme, label, fg, bg, floor, group) {
 
 for (const theme of ["dark", "light"]) {
   const g = "Text";
-  for (const bg of ["bg", "surface", "surface-2"]) {
+  // ai-surface and ai-surface-2 are opaque, so text is measured against them too.
+  for (const bg of ["bg", "surface", "surface-2", "ai-surface", "ai-surface-2"]) {
     check(theme, "Primary text", "text", bg, 7, g);
     check(theme, "Secondary text", "text-muted", bg, TEXT, g);
     check(theme, "Lowest text step", "text-subtle", bg, TEXT, g);
@@ -120,7 +121,7 @@ const floorText = (f) => (f === 7 ? "7:1" : f === TEXT ? "4.5:1" : "3:1");
 
 if (process.argv.includes("--markdown")) {
   const d = themes.dark, l = themes.light;
-  const out = ["| Pair | Foreground | Background | Night Scholar | Paper | Floor |", "| --- | --- | --- | --- | --- | --- |"];
+  const out = ["| Pair | Foreground | Background | Midnight | Paper | Floor |", "| --- | --- | --- | --- | --- | --- |"];
   const seen = new Set();
   for (const r of rows) {
     if (r.fg.startsWith("--") || r.bg.startsWith("--")) continue;

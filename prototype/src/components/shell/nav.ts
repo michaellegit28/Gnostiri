@@ -1,116 +1,29 @@
-import {
-  BookOpen,
-  Compass,
-  FileText,
-  Home,
-  Landmark,
-  Library,
-  Palette,
-  Route,
-  School,
-  Search,
-  Settings,
-  Timer,
-  Trophy,
-  Users,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
-import type { DestId } from "../../data/types";
-import { daysUntil, nextAnnual } from "../../lib/utils";
+import { Compass, Home, Landmark, Palette, School, Settings, type LucideIcon } from "lucide-react";
+import { CAPABILITIES, GROUPS, capPath, featuredCaps, type Capability } from "../../data/registry";
+import type { CapabilityId, DestId } from "../../data/types";
 
 /* ── The navigation model ───────────────────────────────────────────────────
-   Three destinations. Each owns its own navigation; nothing is duplicated
-   across them. Where a capability exists in more than one destination (a
-   library, a competition, the Tutor) it is ONE component with a different
-   collection or context, not a second feature.                                  */
+   One product, three divisions, nine capabilities. A capability is the same
+   workspace in every division; only its name, its voice and its temper change.
+   Navigation is generated from src/data/registry.ts, so a capability is named
+   in one place.                                                          */
 
 export type NavItem = {
+  id: string;
   label: string;
   /** Label for the phone tab bar, where space is tight. */
   short: string;
   to: string;
   icon: LucideIcon;
   active: (path: string) => boolean;
-  badge?: string;
+  cap?: CapabilityId;
 };
 
-const exact = (to: string) => (path: string) => path === to;
-const under = (prefix: string) => (path: string) => path === prefix || path.startsWith(`${prefix}/`);
-
-export type Destination = {
-  id: DestId;
-  name: string;
-  home: string;
-  icon: LucideIcon;
-  /** CSS colour token, e.g. "--uni-accent". */
-  token: string;
-  promise: string;
-  /** What the student has going on here, in a few words. */
-  status: () => string;
-  highlights: string[];
+export const DIVISION_ICON: Record<DestId, LucideIcon> = {
+  highschool: School,
+  university: Landmark,
+  discovery: Compass,
 };
-
-export const DESTINATIONS: Destination[] = [
-  {
-    id: "highschool",
-    name: "High School",
-    home: "/highschool",
-    icon: School,
-    token: "--hs-accent",
-    promise: "Free examinations and competitions. Practise past questions, sit timed mocks, climb the league.",
-    status: () => `${daysUntil(nextAnnual(4, 24))} days to JAMB`,
-    highlights: ["JAMB, WAEC, NECO and GCE practice", "Timed mock sittings", "Four league cups"],
-  },
-  {
-    id: "university",
-    name: "University",
-    home: "/university",
-    icon: Landmark,
-    token: "--uni-accent",
-    promise: "Your courses, with an AI tutor, a course library, study groups and examination halls.",
-    status: () => "2 due this week",
-    highlights: ["Five courses with lessons", "Tutor that knows your course", "Exam halls and study groups"],
-  },
-  {
-    id: "discovery",
-    name: "Discovery",
-    home: "/discovery",
-    icon: Compass,
-    token: "--disc-accent",
-    promise: "Open learning, free for ever. Short lessons built around one question, and an open library.",
-    status: () => "1 topic in progress",
-    highlights: ["Eight topics, sixteen lessons", "Five guided paths", "Open-licence library"],
-  },
-];
-
-export const NAV: Record<DestId, NavItem[]> = {
-  highschool: [
-    { label: "Home", short: "Home", to: "/highschool", icon: Home, active: exact("/highschool") },
-    { label: "Practice", short: "Practice", to: "/highschool/practice", icon: Zap, active: under("/highschool/practice") },
-    { label: "Mock exam", short: "Mock", to: "/highschool/mock", icon: FileText, active: under("/highschool/mock") },
-    { label: "League", short: "League", to: "/highschool/league", icon: Trophy, active: under("/highschool/league") },
-    { label: "Past questions", short: "Past papers", to: "/highschool/library", icon: Library, active: under("/highschool/library") },
-  ],
-  university: [
-    { label: "Today", short: "Today", to: "/university", icon: Home, active: exact("/university") },
-    { label: "Courses", short: "Courses", to: "/university/courses", icon: BookOpen, active: under("/university/course") },
-    { label: "Library", short: "Library", to: "/university/library", icon: Library, active: under("/university/library") },
-    { label: "Study groups", short: "Groups", to: "/university/community", icon: Users, active: under("/university/community") },
-    { label: "Exam Hall", short: "Hall", to: "/university/hall", icon: Timer, active: under("/university/hall"), badge: "Live" },
-  ],
-  discovery: [
-    { label: "Home", short: "Home", to: "/discovery", icon: Home, active: exact("/discovery") },
-    { label: "Explore", short: "Explore", to: "/discovery/explore", icon: Search, active: (p) => under("/discovery/explore")(p) || under("/discovery/topic")(p) },
-    { label: "Paths", short: "Paths", to: "/discovery/paths", icon: Route, active: under("/discovery/paths") },
-    { label: "Open library", short: "Library", to: "/discovery/library", icon: Library, active: under("/discovery/library") },
-  ],
-};
-
-export const GLOBAL_NAV: NavItem[] = [
-  { label: "Settings", short: "Settings", to: "/settings", icon: Settings, active: under("/settings") },
-  { label: "Design system", short: "System", to: "/system", icon: Palette, active: under("/system") },
-];
 
 export function destFromPath(path: string): DestId | null {
   if (path === "/highschool" || path.startsWith("/highschool/")) return "highschool";
@@ -119,4 +32,43 @@ export function destFromPath(path: string): DestId | null {
   return null;
 }
 
-export const destinationById = (id: DestId) => DESTINATIONS.find((d) => d.id === id)!;
+const capItem = (dest: DestId, c: Capability): NavItem => {
+  const to = capPath(dest, c.id);
+  return { id: to, label: c.name[dest], short: c.short[dest], to, icon: c.icon, cap: c.id, active: (p) => p === to };
+};
+
+export const homeItem = (dest: DestId): NavItem => ({
+  id: `/${dest}`,
+  label: "Briefing",
+  short: "Home",
+  to: `/${dest}`,
+  icon: Home,
+  active: (p) => p === `/${dest}`,
+});
+
+/** Every capability in a division, grouped by what it helps the student do. */
+export function groupedNav(dest: DestId): { id: string; label: string; items: NavItem[] }[] {
+  return GROUPS.map((g) => ({
+    id: g.id,
+    label: g.label,
+    items: CAPABILITIES.filter((c) => c.group === g.id).map((c) => capItem(dest, c)),
+  })).filter((g) => g.items.length > 0);
+}
+
+/** The phone tab bar: the briefing and the three capabilities a division puts first. */
+export function tabNav(dest: DestId): NavItem[] {
+  return [homeItem(dest), ...featuredCaps(dest).slice(0, 3).map((c) => capItem(dest, c))];
+}
+
+/** The capability a path belongs to, if any. */
+export function capFromPath(path: string): CapabilityId | null {
+  const dest = destFromPath(path);
+  if (!dest) return null;
+  const seg = path.split("/")[2];
+  return CAPABILITIES.some((c) => c.id === seg) ? (seg as CapabilityId) : null;
+}
+
+export const GLOBAL_NAV: NavItem[] = [
+  { id: "/settings", label: "Settings", short: "Settings", to: "/settings", icon: Settings, active: (p) => p === "/settings" },
+  { id: "/system", label: "Design system", short: "System", to: "/system", icon: Palette, active: (p) => p === "/system" },
+];

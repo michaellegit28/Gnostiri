@@ -21,15 +21,16 @@ import type { SubjectKey } from "../data/types";
 
 /* ─────────────────────────────────────────────────────────────────────────────
    PRIMITIVES
-   Button, Plate, Badge, Meridian, Ring, Sparkline, Countdown, Avatar, Kbd,
-   PageHeader, SectionHeader, Skeleton, EmptyState, ErrorState.
+   Button, IconButton, Plate, PlateLink, Badge, Progress, Ring, Sparkline,
+   Countdown, Avatar, Kbd, PageHeader, SectionHeader, Metric, Skeleton,
+   EmptyState, ErrorState, Chip, Meter, Input.
    ──────────────────────────────────────────────────────────────────────────── */
 
 export const subjectColor = (key: SubjectKey) => `rgb(var(--subj-${key}))`;
 
 /* ── Button ─────────────────────────────────────────────────────────────── */
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "gold" | "danger";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "ai" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const BUTTON_BASE =
@@ -39,14 +40,18 @@ const BUTTON_VARIANT: Record<ButtonVariant, string> = {
   primary: "bg-accent text-accent-on hover:bg-accent-hover",
   secondary: "border border-line bg-surface-2 text-ink hover:border-line-strong hover:bg-wash-hover",
   ghost: "text-muted hover:bg-wash-hover hover:text-ink",
-  gold: "bg-gold-fill text-gold-on shadow-gold hover:brightness-110",
+  /* The AI action. A gold edge and a gold wash, never a gold fill: gold is a
+     light, and an action is not a light. */
+  ai: "border border-gold/40 bg-gold/10 text-gold-text hover:border-gold/60 hover:bg-gold/20",
   danger: "border border-danger/30 bg-danger/15 text-danger-text hover:bg-danger/25",
 };
 
+/* Heights come from the division's temper tokens. Below the laptop
+   breakpoint every target is at least 44px, whatever the division sets. */
 const BUTTON_SIZE: Record<ButtonSize, string> = {
-  sm: "h-10 px-3.5 text-body-sm",
-  md: "h-11 px-5 text-body",
-  lg: "h-[52px] px-6 text-body",
+  sm: "h-control-sm min-h-[44px] px-3.5 text-body-sm @laptop:min-h-0",
+  md: "h-control-md min-h-[44px] px-5 text-body @laptop:min-h-0",
+  lg: "h-control-lg px-6 text-body",
 };
 
 type ButtonOwnProps = {
@@ -122,7 +127,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
   const cls = cn(
     BUTTON_BASE,
     BUTTON_VARIANT[variant],
-    size === "sm" ? "h-9 w-9" : "h-11 w-11",
+    size === "sm" ? "h-11 w-11 @laptop:h-control-sm @laptop:w-control-sm" : "h-control-md w-control-md min-h-[44px] min-w-[44px]",
     "relative shrink-0 p-0",
     className,
   );
@@ -142,7 +147,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
 
 /* ── Plate: the one card ────────────────────────────────────────────────── */
 
-export type PlateVariant = "default" | "inset" | "quiet" | "raised" | "selected";
+export type PlateVariant = "default" | "inset" | "quiet" | "raised" | "selected" | "ai";
 
 const PLATE_VARIANT: Record<PlateVariant, string> = {
   default: "plate",
@@ -150,6 +155,8 @@ const PLATE_VARIANT: Record<PlateVariant, string> = {
   quiet: "rounded-md border border-line bg-transparent",
   raised: "plate shadow-raised",
   selected: "plate border-accent bg-wash-selected",
+  /* The ground behind anything Gnostiri authored. */
+  ai: "ai-surface",
 };
 
 export function Plate({
@@ -222,12 +229,12 @@ export function Badge({
   );
 }
 
-/* ── Meridian: the product's progress mark ───────────────────────────────────
+/* ── Progress ────────────────────────────────────────────────────────────────
    A hairline, a filled run and a node at the current position, with an
    optional gold tick where a target sits. It is a progressbar for assistive
    technology, or hidden when a nearby label already says the same thing.        */
 
-export function Meridian({
+export function Progress({
   value,
   target,
   color = "rgb(var(--accent))",
@@ -305,7 +312,7 @@ export function Ring({
       aria-label={label}
     >
       <svg width={size} height={size} className="-rotate-90" aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(var(--line))" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(var(--border))" strokeWidth={stroke} />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -598,6 +605,74 @@ export function ErrorState({
   );
 }
 
+/* ── Chip ───────────────────────────────────────────────────────────────────
+   A filter or a choice that toggles. A chip is a button with aria-pressed, so
+   it is one tab stop and announces its own state.                              */
+
+export function Chip({
+  pressed = false,
+  onClick,
+  children,
+  icon: Icon,
+  count,
+  className,
+}: {
+  pressed?: boolean;
+  onClick: () => void;
+  children: ReactNode;
+  icon?: LucideIcon;
+  count?: number;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      onClick={onClick}
+      className={cn(
+        "inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-full border px-3 text-left text-body-sm transition-colors duration-fast @laptop:min-h-[34px]",
+        pressed
+          ? "border-accent bg-wash-selected font-medium text-ink"
+          : "border-line bg-surface-2 text-muted hover:border-line-strong hover:text-ink",
+        className,
+      )}
+    >
+      {Icon && <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />}
+      {children}
+      {count !== undefined && <span className="shrink-0 font-mono text-[11px] text-subtle">{count}</span>}
+    </button>
+  );
+}
+
+/* ── Meter ──────────────────────────────────────────────────────────────────
+   A coarse confidence reading: three steps and a word. It is never colour
+   alone, and it never shows a number the model cannot calibrate.               */
+
+export type Level = "low" | "medium" | "high";
+
+const LEVEL_TEXT: Record<Level, string> = { low: "Low", medium: "Medium", high: "High" };
+const LEVEL_BARS: Record<Level, number> = { low: 1, medium: 2, high: 3 };
+
+export function Meter({ level, label, className }: { level: Level; label: string; className?: string }) {
+  return (
+    <span className={cn("inline-flex items-center gap-2", className)} role="img" aria-label={`${label}: ${LEVEL_TEXT[level]}`}>
+      <span className="flex items-end gap-0.5" aria-hidden>
+        {[1, 2, 3].map((i) => (
+          <span
+            key={i}
+            className={cn(
+              "w-1 rounded-full",
+              i === 1 ? "h-1.5" : i === 2 ? "h-2.5" : "h-3.5",
+              i <= LEVEL_BARS[level] ? "bg-current" : "bg-line-strong/40",
+            )}
+          />
+        ))}
+      </span>
+      <span className="text-caption text-muted">{LEVEL_TEXT[level]}</span>
+    </span>
+  );
+}
+
 /* ── Input (shared with controls.tsx) ───────────────────────────────────── */
 
 export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
@@ -606,7 +681,7 @@ export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTML
       <input
         ref={ref}
         className={cn(
-          "h-11 w-full rounded-sm border border-line-input bg-surface-2 px-3.5 text-body text-ink placeholder:text-placeholder transition-colors duration-fast focus:border-accent disabled:cursor-not-allowed disabled:opacity-50",
+          "h-control-md min-h-[44px] w-full rounded-sm border border-line-input bg-surface-2 px-3.5 text-body text-ink placeholder:text-placeholder transition-colors duration-fast focus:border-accent disabled:cursor-not-allowed disabled:opacity-50",
           className,
         )}
         {...rest}

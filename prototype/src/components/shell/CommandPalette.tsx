@@ -1,123 +1,174 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
-import { BookOpen, Compass, FileText, Library, Trophy, type LucideIcon } from "lucide-react";
+import { FileText, Maximize2, Moon, Network, NotebookPen, Sun, Type, Waves, type LucideIcon } from "lucide-react";
 import { announce, useFocusTrap, useModal, useOverlayRoot } from "../../lib/a11y";
 import { useNavigate } from "../../lib/router";
 import { cn } from "../../lib/utils";
-import { TOPICS } from "../../data/discovery";
-import { CUPS } from "../../data/highschool";
-import { FORMAT_LABEL, LIBRARY } from "../../data/library";
+import { CAPABILITIES, DIVISIONS, capPath, contextsFor, divisionById } from "../../data/registry";
+import { sourcesFor } from "../../data/corpus";
+import { GRAPHS } from "../../data/knowledge";
 import type { DestId } from "../../data/types";
-import { COURSES, courseSlug } from "../../data/university";
+import { useStore } from "../../lib/store";
 import { SearchField } from "../controls";
 import { Kbd } from "../ui";
-import { DESTINATIONS, GLOBAL_NAV, NAV, destinationById } from "./nav";
+import { DIVISION_ICON, GLOBAL_NAV, destFromPath } from "./nav";
 
 /* ─────────────────────────────────────────────────────────────────────────────
    COMMAND PALETTE (⌘K)
-   One search across every destination: pages, courses, lessons, topics,
-   library items and competitions. Results are grouped; the keyboard never
-   leaves the search field.
+   One field for going anywhere and doing anything: divisions, workspaces,
+   the material Gnostiri can read, the concepts on the map, and the display
+   settings. Results are grouped; the keyboard never leaves the search field.
    ──────────────────────────────────────────────────────────────────────────── */
 
-type Entry = { id: string; group: string; label: string; meta: string; to: string; icon: LucideIcon; terms: string };
+type Entry = {
+  id: string;
+  group: string;
+  label: string;
+  meta: string;
+  to?: string;
+  run?: () => void;
+  icon: LucideIcon;
+  terms: string;
+};
 
-const INDEX: Entry[] = [
-  ...DESTINATIONS.map((d) => ({
-    id: `dest-${d.id}`,
-    group: "Destinations",
-    label: d.name,
-    meta: d.status(),
-    to: d.home,
-    icon: d.icon,
-    terms: `${d.promise} ${d.highlights.join(" ")}`,
-  })),
-  ...(Object.keys(NAV) as DestId[]).flatMap((dest) =>
-    NAV[dest].map((n) => ({
-      id: `nav-${n.to}`,
-      group: `${destinationById(dest).name} pages`,
-      label: n.label,
-      meta: "",
-      to: n.to,
-      icon: n.icon,
-      terms: n.short,
-    })),
-  ),
-  ...GLOBAL_NAV.map((n) => ({ id: `nav-${n.to}`, group: "Gnostiri", label: n.label, meta: "", to: n.to, icon: n.icon, terms: n.short })),
-  ...COURSES.map((c) => ({
-    id: `course-${c.code}`,
-    group: "Courses",
-    label: `${c.code} · ${c.title}`,
-    meta: c.lecturer,
-    to: `/university/course/${courseSlug(c.code)}`,
-    icon: BookOpen,
-    terms: c.code,
-  })),
-  ...COURSES.flatMap((c) =>
-    c.lessons.map((l) => ({
-      id: `lesson-${l.id}`,
-      group: "Lessons",
-      label: l.title,
-      meta: c.code,
-      to: `/university/course/${courseSlug(c.code)}/lesson/${l.id}`,
-      icon: FileText,
-      terms: `${c.code} ${l.keyTerms.map((t) => t.term).join(" ")}`,
-    })),
-  ),
-  ...TOPICS.map((t) => ({
-    id: `topic-${t.slug}`,
-    group: "Topics",
-    label: t.title,
-    meta: t.field,
-    to: `/discovery/topic/${t.slug}`,
-    icon: Compass,
-    terms: `${t.field} ${t.summary}`,
-  })),
-  ...LIBRARY.map((item) => ({
-    id: `lib-${item.id}`,
-    group: "Library",
-    label: item.title,
-    meta: item.author,
-    to: `/${item.collection}/library/${item.id}`,
-    icon: Library,
-    terms: `${item.author} ${item.course ?? ""} ${FORMAT_LABEL[item.format]} ${item.blurb}`,
-  })),
-  ...CUPS.map((cup) => ({
-    id: `cup-${cup.id}`,
-    group: "Competitions",
-    label: cup.name,
-    meta: cup.format,
-    to: `/highschool/league?cup=${cup.id}`,
-    icon: Trophy,
-    terms: cup.tagline,
-  })),
-];
-
-function search(query: string): Entry[] {
-  const q = query.trim().toLowerCase();
-  if (!q) return INDEX.slice(0, 9);
-  const scored: { entry: Entry; score: number; order: number }[] = [];
-  INDEX.forEach((entry, order) => {
-    const label = entry.label.toLowerCase();
-    const haystack = `${label} ${entry.meta} ${entry.terms} ${entry.group}`.toLowerCase();
-    if (!haystack.includes(q)) return;
-    const score = label.startsWith(q) ? 3 : label.includes(q) ? 2 : 1;
-    scored.push({ entry, score, order });
-  });
-  scored.sort((a, b) => b.score - a.score || a.order - b.order);
-  return scored.slice(0, 14).map((s) => s.entry);
-}
+const SOURCE_ICON = { document: FileText, lecture: Waves, note: NotebookPen };
 
 export function CommandPalette({ onClose }: { onClose: () => void }) {
   const root = useOverlayRoot();
   const panel = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const { state, setTheme, setFocus, setLite, setTextScale } = useStore();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   useModal();
   useFocusTrap(panel, true, onClose);
 
-  const results = useMemo(() => search(query), [query]);
+  const dest = destFromPath(window.location.hash.replace(/^#/, "") || "/");
+
+  const index = useMemo<Entry[]>(() => {
+    const out: Entry[] = [];
+    const divisions: DestId[] = dest ? [dest, ...DIVISIONS.map((d) => d.id).filter((d) => d !== dest)] : DIVISIONS.map((d) => d.id);
+
+    for (const d of divisions) {
+      const division = divisionById(d);
+      out.push({
+        id: `div-${d}`,
+        group: "Divisions",
+        label: division.name,
+        meta: division.status(),
+        to: division.home,
+        icon: DIVISION_ICON[d],
+        terms: `${division.tagline} ${division.promise}`,
+      });
+    }
+
+    for (const d of divisions) {
+      const division = divisionById(d);
+      for (const c of CAPABILITIES) {
+        out.push({
+          id: `cap-${d}-${c.id}`,
+          group: dest === d ? `${division.name} workspaces` : `${division.name}`,
+          label: c.name[d],
+          meta: c.pattern,
+          to: capPath(d, c.id),
+          icon: c.icon,
+          terms: `${c.short[d]} ${c.promise[d]} ${c.group}`,
+        });
+      }
+      for (const ctx of contextsFor(d)) {
+        out.push({
+          id: `ctx-${ctx.id}`,
+          group: dest === d ? "Contexts" : `${division.name}`,
+          label: ctx.line,
+          meta: ctx.title,
+          to: division.home,
+          icon: DIVISION_ICON[d],
+          terms: `${ctx.code ?? ""} ${ctx.title} ${ctx.subject}`,
+        });
+      }
+      for (const s of sourcesFor(d, true)) {
+        out.push({
+          id: `src-${s.id}`,
+          group: dest === d ? "Your material" : `${division.name}`,
+          label: s.title,
+          meta: `${s.meta} · ${s.origin}`,
+          to: s.kind === "document" ? capPath(d, "pdf") : s.kind === "lecture" ? capPath(d, "lecture") : capPath(d, "notes"),
+          icon: SOURCE_ICON[s.kind],
+          terms: `${s.title} ${s.subject} ${s.origin}`,
+        });
+      }
+      for (const n of GRAPHS[d].nodes) {
+        out.push({
+          id: `node-${n.id}`,
+          group: dest === d ? "Concepts" : `${division.name}`,
+          label: n.label,
+          meta: n.course ?? n.subject,
+          to: `${capPath(d, "knowledge")}?node=${n.id}`,
+          icon: Network,
+          terms: `${n.label} ${n.blurb} ${n.course ?? ""} ${n.subject}`,
+        });
+      }
+    }
+
+    for (const n of GLOBAL_NAV) {
+      out.push({ id: `global-${n.id}`, group: "Gnostiri", label: n.label, meta: "", to: n.to, icon: n.icon, terms: n.short });
+    }
+
+    out.push(
+      {
+        id: "act-theme",
+        group: "Display",
+        label: state.theme === "dark" ? "Switch to the Paper theme" : "Switch to the Midnight theme",
+        meta: "",
+        icon: state.theme === "dark" ? Sun : Moon,
+        terms: "theme dark light midnight paper",
+        run: () => setTheme(state.theme === "dark" ? "light" : "dark"),
+      },
+      {
+        id: "act-focus",
+        group: "Display",
+        label: state.focus ? "Leave focus mode" : "Enter focus mode",
+        meta: "",
+        icon: Maximize2,
+        terms: "focus concentration distraction",
+        run: () => setFocus(!state.focus),
+      },
+      {
+        id: "act-lite",
+        group: "Display",
+        label: state.lite ? "Turn off Lite mode" : "Turn on Lite mode",
+        meta: "",
+        icon: Maximize2,
+        terms: "lite blur performance low end",
+        run: () => setLite(!state.lite),
+      },
+      {
+        id: "act-text",
+        group: "Display",
+        label: state.textScale === "large" ? "Default text size" : "Large text",
+        meta: "",
+        icon: Type,
+        terms: "text size large accessibility",
+        run: () => setTextScale(state.textScale === "large" ? "default" : "large"),
+      },
+    );
+    return out;
+  }, [dest, setFocus, setLite, setTextScale, setTheme, state.focus, state.lite, state.textScale, state.theme]);
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return index.slice(0, 10);
+    const scored: { entry: Entry; score: number; order: number }[] = [];
+    index.forEach((entry, order) => {
+      const label = entry.label.toLowerCase();
+      const haystack = `${label} ${entry.meta} ${entry.terms} ${entry.group}`.toLowerCase();
+      if (!haystack.includes(q)) return;
+      const score = label.startsWith(q) ? 3 : label.includes(q) ? 2 : 1;
+      scored.push({ entry, score, order });
+    });
+    scored.sort((a, b) => b.score - a.score || a.order - b.order);
+    return scored.slice(0, 14).map((s) => s.entry);
+  }, [index, query]);
 
   useEffect(() => {
     setActive(0);
@@ -132,7 +183,8 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
 
   const open = (entry: Entry) => {
     onClose();
-    navigate(entry.to);
+    if (entry.run) entry.run();
+    else if (entry.to) navigate(entry.to);
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -163,7 +215,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         ref={panel}
         role="dialog"
         aria-modal="true"
-        aria-label="Search Gnostiri"
+        aria-label="Search and commands"
         tabIndex={-1}
         className="dialog-panel relative z-10 flex max-h-[86%] w-full flex-col overflow-hidden rounded-t-lg border border-line bg-surface shadow-overlay @tablet:max-w-xl @tablet:rounded-lg"
       >
@@ -172,8 +224,8 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
             value={query}
             onChange={setQuery}
             onKeyDown={onKeyDown}
-            placeholder="Search courses, lessons, topics, books and cups"
-            label="Search Gnostiri"
+            placeholder="Search workspaces, your material, concepts and settings"
+            label="Search and commands"
             autoFocus
           />
         </div>
@@ -181,7 +233,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         <div className="min-h-0 flex-1 overflow-y-auto p-2">
           {results.length === 0 ? (
             <p className="px-3 py-10 text-center text-body-sm text-muted">
-              Nothing matches “{query}”. Try a course code, a topic or an author.
+              Nothing matches “{query}”. Try a course code, a concept, or the name of a workspace.
             </p>
           ) : (
             <ul id="palette-list" role="listbox" aria-label="Results">

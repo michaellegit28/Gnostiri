@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds src/assets/meridian-math.woff2.
+"""Builds src/assets/gnostiri-math.woff2.
 
 Inter, Inter Tight and JetBrains Mono do not contain the mathematical
 operators the fixtures use (→ √ ∝ ≈ ≠ ≡ ≤ ≥ ⌈ ⌉). Without a glyph of their

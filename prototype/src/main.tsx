@@ -1,6 +1,8 @@
 import "@fontsource-variable/inter";
 import "@fontsource-variable/inter-tight";
 import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 
@@ -18,7 +20,10 @@ import { Routes } from "./routes";
 /* ─────────────────────────────────────────────────────────────────────────────
    GNOSTIRI PROTOTYPE
    A standalone build: fixtures in src/data, no network, no production data.
-   State lives in localStorage under "gnostiri.proto.v1".
+   State lives in localStorage under "gnostiri.proto.v2".
+
+   The provider order is the app's own: store, router, overlays, toasts; then
+   the review frame (a prototype tool), the shell, and the routes.
    ──────────────────────────────────────────────────────────────────────────── */
 
 const root = document.getElementById("root");

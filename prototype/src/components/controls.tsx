@@ -11,8 +11,9 @@ import { Input } from "./ui";
 
 /* ─────────────────────────────────────────────────────────────────────────────
    CONTROLS
-   Every control is at least 44px tall (40px for the small size, desktop only),
-   has a visible label or an accessible name, and keeps the global focus ring.
+   Every control is at least 44px tall on phone and tablet (the division's
+   temper size on a laptop), has a visible label or an accessible name, and
+   keeps the global focus ring.
    ──────────────────────────────────────────────────────────────────────────── */
 
 /* ── Text ───────────────────────────────────────────────────────────────── */
@@ -85,14 +86,14 @@ export function SearchField({
         aria-label={label ?? placeholder}
         autoFocus={autoFocus}
         autoComplete="off"
-        className="h-11 w-full rounded-sm border border-line-input bg-surface-2 pl-10 pr-10 text-body text-ink placeholder:text-placeholder transition-colors duration-fast focus:border-accent"
+        className="h-control-md min-h-[44px] w-full rounded-sm border border-line-input bg-surface-2 pl-10 pr-11 text-body text-ink placeholder:text-placeholder transition-colors duration-fast focus:border-accent @laptop:pr-10"
       />
       {value && (
         <button
           type="button"
           onClick={() => onChange("")}
           aria-label="Clear search"
-          className="absolute right-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-xs text-muted hover:bg-wash-hover hover:text-ink"
+          className="absolute right-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-xs text-muted hover:bg-wash-hover hover:text-ink @laptop:h-9 @laptop:w-9"
         >
           <X className="h-4 w-4" aria-hidden />
         </button>
@@ -127,7 +128,7 @@ export function Select({
           id={id}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-11 w-full appearance-none rounded-sm border border-line-input bg-surface-2 pl-3.5 pr-9 text-body text-ink transition-colors duration-fast focus:border-accent"
+          className="h-control-md min-h-[44px] w-full appearance-none rounded-sm border border-line-input bg-surface-2 pl-3.5 pr-9 text-body text-ink transition-colors duration-fast focus:border-accent"
         >
           {options.map((o) => (
             <option key={o.value} value={o.value}>
@@ -213,6 +214,7 @@ export function Switch({
           </p>
         )}
       </div>
+      {/* The hit area is 44px; the track drawn inside it is 28px. */}
       <button
         type="button"
         id={id}
@@ -221,18 +223,22 @@ export function Switch({
         aria-describedby={description ? descId : undefined}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={cn(
-          "relative h-7 w-12 shrink-0 rounded-full border transition-colors duration-fast ease-standard disabled:opacity-50",
-          checked ? "border-accent bg-accent" : "border-line-input bg-surface-2",
-        )}
+        className="grid min-h-[44px] min-w-[44px] shrink-0 place-items-start rounded-full disabled:opacity-50"
       >
         <span
           className={cn(
-            "absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full transition-[left] duration-fast ease-standard",
-            checked ? "left-[calc(100%-1.375rem)] bg-accent-on" : "left-0.5 bg-muted",
+            "relative mt-0.5 h-7 w-12 rounded-full border transition-colors duration-fast ease-standard",
+            checked ? "border-accent bg-accent" : "border-line-input bg-surface-2",
           )}
           aria-hidden
-        />
+        >
+          <span
+            className={cn(
+              "absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full transition-[left] duration-fast ease-standard",
+              checked ? "left-[calc(100%-1.375rem)] bg-accent-on" : "left-0.5 bg-muted",
+            )}
+          />
+        </span>
       </button>
     </div>
   );
@@ -290,12 +296,15 @@ export function Tabs({
   onChange,
   label,
   className,
+  prefix = "",
 }: {
   items: TabItem[];
   value: string;
   onChange: (id: string) => void;
   label: string;
   className?: string;
+  /** Keeps ids unique when the same panes are listed by two tab lists. */
+  prefix?: string;
 }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -311,7 +320,7 @@ export function Tabs({
     refs.current[next]?.focus();
   };
   return (
-    <div role="tablist" aria-label={label} className={cn("flex gap-1 overflow-x-auto border-b border-line", className)}>
+    <div role="tablist" aria-label={label} className={cn("flex flex-wrap gap-x-1 border-b border-line", className)}>
       {items.map((item, i) => {
         const active = item.id === value;
         const Icon = item.icon;
@@ -323,9 +332,9 @@ export function Tabs({
             }}
             type="button"
             role="tab"
-            id={`tab-${item.id}`}
+            id={`${prefix}tab-${item.id}`}
             aria-selected={active}
-            aria-controls={`panel-${item.id}`}
+            aria-controls={`${prefix}panel-${item.id}`}
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(item.id)}
             onKeyDown={(e) => onKeyDown(e, i)}
@@ -353,12 +362,12 @@ export function Tabs({
   );
 }
 
-export function TabPanel({ id, children, className }: { id: string; children: ReactNode; className?: string }) {
+export function TabPanel({ id, children, className, prefix = "" }: { id: string; children: ReactNode; className?: string; prefix?: string }) {
   return (
     <div
       role="tabpanel"
-      id={`panel-${id}`}
-      aria-labelledby={`tab-${id}`}
+      id={`${prefix}panel-${id}`}
+      aria-labelledby={`${prefix}tab-${id}`}
       tabIndex={0}
       className={cn("focus-visible:outline-offset-[-2px]", className)}
     >
@@ -415,7 +424,7 @@ export function Segmented<T extends string>({
             onClick={() => onChange(item.value)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className={cn(
-              "flex min-h-[36px] shrink-0 items-center gap-2 whitespace-nowrap rounded-xs px-3 text-body-sm font-medium transition-colors duration-fast",
+              "flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-xs px-3 text-body-sm font-medium transition-colors duration-fast @laptop:min-h-[36px]",
               active ? "border border-line bg-surface text-ink shadow-sm" : "border border-transparent text-muted hover:text-ink",
             )}
           >
