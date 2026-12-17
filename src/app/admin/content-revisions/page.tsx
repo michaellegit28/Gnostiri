@@ -132,7 +132,7 @@ export default async function AdminContentRevisionsPage() {
                     <td className="max-w-[14rem] p-3 break-all text-xs">{actor}</td>
                     <td className="max-w-sm p-3 text-xs text-muted">{revision.reason ?? "—"}</td>
                     <td className="p-3">
-                      {revision.targetType === "question" ? (
+                      {revision.targetType === "question" || revision.targetType === "lesson" ? (
                         <RevertButton
                           targetType={revision.targetType}
                           targetId={revision.targetId}

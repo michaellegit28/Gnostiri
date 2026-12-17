@@ -25,8 +25,12 @@ export default function RevertButton({
   async function revert() {
     setBusy(true);
     setError("");
+    const route =
+      targetType === "question"
+        ? `/api/admin/content/questions/${targetId}/revert`
+        : `/api/admin/content/lessons/${targetId}/revert`;
     try {
-      const res = await fetch(`/api/admin/content/questions/${targetId}/revert`, {
+      const res = await fetch(route, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ version, reason: `Reversed to version ${version} from the revision history` }),
