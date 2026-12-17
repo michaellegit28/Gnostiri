@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
+import { resolveLearningDomain } from "@/lib/learning-domain-server";
 import { hasPremiumAccess } from "@/lib/entitlements";
 
 /**
@@ -10,6 +11,7 @@ import { hasPremiumAccess } from "@/lib/entitlements";
  */
 export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
   const user = await getCurrentUser();
+  const lane = await resolveLearningDomain(user?.id);
 
   const competition = await prisma.competition.findUnique({
     where: { id: params.id },
@@ -19,6 +21,11 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
     },
   });
   if (!competition) {
+    return NextResponse.json({ error: "Cup not found" }, { status: 404 });
+  }
+  // A cup belongs to one study lane. A cross-lane cup is invisible, even if it
+  // is public — the lobby never advertises it either.
+  if (competition.domain !== lane) {
     return NextResponse.json({ error: "Cup not found" }, { status: 404 });
   }
 

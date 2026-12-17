@@ -1,5 +1,6 @@
 import prisma from "@/lib/db";
 import { hasPremiumAccess } from "@/lib/entitlements";
+import { type LearningDomain } from "@/lib/learning-domain";
 
 /**
  * Merit League — shared contract.
@@ -67,11 +68,12 @@ export interface LeagueEligibility {
  */
 export async function evaluateLeagueEligibility(
   userId: string,
-  email?: string | null
+  email?: string | null,
+  domain: LearningDomain = "highschool",
 ): Promise<LeagueEligibility> {
   const reasons: string[] = [];
 
-  const premium = await hasPremiumAccess({ id: userId, email }, "highschool");
+  const premium = await hasPremiumAccess({ id: userId, email }, domain);
   const firstPremium = premium
     ? await prisma.subscription.findFirst({
         where: { userId, tier: "premium", status: "active" },

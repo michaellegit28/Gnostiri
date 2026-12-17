@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { getCurrentUser } from "@/lib/server-auth";
+import { resolveLearningDomain } from "@/lib/learning-domain-server";
 import {
   COMPETITION_FORMATS,
   CURRENT_SEASON,
@@ -23,11 +24,12 @@ const BRACKET_MAX = 32;
 export async function GET(req: NextRequest) {
   const nowMs = Date.now();
   const user = await getCurrentUser();
+  const lane = await resolveLearningDomain(user?.id);
   const statusFilter = req.nextUrl.searchParams.get("status");
 
   const where: Record<string, unknown> = user
-    ? { OR: [{ visibility: "public" }, { hostId: user.id }, { members: { some: { userId: user.id } } }] }
-    : { visibility: "public" };
+    ? { OR: [{ visibility: "public", domain: lane }, { hostId: user.id }, { members: { some: { userId: user.id } } }] }
+    : { visibility: "public", domain: lane };
   if (statusFilter) (where as { status?: string }).status = statusFilter;
 
   const [cups, joinedIds] = await Promise.all([
@@ -119,8 +121,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "The end must come after the start" }, { status: 400 });
   }
 
+  // The host's lane is authoritative: a University member hosts a University
+  // cup, a High School member a High School cup. The route never lets the
+  // caller choose a lane, and never lets it default to High School.
+  const domain = await resolveLearningDomain(user.id);
+
   // Server-side eligibility gate — the ONLY place it is enforced.
-  const eligibility = await evaluateLeagueEligibility(user.id);
+  const eligibility = await evaluateLeagueEligibility(user.id, user.email, domain);
   if (!eligibility.eligible) {
     return NextResponse.json({ error: "You are not eligible to host a cup yet", reasons: eligibility.reasons }, { status: 403 });
   }
@@ -130,6 +137,7 @@ export async function POST(req: NextRequest) {
   const competition = await prisma.competition.create({
     data: {
       hostId: user.id,
+      domain,
       format,
       title,
       subjectSlug,
