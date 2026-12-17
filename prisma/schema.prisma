@@ -62,6 +62,7 @@ model User {
   // App shell: notifications, Merit League, rewards
   notifications        Notification[]
   notificationPref     NotificationPreference?
+  adminAccessAttempts  AdminAccessAudit[] @relation("AdminAccessActor")
   hostedCompetitions   Competition[]    @relation("CompetitionHost")
   competitionMembers   CompetitionMember[]
   leagueBadges         LeagueBadge[]
@@ -1142,6 +1143,21 @@ model NotificationPreference {
   emailOptIn Boolean  @default(false)
   quietHours String?  // "22:00-07:00"
   mutedTypes String[] // notification types muted in-app
+}
+
+// Every refused attempt to reach an admin-only surface. Approved admin writes
+// keep their own action audit rows; this table makes a REJECTED attempt
+// visible, so probing admin routes is no longer silent. It is append-only.
+model AdminAccessAudit {
+  id          String   @id @default(cuid())
+  actorUserId String?
+  actor       User?    @relation("AdminAccessActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  actorEmail  String?
+  authorized  Boolean  @default(false)
+  reason      String
+  surface     String?
+  createdAt   DateTime @default(now())
+  @@index([authorized, createdAt])
 }
 
 // ── Merit League (replaces Global Arena) ──────────────────────────────────────
