@@ -63,6 +63,7 @@ model User {
   notifications        Notification[]
   notificationPref     NotificationPreference?
   adminAccessAttempts  AdminAccessAudit[] @relation("AdminAccessActor")
+  contentRevisions     ContentRevision[] @relation("ContentRevisionAuthor")
   hostedCompetitions   Competition[]    @relation("CompetitionHost")
   competitionMembers   CompetitionMember[]
   leagueBadges         LeagueBadge[]
@@ -1167,6 +1168,25 @@ model AdminAccessAudit {
   surface     String?
   createdAt   DateTime @default(now())
   @@index([authorized, createdAt])
+}
+
+// Append-only content history. Reversal writes a NEW revision carrying an old
+// snapshot forward; live rows and learner attempt answers are never rewritten.
+model ContentRevision {
+  id                  String   @id @default(cuid())
+  targetType          String
+  targetId            String
+  version             Int
+  snapshot            Json
+  restoredFromVersion Int?
+  changedById         String?
+  changedBy           User?    @relation("ContentRevisionAuthor", fields: [changedById], references: [id], onDelete: SetNull)
+  changedByEmail      String?
+  reason              String?
+  createdAt           DateTime @default(now())
+  @@unique([targetType, targetId, version])
+  @@index([targetType, targetId, createdAt])
+  @@index([changedById])
 }
 
 // ── Merit League (replaces Global Arena) ──────────────────────────────────────
