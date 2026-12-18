@@ -43,6 +43,11 @@ export default async function AdminIndexPage() {
       description: "Review append-only content revisions and reverse an earlier version.",
     },
     {
+      href: "/admin/academic-contributions",
+      title: "Academic contributions",
+      description: "Decide student proposals — courses, topics, materials and corrections.",
+    },
+    {
       href: "/admin/question-sets",
       title: "Question sets",
       description: "Promote verified contributed question sets into the catalogue.",
