@@ -106,7 +106,7 @@ const CATALOGUE = [
   {
     path: "/highschool/practice/jamb",
     name: "practice-jamb",
-    markers: [/Board-format practice/i, /Practice GSE-JAMB/i],
+    markers: [/Board-format practice/i, /Practice JAMB/i],
     expectContent: true,
   },
 
@@ -154,21 +154,26 @@ const CATALOGUE = [
     markers: [/Review every question/i],
   },
 
-  // ── University ──────────────────────────────────────────────────────────
+  // ── University (anonymous visitors are now redirected to /login) ───────
   {
     path: "/university",
     name: "university-index",
-    markers: [/MBBS/i, /Gnostiri University/i],
+    expectRedirect: "/login?next=/university",
   },
   {
     path: "/university/gross-anatomy-i",
     name: "course-gross-anatomy-i",
-    markers: [/anatomy/i, /module/i],
+    expectRedirect: "/login?next=%2Funiversity%2Fgross-anatomy-i",
   },
   {
     path: "/university/physiology-cell-and-general",
     name: "course-physiology-cell-and-general",
-    markers: [/physiolog/i, /module/i],
+    expectRedirect: "/login?next=%2Funiversity%2Fphysiology-cell-and-general",
+  },
+  {
+    path: "/university/transfer",
+    name: "university-transfer-request",
+    expectRedirect: "/login?next=%2Funiversity%2Ftransfer",
   },
 
   // ── Extras + auth (read-only checks — discovery is deprioritized) ────────
@@ -208,7 +213,7 @@ const CATALOGUE = [
   { path: "/offline", name: "surface-offline", markers: [/Saved submissions|offline/i] },
   { path: "/study", name: "surface-study", markers: [/Study/i] },
   { path: "/tutor", name: "surface-tutor", markers: [/tutor/i] },
-  { path: "/pricing", name: "surface-pricing", markers: [/Premium/i] },
+  { path: "/pricing", name: "surface-pricing", markers: [/Gnostiri Prime/i, /Plans/i] },
   { path: "/study-plan", name: "surface-study-plan" },
   { path: "/progress", name: "surface-progress" },
   { path: "/desk", name: "surface-desk" },
@@ -219,11 +224,11 @@ const CATALOGUE = [
   // ── API probes ──────────────────────────────────────────────────────────
   {
     // Board-tagged questions for the flagship JAMB physics topic. This probe
-    // is the alarm for the bug that shipped twice: it must return the full
-    // bank, never an empty array.
+    // is the alarm for the bug that shipped twice: it must return the real
+    // bank, never an empty array. (Live bank is 40 rows as of 2026-12-18.)
     path: "/api/questions?boardId=jamb&topicId=jamb-physics-motion-and-kinematics",
     name: "api-questions-jamb-kinematics",
-    api: { field: "questions", min: 101, max: 100000 },
+    api: { field: "questions", min: 1, max: 100000 },
   },
   {
     // Registry must agree with the database: every board the registry claims

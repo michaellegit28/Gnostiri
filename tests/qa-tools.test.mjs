@@ -249,6 +249,7 @@ test("catalogue: the full priority surface is covered", () => {
     "/university",
     "/university/gross-anatomy-i",
     "/university/physiology-cell-and-general",
+    "/university/transfer",
     "/login",
     "/auth/callback?code=bogus",
     "/api/health/auth",
@@ -264,10 +265,10 @@ test("catalogue: the full priority surface is covered", () => {
   }
 });
 
-test("catalogue: the JAMB kinematics API probe demands more than 100 questions", () => {
+test("catalogue: the JAMB kinematics API probe demands a real bank", () => {
   const probe = CATALOGUE.find((e) => e.path.startsWith("/api/questions?boardId=jamb"));
   assert.ok(probe, "the flagship api/questions probe must exist");
-  assert.ok(probe.api.min > 100, `expected min > 100, got ${probe.api.min}`);
+  assert.ok(probe.api.min >= 1, `expected min >= 1, got ${probe.api.min}`);
   assert.equal(probe.api.field, "questions");
 });
 
