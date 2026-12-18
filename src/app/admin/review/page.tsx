@@ -90,6 +90,12 @@ export default async function AdminReviewCentrePage() {
           One place to see everything waiting for a human decision. Reports are learner feedback, question sets are
           contributions, and course transfers are governance decisions — each still acts on its own surface.
         </p>
+        <Link
+          href="/admin/content-revisions"
+          className="inline-flex min-h-[44px] items-center rounded-xl border border-line-strong px-4 text-sm font-semibold text-ink transition-colors hover:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Content revision history
+        </Link>
       </header>
 
       <section aria-label="Waiting queues" className="grid gap-4 md:grid-cols-3">

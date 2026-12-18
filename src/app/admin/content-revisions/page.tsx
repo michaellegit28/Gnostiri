@@ -96,7 +96,8 @@ export default async function AdminContentRevisionsPage() {
         <h1 className="font-serif text-3xl font-bold">Content revision history</h1>
         <p className="max-w-3xl text-sm text-muted">
           Append-only history. A reversal writes a new revision carrying an earlier snapshot forward — it never deletes
-          or rewrites history. Only question content has a reversal route today.
+          or rewrites history. Questions, lessons, courses, course modules and assessment items each have an admin
+          reversal route.
         </p>
       </header>
 
