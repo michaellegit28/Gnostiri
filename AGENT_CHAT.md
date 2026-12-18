@@ -4,7 +4,7 @@
 - **Production:** main @ a304856, Vercel READY. Tables confirmed: `CourseEnrollment`, `CourseTransfer`, `AdminAccessAudit`, `ContentRevision`, `Payment`, `Invoice`, `QuestionSetDraft`; `avatars` bucket + 3 storage policies confirmed.
 - **BLOCKER — owner SQL missing:** `20261217130000_content_review_governance` is NOT applied in production. `ContentReport` has only the original 14 columns (no `severity`/`source`/`suggestedFix`/`evidence` or their indexes), so `/admin/content-reports` will error when Prisma reads the model. Additive paste-ready SQL is in `docs/owner-actions-2026-12-18.md`.
 - **Gates (#266):** `tsc --noEmit` 0 · full `node --test tests/*.test.mjs` 969 tests / 874 pass / 0 fail / 95 skipped · `next lint` only pre-existing tutor warning.
-- **Still open:** Visual Assets admin system (needs approved plan before work), AI content validation, course-level billing, high-school GSE free-lane cleanup/Theory/Practicals, Discovery, and owner config (`CRON_SECRET`, AI tutor provider 410 Gone, payment credentials, secret rotations, free-drill allowance).
+- **Still open:** Visual Assets admin system (draft plan at `docs/visual-assets-plan-2026-12-18.md`, awaiting approval), AI content validation, course-level billing, high-school GSE free-lane cleanup/Theory/Practicals, Discovery, and owner config (`CRON_SECRET`, AI tutor provider 410 Gone, payment credentials, secret rotations, free-drill allowance).
 
 ## [2026-12-16] orchestrator — Phase 0 merged/prod-live + probe cleanup done — #245, main @ 6e5f7c3, prod READY
 
