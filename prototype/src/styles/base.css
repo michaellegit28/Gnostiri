@@ -3,32 +3,40 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   MERIDIAN — base and shared surfaces
-   Components are built from Tailwind utilities plus the four primitives below
-   (plate, eyebrow, hairline, skip-link). Anything more specific belongs in a
-   component, not here.
+   ACCRETION — base and shared surfaces
+   Components are built from Tailwind utilities plus the primitives below.
+   Anything more specific belongs in a component, not here.
+
+   The rules of the visual language, in one place:
+     · A plate is the only card. The chrome around it (rail, top bar, tab
+       bar) may be translucent; content never is.
+     · Gold is a light, not a fill: it marks the AI's presence (a hairline, an
+       edge, a glyph) and moments of insight. It never becomes an area.
+     · Serif is the machine's voice. Anything Gnostiri authored is set in the
+       scholar face; anything the student wrote or the interface says is sans.
    ──────────────────────────────────────────────────────────────────────────── */
 
-/* MERIDIAN MATH — the ten operators that Inter, Inter Tight and JetBrains
-   Mono do not contain: → √ ∝ ≈ ≠ ≡ ≤ ≥ ⌈ ⌉. The outlines are drawn for this
-   system by tools/build-math-font.py, at the weight of Inter Regular and on
-   Inter's maths axis, with Inter's vertical metrics. unicode-range limits the
-   font to those code points, so it is fetched only by a page that uses one
-   and can never affect another character. */
+/* GNOSTIRI MATH — the ten operators that Inter, Inter Tight, Newsreader and
+   JetBrains Mono do not contain: → √ ∝ ≈ ≠ ≡ ≤ ≥ ⌈ ⌉. The outlines are drawn
+   for this system by tools/build-math-font.py, at the weight of Inter Regular
+   and on Inter's maths axis, with Inter's vertical metrics. unicode-range
+   limits the font to those code points, so it is fetched only by a page that
+   uses one and can never affect another character. */
 @font-face {
-  font-family: "Meridian Math";
+  font-family: "Gnostiri Math";
   font-style: normal;
   font-weight: 100 900;
   font-display: block;
-  src: url("../assets/meridian-math.woff2") format("woff2");
+  src: url("../assets/gnostiri-math.woff2") format("woff2");
   unicode-range: U+2192, U+221A, U+221D, U+2248, U+2260, U+2261, U+2264-2265, U+2308-2309;
 }
 
 @layer base {
   :root {
-    --font-display: "Inter Tight Variable", "Meridian Math", "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-body: "Inter Variable", "Meridian Math", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-mono: "JetBrains Mono Variable", "Meridian Math", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-display: "Inter Tight Variable", "Gnostiri Math", "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Inter Variable", "Gnostiri Math", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-scholar: "Newsreader Variable", "Gnostiri Math", Newsreader, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-mono: "JetBrains Mono Variable", "Gnostiri Math", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
   html {
@@ -138,6 +146,64 @@
     transform: translateY(0);
   }
 
+  /* LENS — the AI's signature: one hairline of the four division lights, bent
+     through gold. It appears only where Gnostiri is working or has just
+     finished, and it is the only gradient in the product. */
+  .lens {
+    position: relative;
+  }
+
+  .lens::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgb(var(--hs-accent) / 0.9),
+      rgb(var(--uni-accent) / 0.9) 34%,
+      rgb(var(--disc-accent) / 0.9) 67%,
+      rgb(var(--gold) / 0.95)
+    );
+    pointer-events: none;
+  }
+
+  /* AI SURFACE — the ground behind anything Gnostiri authored. */
+  .ai-surface {
+    border-radius: var(--radius-sm);
+    border: 1px solid rgb(var(--gold) / 0.22);
+    background: rgb(var(--ai-surface));
+  }
+
+  /* AI EDGE — a gold light on one edge: an annotation, a proposal, an aside. */
+  .ai-edge {
+    border-left: 2px solid rgb(var(--gold) / 0.75);
+  }
+
+  /* BOARD — the Professor's writing surface: a plate with a faint dot grid. */
+  .board {
+    background-color: rgb(var(--surface));
+    background-image: radial-gradient(rgb(var(--border-strong) / 0.35) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    background-position: -1px -1px;
+  }
+
+  /* FIELD — Discovery's starfield. A handful of fixed stars, never a texture
+     that moves. */
+  .field {
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, rgb(var(--text) / 0.55), transparent 2px),
+      radial-gradient(1px 1px at 28% 62%, rgb(var(--text) / 0.4), transparent 2px),
+      radial-gradient(1.5px 1.5px at 46% 12%, rgb(var(--accent) / 0.7), transparent 2px),
+      radial-gradient(1px 1px at 63% 44%, rgb(var(--text) / 0.35), transparent 2px),
+      radial-gradient(1.5px 1.5px at 81% 22%, rgb(var(--text) / 0.5), transparent 2px),
+      radial-gradient(1px 1px at 91% 71%, rgb(var(--accent) / 0.6), transparent 2px),
+      radial-gradient(1px 1px at 73% 86%, rgb(var(--text) / 0.35), transparent 2px),
+      radial-gradient(1px 1px at 18% 88%, rgb(var(--text) / 0.3), transparent 2px);
+    opacity: var(--star-opacity);
+  }
+
   /* EYEBROW — the small mono label that names a section or a context. */
   .eyebrow {
     font-family: var(--font-mono);
@@ -170,8 +236,8 @@
     top: 0.75rem;
   }
 
-  /* ATMOSPHERE — the only decoration: a faint aurora and film grain behind the
-     shell. Both are removed by Lite mode. */
+  /* ATMOSPHERE — the only decoration: a faint aurora in the division's light
+     and film grain behind the shell. Removed by Lite mode and by focus mode. */
   .atmosphere {
     position: absolute;
     inset: 0;
@@ -198,6 +264,10 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
+  [data-focus="true"] .atmosphere {
+    display: none;
+  }
+
   /* OVERLAY MOTION — a dialog slides up as a sheet on a phone and fades up when
      it is centred; a side sheet slides in from the edge. The choice follows the
      frame's width, like the layout itself. */
@@ -216,45 +286,46 @@
     }
   }
 
-  /* READING — long-form text (lessons, topics, library excerpts). */
-  .prose-meridian {
+  /* PROSE — the student's reading text and the interface's own sentences. */
+  .prose {
     font-size: 1.0625rem;
     line-height: 1.7;
     color: rgb(var(--text));
   }
 
-  .prose-meridian p + p {
+  .prose p + p {
     margin-top: 1rem;
   }
 
-  .prose-meridian ul,
-  .prose-meridian ol {
+  .prose ul,
+  .prose ol {
     margin: 1rem 0;
     padding-left: 1.375rem;
   }
 
-  .prose-meridian ul {
+  .prose ul {
     list-style: disc;
   }
 
-  .prose-meridian ol {
+  .prose ol {
     list-style: decimal;
   }
 
-  .prose-meridian li + li {
+  .prose li + li {
     margin-top: 0.4rem;
   }
 
-  .prose-meridian li::marker {
+  .prose li::marker {
     color: rgb(var(--text-subtle));
   }
 
-  .prose-meridian strong {
+  .prose strong {
     font-weight: 600;
     color: rgb(var(--text));
   }
 
-  .prose-meridian code {
+  .prose code,
+  .scholar code {
     font-family: var(--font-mono);
     font-size: 0.9em;
     border-radius: var(--radius-xs);
@@ -263,8 +334,62 @@
   }
 
   /* An exponent inside a code chip sits lower, so that it stays on the chip. */
-  .prose-meridian code sup {
+  .prose code sup,
+  .scholar code sup {
     top: -0.3em;
+  }
+
+  /* SCHOLAR — Gnostiri's own voice. Everything the AI authored is set in the
+     serif, so the reader always knows whose words they are reading. */
+  .scholar {
+    font-family: var(--font-scholar);
+    font-size: 1.125rem;
+    line-height: 1.72;
+    font-weight: 400;
+    font-optical-sizing: auto;
+    color: rgb(var(--text));
+  }
+
+  .scholar p + p {
+    margin-top: 0.9rem;
+  }
+
+  .scholar h3,
+  .scholar h4 {
+    font-family: var(--font-scholar);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .scholar ul,
+  .scholar ol {
+    margin: 0.75rem 0;
+    padding-left: 1.25rem;
+  }
+
+  .scholar ul {
+    list-style: disc;
+  }
+
+  .scholar ol {
+    list-style: decimal;
+  }
+
+  .scholar li + li {
+    margin-top: 0.35rem;
+  }
+
+  .scholar li::marker {
+    color: rgb(var(--text-subtle));
+  }
+
+  .scholar em {
+    font-style: italic;
+  }
+
+  .scholar-sm {
+    font-size: 1rem;
+    line-height: 1.62;
   }
 }
 
@@ -300,6 +425,12 @@
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
   }
 }
 

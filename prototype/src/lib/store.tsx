@@ -9,18 +9,40 @@ import {
 } from "react";
 import { announce } from "./a11y";
 import { usePrefersReducedMotion } from "./utils";
+import type { CapabilityId, DestId, Moment, NodeState, Stance } from "../data/types";
 
 /* ── App state ──────────────────────────────────────────────────────────────
-   Everything a student does in the prototype (saving a book, joining a group,
-   finishing a lesson, registering for a hall, earning league points) is kept
-   here and persisted to localStorage. No network, no account, no production
-   data: the fixtures in src/data are the only source of truth.                 */
+   Everything a student does in the prototype is kept here and persisted to
+   localStorage: the decisions they make on AI proposals, the notes and answers
+   they write, the marks they challenge. No network, no account, no production
+   data: the fixtures in src/data are the only source of truth.                */
 
 export type Theme = "dark" | "light";
 export type DataState = "normal" | "loading" | "empty" | "error";
+export type AiState = "ready" | "offline";
 export type TextScale = "default" | "large";
+export type Decision = "accepted" | "rejected";
 
-export type Note = { id: string; text: string; source: string; at: string };
+/** One entry in the AI activity log: what Gnostiri did, and where to see it. */
+export type Activity = {
+  id: string;
+  at: string;
+  dest: DestId;
+  cap: CapabilityId;
+  title: string;
+  detail?: string;
+  to?: string;
+};
+
+export type TutorStepEntry = { text: string; verdict: "good" | "retry" | "unsure" | "revealed"; note: string };
+
+/** A problem in progress: which step, every attempt, and how far the hint ladder was climbed. */
+export type TutorState = {
+  current: number;
+  attempts: Record<string, TutorStepEntry[]>;
+  hints: Record<string, number>;
+  solved: boolean;
+};
 
 export type State = {
   theme: Theme;
@@ -29,116 +51,108 @@ export type State = {
   /** Lite mode: no blur, grain, glow or backdrop filters. */
   lite: boolean;
   textScale: TextScale;
-  /** Prototype control: forces data surfaces into a loading, empty or error state. */
+  /** Focus mode: navigation steps back and the atmosphere goes away. */
+  focus: boolean;
+  /** Prototype controls: force data surfaces, and the AI, into a state. */
   dataState: DataState;
-  tutorOpen: boolean;
-  saved: string[];
-  flagged: string[];
-  completed: string[];
-  registered: string[];
-  joined: string[];
-  requested: string[];
-  read: string[];
-  dismissed: string[];
-  notes: Note[];
-  points: number;
-  bests: Record<string, number>;
-  sprintBest: number;
+  aiState: AiState;
+
+  /** The division the student was last in, for the front door. */
+  lastDest: DestId | null;
+
+  /** Whether the division's extra PDF has been "uploaded". */
+  uploaded: Record<DestId, boolean>;
+
+  /** Every accept/reject on an AI proposal, by proposal id. */
+  decisions: Record<string, Decision>;
+  /** Notes: the student's lines, and the lines added from a suggested gap. */
+  noteLines: Record<string, string[]>;
+  noteAdded: Record<string, string[]>;
+  /** Review cards added to the deck, and edits to a card's two sides. */
+  deck: string[];
+  cardEdits: Record<string, { front: string; back: string }>;
+
+  /** PDF: highlighted passages by document id. */
+  highlights: Record<string, string[]>;
+
+  /** Question Generator: accepted candidates, and edits to a candidate. */
+  setQuestions: string[];
+  candidateEdits: Record<string, { stem?: string; key?: string }>;
+
+  /** Transcription: corrected lines, the student's own moments, and their edits to the notes. */
+  lineEdits: Record<string, string>;
+  myMoments: Record<string, Moment[]>;
+  lectureNotes: Record<string, string>;
+
+  /** Tutor: the working, the hint level reached per step, and whether it is solved. */
+  tutor: Record<string, TutorState>;
+
+  /** Professor: where the lecture is, the depth, and checkpoint answers. */
+  professor: Record<
+    string,
+    { seg: number; depth: "simple" | "standard" | "deep"; answered: Record<string, number>; skipped: string[] }
+  >;
+
+  /** Research: the question, excluded sources, overruled stances and the draft. */
+  research: Record<string, { question: string; excluded: string[]; stances: Record<string, Stance>; draft: string }>;
+
+  /** Assessments: answers, confidence, flags, the written answer and challenges. */
+  assess: Record<
+    string,
+    {
+      answers: Record<string, number>;
+      confidence: Record<string, "sure" | "unsure">;
+      flagged: string[];
+      written: string;
+      challenges: Record<string, string>;
+      submitted: boolean;
+    }
+  >;
+
+  /** Knowledge: mastery changed by other workspaces, by node id. */
+  mastery: Record<string, { state: NodeState; score: number }>;
+
+  activity: Activity[];
 };
 
-const KEY = "gnostiri.proto.v1";
+const KEY = "gnostiri.proto.v2";
 
 const DEFAULTS: State = {
   theme: "dark",
   motion: "auto",
   lite: false,
   textScale: "default",
+  focus: false,
   dataState: "normal",
-  tutorOpen: false,
-  saved: ["lib-phy-notes", "open-uphys2"],
-  flagged: [],
-  completed: ["phy204-1", "phy204-2", "csc201-1", "csc201-2", "sky-blue-1"],
-  registered: [],
-  joined: ["grp-phy"],
-  requested: [],
-  read: ["lib-phy-notes"],
-  dismissed: [],
-  notes: [],
-  points: 2_460,
-  bests: { speed: 310, mastery: 760 },
-  sprintBest: 0,
+  aiState: "ready",
+  lastDest: null,
+  uploaded: { highschool: false, university: false, discovery: false },
+  decisions: {},
+  noteLines: {},
+  noteAdded: {},
+  deck: [],
+  cardEdits: {},
+  highlights: {},
+  setQuestions: [],
+  candidateEdits: {},
+  lineEdits: {},
+  myMoments: {},
+  lectureNotes: {},
+  tutor: {},
+  professor: {},
+  research: {},
+  assess: {},
+  mastery: {},
+  activity: [],
 };
 
-type ListKey = "saved" | "flagged" | "completed" | "registered" | "joined" | "requested" | "dismissed";
-
-type Action =
-  | { type: "theme"; value: Theme }
-  | { type: "motion"; value: State["motion"] }
-  | { type: "lite"; value: boolean }
-  | { type: "textScale"; value: TextScale }
-  | { type: "dataState"; value: DataState }
-  | { type: "tutor"; open: boolean }
-  | { type: "toggle"; list: ListKey; id: string }
-  | { type: "read"; id: string }
-  | { type: "note"; text: string; source: string }
-  | { type: "removeNote"; id: string }
-  | { type: "result"; cupId: string; score: number; points: number }
-  | { type: "sprint"; score: number }
-  | { type: "reset" };
-
-function toggle(list: string[], id: string): string[] {
-  return list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
-}
+type Action = { type: "update"; fn: (s: State) => State } | { type: "reset" };
 
 function reducer(state: State, action: Action): State {
-  switch (action.type) {
-    case "theme":
-      return { ...state, theme: action.value };
-    case "motion":
-      return { ...state, motion: action.value };
-    case "lite":
-      return { ...state, lite: action.value };
-    case "textScale":
-      return { ...state, textScale: action.value };
-    case "dataState":
-      return { ...state, dataState: action.value };
-    case "tutor":
-      return { ...state, tutorOpen: action.open };
-    case "toggle":
-      return { ...state, [action.list]: toggle(state[action.list], action.id) };
-    case "read":
-      return { ...state, read: [action.id, ...state.read.filter((x) => x !== action.id)] };
-    case "note":
-      return {
-        ...state,
-        notes: [
-          {
-            id: `note-${Date.now()}`,
-            text: action.text,
-            source: action.source,
-            at: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }),
-          },
-          ...state.notes,
-        ],
-      };
-    case "removeNote":
-      return { ...state, notes: state.notes.filter((n) => n.id !== action.id) };
-    case "result":
-      return {
-        ...state,
-        points: state.points + action.points,
-        bests: {
-          ...state.bests,
-          [action.cupId]: Math.max(state.bests[action.cupId] ?? 0, action.score),
-        },
-      };
-    case "sprint":
-      return { ...state, sprintBest: Math.max(state.sprintBest, action.score) };
-    case "reset":
-      return { ...DEFAULTS, theme: state.theme, motion: state.motion, lite: state.lite, textScale: state.textScale };
-    default:
-      return state;
+  if (action.type === "reset") {
+    return { ...DEFAULTS, theme: state.theme, motion: state.motion, lite: state.lite, textScale: state.textScale };
   }
+  return action.fn(state);
 }
 
 function init(): State {
@@ -146,9 +160,21 @@ function init(): State {
     const raw = localStorage.getItem(KEY);
     if (!raw) return DEFAULTS;
     const saved = JSON.parse(raw) as Partial<State>;
-    const arrays: ListKey[] = ["saved", "flagged", "completed", "registered", "joined", "requested", "dismissed"];
-    const merged: State = { ...DEFAULTS, ...saved, dataState: "normal", tutorOpen: false };
-    for (const k of arrays) if (!Array.isArray(merged[k])) merged[k] = DEFAULTS[k];
+    const merged: State = {
+      ...DEFAULTS,
+      ...saved,
+      // Session-only: a reload always starts in the normal state.
+      dataState: "normal",
+      aiState: "ready",
+      focus: false,
+    };
+    for (const k of Object.keys(DEFAULTS) as (keyof State)[]) {
+      const value = merged[k];
+      const fallback = DEFAULTS[k];
+      if (typeof fallback === "object" && fallback !== null && (typeof value !== "object" || value === null || Array.isArray(value) !== Array.isArray(fallback))) {
+        (merged as Record<string, unknown>)[k] = fallback;
+      }
+    }
     if (merged.theme !== "light" && merged.theme !== "dark") merged.theme = "dark";
     return merged;
   } catch {
@@ -158,30 +184,30 @@ function init(): State {
 
 type StoreValue = {
   state: State;
+  update: (fn: (s: State) => State) => void;
   setTheme: (value: Theme) => void;
   setMotion: (value: State["motion"]) => void;
   setLite: (value: boolean) => void;
   setTextScale: (value: TextScale) => void;
+  setFocus: (value: boolean) => void;
   setDataState: (value: DataState) => void;
-  setTutor: (open: boolean) => void;
-  toggle: (list: ListKey, id: string, said?: string) => void;
-  markRead: (id: string) => void;
-  addNote: (text: string, source: string) => void;
-  removeNote: (id: string) => void;
-  recordResult: (cupId: string, score: number, points: number) => void;
-  recordSprint: (score: number) => void;
+  setAiState: (value: AiState) => void;
+  decide: (id: string, value: Decision | null, said?: string) => void;
+  log: (entry: Omit<Activity, "id" | "at">) => void;
   reset: () => void;
 };
 
 const StoreContext = createContext<StoreValue | null>(null);
 
+const clock = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, undefined, init);
 
-  // Persist everything except the two session-only fields.
+  // Persist everything except the session-only fields.
   useEffect(() => {
     try {
-      const { dataState: _d, tutorOpen: _t, ...persist } = state;
+      const { dataState: _d, aiState: _a, focus: _f, ...persist } = state;
       localStorage.setItem(KEY, JSON.stringify(persist));
     } catch {
       /* storage unavailable: the prototype still works, it just forgets */
@@ -201,9 +227,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [state.textScale]);
 
   // Lite mode and the motion preference are also written to the root so the
-  // browser chrome (scrollbars, the theme-color meta tag) matches, and so a
-  // frame without its own attributes (a print, an embed) inherits them. The
-  // review frame sets the same attributes on itself for its descendants.
+  // browser chrome matches, and so a frame without its own attributes (a
+  // print, an embed) inherits them. The review frame sets the same attributes
+  // on itself for its descendants.
   useEffect(() => {
     document.documentElement.dataset.lite = String(state.lite);
   }, [state.lite]);
@@ -218,50 +244,62 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener("change", apply);
   }, [state.motion]);
 
-  const toggle = useCallback(
-    (list: ListKey, id: string, said?: string) => {
-      dispatch({ type: "toggle", list, id });
+  const update = useCallback((fn: (s: State) => State) => dispatch({ type: "update", fn }), []);
+
+  const decide = useCallback(
+    (id: string, value: Decision | null, said?: string) => {
+      dispatch({ type: "update", fn: (s) => {
+        const decisions = { ...s.decisions };
+        if (value === null) delete decisions[id];
+        else decisions[id] = value;
+        return { ...s, decisions };
+      } });
       if (said) announce(said);
     },
     [],
   );
 
+  const log = useCallback((entry: Omit<Activity, "id" | "at">) => {
+    dispatch({ type: "update", fn: (s) => ({
+      ...s,
+      activity: [{ ...entry, id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, at: clock() }, ...s.activity].slice(0, 40),
+    }) });
+  }, []);
+
   const value = useMemo<StoreValue>(
     () => ({
       state,
+      update,
       setTheme: (theme) => {
-        dispatch({ type: "theme", value: theme });
-        announce(theme === "dark" ? "Night Scholar theme" : "Paper theme");
+        update((s) => ({ ...s, theme }));
+        announce(theme === "dark" ? "Midnight theme" : "Paper theme");
       },
       setMotion: (motion) => {
-        dispatch({ type: "motion", value: motion });
+        update((s) => ({ ...s, motion }));
         announce(motion === "reduce" ? "Reduced motion on" : "Motion follows your system setting");
       },
       setLite: (lite) => {
-        dispatch({ type: "lite", value: lite });
+        update((s) => ({ ...s, lite }));
         announce(lite ? "Lite mode on" : "Lite mode off");
       },
       setTextScale: (textScale) => {
-        dispatch({ type: "textScale", value: textScale });
+        update((s) => ({ ...s, textScale }));
         announce(textScale === "large" ? "Large text" : "Default text size");
       },
-      setDataState: (dataState) => dispatch({ type: "dataState", value: dataState }),
-      setTutor: (open) => dispatch({ type: "tutor", open }),
-      toggle,
-      markRead: (id) => dispatch({ type: "read", id }),
-      addNote: (text, source) => {
-        dispatch({ type: "note", text, source });
-        announce("Saved to your notes");
+      setFocus: (focus) => {
+        update((s) => ({ ...s, focus }));
+        announce(focus ? "Focus mode on" : "Focus mode off");
       },
-      removeNote: (id) => dispatch({ type: "removeNote", id }),
-      recordResult: (cupId, score, points) => dispatch({ type: "result", cupId, score, points }),
-      recordSprint: (score) => dispatch({ type: "sprint", score }),
+      setDataState: (dataState) => update((s) => ({ ...s, dataState })),
+      setAiState: (aiState) => update((s) => ({ ...s, aiState })),
+      decide,
+      log,
       reset: () => {
         dispatch({ type: "reset" });
         announce("Prototype data reset");
       },
     }),
-    [state, toggle],
+    [state, update, decide, log],
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

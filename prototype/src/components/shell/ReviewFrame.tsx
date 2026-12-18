@@ -10,7 +10,8 @@ import { destFromPath } from "./nav";
    A prototype tool, not part of the product. It holds the app in a frame whose
    width decides the layout (container queries), so a reviewer can see the same
    running app at phone, tablet and desktop widths without resizing a window.
-   The bar also exposes the theme and the forced data states.
+   The bar also exposes the theme, the forced data states, the AI's
+   availability, and the accessibility switches.
    ──────────────────────────────────────────────────────────────────────────── */
 
 type Preset = "auto" | "mobile" | "tablet" | "desktop";
@@ -35,8 +36,11 @@ const DATA_STATES: { value: DataState; label: string }[] = [
   { value: "error", label: "Error" },
 ];
 
+const CONTROL =
+  "h-7 shrink-0 rounded-xs border border-white/10 px-2 text-[#A9B2C6] transition-colors hover:text-white aria-pressed:bg-white/15 aria-pressed:text-white";
+
 export function ReviewFrame({ children }: { children: ReactNode }) {
-  const { state, setTheme, setDataState } = useStore();
+  const { state, setTheme, setDataState, setAiState, setMotion, setLite, setTextScale, reset } = useStore();
   const route = useRoute();
   const osReduced = usePrefersReducedMotion();
   const [preset, setPreset] = useState<Preset>("auto");
@@ -44,7 +48,9 @@ export function ReviewFrame({ children }: { children: ReactNode }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState({ w: 1280, h: 800 });
-  const [frameWidth, setFrameWidth] = useState(1280);
+  // Measured before the first render, so a phone that opens the app directly
+  // never sees a frame of the desktop layout for a moment.
+  const [frameWidth, setFrameWidth] = useState(() => (typeof window === "undefined" ? 1280 : window.innerWidth));
 
   useEffect(() => {
     const el = stageRef.current;
@@ -71,6 +77,7 @@ export function ReviewFrame({ children }: { children: ReactNode }) {
   const frameH = p ? Math.min(p.h, availH) : availH;
   const frame = frameFromWidth(frameWidth);
   const dest = destFromPath(route.path) ?? "university";
+  const motionReduced = state.motion === "reduce" || osReduced;
 
   return (
     <div className="flex h-full flex-col bg-[#05070D]" style={{ height: "100dvh" }}>
@@ -78,7 +85,7 @@ export function ReviewFrame({ children }: { children: ReactNode }) {
         <div
           role="region"
           aria-label="Prototype controls"
-          className="flex h-10 shrink-0 items-center gap-3 overflow-x-auto border-b border-white/10 bg-[#0B0E16] px-3 text-[12px] text-[#C9D1E3]"
+          className="flex h-10 shrink-0 items-center gap-2 overflow-x-auto border-b border-white/10 bg-[#0B0E16] px-3 text-[12px] text-[#C9D1E3]"
         >
           <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-[#8B93A7]">Gnostiri prototype</span>
 
@@ -106,9 +113,9 @@ export function ReviewFrame({ children }: { children: ReactNode }) {
           <button
             type="button"
             onClick={() => setTheme(state.theme === "dark" ? "light" : "dark")}
-            className="h-7 shrink-0 rounded-xs border border-white/10 px-2 text-[#A9B2C6] transition-colors hover:text-white"
+            className={CONTROL}
           >
-            Theme: <span className="text-white">{state.theme === "dark" ? "Night Scholar" : "Paper"}</span>
+            Theme: <span className="text-white">{state.theme === "dark" ? "Midnight" : "Paper"}</span>
           </button>
 
           <label className="flex h-7 shrink-0 items-center gap-1.5 rounded-xs border border-white/10 px-2 text-[#A9B2C6]">
@@ -126,9 +133,42 @@ export function ReviewFrame({ children }: { children: ReactNode }) {
             </select>
           </label>
 
+          <label className="flex h-7 shrink-0 items-center gap-1.5 rounded-xs border border-white/10 px-2 text-[#A9B2C6]">
+            Gnostiri
+            <select
+              value={state.aiState}
+              onChange={(e) => setAiState(e.target.value as "ready" | "offline")}
+              className="bg-transparent text-white focus:outline-none"
+            >
+              <option value="ready" className="bg-[#0B0E16]">Ready</option>
+              <option value="offline" className="bg-[#0B0E16]">Offline</option>
+            </select>
+          </label>
+
+          <button type="button" aria-pressed={motionReduced} onClick={() => setMotion(state.motion === "reduce" ? "auto" : "reduce")} className={CONTROL}>
+            Motion: <span className="text-white">{motionReduced ? "Reduced" : "Full"}</span>
+          </button>
+
+          <button type="button" aria-pressed={state.lite} onClick={() => setLite(!state.lite)} className={CONTROL}>
+            Lite: <span className="text-white">{state.lite ? "On" : "Off"}</span>
+          </button>
+
+          <button
+            type="button"
+            aria-pressed={state.textScale === "large"}
+            onClick={() => setTextScale(state.textScale === "large" ? "default" : "large")}
+            className={CONTROL}
+          >
+            Text: <span className="text-white">{state.textScale === "large" ? "Large" : "Default"}</span>
+          </button>
+
           <Link to="/system" className="h-7 shrink-0 rounded-xs border border-white/10 px-2 leading-7 text-[#A9B2C6] transition-colors hover:text-white">
             Design system
           </Link>
+
+          <button type="button" onClick={reset} className={CONTROL}>
+            Reset data
+          </button>
 
           <button
             type="button"
@@ -157,7 +197,7 @@ export function ReviewFrame({ children }: { children: ReactNode }) {
             ref={frameRef}
             data-theme={state.theme}
             data-dest={dest}
-            data-motion={state.motion === "reduce" || osReduced ? "reduced" : "full"}
+            data-motion={motionReduced ? "reduced" : "full"}
             data-lite={state.lite ? "true" : "false"}
             className="@container absolute left-0 top-0 overflow-hidden bg-bg text-ink"
             style={{

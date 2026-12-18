@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
@@ -11,6 +12,7 @@ import {
 import { createPortal } from "react-dom";
 import { CircleAlert, CircleCheck, Info, X } from "lucide-react";
 import { announce, useDismiss, useFocusTrap, useModal, useOverlayRoot } from "../lib/a11y";
+import { useRoute } from "../lib/router";
 import { cn } from "../lib/utils";
 import { IconButton } from "./ui";
 
@@ -124,7 +126,7 @@ export function Sheet({
         aria-label={label}
         tabIndex={-1}
         className={cn(
-          "sheet-panel relative z-10 flex max-h-[92%] w-full flex-col overflow-hidden rounded-t-lg border-t border-line bg-surface shadow-overlay @tablet:h-full @tablet:max-h-none @tablet:w-[var(--tutor-w)] @tablet:rounded-none @tablet:border-l @tablet:border-t-0",
+          "sheet-panel relative z-10 flex max-h-[92%] w-full flex-col overflow-hidden rounded-t-lg border-t border-line bg-surface shadow-overlay @tablet:h-full @tablet:max-h-none @tablet:w-[var(--aside-w)] @tablet:rounded-none @tablet:border-l @tablet:border-t-0",
           panelClassName,
         )}
       >
@@ -143,20 +145,54 @@ export function Popover({
   children,
   label,
   className,
+  widthClass = "w-[min(22rem,calc(100cqw-2rem))]",
 }: {
   trigger: (props: { open: boolean; toggle: () => void; ref: React.Ref<HTMLButtonElement> }) => ReactNode;
   children: (close: () => void) => ReactNode;
   label: string;
   className?: string;
+  /** The panel's width as one class of its own: `cn` only joins strings, so a
+   *  width inside `className` would sit beside the default and CSS order, not
+   *  the caller, would decide which one applies. */
+  widthClass?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [left, setLeft] = useState<number | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
+  const route = useRoute();
+  // Following a link out of the panel navigates; the panel does not stay behind.
+  useEffect(() => setOpen(false), [route.path]);
   const close = useCallback((restore = false) => {
     setOpen(false);
     if (restore) window.requestAnimationFrame(() => btn.current?.focus());
   }, []);
   useDismiss(wrap, open, () => close(true));
+
+  // Anchor the panel under its trigger, start-aligned, and keep it on screen.
+  // `right-0` alone would hang a wide panel off the left edge whenever the
+  // trigger sits near that edge — the rail's division switcher, for one.
+  // Measured before paint, so the panel never lands in the wrong place first.
+  useLayoutEffect(() => {
+    if (!open) {
+      setLeft(null);
+      return;
+    }
+    const wrapEl = wrap.current;
+    const panel = wrapEl?.querySelector<HTMLElement>(':scope > [role="dialog"]');
+    const triggerEl = btn.current;
+    if (!wrapEl || !panel || !triggerEl) return;
+    const w = wrapEl.getBoundingClientRect();
+    const t = triggerEl.getBoundingClientRect();
+    const p = panel.getBoundingClientRect();
+    const pad = 8;
+    let x = t.left - w.left;
+    if (t.left + p.width > window.innerWidth - pad) x = t.right - w.left - p.width;
+    const lo = pad - w.left;
+    const hi = window.innerWidth - pad - p.width - w.left;
+    setLeft(x < lo ? lo : x > hi ? hi : x);
+  }, [open]);
+
   return (
     <div ref={wrap} className="relative">
       {trigger({
@@ -168,8 +204,10 @@ export function Popover({
         <div
           role="dialog"
           aria-label={label}
+          style={left === null ? undefined : { left }}
           className={cn(
-            "absolute right-0 top-full z-popover mt-2 w-[min(22rem,calc(100vw-2rem))] animate-fade-up rounded-md border border-line bg-surface shadow-raised",
+            "absolute right-0 top-full z-popover mt-2 animate-fade-up rounded-md border border-line bg-surface shadow-raised",
+            widthClass,
             className,
           )}
         >

@@ -2,7 +2,7 @@ import type { Config } from "tailwindcss";
 import containerQueries from "@tailwindcss/container-queries";
 
 /**
- * Meridian's Tailwind layer.
+ * Accretion's Tailwind layer.
  *
  * Every colour resolves to a CSS custom property from src/styles/tokens.css.
  * There are no literal colours here: a component that needs a new colour needs
@@ -15,11 +15,9 @@ import containerQueries from "@tailwindcss/container-queries";
  */
 const rgb = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
-/**
- * A font size with a fixed fallback followed by a fluid clamp. Tailwind's CSS
+/** A font size with a fixed fallback followed by a fluid clamp. Tailwind's CSS
  * output supports this pair (it emits two font-size declarations), but its
- * TypeScript types do not model it, hence the cast.
- */
+ * TypeScript types do not model it, hence the cast. */
 type FluidRest = { lineHeight: string; letterSpacing: string; fontWeight: string };
 const fluid = (fallback: string, size: string, rest: FluidRest) =>
   [[fallback, size], rest] as unknown as [string, FluidRest];
@@ -32,8 +30,8 @@ const config: Config = {
       containers: {
         mobile: "23.5rem", // 376px — large phones and up
         tablet: "48rem", // 768px — rail appears
-        laptop: "64rem", // 1024px — full rail, multi-column content
-        desktop: "80rem", // 1280px — the Tutor docks beside the content
+        laptop: "64rem", // 1024px — full rail, multi-pane workspaces
+        desktop: "80rem", // 1280px — three-pane workspaces
       },
       colors: {
         bg: { DEFAULT: rgb("bg"), deep: rgb("bg-deep") },
@@ -65,6 +63,7 @@ const config: Config = {
           deep: rgb("gold-deep"),
           on: rgb("on-gold"),
         },
+        ai: { surface: rgb("ai-surface"), 2: rgb("ai-surface-2") },
         success: { DEFAULT: rgb("success"), text: rgb("success-text") },
         warning: { DEFAULT: rgb("warning"), text: rgb("warning-text") },
         danger: { DEFAULT: rgb("danger"), text: rgb("danger-text") },
@@ -84,6 +83,7 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)"],
         sans: ["var(--font-body)"],
+        scholar: ["var(--font-scholar)"],
         mono: ["var(--font-mono)"],
       },
       fontSize: {
@@ -99,6 +99,11 @@ const config: Config = {
         caption: ["0.8125rem", { lineHeight: "1.35" }],
         micro: ["0.75rem", { lineHeight: "1.2", letterSpacing: "0.08em" }],
         "mono-lg": ["1.5rem", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
+        // The scholar voice: Gnostiri's own prose and the titles of what it wrote.
+        "scholar-xl": fluid("1.625rem", "clamp(1.875rem, 1.6rem + 1.2cqi, 2.5rem)", { lineHeight: "1.14", letterSpacing: "-0.02em", fontWeight: "500" }),
+        "scholar-lg": fluid("1.25rem", "clamp(1.375rem, 1.3rem + 0.33cqi, 1.625rem)", { lineHeight: "1.28", letterSpacing: "-0.012em", fontWeight: "500" }),
+        scholar: ["1.125rem", { lineHeight: "1.72" }],
+        "scholar-sm": ["1rem", { lineHeight: "1.62" }],
       },
       borderRadius: {
         xs: "var(--radius-xs)",
@@ -107,13 +112,21 @@ const config: Config = {
         lg: "var(--radius-lg)",
         xl: "var(--radius-xl)",
       },
+      spacing: {
+        ws: "var(--ws-gap)",
+        "ws-pad": "var(--ws-pad)",
+        "control-sm": "var(--control-sm)",
+        "control-md": "var(--control-md)",
+        "control-lg": "var(--control-lg)",
+        row: "var(--row-h)",
+      },
       boxShadow: {
         plate: "var(--shadow-plate)",
         raised: "var(--shadow-raised)",
         overlay: "var(--shadow-overlay)",
         gold: "var(--shadow-gold)",
       },
-      maxWidth: { container: "var(--container)", measure: "var(--measure)" },
+      maxWidth: { container: "var(--container)", measure: "var(--measure)", aside: "var(--aside-w)" },
       transitionTimingFunction: {
         standard: "var(--ease-standard)",
         emphasized: "var(--ease-emphasized)",
@@ -144,6 +157,7 @@ const config: Config = {
           "50%": { opacity: "1" },
           "100%": { opacity: "0.55" },
         },
+        orbit: { to: { transform: "rotate(360deg)" } },
       },
       animation: {
         "fade-in": "fade-in var(--dur-fast) var(--ease-standard) both",
@@ -151,6 +165,7 @@ const config: Config = {
         "sheet-up": "sheet-up var(--dur-base) var(--ease-emphasized) both",
         "panel-in": "panel-in var(--dur-base) var(--ease-emphasized) both",
         shimmer: "shimmer 1.6s var(--ease-standard) infinite",
+        orbit: "orbit 2.4s linear infinite",
       },
       zIndex: { rail: "20", bar: "30", popover: "40", overlay: "50", toast: "60" },
     },

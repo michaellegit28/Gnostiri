@@ -1,0 +1,196 @@
+import type { DestId, Sitting } from "./types";
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ASSESSMENT FIXTURES
+   One sitting per division: a few multiple-choice items and one written
+   answer that is marked against a rubric. The rubric is the contract: the AI
+   can only award a criterion when the student's words show it, and every
+   criterion can be challenged.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+export const SITTINGS: Record<DestId, Sitting> = {
+  highschool: {
+    id: "hs-sit-induction",
+    dest: "highschool",
+    contextId: "hs-phy",
+    subject: "physics",
+    title: "Mini mock: Electromagnetic induction",
+    mode: "timed",
+    duration: 420,
+    items: [
+      {
+        id: "i1",
+        kind: "mcq",
+        topic: "Faraday's law",
+        nodeId: "hs-induction",
+        stem: "A coil of 100 turns is in a magnetic field. The flux through each turn doubles in 0.1 s, and the induced emf is 2 V. If the flux doubles in 0.05 s instead, the emf is",
+        options: ["0.5 V", "1 V", "2 V", "4 V"],
+        key: 3,
+        marks: 1,
+        why: "The emf is proportional to the rate of change. Halving the time doubles the rate, so the emf doubles to 4 V.",
+      },
+      {
+        id: "i2",
+        kind: "mcq",
+        topic: "Lenz's law",
+        nodeId: "hs-induction",
+        stem: "A magnet is withdrawn from a coil. The induced current in the coil",
+        options: ["attracts the magnet", "repels the magnet", "has no effect on the magnet", "stops the magnet instantly"],
+        key: 0,
+        marks: 1,
+        why: "The current opposes the decrease in flux, so the coil attracts the retreating magnet.",
+      },
+      {
+        id: "i3",
+        kind: "mcq",
+        topic: "Generators",
+        nodeId: "hs-ac",
+        stem: "In an a.c. generator, the emf is greatest when the plane of the coil is",
+        options: ["perpendicular to the field", "parallel to the field", "at 45° to the field", "independent of the angle"],
+        key: 1,
+        marks: 1,
+        why: "The flux changes fastest when the coil's plane is parallel to the field.",
+      },
+      {
+        id: "i4",
+        kind: "mcq",
+        topic: "Transformers",
+        nodeId: "hs-ac",
+        stem: "An ideal transformer has 400 turns on the primary and 40 on the secondary. If the primary voltage is 200 V, the secondary voltage is",
+        options: ["2 V", "20 V", "200 V", "2000 V"],
+        key: 1,
+        marks: 1,
+        why: "V_s = V_p × N_s/N_p = 200 × 40/400 = 20 V.",
+      },
+      {
+        id: "i5",
+        kind: "mcq",
+        topic: "Ohm's law",
+        nodeId: "hs-current",
+        stem: "A 12 V battery drives 0.25 A through a lamp. What is the lamp's resistance, and what power does it use?",
+        options: ["48 Ω, 3 W", "3 Ω, 48 W", "48 Ω, 0.75 W", "12 Ω, 3 W"],
+        key: 0,
+        marks: 1,
+        why: "R = V/I = 48 Ω, and P = IV = 0.25 × 12 = 3 W.",
+      },
+    ],
+    written: {
+      id: "w1",
+      topic: "Lenz's law",
+      nodeId: "hs-induction",
+      stem: "State Lenz's law, and use it to explain why a coil resists a magnet that is being pushed into it.",
+      marks: 3,
+      rubric: [
+        { id: "c1", text: "States that the induced current opposes the change in flux", marks: 1, lookFor: ["oppos", "resist", "against", "lenz"], feedback: "Name the opposition: the induced current acts against the change in flux." },
+        { id: "c2", text: "Links the direction to the change that caused it", marks: 1, lookFor: ["change", "flux", "increase", "decrease"], feedback: "Say which change: it is the change in flux that sets the direction." },
+        { id: "c3", text: "Applies it to the magnet and the coil", marks: 1, lookFor: ["magnet", "coil", "repel", "attract", "pole", "push"], feedback: "Finish with the coil: its near face becomes a pole that repels the magnet." },
+      ],
+    },
+  },
+
+  university: {
+    id: "uni-sit-capacitor",
+    dest: "university",
+    contextId: "uni-phy204",
+    subject: "physics",
+    title: "Problem set check: Displacement current",
+    mode: "timed",
+    duration: 900,
+    items: [
+      {
+        id: "i1",
+        kind: "mcq",
+        topic: "Displacement current",
+        nodeId: "u-displacement",
+        stem: "The displacement current between the plates of a charging capacitor is",
+        options: ["zero, because no charge crosses the gap", "equal to the current in the wires", "larger than the current in the wires", "equal to the charge on the plates"],
+        key: 1,
+        marks: 1,
+        why: "ε₀ dΦ_E/dt = dQ/dt = I.",
+      },
+      {
+        id: "i2",
+        kind: "mcq",
+        topic: "Field between the plates",
+        nodeId: "u-displacement",
+        stem: "For a loop of radius r < R between the plates, the magnetic field is",
+        options: ["μ₀I/(2πr)", "μ₀Ir/(2πR²)", "μ₀Ir²/(2πR³)", "zero"],
+        key: 1,
+        marks: 1,
+        why: "Only the fraction r²/R² of the displacement current is enclosed.",
+      },
+    ],
+    written: {
+      id: "w1",
+      topic: "Field between the plates",
+      nodeId: "u-displacement",
+      stem: "A parallel-plate capacitor of plate radius R is charging with current I. Derive the magnetic field at radius r < R between the plates, and show that it joins continuously to the field outside.",
+      marks: 8,
+      rubric: [
+        { id: "c1", text: "Uses Φ_E = Q/ε₀ (or E = Q/ε₀A) for the flux", marks: 2, lookFor: ["q/ε", "q /(ε", "flux", "φ", "gauss", "σ/ε", "sigma"], feedback: "Start from the flux: Φ_E = Q/ε₀ for the whole plate." },
+        { id: "c2", text: "Finds the enclosed fraction r²/R²", marks: 2, lookFor: ["r²/r", "r^2/r", "r2/r", "fraction", "enclos", "πr²", "πr^2", "area"], feedback: "A loop of radius r encloses the fraction πr²/πR² = r²/R² of the flux." },
+        { id: "c3", text: "Applies Ampère–Maxwell and evaluates ∮B·dl = B·2πr", marks: 2, lookFor: ["ampère", "ampere", "maxwell", "2πr", "2 pi r", "circumference"], feedback: "Write the Ampère–Maxwell law, then use B·2πr for the circulation." },
+        { id: "c4", text: "States B = μ₀Ir/(2πR²) and shows continuity at r = R", marks: 2, lookFor: ["μ", "mu", "continu", "agree", "match", "same at r"], feedback: "Finish with the result and check it against μ₀I/(2πR) at r = R." },
+      ],
+    },
+  },
+
+  discovery: {
+    id: "disc-sit-sky",
+    dest: "discovery",
+    contextId: "disc-sky",
+    subject: "physics",
+    title: "Self-check: The colour of the sky",
+    mode: "untimed",
+    duration: 0,
+    items: [
+      {
+        id: "i1",
+        kind: "mcq",
+        topic: "Scattering",
+        nodeId: "d-scatter",
+        stem: "Which wavelength is scattered most by air molecules?",
+        options: ["700 nm (red)", "550 nm (green)", "450 nm (blue)", "All equally"],
+        key: 2,
+        marks: 1,
+        why: "Rayleigh scattering goes as 1/λ⁴, so the shortest wavelength scatters most.",
+      },
+      {
+        id: "i2",
+        kind: "mcq",
+        topic: "Colour vision",
+        nodeId: "d-vision",
+        stem: "The sky is not violet mainly because",
+        options: ["violet light is absorbed by the ground", "the Sun emits less violet and our eyes are less sensitive to it", "violet has a longer wavelength than blue", "air scatters violet less than red"],
+        key: 1,
+        marks: 1,
+        why: "Both the Sun's spectrum and the eye's response favour blue.",
+      },
+      {
+        id: "i3",
+        kind: "mcq",
+        topic: "Sunsets",
+        nodeId: "d-scatter",
+        stem: "At sunset the Sun looks red because",
+        options: ["it is cooler", "it is further away", "the light has crossed more air, and the blue has been scattered out of the beam", "dust blocks every colour except red"],
+        key: 2,
+        marks: 1,
+        why: "A longer path removes more of the short wavelengths from the direct beam.",
+      },
+    ],
+    written: {
+      id: "w1",
+      topic: "Explaining the sky",
+      nodeId: "d-scatter",
+      stem: "Explain in your own words why the sky is blue and why it turns red at sunset. Use the idea of scattering by wavelength.",
+      marks: 6,
+      rubric: [
+        { id: "c1", text: "Sunlight is a mixture of wavelengths", marks: 2, lookFor: ["wavelength", "spectrum", "colour", "color", "mix"], feedback: "Begin with the light: sunlight is a mixture of wavelengths." },
+        { id: "c2", text: "Air scatters short wavelengths more (1/λ⁴)", marks: 2, lookFor: ["scatter", "1/λ", "short", "blue", "rayleigh"], feedback: "Say what the air does: it scatters short wavelengths far more than long ones." },
+        { id: "c3", text: "A longer path at sunset leaves the long wavelengths", marks: 2, lookFor: ["longer path", "more air", "sunset", "red", "orange", "left", "remain"], feedback: "Finish with the path: more air at sunset scatters the blue away and leaves the red." },
+      ],
+    },
+  },
+};
+
+export const sittingTotal = (s: Sitting) => s.items.reduce((n, i) => n + i.marks, 0) + s.written.marks;
