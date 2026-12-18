@@ -16,6 +16,7 @@ const DESTINATIONS = [
   ["/admin/review", "Review centre"],
   ["/admin/content-reports", "Content reports"],
   ["/admin/content-revisions", "Content history"],
+  ["/admin/academic-contributions", "Academic contributions"],
   ["/admin/question-sets", "Question sets"],
   ["/admin/alignments", "Alignments"],
 ];

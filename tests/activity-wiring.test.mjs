@@ -52,6 +52,8 @@ const NOT_LEARNING = [
   "competitions",                  // create a cup
   "competitions/join",             // join a cup
   "content-reports",               // report content
+  "university/contributions",      // propose content — governance, not a completion
+  "admin/academic-contributions/[id]/decision", // admin governance decision, not learning
   "demo-quiz",                     // anonymous trial, no account to advance
   "documents",                     // upload
   "downloads",                     // download artifact
