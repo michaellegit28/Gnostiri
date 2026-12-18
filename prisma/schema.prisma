@@ -63,6 +63,7 @@ model User {
   notifications        Notification[]
   notificationPref     NotificationPreference?
   adminAccessAttempts  AdminAccessAudit[] @relation("AdminAccessActor")
+  contentRevisions     ContentRevision[] @relation("ContentRevisionAuthor")
   hostedCompetitions   Competition[]    @relation("CompetitionHost")
   competitionMembers   CompetitionMember[]
   leagueBadges         LeagueBadge[]
@@ -300,14 +301,23 @@ model ContentReport {
   reporterId    String?
   reporter      User?     @relation(fields: [reporterId], references: [id], onDelete: SetNull)
   reporterEmail String?
-  status        String    @default("open") // 'open' | 'triaged' | 'fixed' | 'rejected'
+  status        String    @default("open") // 'open' | 'suspected' | 'triaged' | 'fixed' | 'rejected'
   createdAt     DateTime  @default(now())
   resolvedAt    DateTime?
   resolvedBy    String?
 
+  // Governance metadata. Severity is triage priority, not correctness; source
+  // records whether the finding came from a learner, AI review or a validator.
+  severity      String?   // 'blocker' | 'major' | 'minor' | 'info'
+  source        String    @default("learner-report") // 'learner-report' | 'ai-review' | 'validator'
+  suggestedFix  String?
+  evidence      Json?
+
   @@index([status, createdAt])
   @@index([targetType, targetId])
   @@index([reporterId])
+  @@index([severity, createdAt])
+  @@index([source, createdAt])
 }
 
 model Topic {
@@ -1158,6 +1168,25 @@ model AdminAccessAudit {
   surface     String?
   createdAt   DateTime @default(now())
   @@index([authorized, createdAt])
+}
+
+// Append-only content history. Reversal writes a NEW revision carrying an old
+// snapshot forward; live rows and learner attempt answers are never rewritten.
+model ContentRevision {
+  id                  String   @id @default(cuid())
+  targetType          String
+  targetId            String
+  version             Int
+  snapshot            Json
+  restoredFromVersion Int?
+  changedById         String?
+  changedBy           User?    @relation("ContentRevisionAuthor", fields: [changedById], references: [id], onDelete: SetNull)
+  changedByEmail      String?
+  reason              String?
+  createdAt           DateTime @default(now())
+  @@unique([targetType, targetId, version])
+  @@index([targetType, targetId, createdAt])
+  @@index([changedById])
 }
 
 // ── Merit League (replaces Global Arena) ──────────────────────────────────────

@@ -5,9 +5,13 @@ import { setReportStatus, deleteReport } from "./actions";
 import {
   isInternalTargetUrl,
   isReportStatus,
+  REPORT_SEVERITY_LABELS,
+  REPORT_SOURCE_LABELS,
   REPORT_STATUS_LABELS,
   REPORT_STATUS_TRANSITIONS,
   REPORT_STATUSES,
+  type ReportSeverity,
+  type ReportSource,
   type ReportStatus,
 } from "@/lib/content-reports";
 
@@ -17,6 +21,7 @@ const PAGE_SIZE = 50;
 
 function pill(status: ReportStatus) {
   if (status === "open") return "border-error/40 bg-error/10 text-rose-300";
+  if (status === "suspected") return "border-violet-400/40 bg-violet-500/10 text-violet-200";
   if (status === "triaged") return "border-warning/40 bg-warning/10 text-amber-200";
   if (status === "fixed") return "border-success/40 bg-success/10 text-emerald-200";
   return "border-line-strong bg-surface-2 text-slate-300";
@@ -25,6 +30,7 @@ function pill(status: ReportStatus) {
 function transitionLabel(from: ReportStatus, to: ReportStatus) {
   if (to === "triaged" && (from === "fixed" || from === "rejected")) return "Reopen for review";
   if (to === "open") return "Return to open";
+  if (to === "suspected") return "Mark suspected";
   if (to === "triaged") return "Mark triaged";
   if (to === "fixed") return "Mark fixed";
   return "Mark not upheld";
@@ -206,7 +212,22 @@ export default async function AdminContentReportsPage({
                       </td>
                       <td className="max-w-sm p-3">
                         <div className="font-semibold capitalize">{report.category}</div>
-                        <div className="mt-1 text-xs text-muted">{report.domain} · {report.targetType}</div>
+                        <div className="mt-1 text-xs text-muted">
+                          {report.domain} · {report.targetType} · {REPORT_SOURCE_LABELS[report.source as ReportSource] ?? report.source}
+                        </div>
+                        {report.severity ? (
+                          <div className="mt-2 text-xs font-semibold text-gold-text">
+                            Severity: {REPORT_SEVERITY_LABELS[report.severity as ReportSeverity] ?? report.severity}
+                          </div>
+                        ) : null}
+                        {report.suggestedFix ? (
+                          <details className="mt-2">
+                            <summary className="cursor-pointer text-xs text-electric-text">Suggested correction</summary>
+                            <p className="mt-1 whitespace-pre-wrap rounded-lg border border-line bg-surface-2 p-3 text-xs text-slate-200">
+                              {report.suggestedFix}
+                            </p>
+                          </details>
+                        ) : null}
                         <details className="mt-2">
                           <summary className="min-h-[44px] cursor-pointer py-3 text-xs text-electric-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                             {report.detail.length > 140 ? `${report.detail.slice(0, 140)}…` : report.detail}
