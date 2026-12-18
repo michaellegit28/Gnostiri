@@ -12,6 +12,20 @@ npm install
 npm run dev      # http://localhost:5173
 ```
 
+## Where it is live
+
+The built prototype is committed to `public/prototype/` and served by the main
+Next.js app at **`/prototype`** — a static sub-path on the production site, with
+no auth, API, database or schema dependency. To rebuild and re-ship it:
+
+```bash
+cd prototype && npm install && npm run build
+rm -rf ../public/prototype && cp -r dist ../public/prototype
+```
+
+`tests/prototype-static.test.mjs` pins the contract: relative asset paths, a
+real entry document, and a bundle that never references app APIs or env names.
+
 Every screen lives at a hash route — `#/university`, `#/university/tutor`, `#/highschool/assess`, `#/settings` — so the built `dist/` runs from any static host.
 
 ## The bar at the top
