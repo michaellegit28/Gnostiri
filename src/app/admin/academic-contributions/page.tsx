@@ -3,6 +3,7 @@ import prisma from "@/lib/db";
 import { requireAdmin } from "@/lib/admin-auth";
 import { CONTRIBUTION_KIND_LABELS, type ContributionKind } from "@/lib/academic-contributions";
 import ContributionDecisionForm from "./ContributionDecisionForm";
+import PublishCorrectionForm from "./PublishCorrectionForm";
 
 export const dynamic = "force-dynamic";
 
@@ -82,6 +83,9 @@ export default async function AdminAcademicContributionsPage() {
     kind: string;
     status: string;
     title: string;
+    targetRef: string | null;
+    proposedCorrection: string | null;
+    publishedAt: Date | null;
     reviewedByEmail: string | null;
     decidedAt: Date | null;
   }> = [];
@@ -96,6 +100,9 @@ export default async function AdminAcademicContributionsPage() {
           kind: true,
           status: true,
           title: true,
+          targetRef: true,
+          proposedCorrection: true,
+          publishedAt: true,
           reviewedByEmail: true,
           decidedAt: true,
         },
@@ -183,18 +190,33 @@ export default async function AdminAcademicContributionsPage() {
       {decided.length > 0 && (
         <section aria-label="Recent decisions" className="space-y-3">
           <h2 className="font-serif text-xl font-bold">Recent decisions</h2>
-          <ul className="space-y-2">
+          <ul className="space-y-3">
             {decided.map((row) => (
               <li key={row.id} className="rounded-xl border border-line bg-surface px-4 py-3 text-sm">
-                <span className="font-semibold">{row.title}</span>{" "}
-                <span className={row.status === "approved" ? "text-emerald-600" : "text-rose-600"}>
-                  · {statusLabel(row.status)}
-                </span>
-                <span className="text-xs text-muted">
-                  {" "}
-                  · by {row.reviewedByEmail ?? "an administrator"}
-                  {row.decidedAt ? ` · ${row.decidedAt.toISOString().slice(0, 10)}` : ""}
-                </span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    <span className="font-semibold">{row.title}</span>{" "}
+                    <span className={row.status === "approved" ? "text-emerald-600" : "text-rose-600"}>
+                      · {statusLabel(row.status)}
+                    </span>
+                    <span className="text-xs text-muted">
+                      {" "}
+                      · by {row.reviewedByEmail ?? "an administrator"}
+                      {row.decidedAt ? ` · ${row.decidedAt.toISOString().slice(0, 10)}` : ""}
+                      {row.publishedAt ? " · published" : ""}
+                    </span>
+                  </span>
+                </div>
+                {row.status === "approved" && row.kind === "correction" && !row.publishedAt && (
+                  <div className="mt-3">
+                    <PublishCorrectionForm contributionId={row.id} targetRef={row.targetRef} />
+                  </div>
+                )}
+                {row.proposedCorrection && (
+                  <p className="mt-2 whitespace-pre-wrap rounded-lg border border-line bg-surface-2 px-3 py-2 text-xs">
+                    {row.proposedCorrection}
+                  </p>
+                )}
               </li>
             ))}
           </ul>

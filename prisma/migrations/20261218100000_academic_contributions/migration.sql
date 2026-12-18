@@ -22,6 +22,8 @@ CREATE TABLE IF NOT EXISTS "AcademicContribution" (
   "reviewedByEmail"    TEXT,
   "decisionNote"       TEXT,
   "decidedAt"          TIMESTAMP(3),
+  "publishedAt"        TIMESTAMP(3),
+  "publishedRevisionId" TEXT,
   "createdAt"          TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
   "updatedAt"          TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT "AcademicContribution_kind_check"

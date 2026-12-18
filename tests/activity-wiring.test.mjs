@@ -54,6 +54,7 @@ const NOT_LEARNING = [
   "content-reports",               // report content
   "university/contributions",      // propose content — governance, not a completion
   "admin/academic-contributions/[id]/decision", // admin governance decision, not learning
+  "admin/content/apply-proposal",  // publish an approved correction — governance, not learning
   "demo-quiz",                     // anonymous trial, no account to advance
   "documents",                     // upload
   "downloads",                     // download artifact

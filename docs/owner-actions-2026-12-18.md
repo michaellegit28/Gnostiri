@@ -93,6 +93,10 @@ CREATE TABLE IF NOT EXISTS "AcademicContribution" (
     CHECK ("status" IN ('submitted', 'under-review', 'approved', 'rejected'))
 );
 
+-- Publish tracking (additive; safe whether or not the table already exists).
+ALTER TABLE "AcademicContribution" ADD COLUMN IF NOT EXISTS "publishedAt" TIMESTAMP(3);
+ALTER TABLE "AcademicContribution" ADD COLUMN IF NOT EXISTS "publishedRevisionId" TEXT;
+
 CREATE INDEX IF NOT EXISTS "AcademicContribution_status_createdAt_idx"
   ON "AcademicContribution"("status", "createdAt");
 CREATE INDEX IF NOT EXISTS "AcademicContribution_kind_status_idx"
