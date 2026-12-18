@@ -18,7 +18,10 @@ test("the revision history is a server-side admin surface", () => {
   assert.doesNotMatch(src, /^["']use client["']/m, "the admin gate and history read stay server-side");
   assert.match(src, /requireAdmin\(\)/, "it must consult the admin allowlist");
   assert.match(src, /contentRevision\.findMany\(/, "it reads the append-only history");
-  assert.match(src, /targetType === "question"|targetType === "lesson"/, "supported reversal targets route to their admin API");
+  assert.match(src, /REVERSIBLE_TARGETS/, "supported reversal targets are declared in one place");
+  for (const target of ["question", "lesson", "course", "courseModule", "assessmentItem"]) {
+    assert.ok(src.includes(`"${target}"`), `${target} is a supported reversal target`);
+  }
 });
 
 test("the page shows enough history to audit a reversal", () => {
@@ -39,8 +42,15 @@ test("reversal routes through the existing admin API, never a browser write", ()
   assert.doesNotMatch(page, /contentRevision\.delete\(/, "history is never deleted from the page");
 
   const control = q("src/app/admin/content-revisions/RevertButton.tsx");
-  assert.match(control, /\/api\/admin\/content\/questions\//, "question reversal uses the admin route");
-  assert.match(control, /\/api\/admin\/content\/lessons\//, "lesson reversal uses the admin route");
+  for (const [route] of [
+    "/api/admin/content/questions/",
+    "/api/admin/content/lessons/",
+    "/api/admin/content/courses/",
+    "/api/admin/content/course-modules/",
+    "/api/admin/content/assessment-items/",
+  ]) {
+    assert.match(control, new RegExp(route.replace(/\//g, "\\/")), `${route} reversal uses the admin route`);
+  }
   assert.doesNotMatch(control, /contentRevision\.create\(/, "the browser never writes history directly");
   assert.doesNotMatch(control, /question\.update\(/, "the browser never updates live content directly");
 });

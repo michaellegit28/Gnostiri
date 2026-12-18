@@ -6,6 +6,16 @@ export const dynamic = "force-dynamic";
 
 const MAX_REVISIONS = 200;
 
+// One declaration of what the revision history can reverse. A new content type
+// gets a route first, then it joins this list — no per-row special cases.
+const REVERSIBLE_TARGETS = [
+  "question",
+  "lesson",
+  "course",
+  "courseModule",
+  "assessmentItem",
+] as const;
+
 /**
  * Admin content-revision history.
  *
@@ -132,7 +142,7 @@ export default async function AdminContentRevisionsPage() {
                     <td className="max-w-[14rem] p-3 break-all text-xs">{actor}</td>
                     <td className="max-w-sm p-3 text-xs text-muted">{revision.reason ?? "—"}</td>
                     <td className="p-3">
-                      {revision.targetType === "question" || revision.targetType === "lesson" ? (
+                      {(REVERSIBLE_TARGETS as readonly string[]).includes(revision.targetType) ? (
                         <RevertButton
                           targetType={revision.targetType}
                           targetId={revision.targetId}
