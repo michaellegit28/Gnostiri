@@ -1,3 +1,11 @@
+## [2026-12-18 later] orchestrator — prototype live at /prototype (#270) + academic contributions (#271), prod READY
+
+- **#270:** Arena's Accretion prototype now served at `/prototype` on the production domain (static `public/prototype/`, ~1.7 MB, hash routing, fixtures only). Contract test pins relative assets, no dev-server leakage, no app-API or env references. The real app is untouched.
+- **#271:** Academic Contributions foundation — students propose (six kinds), submissions are private to administration, admins approve/reject/under-review through an admin-gated state machine, decisions are terminal and notified via `contribution_decision`, and **approval never publishes** (contract-tested: no route writes catalogue rows). Additive `AcademicContribution` migration + owner SQL in `docs/owner-actions-2026-12-18.md` §2.
+- **Owner:** run the AcademicContribution SQL (§2 of the owner-actions doc) to enable the feature; the ContentReport governance SQL was applied by the owner — thank you.
+- **Gates (#271):** tsc 0 · 990 tests / 895 pass / 0 fail / 95 skipped · lint clean (pre-existing tutor warning only). Both deploys READY at Vercel.
+- **Note:** the Termux box's network to Vercel edge went down again mid-verification (all curl attempts 000) — known intermittent issue; Vercel API confirms READY and live checks from the box succeeded earlier the same day.
+
 ## [2026-12-18] orchestrator — Phase 1 foundation merged/prod READY (#248–#266); one owner SQL still missing
 
 - **Shipped:** course-isolated university enrollment (`CourseEnrollment` one-active partial unique index, `/university/choose`), controlled `CourseTransfer` request/admin decision/review-centre queue + student `/university/transfer` UI, admin layout gate + `AdminAccessAudit` + shared allowlist parser + queued-work notifications, `/admin` + `/admin/review` indices, `ContentReport` governance model, append-only `ContentRevision` with shared reversal plan and routes for question/lesson/course/courseModule/assessmentItem, `/admin/content-revisions` history surface, lane-scoped library search/ranking and competition cups (#252/#253), and Arena's Accretion prototype under `prototype/**` only (#265; no app/schema changes).
