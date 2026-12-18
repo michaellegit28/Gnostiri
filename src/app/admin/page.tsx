@@ -38,6 +38,11 @@ export default async function AdminIndexPage() {
       description: "Triage what learners flagged on lessons and study items.",
     },
     {
+      href: "/admin/content-revisions",
+      title: "Content history",
+      description: "Review append-only content revisions and reverse an earlier version.",
+    },
+    {
       href: "/admin/question-sets",
       title: "Question sets",
       description: "Promote verified contributed question sets into the catalogue.",

@@ -36,6 +36,11 @@ test("the page shows enough history to audit a reversal", () => {
 });
 
 test("reversal routes through the existing admin API, never a browser write", () => {
+  const index = q("src/app/admin/page.tsx");
+  assert.match(index, /href: "\/admin\/content-revisions"/, "the admin index links to content history");
+  const review = q("src/app/admin/review/page.tsx");
+  assert.match(review, /href="\/admin\/content-revisions"/, "the review centre links to content history");
+
   const page = q("src/app/admin/content-revisions/page.tsx");
   assert.match(page, /<RevertButton/, "the page delegates reversal to the control");
   assert.doesNotMatch(page, /contentRevision\.update\(/, "history is never edited from the page");
