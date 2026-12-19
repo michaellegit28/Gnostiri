@@ -3,6 +3,20 @@
   "instructions": [
     "AGENTS.md"
   ],
+  "providers": {
+    "internai": {
+      "name": "InternAI Discovery (intern-ai.org.cn)",
+      "env": ["ANTHROPIC_AUTH_TOKEN"],
+      "package": "@opencode/ai/providers/anthropic-compatible",
+      "settings": {
+        "baseURL": "https://discovery-api.intern-ai.org.cn"
+      },
+      "discovery": {
+        "format": "openai",
+        "path": "/v1/models"
+      }
+    }
+  },
   "experimental": {
     "mcp_timeout": 180000
   },
