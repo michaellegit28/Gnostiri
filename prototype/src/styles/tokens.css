@@ -1,27 +1,24 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   ACCRETION — Gnostiri's design tokens
+   GNOSTIRI — design tokens (neutral re-skin)
    ─────────────────────────────────────────────────────────────────────────────
    Three layers, in order of dependency:
 
      1. PRIMITIVES   surfaces, text, hairlines. RGB channel triples so Tailwind
                      opacity modifiers (bg-surface/60, border-line/40) work.
-     2. SEMANTIC     the division accent (the place you are in), gold (the
-                     light: the AI's presence and moments of insight), status
-                     and subject colours.
-     3. COMPONENT    radius, elevation, motion, layout measures, and the
-                     division "temper" (how tight, how round, how large).
+     2. SEMANTIC     gold (the one hue: the mark, focus, primary, active),
+                     status, and neutral subject/identity tints.
+     3. COMPONENT    radius (one uniform scale), elevation, motion, layout.
 
-   Two themes, one stylesheet: [data-theme="dark"] ("Midnight", the default)
-   and [data-theme="light"] ("Paper"). A theme is an attribute swap, never a
-   second set of components.
+   Two themes, one stylesheet: [data-theme="dark"] (the default) and
+   [data-theme="light"]. A theme is an attribute swap, never a second set of
+   components. Both themes are true neutrals — no blue cast on dark, no warm
+   cast on light — and the gold hue is identical in both (deepened on light
+   where a fill or ring must clear 3:1 against paper).
 
-   Three divisions, one accent contract: the shell sets data-dest on the app
-   frame; every accent token resolves from it, so a component never knows which
-   division it is in.
-
-   The palette is the brief's: midnight-blue ground, electric blue, violet and
-   cyan as the three divisions, and gold — the light of the mark's accretion
-   disk — reserved for the AI and for insight.
+   ONE accent, no division colours: the division accent contract and the
+   per-division temper were removed. Every [data-dest] block below now carries
+   the same single accent, so the identity of a division is carried by its
+   content and voice, never by the chrome.
 
    Token names deliberately match production's src/app/globals.css wherever the
    meaning is the same (--bg, --surface, --border, --text-muted, --gold-text…),
@@ -32,66 +29,88 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* 1 · Primitives — Midnight */
-  --bg-deep: 8 16 34;            /* #081022 — the deepest ground (splash, scrims) */
-  --bg: 16 27 51;                /* #101B33 — page ground */
-  --surface: 23 38 66;           /* #172642 — plates, the rail */
-  --surface-2: 38 57 86;         /* #263956 — raised: inputs, inset wells, hover rows */
-  --border: 44 61 92;            /* #2C3D5C — hairlines */
-  --border-strong: 85 112 168;   /* #5570A8 — control borders, selected edges (≥3:1) */
-  --input-border: 122 148 204;   /* #7A94CC — form controls (4.98:1 on surface) */
+  /* 1 · Primitives — true neutral near-black */
+  --bg-deep: 10 10 10;           /* #0A0A0A — the deepest ground (splash, scrims) */
+  --bg: 13 13 13;                /* #0D0D0D — page ground */
+  --surface: 23 23 23;           /* #171717 — plates, the rail */
+  --surface-2: 33 33 33;         /* #212121 — raised: inputs, inset wells, hover rows */
+  --border: 43 43 43;            /* #2B2B2B — hairlines */
+  --border-strong: 106 106 106;  /* #6A6A6A — control borders, selected edges (≥3:1) */
+  --input-border: 128 128 128;   /* #808080 — form controls (≥4.5:1 on surface) */
 
-  --text: 255 255 255;           /* primary text */
-  --text-muted: 170 184 211;     /* secondary text */
-  --text-subtle: 151 166 196;    /* lowest text step (≥4.5:1 on bg + surface-2) */
-  --text-placeholder: 151 166 196;
-  --text-disabled: 113 128 159;  /* decorative only; always paired with disabled state */
-  --link: 143 184 255;
-  --focus: 255 255 255;          /* focus ring takes the theme's ink: ≥3:1 everywhere */
+  --text: 237 237 237;           /* #EDEDED — primary text */
+  --text-muted: 175 175 175;     /* #AFAFAF — secondary text */
+  --text-subtle: 140 140 140;    /* #8C8C8C — lowest text step (≥4.5:1 everywhere) */
+  --text-placeholder: 140 140 140;
+  --text-disabled: 110 110 110;  /* decorative only; always paired with disabled state */
+  --link: 245 166 35;            /* #F5A623 — links read as the one hue */
+  --focus: 245 166 35;           /* focus ring: gold, ≥3:1 on every ground */
 
   /* Interaction fills — overlays, so hover never needs a fourth surface */
   --fill-hover: rgb(255 255 255 / 0.06);
   --fill-active: rgb(255 255 255 / 0.11);
-  --fill-selected: rgb(var(--accent) / 0.14);
-  --scrim: rgb(4 9 20 / 0.68);
+  --fill-selected: rgb(255 255 255 / 0.10); /* active nav is neutral, never gold */
+  --scrim: rgb(10 10 10 / 0.7);
 
-  /* 2 · Semantic — the light. Gold is the AI's presence and insight. */
-  --gold: 255 209 122;           /* luminous gold: icons, rules, large display */
-  --gold-text: 255 209 122;      /* gold as body text (AA on navy) */
-  --gold-fill: 245 166 35;       /* Solar Gold #F5A623 — the brand mark, flat art */
+  /* 2 · Semantic — the one hue. Solar Gold is the brand, the AI, the focus. */
+  --gold: 245 166 35;            /* #F5A623 — marks, rules, icons on dark */
+  --gold-text: 245 166 35;       /* gold as text (9.6:1 on bg) */
+  --gold-fill: 245 166 35;       /* Solar Gold — the brand mark, flat art */
   --gold-deep: 156 122 30;       /* gradient shade */
-  --on-gold: 8 16 34;            /* ink on any gold fill */
+  --on-gold: 13 13 13;           /* ink on any gold fill */
 
-  /* The surface behind anything the AI authored. Opaque on purpose: text is
+  /* The ground behind anything the AI authored. Opaque on purpose: text is
      measured against it by tools/contrast.mjs, and it never composites. */
-  --ai-surface: 33 33 53;        /* #212135 — midnight, warmed a degree */
-  --ai-surface-2: 45 43 62;      /* raised inside an AI surface */
+  --ai-surface: 26 26 26;        /* #1A1A1A — one step above surface */
+  --ai-surface-2: 36 36 36;      /* #242424 — raised inside an AI surface */
 
-  --success: 54 201 165;   --success-text: 134 239 172;
-  --warning: 245 166 35;   --warning-text: 255 209 122;
-  --danger: 255 107 94;    --danger-text: 255 138 128;
-  --info: 130 160 255;     --info-text: 143 184 255;
+  /* Status: icons and wording carry the meaning; colour only confirms.
+     Success and info are neutral, warning is the brand hue, danger is the
+     one desaturated red kept for real harm. */
+  --success: 154 154 154;  --success-text: 196 196 196;
+  --warning: 245 166 35;   --warning-text: 245 166 35;
+  --danger: 217 112 112;   --danger-text: 232 149 149;
+  --info: 245 166 35;      --info-text: 245 166 35;
 
-  /* Each division's accent, readable at any time (the switcher shows all three) */
-  --hs-accent: 66 214 220;  --uni-accent: 102 139 255;  --disc-accent: 181 154 255;
+  /* Identity tints — neutral by design (one accent only). Kept as tokens so
+     subject dots and division glyphs stay swappable without code changes. */
+  --hs-accent: 175 175 175;  --uni-accent: 175 175 175;  --disc-accent: 175 175 175;
+  --subj-physics: 140 140 140;  --subj-chem: 140 140 140;  --subj-bio: 140 140 140;
+  --subj-math: 140 140 140;     --subj-cs: 140 140 140;    --subj-econ: 140 140 140;
+  --subj-english: 140 140 140;
 
-  /* Subject identities (course and exam subjects) */
-  --subj-physics: 125 211 252;  --subj-chem: 84 224 190;  --subj-bio: 247 143 201;
-  --subj-math: 185 163 255;     --subj-cs: 66 214 220;    --subj-econ: 255 209 122;
-  --subj-english: 203 213 225;
+  /* The single accent (also repeated in each [data-dest] block for
+     tools/contrast.mjs, which resolves accents per destination). */
+  --accent: 245 166 35;
+  --accent-hover: 255 190 90;
+  --on-accent: 13 13 13;
+  --accent-text: 245 166 35;
+  --accent-2: 140 140 140;       /* neutral second series for charts */
 
-  /* Atmosphere (disabled by Lite mode and by focus mode) */
-  --aurora-a: rgb(var(--accent) / 0.15);
-  --aurora-b: rgb(121 82 217 / 0.12);
+  /* Atmosphere (disabled by Lite mode and by focus mode) — neutral wash */
+  --aurora-a: rgb(255 255 255 / 0.05);
+  --aurora-b: rgb(255 255 255 / 0.035);
   --grain-opacity: 0.05;
-  --edge-light: rgb(255 255 255 / 0.09);
-  --star-opacity: 0.5;
+  --edge-light: rgb(255 255 255 / 0.07);
+  --star-opacity: 0.45;
 
-  /* 3 · Component */
-  --shadow-plate: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(3 7 18 / 0.45), 0 10px 28px -10px rgb(3 7 18 / 0.4);
-  --shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 4px rgb(3 7 18 / 0.5), 0 18px 44px -12px rgb(3 7 18 / 0.55);
-  --shadow-overlay: 0 4px 10px rgb(3 7 18 / 0.5), 0 32px 80px -16px rgb(3 7 18 / 0.7);
-  --shadow-gold: 0 0 0 1px rgb(245 166 35 / 0.28), 0 10px 28px -10px rgb(245 166 35 / 0.35);
+  /* 3 · Component — elevation is a hairline plus one surface step; shadows
+     are reserved for overlays (menus, dialogs, sheets). */
+  --shadow-plate: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-raised: 0 4px 14px rgb(0 0 0 / 0.45);
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.55), 0 36px 80px -16px rgb(0 0 0 / 0.7);
+  --shadow-gold: 0 0 0 1px rgb(245 166 35 / 0.3), 0 8px 24px -10px rgb(245 166 35 / 0.3);
+
+  /* One radius scale for every surface in the product (spec: 8/12/16/pill).
+     No per-division temper: shape no longer encodes where you are. */
+  --radius-xs: 8px;   --radius-sm: 8px;   --radius-md: 12px;
+  --radius-lg: 16px;  --radius-xl: 16px;  --radius-full: 9999px;
+  --control-sm: 2.25rem;         /* 36px */
+  --control-md: 2.5rem;          /* 40px */
+  --control-lg: 2.875rem;        /* 46px */
+  --ws-pad: 1.25rem;
+  --ws-gap: 1rem;
+  --row-h: 2.75rem;
 
   /* Layout measures */
   --rail-w: 17rem;              /* 272px */
@@ -115,140 +134,118 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  /* 1 · Primitives — Paper */
-  --bg-deep: 233 237 250;        /* #E9EDFA */
-  --bg: 247 249 255;             /* #F7F9FF — page ground */
+  /* 1 · Primitives — true neutral paper (no warm cast) */
+  --bg-deep: 235 235 235;        /* #EBEBEB */
+  --bg: 250 250 250;             /* #FAFAFA — page ground */
   --surface: 255 255 255;        /* plates, the rail */
-  --surface-2: 233 237 250;      /* raised: inputs, inset wells */
-  --border: 214 222 238;         /* #D6DEEE */
-  --border-strong: 124 144 180;  /* #7C90B4 */
-  --input-border: 100 116 139;   /* #64748B — 4.76:1 on white */
+  --surface-2: 243 243 243;      /* raised: inputs, inset wells */
+  --border: 229 229 229;         /* #E5E5E5 — hairlines */
+  --border-strong: 138 138 138;  /* #8A8A8A — ≥3:1 on paper */
+  --input-border: 112 112 112;   /* #707070 — ≥4.5:1 on white */
 
-  --text: 23 38 74;              /* #17264A ink */
-  --text-muted: 83 97 123;       /* #53617B */
-  --text-subtle: 90 107 140;     /* #5A6B8C — 5.09 bg / 4.59 surface-2 */
-  --text-placeholder: 90 107 140;
-  --text-disabled: 138 148 172;
-  --link: 37 71 214;
-  --focus: 23 38 74;
+  --text: 13 13 13;              /* #0D0D0D ink */
+  --text-muted: 92 92 92;        /* #5C5C5C */
+  --text-subtle: 111 111 111;    /* #6F6F6F — ≥4.5:1 on every ground */
+  --text-placeholder: 111 111 111;
+  --text-disabled: 165 165 165;
+  --link: 138 94 10;             /* #8A5E0A — gold as text, AA on paper */
+  --focus: 168 115 15;           /* #A8730F — ring ≥3:1 on paper */
 
-  --fill-hover: rgb(23 38 74 / 0.05);
-  --fill-active: rgb(23 38 74 / 0.09);
-  --fill-selected: rgb(var(--accent) / 0.10);
-  --scrim: rgb(23 38 74 / 0.44);
+  --fill-hover: rgb(13 13 13 / 0.05);
+  --fill-active: rgb(13 13 13 / 0.09);
+  --fill-selected: rgb(13 13 13 / 0.07);  /* active nav is neutral, never gold */
+  --scrim: rgb(13 13 13 / 0.44);
 
-  /* 2 · Semantic */
-  --gold: 184 134 11;            /* darkened so gold fills clear 3:1 on paper */
-  --gold-text: 122 74 0;         /* #7A4A00 — gold body text (AA) */
+  /* 2 · Semantic — the same hue, deepened where it must carry text or a
+     boundary against paper. Fills that take ink stay Solar Gold. */
+  --gold: 168 115 15;            /* #A8730F — marks, rules, icons on light (3.9:1) */
+  --gold-text: 138 94 10;        /* #8A5E0A — gold as body text (AA) */
   --gold-fill: 245 166 35;       /* the brand mark is always Solar Gold */
-  --gold-deep: 156 122 30;
-  --on-gold: 8 16 34;
+  --gold-deep: 138 94 10;
+  --on-gold: 13 13 13;
 
-  --ai-surface: 255 250 238;     /* #FFFAEE — paper, lit */
-  --ai-surface-2: 250 240 218;
+  --ai-surface: 255 255 255;     /* paper, lit — opaque for measurement */
+  --ai-surface-2: 243 243 243;
 
-  --success: 35 134 106;   --success-text: 20 108 67;
-  --warning: 161 98 7;     --warning-text: 146 64 8;
-  --danger: 168 50 50;     --danger-text: 168 50 50;
-  --info: 37 71 214;       --info-text: 37 71 214;
+  --success: 116 116 116;  --success-text: 84 84 84;
+  --warning: 168 115 15;   --warning-text: 138 94 10;
+  --danger: 168 67 67;     --danger-text: 143 51 51;
+  --info: 168 115 15;      --info-text: 138 94 10;
 
-  --subj-physics: 3 105 161;   --subj-chem: 6 95 70;    --subj-bio: 168 30 91;
-  --subj-math: 91 33 182;      --subj-cs: 6 118 130;    --subj-econ: 146 64 8;
-  --subj-english: 83 97 123;
-  --hs-accent: 14 116 144;  --uni-accent: 49 92 255;  --disc-accent: 107 63 208;
+  --hs-accent: 92 92 92;  --uni-accent: 92 92 92;  --disc-accent: 92 92 92;
+  --subj-physics: 92 92 92;  --subj-chem: 92 92 92;  --subj-bio: 92 92 92;
+  --subj-math: 92 92 92;     --subj-cs: 92 92 92;    --subj-econ: 92 92 92;
+  --subj-english: 92 92 92;
 
-  --aurora-a: rgb(var(--accent) / 0.07);
-  --aurora-b: rgb(121 82 217 / 0.05);
+  /* The single accent on paper: deep gold clears 3:1 as a fill and 4.5:1 as
+     text; the mark itself stays Solar Gold. */
+  --accent: 168 115 15;
+  --accent-hover: 184 134 20;
+  --on-accent: 13 13 13;
+  --accent-text: 138 94 10;
+  --accent-2: 140 140 140;
+
+  --aurora-a: rgb(13 13 13 / 0.045);
+  --aurora-b: rgb(13 13 13 / 0.03);
   --grain-opacity: 0.035;
   --edge-light: rgb(255 255 255 / 0);   /* paper has no top-lit edge */
-  --star-opacity: 0.28;
+  --star-opacity: 0.3;
 
-  --shadow-plate: 0 1px 2px rgb(23 38 74 / 0.05), 0 10px 28px -12px rgb(23 38 74 / 0.12);
-  --shadow-raised: 0 2px 6px rgb(23 38 74 / 0.08), 0 18px 44px -14px rgb(23 38 74 / 0.2);
-  --shadow-overlay: 0 6px 16px rgb(23 38 74 / 0.1), 0 36px 80px -20px rgb(23 38 74 / 0.32);
-  --shadow-gold: 0 0 0 1px rgb(184 134 11 / 0.3), 0 10px 28px -12px rgb(184 134 11 / 0.3);
+  --shadow-plate: 0 1px 2px rgb(13 13 13 / 0.05);
+  --shadow-raised: 0 4px 14px rgb(13 13 13 / 0.1);
+  --shadow-overlay: 0 8px 24px rgb(13 13 13 / 0.12), 0 36px 80px -20px rgb(13  13 13 / 0.28);
+  --shadow-gold: 0 0 0 1px rgb(168 115 15 / 0.35);
 }
 
-/* ── Division accents and temper ────────────────────────────────────────────
-   The accent is the place: it tints the active nav item, primary actions,
-   progress and focus-adjacent highlights inside a division. It never becomes a
-   large fill. Ink on the accent (--on-accent) is chosen so the primary button
-   clears 4.5:1 in both themes.
-
-   The temper is the same components at three settings. University is tight and
-   square (research, density). High School is round and large (approachable,
-   thumb-first). Discovery is open and soft (exploratory). Nothing else about a
-   component changes between divisions.                                     */
+/* ── The one accent, per destination ───────────────────────────────────────
+   Every division resolves to the SAME accent: there is no division colour
+   contract any more, only the gold system. The blocks remain per-destination
+   so tools/contrast.mjs can resolve and audit each one, and so a future
+   product decision (say, re-introducing identity colour) has a seam to land
+   on without touching components.                                          */
 
 :root,
 [data-dest="university"] {
-  --accent: 102 139 255;        /* Electric Blue — #668BFF */
-  --accent-hover: 130 160 255;
-  --on-accent: 10 21 48;
-  --accent-text: 130 160 255;   /* accent as text on surfaces */
-  --accent-2: 181 154 255;      /* secondary: gradients, chart second series */
-
-  --radius-xs: 4px;  --radius-sm: 8px;   --radius-md: 12px;
-  --radius-lg: 18px; --radius-xl: 26px;  --radius-full: 9999px;
-  --control-sm: 2.25rem;        /* 36px */
-  --control-md: 2.5rem;         /* 40px */
-  --control-lg: 2.875rem;       /* 46px */
-  --ws-pad: 1.25rem;
-  --ws-gap: 1rem;
-  --row-h: 2.75rem;
+  --accent: 245 166 35;
+  --accent-hover: 255 190 90;
+  --on-accent: 13 13 13;
+  --accent-text: 245 166 35;
+  --accent-2: 140 140 140;
 }
 [data-dest="highschool"] {
-  --accent: 66 214 220;         /* Cyan — #42D6DC */
-  --accent-hover: 110 230 235;
-  --on-accent: 8 16 34;
-  --accent-text: 66 214 220;
-  --accent-2: 84 224 190;
-
-  --radius-xs: 8px;  --radius-sm: 14px;  --radius-md: 20px;
-  --radius-lg: 26px; --radius-xl: 32px;  --radius-full: 9999px;
-  --control-sm: 2.5rem;         /* 40px */
-  --control-md: 3rem;           /* 48px */
-  --control-lg: 3.25rem;        /* 52px */
-  --ws-pad: 1.5rem;
-  --ws-gap: 1.25rem;
-  --row-h: 3.25rem;
+  --accent: 245 166 35;
+  --accent-hover: 255 190 90;
+  --on-accent: 13 13 13;
+  --accent-text: 245 166 35;
+  --accent-2: 140 140 140;
 }
 [data-dest="discovery"] {
-  --accent: 181 154 255;        /* Royal Violet — #B59AFF */
-  --accent-hover: 201 180 255;
-  --on-accent: 10 21 48;
-  --accent-text: 181 154 255;
-  --accent-2: 244 160 214;
-
-  --radius-xs: 6px;  --radius-sm: 12px;  --radius-md: 18px;
-  --radius-lg: 28px; --radius-xl: 36px;  --radius-full: 9999px;
-  --control-sm: 2.375rem;       /* 38px */
-  --control-md: 2.75rem;        /* 44px */
-  --control-lg: 3.125rem;       /* 50px */
-  --ws-pad: 1.75rem;
-  --ws-gap: 1.5rem;
-  --row-h: 3rem;
+  --accent: 245 166 35;
+  --accent-hover: 255 190 90;
+  --on-accent: 13 13 13;
+  --accent-text: 245 166 35;
+  --accent-2: 140 140 140;
 }
 
-[data-theme="light"][data-dest="university"],
-[data-theme="light"]:not([data-dest]) {
-  --accent: 49 92 255;          /* #315CFF */
-  --accent-hover: 37 75 230;
-  --on-accent: 255 255 255;
-  --accent-text: 37 71 214;
-  --accent-2: 109 40 217;
+[data-theme="light"]:root,
+[data-theme="light"][data-dest="university"] {
+  --accent: 168 115 15;
+  --accent-hover: 184 134 20;
+  --on-accent: 13 13 13;
+  --accent-text: 138 94 10;
+  --accent-2: 140 140 140;
 }
 [data-theme="light"][data-dest="highschool"] {
-  --accent: 14 116 144;         /* #0E7490 */
-  --accent-hover: 11 96 120;
-  --on-accent: 255 255 255;
-  --accent-text: 6 118 130;
-  --accent-2: 4 120 87;
+  --accent: 168 115 15;
+  --accent-hover: 184 134 20;
+  --on-accent: 13 13 13;
+  --accent-text: 138 94 10;
+  --accent-2: 140 140 140;
 }
 [data-theme="light"][data-dest="discovery"] {
-  --accent: 107 63 208;         /* #6B3FD0 */
-  --accent-hover: 91 33 182;
-  --on-accent: 255 255 255;
-  --accent-text: 107 63 208;
-  --accent-2: 190 24 93;
+  --accent: 168 115 15;
+  --accent-hover: 184 134 20;
+  --on-accent: 13 13 13;
+  --accent-text: 138 94 10;
+  --accent-2: 140 140 140;
 }

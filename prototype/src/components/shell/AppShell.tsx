@@ -3,13 +3,28 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type FocusEvent as ReactFocusEvent,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { Check, ChevronDown, Maximize2, Menu, Minimize2, Moon, Search, Sun, WifiOff } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  ChevronRight,
+  History,
+  Home,
+  Maximize2,
+  Minimize2,
+  Moon,
+  Plus,
+  Search,
+  Sun,
+  User,
+  WifiOff,
+} from "lucide-react";
 import { DIVISIONS, capabilityById, divisionById } from "../../data/registry";
 import { USER } from "../../data/user";
 import type { DestId } from "../../data/types";
@@ -22,13 +37,19 @@ import { Mark, Orbit } from "../brand";
 import { Dialog, Popover } from "../overlay";
 import { Avatar, Button, IconButton, Kbd } from "../ui";
 import { CommandPalette } from "./CommandPalette";
-import { DIVISION_ICON, GLOBAL_NAV, capFromPath, destFromPath, groupedNav, homeItem, tabNav, type NavItem } from "./nav";
+import { DIVISION_ICON, activityItem, capFromPath, destFromPath, groupedNav, homeItem, sessionsItem, type NavItem } from "./nav";
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   APP SHELL
-   Phone: a top bar, the reading region and a tab bar.
-   Tablet: an icon rail replaces the tab bar.
-   Laptop: the rail gains labels; workspaces may use two columns.
+   APP SHELL — the navigation model from the IA proposal
+
+   Phone:   five tabs — Home · Sessions · ⊕ · Search · You. The nine
+            capabilities live on Home as a grid and behind ⊕ as a start
+            sheet; divisions, activity, settings and theme live in You.
+   Tablet:  an icon rail with tooltips; a tap on the top-bar panel button
+            slides the rail out labeled (an overlay with a backdrop).
+   Laptop:  the rail gains labels permanently; workspaces may use two columns.
+   Desktop: the labeled sidebar with everything visible, plus the right
+            intelligence rail inside workspaces.
 
    The reading region (#main) is the only scrolling element, so navigation
    never moves and a route change can return the reader to the top of the page.
@@ -42,6 +63,11 @@ type UIValue = {
   closePalette: () => void;
   openMore: () => void;
   closeMore: () => void;
+  openNew: () => void;
+  closeNew: () => void;
+  railOpen: boolean;
+  toggleRail: () => void;
+  closeRail: () => void;
 };
 
 const UIContext = createContext<UIValue | null>(null);
@@ -72,6 +98,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const shellRef = useRef<HTMLDivElement>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [newOpen, setNewOpen] = useState(false);
+  const [railOpen, setRailOpen] = useState(false);
   const [crumb, setCrumb] = useState<string | null>(null);
   const dest = destFromPath(route.path);
 
@@ -86,8 +114,16 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (shellRef.current) shellRef.current.inert = overlayCount > 0;
   }, [overlayCount]);
 
-  // Global shortcuts: ⌘K opens search, ⌘. toggles focus mode. Escape leaves
-  // focus mode, but only when nothing else is open to receive it.
+  // A route change closes every transient piece of chrome.
+  useEffect(() => {
+    setRailOpen(false);
+    setMoreOpen(false);
+    setNewOpen(false);
+  }, [route.path]);
+
+  // Global shortcuts: ⌘K opens search, ⌘. toggles focus mode. Escape closes
+  // the expanded rail first, then leaves focus mode — but only when nothing
+  // else is open to receive it.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") {
@@ -100,6 +136,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         setFocus(!state.focus);
         return;
       }
+      if (e.key === "Escape" && railOpen && overlayCount === 0 && !paletteOpen) {
+        setRailOpen(false);
+        return;
+      }
       if (e.key === "Escape" && state.focus && overlayCount === 0 && !paletteOpen) {
         const el = document.activeElement;
         const typing = el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement;
@@ -108,14 +148,22 @@ export function AppShell({ children }: { children: ReactNode }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [overlayCount, paletteOpen, setFocus, state.focus]);
+  }, [overlayCount, paletteOpen, railOpen, setFocus, state.focus]);
 
-  const ui = useRef<UIValue>({
-    openPalette: () => setPaletteOpen(true),
-    closePalette: () => setPaletteOpen(false),
-    openMore: () => setMoreOpen(true),
-    closeMore: () => setMoreOpen(false),
-  }).current;
+  const ui = useMemo<UIValue>(
+    () => ({
+      openPalette: () => setPaletteOpen(true),
+      closePalette: () => setPaletteOpen(false),
+      openMore: () => setMoreOpen(true),
+      closeMore: () => setMoreOpen(false),
+      openNew: () => setNewOpen(true),
+      closeNew: () => setNewOpen(false),
+      railOpen,
+      toggleRail: () => setRailOpen((o) => !o),
+      closeRail: () => setRailOpen(false),
+    }),
+    [railOpen],
+  );
 
   return (
     <UIContext.Provider value={ui}>
@@ -148,7 +196,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           <LiveRegion />
           <OverlayRoot />
           {paletteOpen && <CommandPalette onClose={() => setPaletteOpen(false)} />}
-          {moreOpen && <MoreSheet onClose={() => setMoreOpen(false)} />}
+          {moreOpen && <YouSheet onClose={() => setMoreOpen(false)} />}
+          {newOpen && <NewSheet onClose={() => setNewOpen(false)} />}
         </div>
       </CrumbContext.Provider>
     </UIContext.Provider>
@@ -200,6 +249,7 @@ function useRailTip() {
 function Rail() {
   const route = useRoute();
   const { state, setFocus } = useStore();
+  const { openPalette, railOpen, closeRail } = useUI();
   const dest = destFromPath(route.path);
   const division = dest ? divisionById(dest) : null;
   const groups = dest ? groupedNav(dest) : [];
@@ -207,91 +257,152 @@ function Rail() {
   const { tip, tipProps, hideTip } = useRailTip();
 
   return (
-    <nav
-      aria-label="Primary"
-      className="relative hidden shrink-0 flex-col border-r border-line bg-surface/60 @tablet:flex @tablet:w-[var(--rail-w-collapsed)] @desktop:w-[var(--rail-w)]"
-    >
-      <Link
-        to="/"
-        aria-label="Gnostiri home"
-        className="flex h-[var(--topbar-h)] shrink-0 items-center justify-center gap-2.5 px-4 @desktop:justify-start"
+    <>
+      {railOpen && (
+        <div aria-hidden onClick={closeRail} className="fixed inset-0 z-30 bg-black/50 @desktop:hidden" />
+      )}
+      <nav
+        aria-label="Primary"
+        data-expanded={railOpen ? "true" : undefined}
+        className="rail relative hidden shrink-0 flex-col border-r border-line bg-surface/60 @tablet:flex @tablet:w-[var(--rail-w-collapsed)] @desktop:w-[var(--rail-w)]"
+        // Navigating from the rail collapses an expanded overlay.
+        onClickCapture={(e) => {
+          if ((e.target as HTMLElement).closest("a")) closeRail();
+        }}
       >
-        <Mark size={30} />
-        <span className="sr-only font-display text-title font-semibold tracking-tight text-ink @desktop:not-sr-only">
-          Gnostiri
-        </span>
-      </Link>
-
-      {/* The switcher sits above the scrolling list, not inside it: its panel
-          would otherwise be clipped by the list's overflow. */}
-      <div className="shrink-0 px-3">
-        <DivisionSwitcher current={dest} tip={tipProps} hideTip={hideTip} />
-      </div>
-
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4">
-        {dest && home && (
-          <ul className="mt-4 space-y-0.5">
-            <li>
-              <RailLink item={home} active={home.active(route.path)} tip={tipProps} />
-            </li>
-          </ul>
-        )}
-
-        {groups.map((group) => (
-          <div key={group.id} className="mt-4">
-            <p className="eyebrow sr-only px-2 pb-1.5 @desktop:not-sr-only">{group.label}</p>
-            <ul className="space-y-0.5">
-              {group.items.map((item) => (
-                <li key={item.id}>
-                  <RailLink item={item} active={item.active(route.path)} tip={tipProps} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-
-      <div className="shrink-0 space-y-1 border-t border-line p-3">
-        <button
-          type="button"
-          onClick={() => setFocus(!state.focus)}
-          {...tipProps("Focus mode")}
-          className="group relative flex min-h-[44px] w-full items-center justify-center gap-2.5 rounded-sm px-2 text-body-sm text-muted transition-colors duration-fast hover:bg-wash-hover hover:text-ink @desktop:min-h-[38px] @desktop:justify-start"
-        >
-          <Maximize2 className="h-4 w-4 shrink-0" aria-hidden />
-          <span className="sr-only flex-1 text-left @desktop:not-sr-only">Focus mode</span>
-          <span className="sr-only @desktop:not-sr-only">
-            <Kbd>{shortcut(".")}</Kbd>
-          </span>
-        </button>
-
         <Link
-          to="/settings"
-          {...tipProps(`${USER.name} · Settings`)}
-          className="group relative flex min-h-[44px] items-center justify-center gap-2.5 rounded-sm px-1.5 py-1 transition-colors duration-fast hover:bg-wash-hover @desktop:justify-start"
+          to="/"
+          aria-label="Gostiri home"
+          className="flex h-[var(--topbar-h)] shrink-0 items-center justify-center gap-2.5 px-4 @desktop:justify-start"
         >
-          <Avatar name={USER.name} />
-          <span className="sr-only min-w-0 flex-1 @desktop:not-sr-only">
-            <span className="block truncate text-body-sm font-medium text-ink">{USER.name}</span>
-            <span className="block truncate text-caption text-subtle">{division ? division.name : "Settings"}</span>
+          <Mark size={30} />
+          <span className="sr-only font-display text-title font-semibold tracking-tight text-ink @desktop:not-sr-only">
+            Gostiri
           </span>
         </Link>
-      </div>
 
-      {tip && (
-        <span
-          aria-hidden
-          style={{ top: tip.top }}
-          className="pointer-events-none absolute left-full z-popover ml-2 -translate-y-1/2 whitespace-nowrap rounded-xs border border-line bg-surface-2 px-2 py-1 text-caption text-ink shadow-raised"
-        >
-          {tip.label}
-        </span>
-      )}
-    </nav>
+        {/* New session — the one primary action in the sidebar. */}
+        <div className="shrink-0 px-3 pb-1">
+          <NewSessionButton tip={tipProps} />
+        </div>
+
+        {/* Sessions — recent work across all nine capabilities. */}
+        <div className="shrink-0 px-3">
+          <RailLink item={sessionsItem} active={sessionsItem.active(route.path)} tip={tipProps} />
+        </div>
+
+        {/* The switcher sits above the scrolling list, not inside it: its panel
+            would otherwise be clipped by the list's overflow. */}
+        <div className="shrink-0 px-3">
+          <DivisionSwitcher current={dest} tip={tipProps} hideTip={hideTip} />
+        </div>
+
+        <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4">
+          {dest && home && (
+            <ul className="mt-4 space-y-0.5">
+              <li>
+                <RailLink item={home} active={home.active(route.path)} tip={tipProps} />
+              </li>
+            </ul>
+          )}
+
+          {groups.map((group) => (
+            <div key={group.id} className="mt-4">
+              <p className="eyebrow sr-only px-2 pb-1.5 @desktop:not-sr-only">{group.label}</p>
+              <ul className="space-y-0.5">
+                {group.items.map((item) => (
+                  <li key={item.id}>
+                    <RailLink item={item} active={item.active(route.path)} tip={tipProps} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="shrink-0 space-y-1 border-t border-line p-3">
+          <button
+            type="button"
+            onClick={openPalette}
+            {...tipProps("Search")}
+            className="group relative flex min-h-[44px] w-full items-center justify-center gap-2.5 rounded-sm px-2 text-body-sm text-muted transition-colors duration-fast hover:bg-wash-hover hover:text-ink @desktop:min-h-[38px] @desktop:justify-start"
+          >
+            <Search className="h-4 w-4 shrink-0" aria-hidden />
+            <span className="sr-only flex-1 text-left @desktop:not-sr-only">Search</span>
+            <span className="sr-only @desktop:not-sr-only">
+              <Kbd>{shortcut("K")}</Kbd>
+            </span>
+          </button>
+
+          <RailLink item={activityItem} active={activityItem.active(route.path)} tip={tipProps} compact />
+
+          <button
+            type="button"
+            onClick={() => setFocus(!state.focus)}
+            {...tipProps("Focus mode")}
+            className="group relative flex min-h-[44px] w-full items-center justify-center gap-2.5 rounded-sm px-2 text-body-sm text-muted transition-colors duration-fast hover:bg-wash-hover hover:text-ink @desktop:min-h-[38px] @desktop:justify-start"
+          >
+            <Maximize2 className="h-4 w-4 shrink-0" aria-hidden />
+            <span className="sr-only flex-1 text-left @desktop:not-sr-only">Focus mode</span>
+            <span className="sr-only @desktop:not-sr-only">
+              <Kbd>{shortcut(".")}</Kbd>
+            </span>
+          </button>
+
+          <Link
+            to="/settings"
+            {...tipProps(`${USER.name} · Settings`)}
+            className="group relative flex min-h-[44px] items-center justify-center gap-2.5 rounded-sm px-1.5 py-1 transition-colors duration-fast hover:bg-wash-hover @desktop:justify-start"
+          >
+            <Avatar name={USER.name} />
+            <span className="sr-only min-w-0 flex-1 @desktop:not-sr-only">
+              <span className="block truncate text-body-sm font-medium text-ink">{USER.name}</span>
+              <span className="block truncate text-caption text-subtle">{division ? division.name : "Settings"}</span>
+            </span>
+          </Link>
+        </div>
+
+        {tip && (
+          <span
+            aria-hidden
+            style={{ top: tip.top }}
+            className="pointer-events-none absolute left-full z-popover ml-2 -translate-y-1/2 whitespace-nowrap rounded-xs border border-line bg-surface-2 px-2 py-1 text-caption text-ink shadow-raised"
+          >
+            {tip.label}
+          </span>
+        )}
+      </nav>
+    </>
   );
 }
 
-function RailLink({ item, active, tip }: { item: NavItem; active: boolean; tip: (label: string) => RailTipProps }) {
+/** The sidebar's primary action: start a session in any capability. */
+function NewSessionButton({ tip }: { tip: (label: string) => RailTipProps }) {
+  const { openNew } = useUI();
+  return (
+    <button
+      type="button"
+      onClick={openNew}
+      {...tip("New session")}
+      className="flex min-h-[44px] w-full items-center justify-center gap-2.5 rounded-sm border border-line bg-surface-2 px-2 text-body-sm font-medium text-ink transition-colors duration-fast hover:border-line-strong @desktop:justify-start @desktop:px-2.5"
+    >
+      <Plus className="h-4 w-4 shrink-0 text-accent" aria-hidden />
+      <span className="sr-only @desktop:not-sr-only">New session</span>
+    </button>
+  );
+}
+
+function RailLink({
+  item,
+  active,
+  tip,
+  compact,
+}: {
+  item: NavItem;
+  active: boolean;
+  tip: (label: string) => RailTipProps;
+  compact?: boolean;
+}) {
   return (
     <Link
       to={item.to}
@@ -299,6 +410,7 @@ function RailLink({ item, active, tip }: { item: NavItem; active: boolean; tip: 
       {...tip(item.label)}
       className={cn(
         "group relative flex min-h-[44px] items-center justify-center gap-3 rounded-sm px-2 text-body-sm transition-colors duration-fast @desktop:min-h-[38px] @desktop:justify-start @desktop:px-2.5",
+        compact && "@desktop:min-h-[38px]",
         active ? "bg-wash-selected font-medium text-ink" : "text-muted hover:bg-wash-hover hover:text-ink",
       )}
     >
@@ -331,10 +443,7 @@ function DivisionSwitcher({ current, tip, hideTip }: { current: DestId | null; t
           className="group relative mt-3 flex min-h-[48px] w-full items-center justify-center gap-3 rounded-sm border border-line bg-surface-2/70 px-2 py-1.5 text-left transition-colors duration-fast hover:border-line-strong @desktop:justify-start @desktop:px-2.5"
         >
           {Icon ? (
-            <span
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-sm"
-              style={{ background: `rgb(var(${division!.token}) / 0.18)`, color: `rgb(var(${division!.token}))` }}
-            >
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-sm bg-wash-active text-ink">
               <Icon className="h-4 w-4" aria-hidden />
             </span>
           ) : (
@@ -366,10 +475,7 @@ function DivisionSwitcher({ current, tip, hideTip }: { current: DestId | null; t
                       active ? "bg-wash-selected" : "hover:bg-wash-hover",
                     )}
                   >
-                    <span
-                      className="grid h-8 w-8 shrink-0 place-items-center rounded-sm"
-                      style={{ background: `rgb(var(${d.token}) / 0.18)`, color: `rgb(var(${d.token}))` }}
-                    >
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-sm bg-wash-active text-ink">
                       <DIcon className="h-4 w-4" aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -393,7 +499,7 @@ function DivisionSwitcher({ current, tip, hideTip }: { current: DestId | null; t
 function TopBar() {
   const route = useRoute();
   const { state, setTheme, setFocus } = useStore();
-  const { openPalette, openMore } = useUI();
+  const { openPalette, openMore, railOpen, toggleRail } = useUI();
   const { crumb } = useContext(CrumbContext);
   const busy = useAiBusy();
   const dest = destFromPath(route.path);
@@ -404,7 +510,22 @@ function TopBar() {
 
   return (
     <header className="flex h-[var(--topbar-h)] shrink-0 items-center gap-2 border-b border-line bg-bg/80 px-3 backdrop-blur-md @tablet:px-6 @laptop:px-8">
-      {/* Phone: the division, which opens the menu. */}
+      {/* Tablet, not desktop: slide the rail out labeled. */}
+      <button
+        type="button"
+        onClick={toggleRail}
+        aria-expanded={railOpen}
+        aria-label={railOpen ? "Hide navigation labels" : "Show navigation labels"}
+        className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-sm text-muted transition-colors duration-fast hover:bg-wash-hover hover:text-ink @tablet:flex @desktop:hidden"
+      >
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+          <rect x="1.5" y="2.5" width="15" height="13" rx="2.5" />
+          <path d="M6.5 2.5v13" />
+          <path d="M9.5 6.5h4M9.5 9.5h4" />
+        </svg>
+      </button>
+
+      {/* Phone: the division, which opens the You sheet. */}
       <button
         type="button"
         onClick={openMore}
@@ -416,13 +537,13 @@ function TopBar() {
         <ChevronDown className="h-4 w-4 text-muted" aria-hidden />
       </button>
 
-      {/* Tablet and up: where you are, or what Gnostiri is doing. */}
+      {/* Tablet and up: where you are, or what Gostiri is doing. */}
       <div className="hidden min-w-0 flex-1 @tablet:block">
         {busy ? (
           <p role="status" aria-live="polite" className="flex min-w-0 items-center gap-2 text-body-sm text-ink">
             <Orbit size={16} busy className="text-gold" />
             <span className="min-w-0 truncate">
-              <span className="text-muted">Gnostiri is working:</span> {busy}
+              <span className="text-muted">Gostiri is working:</span> {busy}
             </span>
           </p>
         ) : (
@@ -430,7 +551,7 @@ function TopBar() {
             <ol className="flex min-w-0 items-center gap-2 text-body-sm">
               <li className="shrink-0">
                 <Link to={division ? division.home : "/"} className="text-muted transition-colors hover:text-ink">
-                  {division ? division.name : "Gnostiri"}
+                  {division ? division.name : "Gostiri"}
                 </Link>
               </li>
               {capName && (
@@ -467,11 +588,12 @@ function TopBar() {
           </Button>
         )}
 
+        {/* Search lives in the phone tab bar; the top bar keeps it from tablet up. */}
         <button
           type="button"
           onClick={openPalette}
           aria-label="Search and commands"
-          className="flex h-11 w-11 items-center justify-center gap-2 rounded-sm border border-line bg-surface-2 text-muted transition-colors duration-fast hover:border-line-strong hover:text-ink @laptop:h-10 @laptop:w-auto @laptop:justify-start @laptop:px-3"
+          className="hidden h-11 w-11 items-center justify-center gap-2 rounded-sm border border-line bg-surface-2 text-muted transition-colors duration-fast hover:border-line-strong hover:text-ink @tablet:flex @laptop:h-10 @laptop:w-auto @laptop:justify-start @laptop:px-3"
         >
           <Search className="h-4 w-4 shrink-0" aria-hidden />
           <span className="sr-only @laptop:not-sr-only">Search or jump to…</span>
@@ -480,10 +602,13 @@ function TopBar() {
           </span>
         </button>
 
-        <ActivityButton />
+        {/* Activity lives in the You sheet on a phone. */}
+        <span className="hidden @tablet:contents">
+          <ActivityButton />
+        </span>
 
         <IconButton
-          label={state.theme === "dark" ? "Switch to the Paper theme" : "Switch to the Midnight theme"}
+          label={state.theme === "dark" ? "Switch to the Light theme" : "Switch to the Dark theme"}
           onClick={() => setTheme(state.theme === "dark" ? "light" : "dark")}
         >
           {state.theme === "dark" ? <Sun className="h-5 w-5" aria-hidden /> : <Moon className="h-5 w-5" aria-hidden />}
@@ -497,7 +622,7 @@ function TopBar() {
   );
 }
 
-/* ── Gnostiri's activity ────────────────────────────────────────────────────
+/* ── Gostiri's activity ────────────────────────────────────────────────────
    One place to see what the AI has done, in the order it did it, with a link
    to where. It is a log, not a conversation.                                  */
 
@@ -507,12 +632,12 @@ function ActivityButton() {
   const offline = state.aiState === "offline";
   return (
     <Popover
-      label="Gnostiri's activity"
+      label="Gostiri's activity"
       widthClass="w-[min(24rem,calc(100cqw-2rem))]"
       trigger={({ open, toggle, ref }) => (
         <IconButton
           ref={ref}
-          label={`Gnostiri's activity${offline ? " (offline)" : ""}`}
+          label={`Gostiri's activity${offline ? " (offline)" : ""}`}
           aria-expanded={open}
           aria-haspopup="dialog"
           onClick={toggle}
@@ -525,17 +650,17 @@ function ActivityButton() {
         <div>
           <div className="flex items-center gap-2 border-b border-line px-4 py-3">
             <Orbit size={15} className="text-gold" />
-            <h2 className="text-body-sm font-semibold text-ink">Gnostiri's activity</h2>
+            <h2 className="text-body-sm font-semibold text-ink">Gostiri's activity</h2>
           </div>
           {offline && (
             <p className="flex items-start gap-2 border-b border-line bg-danger/5 px-4 py-3 text-caption text-muted">
               <WifiOff className="mt-0.5 h-3.5 w-3.5 shrink-0 text-danger-text" aria-hidden />
-              <span>Offline. Gnostiri will not act until the connection is back. Nothing you have written is affected.</span>
+              <span>Offline. Gostiri will not act until the connection is back. Nothing you have written is affected.</span>
             </p>
           )}
           {state.activity.length === 0 ? (
             <p className="px-4 py-8 text-center text-body-sm text-muted">
-              Nothing yet. Every action Gnostiri takes is listed here, with a link to where it happened.
+              Nothing yet. Every action Gostiri takes is listed here, with a link to where it happened.
             </p>
           ) : (
             <ul className="max-h-80 overflow-y-auto">
@@ -554,6 +679,9 @@ function ActivityButton() {
               ))}
             </ul>
           )}
+          <Link to="/activity" onClick={close} className="block border-t border-line px-4 py-3 text-center text-body-sm text-link transition-colors hover:bg-wash-hover">
+            Open the full activity log
+          </Link>
         </div>
       )}
     </Popover>
@@ -572,82 +700,99 @@ function ActivityRow({ a }: { a: { at: string; title: string; detail?: string } 
   );
 }
 
-/* ── Tab bar (phone) ────────────────────────────────────────────────────── */
+/* ── Tab bar (phone) — five tabs, one plus, one menu ─────────────────────── */
 
 function BottomTabs() {
   const route = useRoute();
-  const { openMore } = useUI();
+  const { openNew, openPalette, openMore } = useUI();
   const dest = destFromPath(route.path);
-  const items: NavItem[] = dest
-    ? tabNav(dest)
-    : [{ id: "/", label: "Home", short: "Home", to: "/", icon: DIVISION_ICON.university, active: (p) => p === "/" }];
+  const homeTo = dest ? `/${dest}` : "/";
+
+  const tabCls = (active: boolean) =>
+    cn(
+      "relative flex min-h-[var(--tabbar-h)] flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors duration-fast",
+      active ? "text-ink" : "text-muted hover:text-ink",
+    );
 
   return (
     <nav
       aria-label="Primary"
       className="flex shrink-0 items-stretch border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] @tablet:hidden"
     >
-      {items.map((item) => {
-        const active = item.active(route.path);
-        return (
-          <Link
-            key={item.id}
-            to={item.to}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "relative flex min-h-[var(--tabbar-h)] flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors duration-fast",
-              active ? "text-ink" : "text-muted hover:text-ink",
-            )}
-          >
-            {active && <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-accent" aria-hidden />}
-            <item.icon className={cn("h-5 w-5", active && "text-accent-text")} aria-hidden />
-            <span>{item.short}</span>
-          </Link>
-        );
-      })}
+      <Link to={homeTo} aria-current={route.path === homeTo ? "page" : undefined} className={tabCls(route.path === homeTo)}>
+        <Home className="h-5 w-5" aria-hidden />
+        <span>Home</span>
+      </Link>
+
+      <Link
+        to="/sessions"
+        aria-current={route.path === "/sessions" ? "page" : undefined}
+        className={tabCls(route.path === "/sessions")}
+      >
+        <History className="h-5 w-5" aria-hidden />
+        <span>Sessions</span>
+      </Link>
+
       <button
         type="button"
-        onClick={openMore}
-        aria-haspopup="dialog"
-        className="flex min-h-[var(--tabbar-h)] flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted transition-colors duration-fast hover:text-ink"
+        onClick={openNew}
+        aria-label="Start something new"
+        className="relative flex min-h-[var(--tabbar-h)] flex-1 items-start justify-center pt-2"
       >
-        <Menu className="h-5 w-5" aria-hidden />
-        <span>More</span>
+        <span className="grid h-11 w-11 -translate-y-1.5 place-items-center rounded-full border-[3px] border-surface bg-accent text-accent-on shadow-gold">
+          <Plus className="h-5 w-5" strokeWidth={2.6} aria-hidden />
+        </span>
+      </button>
+
+      <button type="button" onClick={openPalette} className={tabCls(false)}>
+        <Search className="h-5 w-5" aria-hidden />
+        <span>Search</span>
+      </button>
+
+      <button type="button" onClick={openMore} aria-haspopup="dialog" className={tabCls(false)}>
+        <User className="h-5 w-5" aria-hidden />
+        <span>You</span>
       </button>
     </nav>
   );
 }
 
-/* ── Menu (phone): divisions, every capability, and the rest ────────────── */
+/* ── You sheet (phone): the one menu ───────────────────────────────────────
+   Divisions, activity, settings, theme, search — everything that is not a
+   capability. Capabilities live on Home and behind ⊕.                        */
 
-function MoreSheet({ onClose }: { onClose: () => void }) {
+function YouSheet({ onClose }: { onClose: () => void }) {
   const route = useRoute();
+  const { state, setTheme, setFocus } = useStore();
+  const { openPalette } = useUI();
   const dest = destFromPath(route.path);
-  const { state, setFocus } = useStore();
 
-  const row = (item: NavItem) => (
-    <li key={item.id}>
-      <Link
-        to={item.to}
-        onClick={onClose}
-        aria-current={item.active(route.path) ? "page" : undefined}
-        className={cn(
-          "flex min-h-[44px] items-center gap-3 rounded-sm px-2 text-body transition-colors duration-fast",
-          item.active(route.path) ? "bg-wash-selected font-medium text-ink" : "text-ink hover:bg-wash-hover",
-        )}
-      >
-        <item.icon className="h-5 w-5 shrink-0 text-muted" aria-hidden />
-        {item.label}
-      </Link>
-    </li>
-  );
+  const rowCls = (active?: boolean) =>
+    cn(
+      "flex min-h-[48px] w-full items-center gap-3 rounded-sm px-2 text-left text-body transition-colors duration-fast",
+      active ? "bg-wash-selected font-medium text-ink" : "text-ink hover:bg-wash-hover",
+    );
 
   return (
-    <Dialog title="Menu" onClose={onClose} size="sm">
+    <Dialog title="You" onClose={onClose} size="sm">
       <div className="space-y-6">
-        <section aria-labelledby="more-divisions">
-          <h3 id="more-divisions" className="eyebrow mb-2">
-            Divisions
+        {/* Account */}
+        <Link
+          to="/settings"
+          onClick={onClose}
+          className="flex items-center gap-3 rounded-sm border border-line bg-surface-2 p-3 transition-colors hover:border-line-strong"
+        >
+          <Avatar name={USER.name} size="lg" />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-body font-semibold text-ink">{USER.name}</span>
+            <span className="block truncate text-caption text-subtle">Account and settings</span>
+          </span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-subtle" aria-hidden />
+        </Link>
+
+        <section aria-labelledby="you-divisions">
+          <h3 id="you-divisions" className="eyebrow mb-2">
+            Switch division
           </h3>
           <ul className="space-y-1">
             {DIVISIONS.map((d) => {
@@ -659,19 +804,13 @@ function MoreSheet({ onClose }: { onClose: () => void }) {
                     to={d.home}
                     onClick={onClose}
                     aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "flex items-center gap-3 rounded-sm px-2 py-2.5 transition-colors duration-fast",
-                      active ? "bg-wash-selected" : "hover:bg-wash-hover",
-                    )}
+                    className={rowCls(active)}
                   >
-                    <span
-                      className="grid h-10 w-10 shrink-0 place-items-center rounded-sm"
-                      style={{ background: `rgb(var(${d.token}) / 0.18)`, color: `rgb(var(${d.token}))` }}
-                    >
-                      <DIcon className="h-5 w-5" aria-hidden />
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-sm bg-wash-active text-ink">
+                      <DIcon className="h-4 w-4" aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-body font-medium text-ink">{d.name}</span>
+                      <span className="block text-body-sm font-medium text-ink">{d.name}</span>
                       <span className="block truncate font-mono text-[11px] text-subtle">{d.status()}</span>
                     </span>
                     {active && <Check className="h-4 w-4 text-accent-text" aria-hidden />}
@@ -682,38 +821,199 @@ function MoreSheet({ onClose }: { onClose: () => void }) {
           </ul>
         </section>
 
-        {dest && (
-          <section aria-labelledby="more-capabilities">
-            <h3 id="more-capabilities" className="eyebrow mb-2">
-              {divisionById(dest).name}
-            </h3>
-            <ul className="space-y-0.5">{row(homeItem(dest))}</ul>
-            {groupedNav(dest).map((g) => (
-              <div key={g.id} className="mt-3">
-                <p className="px-2 pb-1 text-caption text-subtle">{g.label}</p>
-                <ul className="space-y-0.5">{g.items.map(row)}</ul>
-              </div>
+        <section aria-labelledby="you-general">
+          <h3 id="you-general" className="eyebrow mb-2">
+            General
+          </h3>
+          <ul className="space-y-1">
+            <li>
+              <Link to="/activity" onClick={onClose} className={rowCls(route.path === "/activity")}>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-sm bg-surface-2 text-muted">
+                  <activityItem.icon className="h-4 w-4" aria-hidden />
+                </span>
+                <span className="flex-1">Activity</span>
+                <span className="text-caption text-subtle">What Gostiri has done</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/settings" onClick={onClose} className={rowCls(route.path === "/settings")}>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-sm bg-surface-2 text-muted">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                  </svg>
+                </span>
+                <span className="flex-1">Settings</span>
+                <span className="text-caption text-subtle">Appearance · Reading · About</span>
+              </Link>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => setTheme(state.theme === "dark" ? "light" : "dark")}
+                className={rowCls()}
+              >
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-sm bg-surface-2 text-muted">
+                  {state.theme === "dark" ? <Sun className="h-4 w-4" aria-hidden /> : <Moon className="h-4 w-4" aria-hidden />}
+                </span>
+                <span className="flex-1">Theme</span>
+                <span className="text-caption text-subtle">{state.theme === "dark" ? "Dark ⇄ Light" : "Light ⇄ Dark"}</span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  openPalette();
+                }}
+                className={rowCls()}
+              >
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-sm bg-surface-2 text-muted">
+                  <Search className="h-4 w-4" aria-hidden />
+                </span>
+                <span className="flex-1">Search everything</span>
+                <Kbd>{shortcut("K")}</Kbd>
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="you-prototype">
+          <h3 id="you-prototype" className="eyebrow mb-2">
+            Prototype
+          </h3>
+          <ul className="space-y-1">
+            <li>
+              <Link to="/system" onClick={onClose} className={rowCls(route.path === "/system")}>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-sm bg-surface-2 text-muted">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                    <circle cx="13.5" cy="6.5" r="2.5" />
+                    <circle cx="17.5" cy="10.5" r="2.5" />
+                    <circle cx="8.5" cy="7.5" r="2.5" />
+                    <circle cx="6.5" cy="12.5" r="2.5" />
+                    <path d="M12 2a10 10 0 1 0 0 20c.66 0 1.2-.54 1.2-1.2 0-.31-.13-.6-.34-.81-.2-.21-.33-.5-.33-.81 0-.66.54-1.2 1.2-1.2H16a6 6 0 0 0 6-6c0-4.96-4.49-8.8-10-8.8z" />
+                  </svg>
+                </span>
+                <span className="flex-1">Design system</span>
+                <span className="text-caption text-subtle">Tokens · components</span>
+              </Link>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  setFocus(!state.focus);
+                }}
+                className={rowCls()}
+              >
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-sm bg-surface-2 text-muted">
+                  <Maximize2 className="h-4 w-4" aria-hidden />
+                </span>
+                <span className="flex-1">Focus mode</span>
+                <Kbd>{shortcut(".")}</Kbd>
+              </button>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </Dialog>
+  );
+}
+
+/* ── New sheet (⊕): start anything ─────────────────────────────────────────
+   The nine capabilities, grouped. On a phone this is the only place besides
+   Home where they appear; on any width it is the fastest way to start.       */
+
+function NewSheet({ onClose }: { onClose: () => void }) {
+  const route = useRoute();
+  const dest = destFromPath(route.path);
+
+  const row = (item: NavItem, meta?: string, gold?: boolean) => (
+    <li>
+      <Link
+        to={item.to}
+        onClick={onClose}
+        className="flex min-h-[52px] items-center gap-3 rounded-sm px-2 transition-colors duration-fast hover:bg-wash-hover"
+      >
+        <span
+          className={cn(
+            "grid h-9 w-9 shrink-0 place-items-center rounded-sm",
+            gold ? "bg-gold/10 text-gold" : "bg-surface-2 text-muted",
+          )}
+        >
+          <item.icon className="h-4 w-4" aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-body font-medium text-ink">{item.label}</span>
+          {meta && <span className="block truncate text-caption text-subtle">{meta}</span>}
+        </span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-subtle" aria-hidden />
+      </Link>
+    </li>
+  );
+
+  if (!dest) {
+    return (
+      <Dialog title="Start" onClose={onClose} size="sm">
+        <div>
+          <p className="mb-3 text-body-sm text-muted">Every session starts inside a division. Pick one:</p>
+          <ul className="space-y-1">
+            {DIVISIONS.map((d) => (
+              <li key={d.id}>
+                <Link
+                  to={d.home}
+                  onClick={onClose}
+                  className="flex min-h-[52px] items-center gap-3 rounded-sm px-2 transition-colors duration-fast hover:bg-wash-hover"
+                >
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-sm bg-surface-2 text-ink">
+                    {(() => {
+                      const Icon = DIVISION_ICON[d.id];
+                      return <Icon className="h-4 w-4" aria-hidden />;
+                    })()}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-body font-medium text-ink">{d.name}</span>
+                    <span className="block truncate text-caption text-subtle">{d.tagline}</span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-subtle" aria-hidden />
+                </Link>
+              </li>
             ))}
+          </ul>
+        </div>
+      </Dialog>
+    );
+  }
+
+  const groups = groupedNav(dest);
+  const tutor = groups.flatMap((g) => g.items).find((i) => i.cap === "tutor");
+  const rest = groups
+    .map((g) => ({ ...g, items: g.items.filter((i) => i.cap !== "tutor") }))
+    .filter((g) => g.items.length > 0);
+
+  return (
+    <Dialog title="Start something" onClose={onClose} size="sm">
+      <div className="space-y-5">
+        {tutor && (
+          <section aria-labelledby="new-ask">
+            <p id="new-ask" className="eyebrow mb-2">
+              Ask first
+            </p>
+            <ul>
+              {row(tutor, capabilityById("tutor").promise[dest], true)}
+            </ul>
           </section>
         )}
-
-        <section aria-labelledby="more-global">
-          <h3 id="more-global" className="eyebrow mb-2">
-            Gnostiri
-          </h3>
-          <ul className="space-y-0.5">{GLOBAL_NAV.map(row)}</ul>
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              setFocus(!state.focus);
-            }}
-            className="mt-3 flex min-h-[44px] w-full items-center gap-3 rounded-sm border border-line bg-surface-2 px-3 text-body text-ink transition-colors duration-fast hover:border-line-strong"
-          >
-            <Maximize2 className="h-4 w-4 text-muted" aria-hidden />
-            Focus mode
-          </button>
-        </section>
+        {rest.map((g) => (
+          <section key={g.id} aria-labelledby={`new-${g.id}`}>
+            <p id={`new-${g.id}`} className="eyebrow mb-2">
+              {g.label}
+            </p>
+            <ul className="space-y-0.5">{g.items.map((i) => row(i))}</ul>
+          </section>
+        ))}
       </div>
     </Dialog>
   );

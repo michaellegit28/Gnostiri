@@ -118,10 +118,10 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
       {
         id: "act-theme",
         group: "Display",
-        label: state.theme === "dark" ? "Switch to the Paper theme" : "Switch to the Midnight theme",
+        label: state.theme === "dark" ? "Switch to the Light theme" : "Switch to the Dark theme",
         meta: "",
         icon: state.theme === "dark" ? Sun : Moon,
-        terms: "theme dark light midnight paper",
+        terms: "theme dark light appearance contrast",
         run: () => setTheme(state.theme === "dark" ? "light" : "dark"),
       },
       {

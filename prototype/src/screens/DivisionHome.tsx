@@ -71,6 +71,55 @@ export function DivisionHome({ dest }: { dest: DestId }) {
         </header>
 
         {/* The briefing: Gnostiri's sentence, the evidence, and one action. */}
+        {/* Continue first — the mock's "what was I doing?" — then the grid of
+            every capability, so Home is the one place that answers "where is
+            everything?" before anything else. */}
+        {recent && (
+          <section aria-labelledby="continue-heading">
+            <SectionHeader id="continue-heading" title="Pick up where you left off" />
+            <PlateLink to={recent.to!} className="flex items-center gap-4 p-4 transition-colors hover:border-line-strong">
+              <span className="min-w-0 flex-1">
+                <span className="block text-body font-medium text-ink">{recent.title}</span>
+                <span className="block text-caption text-subtle">
+                  {recent.at}
+                  {recent.detail ? ` · ${recent.detail}` : ""}
+                </span>
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-muted" aria-hidden />
+            </PlateLink>
+          </section>
+        )}
+
+        {/* The nine workspaces, grouped by what they help the student do. */}
+        <section aria-labelledby="workspaces-heading">
+          <SectionHeader id="workspaces-heading" title="Workspaces" description="Every capability, in every division." />
+          <div className="space-y-6">
+            {GROUPS.map((g) => (
+              <div key={g.id}>
+                <h3 className="eyebrow mb-2">{g.label}</h3>
+                <ul className="grid gap-3 @tablet:grid-cols-2 @desktop:grid-cols-3">
+                  {CAPABILITIES.filter((c) => c.group === g.id).map((c) => (
+                    <li key={c.id} className="flex">
+                      <PlateLink
+                        to={capPath(dest, c.id)}
+                        className="group flex w-full flex-col p-4 transition-colors hover:border-line-strong"
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-sm bg-surface-2 text-muted transition-colors group-hover:text-accent-text">
+                            <c.icon className="h-4 w-4" aria-hidden />
+                          </span>
+                          <span className="text-title text-ink">{c.name[dest]}</span>
+                        </span>
+                        <span className="mt-2.5 flex-1 text-body-sm text-muted">{c.promise[dest]}</span>
+                      </PlateLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section aria-labelledby="briefing-heading" className="ai-surface lens overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 px-5 pt-4">
             <Orbit size={16} className="text-gold" />
@@ -162,52 +211,6 @@ export function DivisionHome({ dest }: { dest: DestId }) {
           <p className="mt-2 text-body-sm text-muted" aria-live="polite">
             {goalHint}
           </p>
-        </section>
-
-        {recent && (
-          <section aria-labelledby="continue-heading">
-            <SectionHeader id="continue-heading" title="Pick up where you left off" />
-            <PlateLink to={recent.to!} className="flex items-center gap-4 p-4 transition-colors hover:border-line-strong">
-              <span className="min-w-0 flex-1">
-                <span className="block text-body font-medium text-ink">{recent.title}</span>
-                <span className="block text-caption text-subtle">
-                  {recent.at}
-                  {recent.detail ? ` · ${recent.detail}` : ""}
-                </span>
-              </span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-muted" aria-hidden />
-            </PlateLink>
-          </section>
-        )}
-
-        {/* The nine workspaces, grouped by what they help the student do. */}
-        <section aria-labelledby="workspaces-heading">
-          <SectionHeader id="workspaces-heading" title="Workspaces" description="Every capability, in every division." />
-          <div className="space-y-6">
-            {GROUPS.map((g) => (
-              <div key={g.id}>
-                <h3 className="eyebrow mb-2">{g.label}</h3>
-                <ul className="grid gap-3 @tablet:grid-cols-2 @desktop:grid-cols-3">
-                  {CAPABILITIES.filter((c) => c.group === g.id).map((c) => (
-                    <li key={c.id} className="flex">
-                      <PlateLink
-                        to={capPath(dest, c.id)}
-                        className="group flex w-full flex-col p-4 transition-colors hover:border-line-strong"
-                      >
-                        <span className="flex items-center gap-2.5">
-                          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-sm bg-surface-2 text-muted transition-colors group-hover:text-accent-text">
-                            <c.icon className="h-4 w-4" aria-hidden />
-                          </span>
-                          <span className="text-title text-ink">{c.name[dest]}</span>
-                        </span>
-                        <span className="mt-2.5 flex-1 text-body-sm text-muted">{c.promise[dest]}</span>
-                      </PlateLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
         </section>
 
         <section aria-labelledby="map-heading">

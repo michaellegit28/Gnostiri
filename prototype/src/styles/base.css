@@ -70,7 +70,7 @@
     text-wrap: pretty;
   }
 
-  /* One focus ring for the whole product: the theme's ink colour, 2px, offset.
+  /* One focus ring for the whole product: the gold system colour, 2px, offset.
      It clears 3:1 on every surface by construction, so it never needs a
      per-component colour. Never remove it; restyle the element instead. */
   :focus-visible {
@@ -146,9 +146,10 @@
     transform: translateY(0);
   }
 
-  /* LENS — the AI's signature: one hairline of the four division lights, bent
-     through gold. It appears only where Gnostiri is working or has just
-     finished, and it is the only gradient in the product. */
+  /* LENS — the AI's signature: one hairline of gold, brightening left to
+     right. It appears only where Gostiri is working or has just finished.
+     One hue only: the division-light gradient was removed with the accent
+     contract. */
   .lens {
     position: relative;
   }
@@ -159,13 +160,7 @@
     inset-inline: 0;
     top: 0;
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      rgb(var(--hs-accent) / 0.9),
-      rgb(var(--uni-accent) / 0.9) 34%,
-      rgb(var(--disc-accent) / 0.9) 67%,
-      rgb(var(--gold) / 0.95)
-    );
+    background: linear-gradient(90deg, rgb(var(--gold) / 0.45), rgb(var(--gold) / 0.95));
     pointer-events: none;
   }
 
@@ -390,6 +385,45 @@
   .scholar-sm {
     font-size: 1rem;
     line-height: 1.62;
+  }
+}
+
+/* ── Rail expansion (tablet) ────────────────────────────────────────────────
+   On a tablet the rail is icons with tips; the top bar's panel button slides
+   it out labeled — an overlay with a backdrop, exactly the width of the
+   desktop sidebar. From the desktop container up it is always labeled, so the
+   expanded state simply resolves back to the static rail. These rules live in
+   the utilities layer so they can override the rail's own width and
+   background utilities; the sr-only reset shows the labels that the collapsed
+   rail hides, matching the desktop presentation.                            */
+@layer utilities {
+  .rail[data-expanded="true"] {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    z-index: 40;
+    width: var(--rail-w);
+    background: rgb(var(--surface));
+    box-shadow: var(--shadow-overlay);
+  }
+
+  .rail[data-expanded="true"] .sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    border-width: 0;
+  }
+
+  @container (min-width: 80rem) {
+    .rail[data-expanded="true"] {
+      position: relative;
+      background: rgb(var(--surface) / 0.6);
+      box-shadow: none;
+    }
   }
 }
 

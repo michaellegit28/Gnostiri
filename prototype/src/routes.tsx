@@ -2,9 +2,11 @@ import type { ComponentType, ReactNode } from "react";
 import { CAPABILITIES, DIVISIONS, capPath } from "./data/registry";
 import type { CapabilityId, DestId } from "./data/types";
 import { match, useRoute, type Params } from "./lib/router";
+import { Activity } from "./screens/Activity";
 import { DivisionHome } from "./screens/DivisionHome";
 import { FrontDoor } from "./screens/FrontDoor";
 import { NotFound } from "./screens/NotFound";
+import { Sessions } from "./screens/Sessions";
 import { Settings } from "./screens/Settings";
 import { System } from "./screens/System";
 import { AssessWorkspace } from "./screens/workspaces/Assess";
@@ -24,6 +26,8 @@ import { TutorWorkspace } from "./screens/workspaces/Tutor";
      /                     the front door: choose a division
      /:division            the briefing for that division
      /:division/:cap       one of the nine workspaces, in that division's voice
+     /sessions             recent work across all capabilities
+     /activity             Gostiri's honest log
      /settings             account, appearance, accessibility
      /system               the live design system
 
@@ -58,6 +62,8 @@ export const ROUTES: RouteDef[] = [
     }),
   ]),
 
+  { pattern: "/sessions", render: () => <Sessions /> },
+  { pattern: "/activity", render: () => <Activity /> },
   { pattern: "/settings", render: () => <Settings /> },
   { pattern: "/system", render: () => <System /> },
 ];
