@@ -37,6 +37,7 @@ import { Mark, Orbit } from "../brand";
 import { Dialog, Popover } from "../overlay";
 import { Avatar, Button, IconButton, Kbd } from "../ui";
 import { CommandPalette } from "./CommandPalette";
+import { Splash } from "./Splash";
 import { DIVISION_ICON, activityItem, capFromPath, destFromPath, groupedNav, homeItem, sessionsItem, type NavItem } from "./nav";
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -101,7 +102,18 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [newOpen, setNewOpen] = useState(false);
   const [railOpen, setRailOpen] = useState(false);
   const [crumb, setCrumb] = useState<string | null>(null);
+  // The app-opening moment: the mark spins while the app wakes, then leaves.
+  const [splash, setSplash] = useState<"in" | "out" | null>("in");
   const dest = destFromPath(route.path);
+
+  useEffect(() => {
+    const out = setTimeout(() => setSplash("out"), 1400);
+    const gone = setTimeout(() => setSplash(null), 1850);
+    return () => {
+      clearTimeout(out);
+      clearTimeout(gone);
+    };
+  }, []);
 
   // Remember the division for the front door's "Continue" line.
   useEffect(() => {
@@ -195,6 +207,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           <LiveRegion />
           <OverlayRoot />
+          {splash && <Splash phase={splash} />}
           {paletteOpen && <CommandPalette onClose={() => setPaletteOpen(false)} />}
           {moreOpen && <YouSheet onClose={() => setMoreOpen(false)} />}
           {newOpen && <NewSheet onClose={() => setNewOpen(false)} />}
