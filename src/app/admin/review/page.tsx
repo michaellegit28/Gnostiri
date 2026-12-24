@@ -52,10 +52,11 @@ export default async function AdminReviewCentrePage() {
     );
   }
 
-  const [openReports, submittedSets, requestedTransfers] = await Promise.all([
+  const [openReports, submittedSets, requestedTransfers, waitingContributions] = await Promise.all([
     countWithFallback(() => prisma.contentReport.count({ where: { status: "open" } })),
     countWithFallback(() => prisma.questionSetDraft.count({ where: { status: "submitted" } })),
     countWithFallback(() => prisma.courseTransfer.count({ where: { status: "requested" } })),
+    countWithFallback(() => prisma.academicContribution.count({ where: { status: "submitted" } })),
   ]);
 
   let transfers: PendingTransfer[] = [];
@@ -90,9 +91,15 @@ export default async function AdminReviewCentrePage() {
           One place to see everything waiting for a human decision. Reports are learner feedback, question sets are
           contributions, and course transfers are governance decisions — each still acts on its own surface.
         </p>
+        <Link
+          href="/admin/content-revisions"
+          className="inline-flex min-h-[44px] items-center rounded-xl border border-line-strong px-4 text-sm font-semibold text-ink transition-colors hover:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Content revision history
+        </Link>
       </header>
 
-      <section aria-label="Waiting queues" className="grid gap-4 md:grid-cols-3">
+      <section aria-label="Waiting queues" className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <article className="gn-card rounded-2xl border border-line bg-surface p-5">
           <h2 className="font-serif text-lg font-bold">Learner reports</h2>
           <p className="mt-2 text-3xl font-serif font-bold text-electric-text">
@@ -127,6 +134,20 @@ export default async function AdminReviewCentrePage() {
             {requestedTransfers.count === null ? "Not provisioned" : requestedTransfers.count}
           </p>
           <p className="mt-1 text-sm text-muted">Students waiting to change their active course.</p>
+        </article>
+
+        <article className="gn-card rounded-2xl border border-line bg-surface p-5">
+          <h2 className="font-serif text-lg font-bold">Academic contributions</h2>
+          <p className="mt-2 text-3xl font-serif font-bold text-electric-text">
+            {waitingContributions.count === null ? "Not provisioned" : waitingContributions.count}
+          </p>
+          <p className="mt-1 text-sm text-muted">Student proposals waiting for a human decision.</p>
+          <Link
+            href="/admin/academic-contributions"
+            className="mt-4 inline-flex min-h-[44px] items-center rounded-xl border border-line-strong px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            Review contributions
+          </Link>
         </article>
       </section>
 

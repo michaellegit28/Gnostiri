@@ -22,72 +22,74 @@ enum BattlePlanStatus {
 }
 
 model User {
-  id             String         @id @default(cuid())
+  id          String   @id @default(cuid())
   // Auth identity — Supabase Auth uid (Google OAuth / email+password).
-  supabaseUid    String?        @unique
+  supabaseUid String?  @unique
   // Deprecated (Firebase era, pre-migration) — retained for history; null on
   // all rows created after the Supabase auth migration.
-  firebaseUid    String?        @unique
-  email          String         @unique
-  name           String?
-  avatar         String?
-  country        String?
-  schoolId       String?        // institution-linked accounts (school/hub licences)
-  createdAt      DateTime       @default(now())
+  firebaseUid String?  @unique
+  email       String   @unique
+  name        String?
+  avatar      String?
+  country     String?
+  schoolId    String? // institution-linked accounts (school/hub licences)
+  createdAt   DateTime @default(now())
 
-  profile        Profile?
-  preference     UserPreference?
-  subscriptions  Subscription[]
-  quizAttempts   QuizAttempt[]
-  progress       Progress[]
-  tutorSessions  TutorSession[]
-  studyPlans     StudyPlan[]
-  paperAttempts  PaperAttempt[]
-  enrollments    Enrollment[]
-  courseEnrollments CourseEnrollment[]
-  courseTransfers CourseTransfer[] @relation("TransferRequester")
-  courseTransferApprovals CourseTransfer[] @relation("TransferApprover")
-  conceptMastery ConceptMastery[]
-  skillAttempts  SkillStationAttempt[]
-  transcripts    CompetencyTranscript[]
-  practiceSessions PracticeSession[]
-  assessmentSessions AssessmentSession[]
-  launchTokens LaunchToken[]
-  contentReports ContentReport[]
+  profile                 Profile?
+  preference              UserPreference?
+  subscriptions           Subscription[]
+  quizAttempts            QuizAttempt[]
+  progress                Progress[]
+  tutorSessions           TutorSession[]
+  studyPlans              StudyPlan[]
+  paperAttempts           PaperAttempt[]
+  enrollments             Enrollment[]
+  courseEnrollments       CourseEnrollment[]
+  courseTransfers         CourseTransfer[]       @relation("TransferRequester")
+  courseTransferApprovals CourseTransfer[]       @relation("TransferApprover")
+  conceptMastery          ConceptMastery[]
+  skillAttempts           SkillStationAttempt[]
+  transcripts             CompetencyTranscript[]
+  practiceSessions        PracticeSession[]
+  assessmentSessions      AssessmentSession[]
+  launchTokens            LaunchToken[]
+  contentReports          ContentReport[]
 
   // Billing — charges and the invoices built from them
   payments Payment[]
   invoices Invoice[]
 
   // App shell: notifications, Merit League, rewards
-  notifications        Notification[]
-  notificationPref     NotificationPreference?
-  adminAccessAttempts  AdminAccessAudit[] @relation("AdminAccessActor")
-  contentRevisions     ContentRevision[] @relation("ContentRevisionAuthor")
-  hostedCompetitions   Competition[]    @relation("CompetitionHost")
-  competitionMembers   CompetitionMember[]
-  leagueBadges         LeagueBadge[]
-  leagueCredits        LeagueCredit[]
+  notifications         Notification[]
+  notificationPref      NotificationPreference?
+  adminAccessAttempts   AdminAccessAudit[]      @relation("AdminAccessActor")
+  contentRevisions      ContentRevision[]       @relation("ContentRevisionAuthor")
+  academicContributions AcademicContribution[]  @relation("AcademicContributionAuthor")
+  reviewedContributions AcademicContribution[]  @relation("AcademicContributionReviewer")
+  hostedCompetitions    Competition[]           @relation("CompetitionHost")
+  competitionMembers    CompetitionMember[]
+  leagueBadges          LeagueBadge[]
+  leagueCredits         LeagueCredit[]
 
   // Desk — processed study documents and scheduled tasks
-  studyDocuments        StudyDocument[]
-  documentQuizItems     DocumentQuizItem[]
-  studyTasks            StudyTask[]
+  studyDocuments    StudyDocument[]
+  documentQuizItems DocumentQuizItem[]
+  studyTasks        StudyTask[]
 
   // Phase 8 — analytics, downloads, content requests
-  analyticsEvents       AnalyticsEvent[]
-  downloads             Download[]
-  contentRequests       ContentRequest[]
-  questionSetDrafts     QuestionSetDraft[]
+  analyticsEvents   AnalyticsEvent[]
+  downloads         Download[]
+  contentRequests   ContentRequest[]
+  questionSetDrafts QuestionSetDraft[]
 
   // Battle Plan — per-lane goals, dates and generated plans (rules for HS, AI for University)
-  battlePlans           BattlePlan[]
+  battlePlans BattlePlan[]
 
   // University AI lane — notes, live-transcription, AI assessments, auto-correction
-  aiNotes               AiNote[]
+  aiNotes                 AiNote[]
   aiTranscriptionSessions AiTranscriptionSession[]
-  aiAssessments         AiAssessment[]
-  aiCorrections         AiCorrection[]
+  aiAssessments           AiAssessment[]
+  aiCorrections           AiCorrection[]
 }
 
 model Profile {
@@ -103,34 +105,34 @@ model Profile {
 // Phase 8f: server-stored user preferences (settings hub). Signed-out users keep
 // device-local prefs (existing pattern); these rows apply across devices.
 model UserPreference {
-  id                 String   @id @default(cuid())
-  userId             String   @unique
-  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  country            String?  // ISO country the student studies for (drives currency + exam standard subtitle)
-  examStandard       String?  // e.g. 'jamb-standard' | 'sat-standard' — subtitle on the GPE exam, chosen at signup/first visit
-  dailyGoalMinutes   Int      @default(20)   // Today daily mission target
-  srsEnabled         Boolean  @default(true) // spaced-repetition review queue
-  analyticsOptOut    Boolean  @default(false)
-  updatedAt          DateTime @updatedAt
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  country          String? // ISO country the student studies for (drives currency + exam standard subtitle)
+  examStandard     String? // e.g. 'jamb-standard' | 'sat-standard' — subtitle on the GPE exam, chosen at signup/first visit
+  dailyGoalMinutes Int      @default(20) // Today daily mission target
+  srsEnabled       Boolean  @default(true) // spaced-repetition review queue
+  analyticsOptOut  Boolean  @default(false)
+  updatedAt        DateTime @updatedAt
 }
 
 model Subscription {
-  id           String      @id @default(cuid())
-  userId       String
-  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  tier         String      @default("free") // 'free' | 'premium' (legacy gate; see plan)
-  plan         String      @default("free") // 'free' | 'discovery' | 'highschool' | 'university' | 'prime'
-  addons       String[]    @default([]) // e.g. 'ai-productivity-pack'
-  domainAccess AppDomain[]
-  expiresAt    DateTime?
-  provider     String?
-  status       String      @default("active")
-  createdAt    DateTime    @default(now())
-  updatedAt    DateTime    @updatedAt
-  providerRef  String?     @unique
-  billingPeriod String     @default("monthly") // 'monthly' | 'annual' | 'term'
-  currency     String?     // ISO 4217 the subscriber paid in (prices live in src/lib/plans.ts)
-  amountCents  Int?        // amount actually charged, in the smallest currency unit
+  id            String      @id @default(cuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tier          String      @default("free") // 'free' | 'premium' (legacy gate; see plan)
+  plan          String      @default("free") // 'free' | 'discovery' | 'highschool' | 'university' | 'prime'
+  addons        String[]    @default([]) // e.g. 'ai-productivity-pack'
+  domainAccess  AppDomain[]
+  expiresAt     DateTime?
+  provider      String?
+  status        String      @default("active")
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  providerRef   String?     @unique
+  billingPeriod String      @default("monthly") // 'monthly' | 'annual' | 'term'
+  currency      String? // ISO 4217 the subscriber paid in (prices live in src/lib/plans.ts)
+  amountCents   Int? // amount actually charged, in the smallest currency unit
 
   /// Every charge ever confirmed for this subscription. One Subscription row is
   /// mutable state; this is the history the /billing page renders.
@@ -144,8 +146,8 @@ model AnalyticsEvent {
   id        String   @id @default(cuid())
   userId    String?
   user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
-  anonId    String?  // cookie id for logged-out events (landing, paywall viewed)
-  type      String   // session_start | mission_viewed | mission_completed | question_answered | streak_incremented | paywall_viewed
+  anonId    String? // cookie id for logged-out events (landing, paywall viewed)
+  type      String // session_start | mission_viewed | mission_completed | question_answered | streak_incremented | paywall_viewed
   meta      Json?
   createdAt DateTime @default(now())
 
@@ -159,9 +161,9 @@ model Download {
   id        String   @id @default(cuid())
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  kind      String   // 'subject' | 'topic' | 'course'
+  kind      String // 'subject' | 'topic' | 'course'
   slug      String
-  plan      String   // plan the download was charged against
+  plan      String // plan the download was charged against
   createdAt DateTime @default(now())
 
   @@index([userId, createdAt])
@@ -171,7 +173,7 @@ model ContentRequest {
   id        String   @id @default(cuid())
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  kind      String   // 'course' | 'subject' | 'topic'
+  kind      String // 'course' | 'subject' | 'topic'
   slug      String
   title     String   @default("") // requester-facing label for the requested content
   note      String?
@@ -190,19 +192,19 @@ model Domain {
 }
 
 model Examination {
-  id          String      @id @default(cuid())
-  domain      AppDomain
-  name        String
-  code        String
-  slug        String      @unique
-  country     String?
-  syllabusUrl String?
-  lastVerified DateTime?
-  notes        String?
-  papers      ExamPaper[]
-  blueprint   ExaminationPaper[]
+  id                String             @id @default(cuid())
+  domain            AppDomain
+  name              String
+  code              String
+  slug              String             @unique
+  country           String?
+  syllabusUrl       String?
+  lastVerified      DateTime?
+  notes             String?
+  papers            ExamPaper[]
+  blueprint         ExaminationPaper[]
   questionBoardTags QuestionBoardTag[]
-  practiceSessions PracticeSession[]
+  practiceSessions  PracticeSession[]
 }
 
 enum AlignmentTier {
@@ -220,26 +222,26 @@ model Region {
 }
 
 model CurriculumBoard {
-  id                 String                @id @default(cuid())
-  name               String
-  regionId           String
-  region             Region                @relation(fields: [regionId], references: [id], onDelete: Cascade)
+  id                  String                @id @default(cuid())
+  name                String
+  regionId            String
+  region              Region                @relation(fields: [regionId], references: [id], onDelete: Cascade)
   officialSyllabusUrl String?
   syllabusVersionYear Int?
-  lastAuditedDate    DateTime
-  tracks             StudyTrack[]
-  alignments         TopicBoardAlignment[]
+  lastAuditedDate     DateTime
+  tracks              StudyTrack[]
+  alignments          TopicBoardAlignment[]
 
   @@index([regionId])
 }
 
 model Department {
-  id       String  @id @default(cuid())
-  name     String  @unique
-  iconSlug String?
-  topics   Topic[]
-  facultyId String?
-  faculty   Faculty? @relation(fields: [facultyId], references: [id], onDelete: SetNull)
+  id         String      @id @default(cuid())
+  name       String      @unique
+  iconSlug   String?
+  topics     Topic[]
+  facultyId  String?
+  faculty    Faculty?    @relation(fields: [facultyId], references: [id], onDelete: SetNull)
   programmes Programme[]
 }
 
@@ -292,11 +294,11 @@ model AlignmentAudit {
 model ContentReport {
   id            String    @id @default(cuid())
   domain        AppDomain
-  targetType    String    // 'lesson' | 'question' | 'topic' | 'assessmentItem'
+  targetType    String // 'lesson' | 'question' | 'topic' | 'assessmentItem'
   targetId      String
   targetUrl     String
   targetTitle   String?
-  category      String    // 'incorrect' | 'unclear' | 'typo' | 'missing' | 'inappropriate' | 'other'
+  category      String // 'incorrect' | 'unclear' | 'typo' | 'missing' | 'inappropriate' | 'other'
   detail        String
   reporterId    String?
   reporter      User?     @relation(fields: [reporterId], references: [id], onDelete: SetNull)
@@ -308,10 +310,10 @@ model ContentReport {
 
   // Governance metadata. Severity is triage priority, not correctness; source
   // records whether the finding came from a learner, AI review or a validator.
-  severity      String?   // 'blocker' | 'major' | 'minor' | 'info'
-  source        String    @default("learner-report") // 'learner-report' | 'ai-review' | 'validator'
-  suggestedFix  String?
-  evidence      Json?
+  severity     String? // 'blocker' | 'major' | 'minor' | 'info'
+  source       String  @default("learner-report") // 'learner-report' | 'ai-review' | 'validator'
+  suggestedFix String?
+  evidence     Json?
 
   @@index([status, createdAt])
   @@index([targetType, targetId])
@@ -321,28 +323,28 @@ model ContentReport {
 }
 
 model Topic {
-  id            String         @id @default(cuid())
-  domain        AppDomain
-  parentId      String?
-  parent        Topic?         @relation("TopicHierarchy", fields: [parentId], references: [id])
-  children      Topic[]        @relation("TopicHierarchy")
-  title         String
-  description   String?
-  orderIndex    Int            @default(0)
-  isPublished   Boolean        @default(true)
-  tags          String[]      @default([]) // topic-scoped metadata tags (alignment/curriculum tools)
-  lessons       Lesson[]
-  questions     Question[]
-  quizAttempts  QuizAttempt[]
-  tutorSessions TutorSession[]
-  departmentId  String?
-  department    Department?    @relation(fields: [departmentId], references: [id])
-  slug          String?        @unique
-  lastAuditedDate DateTime?
-  needsVerification Boolean    @default(true)
-  alignments    TopicBoardAlignment[]
-  paperQuestions PaperQuestion[]
-  practiceSessions PracticeSession[]
+  id                String                @id @default(cuid())
+  domain            AppDomain
+  parentId          String?
+  parent            Topic?                @relation("TopicHierarchy", fields: [parentId], references: [id])
+  children          Topic[]               @relation("TopicHierarchy")
+  title             String
+  description       String?
+  orderIndex        Int                   @default(0)
+  isPublished       Boolean               @default(true)
+  tags              String[]              @default([]) // topic-scoped metadata tags (alignment/curriculum tools)
+  lessons           Lesson[]
+  questions         Question[]
+  quizAttempts      QuizAttempt[]
+  tutorSessions     TutorSession[]
+  departmentId      String?
+  department        Department?           @relation(fields: [departmentId], references: [id])
+  slug              String?               @unique
+  lastAuditedDate   DateTime?
+  needsVerification Boolean               @default(true)
+  alignments        TopicBoardAlignment[]
+  paperQuestions    PaperQuestion[]
+  practiceSessions  PracticeSession[]
 }
 
 model Lesson {
@@ -357,39 +359,39 @@ model Lesson {
 }
 
 model Question {
-  id           String   @id @default(cuid())
+  id           String    @id @default(cuid())
   domain       AppDomain
   topicId      String
-  topic        Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
-  type         String   @default("mcq")
+  topic        Topic     @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  type         String    @default("mcq")
   questionText String
-  imageUrl     String?  // diagram/figure for the question (biology, chemistry, physics…)
+  imageUrl     String? // diagram/figure for the question (biology, chemistry, physics…)
 
-  options      Json
+  options       Json
   correctAnswer String
-  explanation  String?
-  difficulty   String   @default("medium")
-  sourceExam   String?
-  paper        String?  // paper label/number a question came from, where it applies
-  markingGuide String?  // examiner marking scheme for the item, where one exists
-  marks        Int      @default(1)
-  sourceYear   Int?
-  hint         String?
+  explanation   String?
+  difficulty    String             @default("medium")
+  sourceExam    String?
+  paper         String? // paper label/number a question came from, where it applies
+  markingGuide  String? // examiner marking scheme for the item, where one exists
+  marks         Int                @default(1)
+  sourceYear    Int?
+  hint          String?
   markingPoints Json?
-  boardTags    QuestionBoardTag[]
+  boardTags     QuestionBoardTag[]
 }
 
 // One physical past paper: a board + subject + year + paper number (e.g. WAEC Biology 2024, Paper 2).
 model ExamPaper {
-  id               String         @id @default(cuid())
+  id               String          @id @default(cuid())
   examinationId    String
-  examination      Examination    @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+  examination      Examination     @relation(fields: [examinationId], references: [id], onDelete: Cascade)
   subject          String
   year             Int
   paperNumber      String
   durationMinutes  Int
   totalMarks       Int
-  isPublished      Boolean        @default(true)
+  isPublished      Boolean         @default(true)
   markingSchemeUrl String?
   sourceUrl        String?
   questions        PaperQuestion[]
@@ -406,7 +408,7 @@ model PaperQuestion {
   id            String    @id @default(cuid())
   paperId       String
   paper         ExamPaper @relation(fields: [paperId], references: [id], onDelete: Cascade)
-  orderIndex     Int       @default(0)
+  orderIndex    Int       @default(0)
   questionText  String
   options       Json
   correctAnswer String
@@ -490,53 +492,54 @@ model StudyPlan {
 }
 
 model Course {
-  id          String   @id @default(cuid())
-  domain      AppDomain
-  slug        String
-  title       String
-  department  String
-  description String?
-  isPublished Boolean  @default(true)
-  lessons     CourseLesson[]
-  certificates Certificate[]
-  questions   CourseQuestion[]
-  quizAttempts CourseQuizAttempt[]
+  id                String              @id @default(cuid())
+  domain            AppDomain
+  slug              String
+  title             String
+  department        String
+  description       String?
+  isPublished       Boolean             @default(true)
+  lessons           CourseLesson[]
+  certificates      Certificate[]
+  questions         CourseQuestion[]
+  quizAttempts      CourseQuizAttempt[]
   courseEnrollments CourseEnrollment[]
-  transfersFrom CourseTransfer[] @relation("TransfersFrom")
-  transfersTo CourseTransfer[] @relation("TransfersTo")
-  @@unique([domain, slug])
+  transfersFrom     CourseTransfer[]    @relation("TransfersFrom")
+  transfersTo       CourseTransfer[]    @relation("TransfersTo")
 
   // --- Phase 0 academic identity ---
-  code         String?   // official handbook code, e.g. "ANA 201"
-  level        Int?      // 100..600
-  credits      Int?      // credit units / hours
-  semester     String?   // 'first' | 'second' | 'full'
-  programmeId  String?
-  programme    Programme? @relation(fields: [programmeId], references: [id], onDelete: SetNull)
-  facultyId    String?
-  faculty      Faculty?   @relation(fields: [facultyId], references: [id], onDelete: SetNull)
+  code               String? // official handbook code, e.g. "ANA 201"
+  level              Int? // 100..600
+  credits            Int? // credit units / hours
+  semester           String? // 'first' | 'second' | 'full'
+  programmeId        String?
+  programme          Programme?            @relation(fields: [programmeId], references: [id], onDelete: SetNull)
+  facultyId          String?
+  faculty            Faculty?              @relation(fields: [facultyId], references: [id], onDelete: SetNull)
   // Concept spine
-  modules      CourseModule[]
-  concepts     ConceptNode[]
+  modules            CourseModule[]
+  concepts           ConceptNode[]
   // Clinical & skills layer
-  clinicalCases ClinicalCase[]
-  skillStations SkillStation[]
+  clinicalCases      ClinicalCase[]
+  skillStations      SkillStation[]
   // Prerequisite chain (concept-level DAG lives on ConceptNode)
-  prerequisites CoursePrerequisite[] @relation("CoursePrereqOf")
-  prerequisiteFor CoursePrerequisite[] @relation("CoursePrerequisites")
+  prerequisites      CoursePrerequisite[]  @relation("CoursePrereqOf")
+  prerequisiteFor    CoursePrerequisite[]  @relation("CoursePrerequisites")
   // Assessment layer
-  assessmentItems AssessmentItem[]
+  assessmentItems    AssessmentItem[]
   assessmentSessions AssessmentSession[]
-  alignments    CurriculumAlignment[]
+  alignments         CurriculumAlignment[]
+
+  @@unique([domain, slug])
   @@index([programmeId])
   @@index([facultyId])
   @@index([level])
 }
 
 model CourseQuestion {
-  id            String   @id @default(cuid())
+  id            String    @id @default(cuid())
   courseId      String
-  course        Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  course        Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
   domain        AppDomain @default(university)
   questionText  String
   options       Json
@@ -545,39 +548,41 @@ model CourseQuestion {
 }
 
 model CourseQuizAttempt {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
   userId    String
   courseId  String
-  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  course    Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
   domain    AppDomain @default(university)
   score     Int
   maxScore  Int
-  createdAt DateTime @default(now())
+  createdAt DateTime  @default(now())
 }
 
 model CourseLesson {
-  id               String   @id @default(cuid())
+  id               String    @id @default(cuid())
   courseId         String
   domain           AppDomain @default(university)
-  course           Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  course           Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
   title            String
   content          Json
-  orderIndex       Int      @default(0)
-  estimatedMinutes Int      @default(10)
+  orderIndex       Int       @default(0)
+  estimatedMinutes Int       @default(10)
   // Content governance: every seeded lesson starts as draft until a human
   // signs it off. needsCheck marks anything the author was not certain of.
-  reviewStatus     String   @default("needs-human-review") // needs-human-review | draft | verified
-  needsCheck       Boolean  @default(false)
+  reviewStatus     String    @default("needs-human-review") // needs-human-review | draft | verified
+  needsCheck       Boolean   @default(false)
+
   @@index([courseId])
 }
 
 model Certificate {
-  id          String   @id @default(cuid())
-  userId      String
-  courseId    String
-  domain      AppDomain @default(university)
-  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  issuedAt    DateTime @default(now())
+  id       String    @id @default(cuid())
+  userId   String
+  courseId String
+  domain   AppDomain @default(university)
+  course   Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  issuedAt DateTime  @default(now())
+
   @@unique([userId, courseId])
 }
 
@@ -635,12 +640,12 @@ model Payment {
 /// The invoice document a subscriber can look at and download. The money lives
 /// on Payment; this is the presentation and the tax breakdown.
 model Invoice {
-  id        String  @id @default(cuid())
+  id        String   @id @default(cuid())
   /// Human-readable reference, e.g. "GN-202612-7F3K9Q". Unique.
-  number    String  @unique
+  number    String   @unique
   userId    String
-  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  paymentId String? @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  paymentId String?  @unique
   payment   Payment? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
 
   /// 'paid' | 'open' | 'void'
@@ -650,10 +655,10 @@ model Invoice {
   /// What was charged, before tax.
   subtotalCents Int
   /// Tax line. 0 when no rate is known for the country — never invented.
-  vatCents      Int      @default(0)
+  vatCents      Int     @default(0)
   totalCents    Int
   /// Tax rate in basis points, e.g. 750 = 7.5%. 0 means "not recorded".
-  vatRateBps    Int      @default(0)
+  vatRateBps    Int     @default(0)
   /// e.g. "VAT (Nigeria)". Null when no rate was recorded.
   vatLabel      String?
   /// The line items the invoice was built from, so the breakdown is auditable
@@ -682,38 +687,39 @@ model Invoice {
 // =====================================================================
 
 model Faculty {
-  id          String   @id @default(cuid())
-  slug        String   @unique
+  id          String       @id @default(cuid())
+  slug        String       @unique
   name        String
   blurb       String?
   iconSlug    String?
-  accent      String?  // brand accent for premium UI theming
-  orderIndex  Int      @default(0)
-  isPublished Boolean  @default(true)
+  accent      String? // brand accent for premium UI theming
+  orderIndex  Int          @default(0)
+  isPublished Boolean      @default(true)
   departments Department[]
   programmes  Programme[]
   courses     Course[]
 }
 
 model Programme {
-  id             String   @id @default(cuid())
-  slug           String   @unique
-  name           String   // "Medicine & Surgery (MBBS)"
-  degreeAwarded  String   // "MBBS" | "BSc" | "PharmD" | "LL.B"
-  facultyId      String
-  faculty        Faculty  @relation(fields: [facultyId], references: [id], onDelete: Cascade)
-  departmentId   String?
-  department     Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
-  durationYears  Int      @default(5)
-  totalCredits   Int?
-  description    String?
-  iconSlug       String?
-  orderIndex     Int      @default(0)
-  isPublished    Boolean  @default(true)
-  courses        Course[]
-  enrollments    Enrollment[]
-  standards      CurriculumStandard[]
-  transcripts    CompetencyTranscript[]
+  id            String                 @id @default(cuid())
+  slug          String                 @unique
+  name          String // "Medicine & Surgery (MBBS)"
+  degreeAwarded String // "MBBS" | "BSc" | "PharmD" | "LL.B"
+  facultyId     String
+  faculty       Faculty                @relation(fields: [facultyId], references: [id], onDelete: Cascade)
+  departmentId  String?
+  department    Department?            @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  durationYears Int                    @default(5)
+  totalCredits  Int?
+  description   String?
+  iconSlug      String?
+  orderIndex    Int                    @default(0)
+  isPublished   Boolean                @default(true)
+  courses       Course[]
+  enrollments   Enrollment[]
+  standards     CurriculumStandard[]
+  transcripts   CompetencyTranscript[]
+
   @@index([facultyId])
   @@index([departmentId])
 }
@@ -721,14 +727,15 @@ model Programme {
 // A student's enrollment in a programme (one degree at a time is typical,
 // but the model allows concurrent e.g. MBBS + elective diploma).
 model Enrollment {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   userId      String
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   programmeId String
   programme   Programme @relation(fields: [programmeId], references: [id], onDelete: Cascade)
-  level       Int      @default(100) // current level: 100..600
-  status      String   @default("active") // 'active' | 'completed' | 'withdrawn'
-  enrolledAt  DateTime @default(now())
+  level       Int       @default(100) // current level: 100..600
+  status      String    @default("active") // 'active' | 'completed' | 'withdrawn'
+  enrolledAt  DateTime  @default(now())
+
   @@unique([userId, programmeId])
   @@index([userId])
   @@index([programmeId])
@@ -748,6 +755,7 @@ model CourseEnrollment {
   status    String    @default("active") // 'active' | 'transferred' | 'withdrawn'
   startedAt DateTime  @default(now())
   endedAt   DateTime?
+
   @@unique([userId, courseId])
   @@index([userId])
   @@index([courseId])
@@ -772,6 +780,7 @@ model CourseTransfer {
   decidedAt    DateTime?
   approvedById String?
   approver     User?     @relation("TransferApprover", fields: [approvedById], references: [id], onDelete: SetNull)
+
   @@index([userId])
   @@index([status])
   @@index([approvedById])
@@ -780,14 +789,15 @@ model CourseTransfer {
 // Official benchmark a programme maps to (NUC BMAS, MDCN, GMC/WFME, COREN...).
 // Reuses the "trust, never fake" discipline: lastAuditedDate is mandatory.
 model CurriculumStandard {
-  id              String   @id @default(cuid())
+  id              String                @id @default(cuid())
   programmeId     String
-  programme       Programme @relation(fields: [programmeId], references: [id], onDelete: Cascade)
-  authority       String   // "National Universities Commission" | "MDCN" | "GMC"
+  programme       Programme             @relation(fields: [programmeId], references: [id], onDelete: Cascade)
+  authority       String // "National Universities Commission" | "MDCN" | "GMC"
   editionYear     Int
   officialUrl     String?
-  lastAuditedDate DateTime @default(now())
+  lastAuditedDate DateTime              @default(now())
   alignments      CurriculumAlignment[]
+
   @@unique([programmeId, authority, editionYear])
   @@index([programmeId])
 }
@@ -795,16 +805,17 @@ model CurriculumStandard {
 // Maps one course onto one curriculum standard (reuse of the high-school
 // alignment-engine pattern, now at course granularity).
 model CurriculumAlignment {
-  id           String   @id @default(cuid())
+  id           String             @id @default(cuid())
   courseId     String
-  course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  course       Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
   standardId   String
   standard     CurriculumStandard @relation(fields: [standardId], references: [id], onDelete: Cascade)
-  moduleCode   String?  // the code the standard uses, e.g. "ANA 201"
-  mappingTier  String   @default("core") // 'core' | 'elective' | 'supplementary'
+  moduleCode   String? // the code the standard uses, e.g. "ANA 201"
+  mappingTier  String             @default("core") // 'core' | 'elective' | 'supplementary'
   weightNotes  String?
-  verifiedDate DateTime @default(now())
+  verifiedDate DateTime           @default(now())
   verifiedBy   String?
+
   @@unique([courseId, standardId])
   @@index([courseId])
   @@index([standardId])
@@ -817,6 +828,7 @@ model CoursePrerequisite {
   course         Course @relation("CoursePrereqOf", fields: [courseId], references: [id], onDelete: Cascade)
   prerequisiteId String
   prerequisite   Course @relation("CoursePrerequisites", fields: [prerequisiteId], references: [id], onDelete: Cascade)
+
   @@unique([courseId, prerequisiteId])
   @@index([courseId])
   @@index([prerequisiteId])
@@ -824,13 +836,14 @@ model CoursePrerequisite {
 
 // A concept cluster inside a course — a "module" of 3-8 concepts.
 model CourseModule {
-  id         String   @id @default(cuid())
-  courseId    String
-  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  id         String        @id @default(cuid())
+  courseId   String
+  course     Course        @relation(fields: [courseId], references: [id], onDelete: Cascade)
   title      String
   slug       String
-  orderIndex Int      @default(0)
+  orderIndex Int           @default(0)
   concepts   ConceptNode[]
+
   @@unique([courseId, slug])
   @@index([courseId])
 }
@@ -838,36 +851,38 @@ model CourseModule {
 // The atomic learnable unit — the spine of the pedagogy engine.
 // Prerequisites form a DAG; mastery is tracked per student.
 model ConceptNode {
-  id              String   @id @default(cuid())
-  courseId         String
-  course           Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  moduleId         String?
-  module           CourseModule? @relation(fields: [moduleId], references: [id], onDelete: SetNull)
+  id              String                @id @default(cuid())
+  courseId        String
+  course          Course                @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  moduleId        String?
+  module          CourseModule?         @relation(fields: [moduleId], references: [id], onDelete: SetNull)
   title           String
   slug            String
   summary         String?
-  bloomsLevel     String   @default("understand") // remember|understand|apply|analyze|evaluate|create
-  estMinutes      Int      @default(15)
-  orderIndex      Int      @default(0)
-  isPublished     Boolean  @default(true)
+  bloomsLevel     String                @default("understand") // remember|understand|apply|analyze|evaluate|create
+  estMinutes      Int                   @default(15)
+  orderIndex      Int                   @default(0)
+  isPublished     Boolean               @default(true)
   // Concept-level prerequisite graph (the "how knowledge connects" map)
   prerequisites   ConceptPrerequisite[] @relation("ConceptPrereqOf")
   prerequisiteFor ConceptPrerequisite[] @relation("ConceptPrerequisites")
   // Assessment layer
   assessmentItems AssessmentItem[]
   mastery         ConceptMastery[]
+
   @@unique([courseId, slug])
   @@index([courseId])
   @@index([moduleId])
 }
 
 model ConceptPrerequisite {
-  id             String @id @default(cuid())
+  id             String      @id @default(cuid())
   conceptId      String
   concept        ConceptNode @relation("ConceptPrereqOf", fields: [conceptId], references: [id], onDelete: Cascade)
   prerequisiteId String
   prerequisite   ConceptNode @relation("ConceptPrerequisites", fields: [prerequisiteId], references: [id], onDelete: Cascade)
   rationale      String? // why this concept must come first
+
   @@unique([conceptId, prerequisiteId])
   @@index([conceptId])
   @@index([prerequisiteId])
@@ -875,20 +890,21 @@ model ConceptPrerequisite {
 
 // Per-student mastery of one concept — feeds spaced repetition + transcript.
 model ConceptMastery {
-  id             String   @id @default(cuid())
-  userId         String
-  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  conceptId      String
-  concept        ConceptNode @relation(fields: [conceptId], references: [id], onDelete: Cascade)
-  status         String   @default("not_started") // not_started|in_progress|completed|mastered
-  masteryScore   Float?   // 0..1 — averaged over exam-condition demonstrations
-  attempts       Int      @default(0)
-  correctStreak  Int      @default(0)
-  lastReviewed   DateTime?
-  nextReviewDue  DateTime? // spaced-repetition scheduler
+  id            String      @id @default(cuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  conceptId     String
+  concept       ConceptNode @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+  status        String      @default("not_started") // not_started|in_progress|completed|mastered
+  masteryScore  Float? // 0..1 — averaged over exam-condition demonstrations
+  attempts      Int         @default(0)
+  correctStreak Int         @default(0)
+  lastReviewed  DateTime?
+  nextReviewDue DateTime? // spaced-repetition scheduler
   // SM-2 scheduling state
-  easeFactor     Float    @default(2.5)
-  intervalDays   Int      @default(0)
+  easeFactor    Float       @default(2.5)
+  intervalDays  Int         @default(0)
+
   @@unique([userId, conceptId])
   @@index([userId])
   @@index([conceptId])
@@ -896,47 +912,50 @@ model ConceptMastery {
 
 // Case-based / clinical correlation content block for a course.
 model ClinicalCase {
-  id             String   @id @default(cuid())
+  id             String           @id @default(cuid())
   courseId       String
-  course         Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  course         Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
   title          String
-  vignette       String   @db.Text
-  presentation   String?  @db.Text
+  vignette       String           @db.Text
+  presentation   String?          @db.Text
   questions      Json
-  teachingPoints String?  @db.Text
-  difficulty     String   @default("medium")
-  orderIndex     Int      @default(0)
-  isPublished    Boolean  @default(true)
+  teachingPoints String?          @db.Text
+  difficulty     String           @default("medium")
+  orderIndex     Int              @default(0)
+  isPublished    Boolean          @default(true)
   // Items authored from this case feed the exam simulator.
   items          AssessmentItem[]
+
   @@index([courseId])
 }
 
 // OSCE / practical skill station with ordered checklist steps.
 model SkillStation {
-  id             String   @id @default(cuid())
-  courseId       String
-  course         Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  title          String
-  checklist      Json     // [{step, marks, mustPass}]
-  durationMinutes Int     @default(10)
-  orderIndex     Int      @default(0)
-  isPublished    Boolean  @default(true)
-  attempts       SkillStationAttempt[]
+  id              String                @id @default(cuid())
+  courseId        String
+  course          Course                @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title           String
+  checklist       Json // [{step, marks, mustPass}]
+  durationMinutes Int                   @default(10)
+  orderIndex      Int                   @default(0)
+  isPublished     Boolean               @default(true)
+  attempts        SkillStationAttempt[]
+
   @@index([courseId])
 }
 
 model SkillStationAttempt {
-  id          String   @id @default(cuid())
-  userId      String
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  stationId   String
-  station     SkillStation @relation(fields: [stationId], references: [id], onDelete: Cascade)
-  score       Int
-  maxScore    Int
-  checks      Json     // per-step awarded marks
-  feedback    String?
-  createdAt   DateTime @default(now())
+  id        String       @id @default(cuid())
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stationId String
+  station   SkillStation @relation(fields: [stationId], references: [id], onDelete: Cascade)
+  score     Int
+  maxScore  Int
+  checks    Json // per-step awarded marks
+  feedback  String?
+  createdAt DateTime     @default(now())
+
   @@index([userId])
   @@index([stationId])
 }
@@ -945,27 +964,28 @@ model SkillStationAttempt {
 // format: 'sba' | 'emq' | 'vignette' | 'short-answer'
 // Blueprint: the concept node the item tests, so exam results feed mastery.
 model AssessmentItem {
-  id            String   @id @default(cuid())
-  slug          String   @unique
+  id            String              @id @default(cuid())
+  slug          String              @unique
   courseId      String
-  course        Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  course        Course              @relation(fields: [courseId], references: [id], onDelete: Cascade)
   caseId        String?
-  case          ClinicalCase? @relation(fields: [caseId], references: [id], onDelete: SetNull)
+  case          ClinicalCase?       @relation(fields: [caseId], references: [id], onDelete: SetNull)
   conceptId     String?
-  concept       ConceptNode? @relation(fields: [conceptId], references: [id], onDelete: SetNull)
-  format        String   @default("sba")
-  stem          String   @db.Text
-  options       Json     // string array for SBA/EMQ; null for short-answer
+  concept       ConceptNode?        @relation(fields: [conceptId], references: [id], onDelete: SetNull)
+  format        String              @default("sba")
+  stem          String              @db.Text
+  options       Json // string array for SBA/EMQ; null for short-answer
   correctAnswer String?
   explanation   String?
-  marks         Int      @default(1)
-  negativeMarks Float?   // null => no penalty; negative marking for SBA/EMQ
-  orderIndex    Int      @default(0)
-  isPublished   Boolean  @default(true)
-  difficulty    String   @default("medium")
-  reviewStatus  String   @default("needs-human-review") // needs-human-review | draft | verified
-  needsCheck    Boolean  @default(false)
+  marks         Int                 @default(1)
+  negativeMarks Float? // null => no penalty; negative marking for SBA/EMQ
+  orderIndex    Int                 @default(0)
+  isPublished   Boolean             @default(true)
+  difficulty    String              @default("medium")
+  reviewStatus  String              @default("needs-human-review") // needs-human-review | draft | verified
+  needsCheck    Boolean             @default(false)
   sessions      AssessmentSession[] @relation("ItemSessions")
+
   @@index([courseId])
   @@index([caseId])
   @@index([conceptId])
@@ -973,22 +993,23 @@ model AssessmentItem {
 
 // One sitting of a scored exam — timed, blueprint-balanced, negative marking applied.
 model AssessmentSession {
-  id              String   @id @default(cuid())
+  id              String           @id @default(cuid())
   userId          String
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   courseId        String
-  course          Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  course          Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
   title           String
-  mode            String   @default("timed") // 'timed' | 'open'
-  durationMinutes Int      @default(60)
+  mode            String           @default("timed") // 'timed' | 'open'
+  durationMinutes Int              @default(60)
   startTime       DateTime?
   endTime         DateTime?
-  answers         Json     // [{itemId, selected, freeText, marked, awarded}]
+  answers         Json // [{itemId, selected, freeText, marked, awarded}]
   score           Float
   maxScore        Float
   negativeApplied Float
-  createdAt       DateTime @default(now())
+  createdAt       DateTime         @default(now())
   items           AssessmentItem[] @relation("ItemSessions")
+
   @@index([userId])
   @@index([courseId])
 }
@@ -997,15 +1018,16 @@ model AssessmentSession {
 // Normalized lines (CompetencyLine) make it queryable; summary stays for the
 // portable snapshot.
 model CompetencyTranscript {
-  id          String   @id @default(cuid())
+  id          String           @id @default(cuid())
   userId      String
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   programmeId String?
-  programme   Programme? @relation(fields: [programmeId], references: [id], onDelete: SetNull)
+  programme   Programme?       @relation(fields: [programmeId], references: [id], onDelete: SetNull)
   title       String
-  summary     Json     // concepts mastered, skills demonstrated, exam-readiness score
-  issuedAt    DateTime @default(now())
+  summary     Json // concepts mastered, skills demonstrated, exam-readiness score
+  issuedAt    DateTime         @default(now())
   lines       CompetencyLine[]
+
   @@unique([userId, programmeId])
   @@index([userId])
   @@index([programmeId])
@@ -1013,14 +1035,15 @@ model CompetencyTranscript {
 
 // Normalized line of a competency transcript — queryable, not a blob.
 model CompetencyLine {
-  id           String   @id @default(cuid())
+  id           String               @id @default(cuid())
   transcriptId String
   transcript   CompetencyTranscript @relation(fields: [transcriptId], references: [id], onDelete: Cascade)
-  code         String   // "C1.1"
+  code         String // "C1.1"
   title        String
-  level        String   @default("developing") // developing | proficient | mastery
+  level        String               @default("developing") // developing | proficient | mastery
   evidence     String?
-  awardedAt    DateTime @default(now())
+  awardedAt    DateTime             @default(now())
+
   @@index([transcriptId])
 }
 
@@ -1031,14 +1054,14 @@ model ExaminationPaper {
   id              String      @id @default(cuid())
   examinationId   String
   examination     Examination @relation(fields: [examinationId], references: [id], onDelete: Cascade)
-  paperId         String      // "P1"
-  paperName       String      // "Objective"
+  paperId         String // "P1"
+  paperName       String // "Objective"
   sequence        Int
-  delivery        String      // "CBT" | "PAPER" | "HYBRID" | "ORAL"
-  questionTypes   Json        // ["MCQ"] etc — uppercase per board profile
+  delivery        String // "CBT" | "PAPER" | "HYBRID" | "ORAL"
+  questionTypes   Json // ["MCQ"] etc — uppercase per board profile
   durationMinutes Int
   marks           Int
-  applicability   Json        // ["all"] or subject categories e.g. ["sciences", "technical"]
+  applicability   Json // ["all"] or subject categories e.g. ["sciences", "technical"]
   required        Boolean     @default(true)
   instructions    String?
 
@@ -1074,12 +1097,12 @@ model QuestionSetDraft {
 }
 
 model QuestionBoardTag {
-  id            String       @id @default(cuid())
+  id            String      @id @default(cuid())
   questionId    String
-  question      Question     @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  question      Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
   examinationId String
-  examination   Examination  @relation(fields: [examinationId], references: [id], onDelete: Cascade)
-  tier          String       @default("CORE") // 'CORE' | 'OPTIONAL' | 'NOT_EXAMINED'
+  examination   Examination @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+  tier          String      @default("CORE") // 'CORE' | 'OPTIONAL' | 'NOT_EXAMINED'
   paperIds      Json
 
   @@unique([questionId, examinationId])
@@ -1091,20 +1114,20 @@ model QuestionBoardTag {
 // before currentSectionIndex are locked; drafts are only accepted for the
 // active section; submit grades the server-stored answers and closes it.
 model PracticeSession {
-  id                 String      @id @default(cuid())
-  userId             String?
-  user               User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  examinationId      String
-  examination        Examination @relation(fields: [examinationId], references: [id], onDelete: Cascade)
-  topicId            String
-  topic              Topic       @relation(fields: [topicId], references: [id], onDelete: Cascade)
-  subjectSlug        String
-  currentSectionIndex Int        @default(0)
-  status             String      @default("active") // 'active' | 'completed'
-  answers            Json        @default("{}")
-  expiresAt          DateTime?
-  createdAt          DateTime    @default(now())
-  updatedAt          DateTime    @updatedAt
+  id                  String      @id @default(cuid())
+  userId              String?
+  user                User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  examinationId       String
+  examination         Examination @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+  topicId             String
+  topic               Topic       @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  subjectSlug         String
+  currentSectionIndex Int         @default(0)
+  status              String      @default("active") // 'active' | 'completed'
+  answers             Json        @default("{}")
+  expiresAt           DateTime?
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
 
   @@index([userId])
   @@index([examinationId, topicId])
@@ -1116,7 +1139,7 @@ model PracticeSession {
 model LaunchToken {
   id        String    @id @default(cuid())
   code      String    @unique
-  country   String    // ISO code, e.g. "NG" — token only redeems in this country
+  country   String // ISO code, e.g. "NG" — token only redeems in this country
   tier      String    @default("standard") // 'standard' | 'benefactor'
   usedById  String?   @unique // single consumer — one token per user, atomic claim
   usedAt    DateTime?
@@ -1124,19 +1147,18 @@ model LaunchToken {
   note      String?
   createdAt DateTime  @default(now())
 
-  user      User?     @relation(fields: [usedById], references: [id], onDelete: SetNull)
+  user User? @relation(fields: [usedById], references: [id], onDelete: SetNull)
 
   @@index([country, tier])
   @@index([usedById])
 }
-
 
 // ── App shell: notification centre (in-app primary, email backup) ─────────────
 model Notification {
   id        String   @id @default(cuid())
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type      String   // cup_starting | streak_risk | overtaken | bracket_invite | milestone | artifact_reward | season_result | report_resolved
+  type      String // cup_starting | streak_risk | overtaken | bracket_invite | milestone | artifact_reward | season_result | report_resolved
   title     String
   body      String
   href      String?
@@ -1151,7 +1173,7 @@ model NotificationPreference {
   userId     String   @id
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   emailOptIn Boolean  @default(false)
-  quietHours String?  // "22:00-07:00"
+  quietHours String? // "22:00-07:00"
   mutedTypes String[] // notification types muted in-app
 }
 
@@ -1167,6 +1189,7 @@ model AdminAccessAudit {
   reason      String
   surface     String?
   createdAt   DateTime @default(now())
+
   @@index([authorized, createdAt])
 }
 
@@ -1184,9 +1207,43 @@ model ContentRevision {
   changedByEmail      String?
   reason              String?
   createdAt           DateTime @default(now())
+
   @@unique([targetType, targetId, version])
   @@index([targetType, targetId, createdAt])
   @@index([changedById])
+}
+
+// Academic Contributions (directive §5). A student PROPOSES a course, subject,
+// module, topic, study material or correction; the submission is PRIVATE to
+// platform administration until a human administrator approves or rejects it.
+// Publishing approved content is a separate explicit owner action — approval
+// never auto-publishes, and a student can never approve or modify official
+// content. AI may analyse and flag; it never decides.
+model AcademicContribution {
+  id                 String    @id @default(cuid())
+  kind               String // course-proposal | subject-proposal | module-proposal | topic-proposal | study-material | correction
+  status             String    @default("submitted") // submitted | under-review | approved | rejected
+  title              String
+  payload            Json      @default("{}")
+  justification      String?
+  body               String?
+  targetRef          String?
+  currentExcerpt     String?
+  proposedCorrection String?
+  proposedById       String?
+  proposedBy         User?     @relation("AcademicContributionAuthor", fields: [proposedById], references: [id], onDelete: SetNull)
+  proposedByEmail    String?
+  reviewedById       String?
+  reviewedBy         User?     @relation("AcademicContributionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedByEmail    String?
+  decisionNote       String?
+  decidedAt          DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([status, createdAt])
+  @@index([kind, status])
+  @@index([proposedById, createdAt])
 }
 
 // ── Merit League (replaces Global Arena) ──────────────────────────────────────
@@ -1194,10 +1251,10 @@ model Competition {
   id          String    @id @default(cuid())
   hostId      String
   host        User      @relation("CompetitionHost", fields: [hostId], references: [id], onDelete: Cascade)
-  format      String    // speed | endurance | mastery | bracket
+  format      String // speed | endurance | mastery | bracket
   title       String
   subjectSlug String?
-  domain      AppDomain  @default(highschool)
+  domain      AppDomain @default(highschool)
   visibility  String    @default("private") // private | public
   inviteCode  String?   @unique
   entryRule   String    @default("free") // free | prime
@@ -1205,7 +1262,7 @@ model Competition {
   startsAt    DateTime
   endsAt      DateTime
   status      String    @default("scheduled") // scheduled | live | finished | cancelled
-  seasonSlug  String?   // e.g. "s3-2026" (Season 3, Sep–Dec)
+  seasonSlug  String? // e.g. "s3-2026" (Season 3, Sep–Dec)
   createdAt   DateTime  @default(now())
 
   members CompetitionMember[]
@@ -1215,15 +1272,15 @@ model Competition {
 }
 
 model CompetitionMember {
-  id            String   @id @default(cuid())
+  id            String      @id @default(cuid())
   competitionId String
   competition   Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
   userId        String
-  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  anonymous     Boolean  @default(true)
-  score         Int      @default(0)
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  anonymous     Boolean     @default(true)
+  score         Int         @default(0)
   rank          Int?
-  joinedAt      DateTime @default(now())
+  joinedAt      DateTime    @default(now())
 
   @@unique([competitionId, userId])
 }
@@ -1233,7 +1290,7 @@ model LeagueBadge {
   id        String   @id @default(cuid())
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  key       String   // "first-artifact" | "speed-cup-top3" | ...
+  key       String // "first-artifact" | "speed-cup-top3" | ...
   label     String
   awardedAt DateTime @default(now())
 
@@ -1244,7 +1301,7 @@ model LeagueCredit {
   id           String   @id @default(cuid())
   userId       String
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  delta        Int      // +earned / -redeemed
+  delta        Int // +earned / -redeemed
   reason       String
   balanceAfter Int
   createdAt    DateTime @default(now())
@@ -1252,34 +1309,33 @@ model LeagueCredit {
   @@index([userId, createdAt])
 }
 
-
 // ── Desk: the PDF pipeline ───────────────────────────────────────────────────
 // The source PDF is NEVER stored — it is processed in memory and discarded.
 // What persists is the processed artifact (extracted text + AI notes + quiz
 // items), so storage stays small and the Library's "artifacts, never files"
 // rule holds by construction.
 model StudyDocument {
-  id           String   @id @default(cuid())
-  userId       String
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  title        String
-  contentHash  String   @unique   // dedupe: same text processed once per user cohort
-  domain       AppDomain @default(highschool)
-  subjectSlug  String?
-  status       String   @default("processing") // processing | ready | needs-ai | failed
-  pageCount    Int      @default(0)
-  errorNote    String?
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  contentHash String    @unique // dedupe: same text processed once per user cohort
+  domain      AppDomain @default(highschool)
+  subjectSlug String?
+  status      String    @default("processing") // processing | ready | needs-ai | failed
+  pageCount   Int       @default(0)
+  errorNote   String?
   // The processed notes artifact (sections of LessonBlocks): extractive or
   // AI, shared across the dedupe cohort — content is document-derived only,
   // never user-identifying. Null while status is "processing", for scanned
   // documents (no extractable text) and on failures.
-  notes        Json?
-  createdAt    DateTime @default(now())
+  notes       Json?
+  createdAt   DateTime  @default(now())
 
   // Public Library sharing (artifacts only — source files are never stored).
-  visibility   String   @default("private") // private | public
-  sharedAt     DateTime?
-  reuseCount   Int      @default(0)         // denormalised adoptions, bumped server-side
+  visibility String    @default("private") // private | public
+  sharedAt   DateTime?
+  reuseCount Int       @default(0) // denormalised adoptions, bumped server-side
 
   quizItems DocumentQuizItem[]
   tasks     StudyTask[]
@@ -1288,34 +1344,34 @@ model StudyDocument {
 }
 
 model DocumentQuizItem {
-  id           String   @id @default(cuid())
-  documentId   String
-  document     StudyDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
-  userId       String
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  stem         String
-  options      Json
+  id            String        @id @default(cuid())
+  documentId    String
+  document      StudyDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  userId        String
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stem          String
+  options       Json
   correctAnswer String
-  explanation  String
-  difficulty   String   @default("medium")
-  createdAt    DateTime @default(now())
+  explanation   String
+  difficulty    String        @default("medium")
+  createdAt     DateTime      @default(now())
 
   @@index([documentId])
   @@index([userId])
 }
 
 model StudyTask {
-  id           String   @id @default(cuid())
+  id           String         @id @default(cuid())
   userId       String
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   documentId   String?
   document     StudyDocument? @relation(fields: [documentId], references: [id], onDelete: SetNull)
-  kind         String   // reading | quiz
+  kind         String // reading | quiz
   title        String
-  minutes      Int      @default(30)
+  minutes      Int            @default(30)
   scheduledFor DateTime
-  status       String   @default("pending") // pending | done | skipped
-  createdAt    DateTime @default(now())
+  status       String         @default("pending") // pending | done | skipped
+  createdAt    DateTime       @default(now())
 
   @@index([userId, scheduledFor, status])
 }
@@ -1339,16 +1395,16 @@ model StudyTask {
 // marker derives on submit cannot drift apart.
 
 model Season {
-  slug     String   @id
+  slug     String    @id
   name     String
   domain   AppDomain @default(highschool) // lane-scoped: a season belongs to one lane
   startsAt DateTime
   endsAt   DateTime
-  status   String   @default("active") // active | closed
+  status   String    @default("active") // active | closed
 
-  groups  LeagueGroup[]      @relation("SeasonGroups")
-  matches PodMatch[]         @relation("SeasonMatches")
-  hall    HallOfFameEntry[]  @relation("SeasonHall")
+  groups  LeagueGroup[]     @relation("SeasonGroups")
+  matches PodMatch[]        @relation("SeasonMatches")
+  hall    HallOfFameEntry[] @relation("SeasonHall")
 
   @@index([domain, status])
 }
@@ -1389,11 +1445,11 @@ model LeagueGroup {
   id         String   @id @default(cuid())
   seasonSlug String
   tier       Int
-  name       String   // "Vanguard III" — tier label + roman group index
+  name       String // "Vanguard III" — tier label + roman group index
   capacity   Int      @default(20)
   createdAt  DateTime @default(now())
 
-  season  Season             @relation("SeasonGroups", fields: [seasonSlug], references: [slug], onDelete: Cascade)
+  season  Season              @relation("SeasonGroups", fields: [seasonSlug], references: [slug], onDelete: Cascade)
   members LeagueGroupMember[]
   matches PodMatch[]
 
@@ -1514,6 +1570,7 @@ model AiNote {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId, courseId])
   @@index([userId, createdAt])
 }
@@ -1528,6 +1585,7 @@ model AiTranscriptionSession {
   notes      String?
   createdAt  DateTime @default(now())
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId, courseId])
   @@index([userId, createdAt])
 }
@@ -1541,6 +1599,7 @@ model AiAssessment {
   createdAt DateTime              @default(now())
   user      User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
   attempts  AiAssessmentAttempt[]
+
   @@index([userId, courseId])
 }
 
@@ -1552,6 +1611,7 @@ model AiAssessmentAttempt {
   feedback     Json?
   createdAt    DateTime     @default(now())
   assessment   AiAssessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+
   @@index([assessmentId])
   @@index([assessmentId, createdAt])
 }
@@ -1564,6 +1624,7 @@ model AiCorrection {
   result      Json
   createdAt   DateTime @default(now())
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId, courseId])
   @@index([userId, createdAt])
 }

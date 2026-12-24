@@ -25,10 +25,19 @@ export default function RevertButton({
   async function revert() {
     setBusy(true);
     setError("");
-    const route =
-      targetType === "question"
-        ? `/api/admin/content/questions/${targetId}/revert`
-        : `/api/admin/content/lessons/${targetId}/revert`;
+    const routes: Record<string, string> = {
+      question: `/api/admin/content/questions/${targetId}/revert`,
+      lesson: `/api/admin/content/lessons/${targetId}/revert`,
+      course: `/api/admin/content/courses/${targetId}/revert`,
+      courseModule: `/api/admin/content/course-modules/${targetId}/revert`,
+      assessmentItem: `/api/admin/content/assessment-items/${targetId}/revert`,
+    };
+    const route = routes[targetType];
+    if (!route) {
+      setError("This content type has no reversal route yet");
+      setBusy(false);
+      return;
+    }
     try {
       const res = await fetch(route, {
         method: "POST",

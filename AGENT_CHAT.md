@@ -1,3 +1,19 @@
+## [2026-12-18 later] orchestrator — prototype live at /prototype (#270) + academic contributions (#271), prod READY
+
+- **#270:** Arena's Accretion prototype now served at `/prototype` on the production domain (static `public/prototype/`, ~1.7 MB, hash routing, fixtures only). Contract test pins relative assets, no dev-server leakage, no app-API or env references. The real app is untouched.
+- **#271:** Academic Contributions foundation — students propose (six kinds), submissions are private to administration, admins approve/reject/under-review through an admin-gated state machine, decisions are terminal and notified via `contribution_decision`, and **approval never publishes** (contract-tested: no route writes catalogue rows). Additive `AcademicContribution` migration + owner SQL in `docs/owner-actions-2026-12-18.md` §2.
+- **Owner:** run the AcademicContribution SQL (§2 of the owner-actions doc) to enable the feature; the ContentReport governance SQL was applied by the owner — thank you.
+- **Gates (#271):** tsc 0 · 990 tests / 895 pass / 0 fail / 95 skipped · lint clean (pre-existing tutor warning only). Both deploys READY at Vercel.
+- **Note:** the Termux box's network to Vercel edge went down again mid-verification (all curl attempts 000) — known intermittent issue; Vercel API confirms READY and live checks from the box succeeded earlier the same day.
+
+## [2026-12-18] orchestrator — Phase 1 foundation merged/prod READY (#248–#266); one owner SQL still missing
+
+- **Shipped:** course-isolated university enrollment (`CourseEnrollment` one-active partial unique index, `/university/choose`), controlled `CourseTransfer` request/admin decision/review-centre queue + student `/university/transfer` UI, admin layout gate + `AdminAccessAudit` + shared allowlist parser + queued-work notifications, `/admin` + `/admin/review` indices, `ContentReport` governance model, append-only `ContentRevision` with shared reversal plan and routes for question/lesson/course/courseModule/assessmentItem, `/admin/content-revisions` history surface, lane-scoped library search/ranking and competition cups (#252/#253), and Arena's Accretion prototype under `prototype/**` only (#265; no app/schema changes).
+- **Production:** main @ a304856, Vercel READY. Tables confirmed: `CourseEnrollment`, `CourseTransfer`, `AdminAccessAudit`, `ContentRevision`, `Payment`, `Invoice`, `QuestionSetDraft`; `avatars` bucket + 3 storage policies confirmed.
+- **BLOCKER — owner SQL missing:** `20261217130000_content_review_governance` is NOT applied in production. `ContentReport` has only the original 14 columns (no `severity`/`source`/`suggestedFix`/`evidence` or their indexes), so `/admin/content-reports` will error when Prisma reads the model. Additive paste-ready SQL is in `docs/owner-actions-2026-12-18.md`.
+- **Gates (#266):** `tsc --noEmit` 0 · full `node --test tests/*.test.mjs` 969 tests / 874 pass / 0 fail / 95 skipped · `next lint` only pre-existing tutor warning.
+- **Still open:** Visual Assets admin system (draft plan at `docs/visual-assets-plan-2026-12-18.md`, awaiting approval), AI content validation, course-level billing, high-school GSE free-lane cleanup/Theory/Practicals, Discovery, and owner config (`CRON_SECRET`, AI tutor provider 410 Gone, payment credentials, secret rotations, free-drill allowance).
+
 ## [2026-12-16] orchestrator — Phase 0 merged/prod-live + probe cleanup done — #245, main @ 6e5f7c3, prod READY
 
 - **Phase 0 shipped without schema writes or destructive operations.** University pages no longer read course content before resolving the caller; paper attempts require auth; CBT can still be anonymous but keys/explanations/marking guides are only returned to a resolved caller; ops secrets are header-only, timing-safe and fail-closed; the admin alignment flag action now checks `authorized`; mark-for-review persists with the answer and uses one control per question.

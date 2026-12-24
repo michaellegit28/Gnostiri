@@ -52,6 +52,8 @@ const NOT_LEARNING = [
   "competitions",                  // create a cup
   "competitions/join",             // join a cup
   "content-reports",               // report content
+  "university/contributions",      // propose content — governance, not a completion
+  "admin/academic-contributions/[id]/decision", // admin governance decision, not learning
   "demo-quiz",                     // anonymous trial, no account to advance
   "documents",                     // upload
   "downloads",                     // download artifact
@@ -81,6 +83,9 @@ const NOT_LEARNING = [
   "admin/course-transfers/[id]/decision", // admin governance decision, not learning
   "admin/content/questions/[targetId]/revert", // content restoration, not learning
   "admin/content/lessons/[targetId]/revert", // content restoration, not learning
+  "admin/content/courses/[targetId]/revert", // content restoration, not learning
+  "admin/content/course-modules/[targetId]/revert", // content restoration, not learning
+  "admin/content/assessment-items/[targetId]/revert", // content restoration, not learning
 ];
 
 const REQUIRED = POST_ROUTES.filter((r) => !NOT_LEARNING.includes(r));

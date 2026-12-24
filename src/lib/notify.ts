@@ -25,6 +25,7 @@ export const NOTIFICATION_TYPES = [
   "season_result",
   "report_resolved",
   "content_review",
+  "contribution_decision",
 ] as const;
 
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];

@@ -108,7 +108,7 @@ export function pickerPageHtml(board) {
   const subjectCount = new Set(board.tagTopics.map((t) => t.subjectSlug)).size;
   return page(
     `<header><p class="text-teal-300">Board-format practice</p>` +
-      `<h1>Practice ${board.name.toUpperCase()} the way the exam is actually set</h1>` +
+      `<h1>Practice ${board.slug.toUpperCase()} the way the exam is actually set</h1>` +
       (stated > 0
         ? `<p class="text-xs text-slate-500">${num(stated)}${COMMENT} question${COMMENT}s${COMMENT} tagged to this board&#x27;s ` +
           `papers across${COMMENT} ${subjectCount}${COMMENT} ${plural(subjectCount, "subject")}${COMMENT}.</p>`
@@ -159,9 +159,10 @@ const STATIC_PAGES = {
   "/login": "Password · Continue with Google",
   "/cbt/results": "Your result",
   "/cbt/review": "Review every question",
-  "/university": "MBBS · Gnostiri University · module",
-  "/university/gross-anatomy-i": "Human Anatomy · module",
-  "/university/physiology-cell-and-general": "Human Physiology · module",
+  "/university": { status: 200, contentType: "text/html", body: "NEXT_REDIRECT /login?next=/university" },
+  "/university/gross-anatomy-i": { status: 200, contentType: "text/html", body: "NEXT_REDIRECT /login?next=%2Funiversity%2Fgross-anatomy-i" },
+  "/university/physiology-cell-and-general": { status: 200, contentType: "text/html", body: "NEXT_REDIRECT /login?next=%2Funiversity%2Fphysiology-cell-and-general" },
+  "/university/transfer": { status: 200, contentType: "text/html", body: "NEXT_REDIRECT /login?next=%2Funiversity%2Ftransfer" },
   "/discovery": "Discovery · deeper",
   "/cbt/setup?board=jamb": "Session setup · GSE-JAMB",
   "/cbt/session?board=jamb&mode=simulation": "Mark for review · GSE-JAMB",
@@ -171,7 +172,7 @@ const STATIC_PAGES = {
   "/league": "Cup · league", "/library": "cohort studied", "/notifications": "Enter Gnostiri first",
   "/profile": { status: 200, contentType: "text/html", body: "NEXT_REDIRECT /login" },
   "/settings": "Appearance", "/offline": "Saved submissions · offline",
-  "/study": "Study · Switch school type", "/tutor": "tutor", "/pricing": "Premium", "/study-plan": "plan",
+  "/study": "Study · Switch school type", "/tutor": "tutor", "/pricing": "Gnostiri Prime · Plans", "/study-plan": "plan",
   "/progress": "progress", "/desk": "desk", "/certificates": "certificates",
   "/library/credits": "credits", "/university/revision": "revision",
 };

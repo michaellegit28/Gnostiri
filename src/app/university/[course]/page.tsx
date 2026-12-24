@@ -288,6 +288,12 @@ export default async function CoursePage({
           >
             Exam hall
           </Link>
+          <Link
+            href="/university/transfer"
+            className="inline-flex min-h-[44px] items-center rounded-xl border border-white/15 px-5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-mod-uni-a/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            Request transfer
+          </Link>
           {!premium && (
             <Link
               href="/pricing"
