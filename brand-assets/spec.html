@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gnostiri UI Spec — Neutral System</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1440px; background:#0A0A0A; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  img { display:block; }
+
+  /* ---------- spec document chrome ---------- */
+  .doc { padding:44px 48px 10px; color:#EDEDED; }
+  .doc h1 { font-size:34px; letter-spacing:-0.02em; font-weight:700; }
+  .doc h1 em { font-style:normal; color:#F5A623; }
+  .doc .sub { margin-top:8px; font-size:15px; color:#AFAFAF; max-width:1000px; line-height:1.55; }
+  .doc .meta { margin-top:6px; font-size:12.5px; color:#7A7A7A; letter-spacing:.04em; }
+
+  .pal-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:30px; }
+  .pal { border:1px solid #2B2B2B; border-radius:14px; overflow:hidden; }
+  .pal h2 { font-size:13px; letter-spacing:.1em; padding:13px 18px; font-weight:700; }
+  .pal.dark h2 { background:#171717; color:#EDEDED; border-bottom:1px solid #2B2B2B; }
+  .pal.light h2 { background:#FFFFFF; color:#0D0D0D; border-bottom:1px solid #E5E5E5; }
+  .tok { display:flex; align-items:center; gap:14px; padding:9px 18px; font-size:13px; }
+  .pal.dark .tok { background:#101010; color:#EDEDED; border-bottom:1px solid #1E1E1E; }
+  .pal.light .tok { background:#FFFFFF; color:#0D0D0D; border-bottom:1px solid #EFEFEF; }
+  .sw { width:38px; height:38px; border-radius:8px; flex:none; border:1px solid rgba(128,128,128,.35); }
+  .tok .name { width:170px; font-weight:600; }
+  .tok .hex { width:110px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; opacity:.75; }
+  .tok .role { color:#8A8A8A; font-size:12.5px; }
+  .pal.light .tok .role { color:#6E6E6E; }
+
+  .rules { margin-top:26px; border:1px solid #2B2B2B; border-radius:14px; background:#111; padding:22px 26px; color:#D8D8D8; }
+  .rules h3 { font-size:13px; letter-spacing:.1em; color:#F5A623; margin-bottom:12px; }
+  .rules ul { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:9px 34px; font-size:13.5px; line-height:1.5; }
+  .rules li { padding-left:16px; position:relative; }
+  .rules li::before { content:"—"; position:absolute; left:0; color:#6E6E6E; }
+  .rules b { color:#FFFFFF; font-weight:600; }
+
+  /* ---------- product mock shared ---------- */
+  .frame-label { display:flex; align-items:baseline; gap:14px; margin:36px 0 10px; color:#EDEDED; }
+  .frame-label .t { font-size:15px; font-weight:700; letter-spacing:.06em; }
+  .frame-label .d { font-size:12.5px; color:#8A8A8A; }
+  .app { width:1440px; height:840px; display:grid; grid-template-columns:248px 1fr 300px; overflow:hidden; border:1px solid; }
+  .app.dark  { --bg:#0D0D0D; --surface:#171717; --surface2:#212121; --border:#2B2B2B; --border2:#3A3A3A;
+               --t1:#EDEDED; --t2:#AFAFAF; --t3:#8A8A8A; --gold:#F5A623; --on-gold:#0D0D0D;
+               background:var(--bg); color:var(--t1); border-color:#2B2B2B; }
+  .app.light { --bg:#FAFAFA; --surface:#FFFFFF; --surface2:#F3F3F3; --border:#E5E5E5; --border2:#D4D4D4;
+               --t1:#0D0D0D; --t2:#5C5C5C; --t3:#8C8C8C; --gold:#F5A623; --gold-deep:#A8730F; --on-gold:#0D0D0D;
+               background:var(--bg); color:var(--t1); border-color:#E5E5E5; }
+
+  /* sidebar */
+  .side { background:var(--surface); border-right:1px solid var(--border); display:flex; flex-direction:column; padding:14px 12px 12px; }
+  .brand { display:flex; align-items:center; gap:9px; padding:4px 8px 14px; }
+  .brand img { width:26px; height:26px; }
+  .brand span { font-size:15.5px; font-weight:700; letter-spacing:-.01em; }
+  .newbtn { display:flex; align-items:center; gap:8px; border:1px solid var(--border2); border-radius:10px;
+            padding:9px 12px; font-size:13.5px; color:var(--t1); background:transparent; margin-bottom:16px; }
+  .newbtn .plus { color:var(--t3); font-size:15px; }
+  .eyebrow { font-size:10.5px; letter-spacing:.12em; color:var(--t3); font-weight:700; padding:0 8px; margin:4px 0 7px; }
+  .nav { display:flex; flex-direction:column; gap:2px; }
+  .nav a { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:10px; font-size:13.5px;
+           color:var(--t2); text-decoration:none; }
+  .nav a .ic { width:16px; text-align:center; color:var(--t3); font-size:13px; }
+  .nav a.on { background:var(--surface2); color:var(--t1); font-weight:600; }
+  .nav a.on .ic { color:var(--t1); }
+  .side .spacer { flex:1; }
+  .user { border-top:1px solid var(--border); padding:12px 6px 2px; display:flex; align-items:center; gap:10px; }
+  .avatar { width:27px; height:27px; border-radius:50%; background:var(--surface2); border:1px solid var(--border2);
+            display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:var(--t2); flex:none; }
+  .user .n { font-size:13px; font-weight:600; }
+  .user .m { font-size:11.5px; color:var(--t3); }
+
+  /* main */
+  .main { display:flex; flex-direction:column; min-width:0; }
+  .top { height:52px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 20px; flex:none; }
+  .chip { border:1px solid var(--border2); border-radius:999px; padding:5px 13px; font-size:12.5px; color:var(--t2); display:flex; gap:8px; align-items:center; }
+  .chip .d { width:6px; height:6px; border-radius:50%; background:var(--t3); }
+  .top .r { display:flex; gap:10px; align-items:center; }
+  .kb { border:1px solid var(--border2); border-radius:6px; padding:3px 8px; font-size:11.5px; color:var(--t3); }
+  .ibtn { width:30px; height:30px; border-radius:8px; border:1px solid var(--border2); display:flex; align-items:center;
+          justify-content:center; color:var(--t2); font-size:14px; }
+
+  .scroll { flex:1; overflow:hidden; padding-top:30px; }
+  .col { max-width:660px; margin:0 auto; padding:0 24px; }
+  .kicker { font-size:11px; letter-spacing:.14em; color:var(--t3); font-weight:700; margin-bottom:22px; }
+  .msg { display:flex; gap:12px; margin-bottom:26px; }
+  .msg .body { min-width:0; }
+  .msg .who { display:flex; align-items:baseline; gap:9px; margin-bottom:5px; }
+  .msg .who b { font-size:13.5px; }
+  .msg .who span { font-size:11.5px; color:var(--t3); }
+  .msg p { font-size:14.5px; line-height:1.7; color:var(--t1); }
+  .app.light .msg p { color:#1C1C1C; }
+  .cite { display:inline-block; border:1px solid var(--border2); border-radius:5px; font-size:10px; padding:0 4px;
+          color:var(--t2); vertical-align:super; margin:0 2px; line-height:1.5; }
+  .card { border:1px solid var(--border); border-radius:12px; background:var(--surface); padding:15px 17px; margin-top:14px; }
+  .card .lbl { font-size:10.5px; letter-spacing:.13em; color:var(--t3); font-weight:700; margin-bottom:8px; }
+  .card p { font-size:14px; line-height:1.65; color:var(--t1); }
+  .app.light .card p { color:#1C1C1C; }
+  .card .ttl { font-size:14.5px; font-weight:650; margin-bottom:5px; }
+  .card .sub { font-size:13.5px; color:var(--t2); line-height:1.6; }
+  .acts { display:flex; gap:9px; align-items:center; margin-top:13px; }
+  .btn { border-radius:8px; padding:7px 15px; font-size:13px; font-weight:600; border:1px solid transparent; }
+  .btn.gold { background:var(--gold); color:var(--on-gold); }
+  .btn.ghost { background:transparent; color:var(--t1); border-color:var(--border2); }
+  .acts .meta { margin-left:auto; font-size:11.5px; color:var(--t3); }
+
+  .composer-wrap { padding:14px 24px 20px; flex:none; }
+  .composer { max-width:660px; margin:0 auto; border:1px solid var(--border2); background:var(--surface);
+              border-radius:16px; padding:13px 14px 13px 18px; display:flex; align-items:center; gap:12px; }
+  .composer .ph { flex:1; font-size:14.5px; color:var(--t3); }
+  .send { width:31px; height:31px; border-radius:50%; background:var(--gold); display:flex; align-items:center;
+          justify-content:center; flex:none; }
+  .send svg { display:block; }
+
+  /* right panel */
+  .rail { background:var(--surface); border-left:1px solid var(--border); padding:20px 16px; display:flex; flex-direction:column; gap:9px; }
+  .rail .eyebrow { padding:0 2px; margin:2px 0 3px; }
+  .src { border:1px solid var(--border); border-radius:10px; padding:11px 12px; display:flex; gap:11px; align-items:center; background:var(--bg); }
+  .src .fic { width:32px; height:32px; border-radius:8px; background:var(--surface2); border:1px solid var(--border);
+              display:flex; align-items:center; justify-content:center; flex:none; color:var(--t2); }
+  .src .st { font-size:13px; font-weight:600; line-height:1.3; }
+  .src .sm { font-size:11.5px; color:var(--t3); margin-top:3px; }
+  .hr { height:1px; background:var(--border); margin:9px 2px 4px; }
+  .act { display:flex; gap:10px; align-items:flex-start; padding:7px 2px; font-size:12.5px; color:var(--t2); line-height:1.45; }
+  .act .dot { width:7px; height:7px; border-radius:50%; background:var(--t3); margin-top:5px; flex:none; }
+  .act .tm { margin-left:auto; font-size:11px; color:var(--t3); flex:none; }
+</style>
+</head>
+<body>
+
+<div class="doc">
+  <h1>GNOSTIRI — <em>UI SPEC v1</em></h1>
+  <div class="sub">Neutral system in the ChatGPT / NotebookLM register: true-neutral dark &amp; light canvases, hairline
+  elevation, one accent — Solar Gold — used only where it earns attention. No division color themes; no division shape themes;
+  one radius scale across the entire product.</div>
+  <div class="meta">APPROVAL SPEC · TUTOR SCREEN AS REPRESENTATIVE · PALETTE + RULES + BOTH THEMES</div>
+
+  <div class="pal-grid">
+    <div class="pal dark">
+      <h2>DARK THEME — TRUE NEUTRAL</h2>
+      <div class="tok"><div class="sw" style="background:#0D0D0D"></div><div class="name">bg</div><div class="hex">#0D0D0D</div><div class="role">app canvas — near-black, no blue cast</div></div>
+      <div class="tok"><div class="sw" style="background:#171717"></div><div class="name">surface</div><div class="hex">#171717</div><div class="role">sidebar, panels, composer</div></div>
+      <div class="tok"><div class="sw" style="background:#212121"></div><div class="name">surface-2</div><div class="hex">#212121</div><div class="role">active nav, inputs, nested cards</div></div>
+      <div class="tok"><div class="sw" style="background:#2B2B2B"></div><div class="name">border</div><div class="hex">#2B2B2B</div><div class="role">hairline elevation</div></div>
+      <div class="tok"><div class="sw" style="background:#EDEDED"></div><div class="name">text</div><div class="hex">#EDEDED</div><div class="role">primary — 15.8:1 on bg</div></div>
+      <div class="tok"><div class="sw" style="background:#AFAFAF"></div><div class="name">text-2</div><div class="hex">#AFAFAF</div><div class="role">secondary — 9.4:1</div></div>
+      <div class="tok"><div class="sw" style="background:#8A8A8A"></div><div class="name">text-3</div><div class="hex">#8A8A8A</div><div class="role">muted — 5.5:1</div></div>
+      <div class="tok"><div class="sw" style="background:#F5A623"></div><div class="name">gold</div><div class="hex">#F5A623</div><div class="role">accent — mark, focus, primary, active</div></div>
+    </div>
+    <div class="pal light">
+      <h2>LIGHT THEME — TRUE NEUTRAL</h2>
+      <div class="tok"><div class="sw" style="background:#FAFAFA"></div><div class="name">bg</div><div class="hex">#FAFAFA</div><div class="role">app canvas — no warm cast</div></div>
+      <div class="tok"><div class="sw" style="background:#FFFFFF"></div><div class="name">surface</div><div class="hex">#FFFFFF</div><div class="role">sidebar, panels, composer</div></div>
+      <div class="tok"><div class="sw" style="background:#F3F3F3"></div><div class="name">surface-2</div><div class="hex">#F3F3F3</div><div class="role">active nav, inputs, nested cards</div></div>
+      <div class="tok"><div class="sw" style="background:#E5E5E5"></div><div class="name">border</div><div class="hex">#E5E5E5</div><div class="role">hairline elevation</div></div>
+      <div class="tok"><div class="sw" style="background:#0D0D0D"></div><div class="name">text</div><div class="hex">#0D0D0D</div><div class="role">primary — 18.9:1 on bg</div></div>
+      <div class="tok"><div class="sw" style="background:#5C5C5C"></div><div class="name">text-2</div><div class="hex">#5C5C5C</div><div class="role">secondary — 7.0:1</div></div>
+      <div class="tok"><div class="sw" style="background:#8C8C8C"></div><div class="name">text-3</div><div class="hex">#8C8C8C</div><div class="role">muted — 4.6:1</div></div>
+      <div class="tok"><div class="sw" style="background:#A8730F"></div><div class="name">gold-deep</div><div class="hex">#A8730F</div><div class="role">focus rings/borders on light — 4.6:1</div></div>
+    </div>
+  </div>
+
+  <div class="rules">
+    <h3>SYSTEM RULES</h3>
+    <ul>
+      <li><b>One hue only.</b> Solar Gold #F5A623. Everything else is neutral. No second color anywhere in the chrome.</li>
+      <li><b>Gold fires on:</b> the mark, focus ring, primary action, active indicator, progress. Never as text on light, never as background fill or border.</li>
+      <li><b>One radius scale</b> (uniform, no per-division variation): 8 chips · 12 controls &amp; cards · 16 panels &amp; composer · 999 pill.</li>
+      <li><b>Elevation = hairline.</b> 1px border + one surface step. Shadows exist only for overlays (popover, sheet, dialog).</li>
+      <li><b>Status without color:</b> icon + weight + wording first. (Optional escape hatch: one muted red, destructive only.)</li>
+      <li><b>Two themes, nothing else.</b> Dark and light are neutral canvases; the gold is identical on both.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= DARK MOCK ================= -->
+<div class="frame-label"><div class="t">TUTOR — DARK</div><div class="d">ChatGPT-style conversation · NotebookLM-style sources rail · flat labeled sidebar</div></div>
+<div class="app dark">
+  <aside class="side">
+    <div class="brand"><img src="orbit-mark-gold.png" alt=""><span>Gostiri</span></div>
+    <div class="newbtn"><span class="plus">＋</span> New session</div>
+    <div class="eyebrow">CAPABILITIES</div>
+    <nav class="nav">
+      <a><span class="ic">◈</span> Briefing</a>
+      <a class="on"><span class="ic">◉</span> Tutor</a>
+      <a><span class="ic">◇</span> Professor</a>
+      <a><span class="ic">▤</span> PDF Intelligence</a>
+      <a><span class="ic">♪</span> Lecture</a>
+      <a><span class="ic">✎</span> Notes</a>
+      <a><span class="ic">❓</span> Questions</a>
+      <a><span class="ic">✓</span> Assessments</a>
+      <a><span class="ic">⬡</span> Knowledge</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="user"><div class="avatar">AO</div><div><div class="n">Amara O.</div><div class="m">University · Physics</div></div></div>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <div class="chip"><span class="d"></span> PHY 204 · Electromagnetism</div>
+      <div class="r"><span class="kb">⌘K</span><div class="ibtn">☾</div><div class="ibtn">⋯</div></div>
+    </div>
+    <div class="scroll">
+      <div class="col">
+        <div class="kicker">TUTOR · SOCRATIC MODE</div>
+        <div class="msg">
+          <div class="avatar">A</div>
+          <div class="body">
+            <div class="who"><b>You</b><span>10:42</span></div>
+            <p>I keep getting the sign wrong on the line integral around this loop. What am I missing?</p>
+          </div>
+        </div>
+        <div class="msg">
+          <div class="avatar">G</div>
+          <div class="body">
+            <div class="who"><b>Gostiri</b><span>Socratic · cites your sources</span></div>
+            <p>Before you compute anything: which way is the path actually oriented?<span class="cite">1</span> Your lecture notes define positive orientation as counter-clockwise, but the diagram in your assignment labels the loop clockwise.<span class="cite">2</span> Decide which convention you are in — then check what that does to the sign of <b>dl</b>.</p>
+            <div class="card">
+              <div class="lbl">HINT</div>
+              <p>Try writing the orientation as a choice first: “if I walk the loop with my left shoulder toward the centre…” — where does the field point relative to you?</p>
+              <div class="acts"><button class="btn ghost">Reveal next step</button></div>
+            </div>
+            <div class="card">
+              <div class="lbl">PROPOSAL</div>
+              <div class="ttl">Add an orientation checklist to your Notes</div>
+              <div class="sub">A three-line checklist: convention → direction of dl → expected sign. Placed in “Week 6 · Circulation”.</div>
+              <div class="acts"><button class="btn gold">Accept</button><button class="btn ghost">Reject</button><span class="meta">Reversible · lands in Notes</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="composer-wrap">
+      <div class="composer">
+        <div class="ph">Ask about electric fields, flux, or this week’s assignment…</div>
+        <div class="send"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 11.5V2.5M7 2.5L3 6.5M7 2.5L11 6.5" stroke="#0D0D0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="rail">
+    <div class="eyebrow">SOURCES</div>
+    <div class="src"><div class="fic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 1.5h5l3 3v8h-8v-11z" stroke="currentColor" stroke-width="1.3"/><path d="M8.5 1.5v3h3" stroke="currentColor" stroke-width="1.3"/></svg></div><div><div class="st">Lecture 06 — Circulation</div><div class="sm">PDF · 12 pages</div></div></div>
+    <div class="src"><div class="fic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 1.5h5l3 3v8h-8v-11z" stroke="currentColor" stroke-width="1.3"/><path d="M8.5 1.5v3h3" stroke="currentColor" stroke-width="1.3"/></svg></div><div><div class="st">Assignment 4 — Stokes</div><div class="sm">PDF · 3 pages</div></div></div>
+    <div class="src"><div class="fic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2.5" width="10" height="8" rx="1.2" stroke="currentColor" stroke-width="1.3"/><path d="M2 5.5h10" stroke="currentColor" stroke-width="1.3"/></svg></div><div><div class="st">PHY 204 — Course notes</div><div class="sm">Notes · updated today</div></div></div>
+    <div class="hr"></div>
+    <div class="eyebrow">ACTIVITY</div>
+    <div class="act"><span class="dot"></span> Proposal pending — orientation checklist<span class="tm">now</span></div>
+    <div class="act"><span class="dot"></span> Hint revealed — sign of dl<span class="tm">2m</span></div>
+    <div class="act"><span class="dot"></span> Session opened<span class="tm">10:42</span></div>
+  </aside>
+</div>
+
+<!-- ================= LIGHT MOCK ================= -->
+<div class="frame-label"><div class="t">TUTOR — LIGHT</div><div class="d">identical structure, neutral canvas, gold unchanged</div></div>
+<div class="app light">
+  <aside class="side">
+    <div class="brand"><img src="orbit-mark-gold.png" alt=""><span>Gostiri</span></div>
+    <div class="newbtn"><span class="plus">＋</span> New session</div>
+    <div class="eyebrow">CAPABILITIES</div>
+    <nav class="nav">
+      <a><span class="ic">◈</span> Briefing</a>
+      <a class="on"><span class="ic">◉</span> Tutor</a>
+      <a><span class="ic">◇</span> Professor</a>
+      <a><span class="ic">▤</span> PDF Intelligence</a>
+      <a><span class="ic">♪</span> Lecture</a>
+      <a><span class="ic">✎</span> Notes</a>
+      <a><span class="ic">❓</span> Questions</a>
+      <a><span class="ic">✓</span> Assessments</a>
+      <a><span class="ic">⬡</span> Knowledge</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="user"><div class="avatar">AO</div><div><div class="n">Amara O.</div><div class="m">University · Physics</div></div></div>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <div class="chip"><span class="d"></span> PHY 204 · Electromagnetism</div>
+      <div class="r"><span class="kb">⌘K</span><div class="ibtn">☀</div><div class="ibtn">⋯</div></div>
+    </div>
+    <div class="scroll">
+      <div class="col">
+        <div class="kicker">TUTOR · SOCRATIC MODE</div>
+        <div class="msg">
+          <div class="avatar">A</div>
+          <div class="body">
+            <div class="who"><b>You</b><span>10:42</span></div>
+            <p>I keep getting the sign wrong on the line integral around this loop. What am I missing?</p>
+          </div>
+        </div>
+        <div class="msg">
+          <div class="avatar">G</div>
+          <div class="body">
+            <div class="who"><b>Gostiri</b><span>Socratic · cites your sources</span></div>
+            <p>Before you compute anything: which way is the path actually oriented?<span class="cite">1</span> Your lecture notes define positive orientation as counter-clockwise, but the diagram in your assignment labels the loop clockwise.<span class="cite">2</span> Decide which convention you are in — then check what that does to the sign of <b>dl</b>.</p>
+            <div class="card">
+              <div class="lbl">HINT</div>
+              <p>Try writing the orientation as a choice first: “if I walk the loop with my left shoulder toward the centre…” — where does the field point relative to you?</p>
+              <div class="acts"><button class="btn ghost">Reveal next step</button></div>
+            </div>
+            <div class="card">
+              <div class="lbl">PROPOSAL</div>
+              <div class="ttl">Add an orientation checklist to your Notes</div>
+              <div class="sub">A three-line checklist: convention → direction of dl → expected sign. Placed in “Week 6 · Circulation”.</div>
+              <div class="acts"><button class="btn gold">Accept</button><button class="btn ghost">Reject</button><span class="meta">Reversible · lands in Notes</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="composer-wrap">
+      <div class="composer">
+        <div class="ph">Ask about electric fields, flux, or this week’s assignment…</div>
+        <div class="send"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 11.5V2.5M7 2.5L3 6.5M7 2.5L11 6.5" stroke="#0D0D0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="rail">
+    <div class="eyebrow">SOURCES</div>
+    <div class="src"><div class="fic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 1.5h5l3 3v8h-8v-11z" stroke="currentColor" stroke-width="1.3"/><path d="M8.5 1.5v3h3" stroke="currentColor" stroke-width="1.3"/></svg></div><div><div class="st">Lecture 06 — Circulation</div><div class="sm">PDF · 12 pages</div></div></div>
+    <div class="src"><div class="fic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 1.5h5l3 3v8h-8v-11z" stroke="currentColor" stroke-width="1.3"/><path d="M8.5 1.5v3h3" stroke="currentColor" stroke-width="1.3"/></svg></div><div><div class="st">Assignment 4 — Stokes</div><div class="sm">PDF · 3 pages</div></div></div>
+    <div class="src"><div class="fic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2.5" width="10" height="8" rx="1.2" stroke="currentColor" stroke-width="1.3"/><path d="M2 5.5h10" stroke="currentColor" stroke-width="1.3"/></svg></div><div><div class="st">PHY 204 — Course notes</div><div class="sm">Notes · updated today</div></div></div>
+    <div class="hr"></div>
+    <div class="eyebrow">ACTIVITY</div>
+    <div class="act"><span class="dot"></span> Proposal pending — orientation checklist<span class="tm">now</span></div>
+    <div class="act"><span class="dot"></span> Hint revealed — sign of dl<span class="tm">2m</span></div>
+    <div class="act"><span class="dot"></span> Session opened<span class="tm">10:42</span></div>
+  </aside>
+</div>
+
+<div style="height:44px"></div>
+</body>
+</html>
