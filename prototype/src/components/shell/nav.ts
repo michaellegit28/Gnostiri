@@ -1,12 +1,21 @@
-import { Compass, Home, Landmark, Palette, School, Settings, type LucideIcon } from "lucide-react";
-import { CAPABILITIES, GROUPS, capPath, featuredCaps, type Capability } from "../../data/registry";
+import { Activity, Compass, History, Home, Landmark, Palette, School, Settings, type LucideIcon } from "lucide-react";
+import { CAPABILITIES, GROUPS, capPath, type Capability } from "../../data/registry";
 import type { CapabilityId, DestId } from "../../data/types";
 
 /* ── The navigation model ───────────────────────────────────────────────────
-   One product, three divisions, nine capabilities. A capability is the same
-   workspace in every division; only its name, its voice and its temper change.
+   One product, three divisions, nine capabilities — arranged differently by
+   breakpoint, never hiding anything:
+
+     Phone    five tabs: Home · Sessions · ⊕ · Search · You. The nine
+              capabilities live on Home as a grid and behind ⊕ as a start
+              sheet; everything else lives in the You sheet.
+     Tablet   the icon rail (expandable to labels), same list as desktop.
+     Desktop  the labeled sidebar: New, Sessions, division switcher, the nine
+              capabilities, then Search / Activity / Account pinned at the
+              foot.
+
    Navigation is generated from src/data/registry.ts, so a capability is named
-   in one place.                                                          */
+   in one place.                                                              */
 
 export type NavItem = {
   id: string;
@@ -55,11 +64,6 @@ export function groupedNav(dest: DestId): { id: string; label: string; items: Na
   })).filter((g) => g.items.length > 0);
 }
 
-/** The phone tab bar: the briefing and the three capabilities a division puts first. */
-export function tabNav(dest: DestId): NavItem[] {
-  return [homeItem(dest), ...featuredCaps(dest).slice(0, 3).map((c) => capItem(dest, c))];
-}
-
 /** The capability a path belongs to, if any. */
 export function capFromPath(path: string): CapabilityId | null {
   const dest = destFromPath(path);
@@ -68,7 +72,28 @@ export function capFromPath(path: string): CapabilityId | null {
   return CAPABILITIES.some((c) => c.id === seg) ? (seg as CapabilityId) : null;
 }
 
+/* The global destinations: reachable from every breakpoint's navigation. */
+export const sessionsItem: NavItem = {
+  id: "/sessions",
+  label: "Sessions",
+  short: "Sessions",
+  to: "/sessions",
+  icon: History,
+  active: (p) => p === "/sessions",
+};
+
+export const activityItem: NavItem = {
+  id: "/activity",
+  label: "Activity",
+  short: "Activity",
+  to: "/activity",
+  icon: Activity,
+  active: (p) => p === "/activity",
+};
+
 export const GLOBAL_NAV: NavItem[] = [
+  sessionsItem,
+  activityItem,
   { id: "/settings", label: "Settings", short: "Settings", to: "/settings", icon: Settings, active: (p) => p === "/settings" },
   { id: "/system", label: "Design system", short: "System", to: "/system", icon: Palette, active: (p) => p === "/system" },
 ];

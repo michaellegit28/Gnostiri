@@ -216,7 +216,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.dataset.theme = state.theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", state.theme === "dark" ? "#101B33" : "#F7F9FF");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", state.theme === "dark" ? "#0D0D0D" : "#FAFAFA");
   }, [state.theme]);
 
   useEffect(() => {
@@ -272,7 +272,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       update,
       setTheme: (theme) => {
         update((s) => ({ ...s, theme }));
-        announce(theme === "dark" ? "Midnight theme" : "Paper theme");
+        announce(theme === "dark" ? "Dark theme" : "Light theme");
       },
       setMotion: (motion) => {
         update((s) => ({ ...s, motion }));

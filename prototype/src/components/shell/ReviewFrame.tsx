@@ -115,7 +115,7 @@ export function ReviewFrame({ children }: { children: ReactNode }) {
             onClick={() => setTheme(state.theme === "dark" ? "light" : "dark")}
             className={CONTROL}
           >
-            Theme: <span className="text-white">{state.theme === "dark" ? "Midnight" : "Paper"}</span>
+            Theme: <span className="text-white">{state.theme === "dark" ? "Dark" : "Light"}</span>
           </button>
 
           <label className="flex h-7 shrink-0 items-center gap-1.5 rounded-xs border border-white/10 px-2 text-[#A9B2C6]">

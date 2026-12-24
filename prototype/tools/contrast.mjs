@@ -121,7 +121,7 @@ const floorText = (f) => (f === 7 ? "7:1" : f === TEXT ? "4.5:1" : "3:1");
 
 if (process.argv.includes("--markdown")) {
   const d = themes.dark, l = themes.light;
-  const out = ["| Pair | Foreground | Background | Midnight | Paper | Floor |", "| --- | --- | --- | --- | --- | --- |"];
+  const out = ["| Pair | Foreground | Background | Dark | Light | Floor |", "| --- | --- | --- | --- | --- | --- |"];
   const seen = new Set();
   for (const r of rows) {
     if (r.fg.startsWith("--") || r.bg.startsWith("--")) continue;

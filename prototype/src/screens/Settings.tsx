@@ -13,8 +13,8 @@ import { cn } from "../lib/utils";
    ──────────────────────────────────────────────────────────────────────────── */
 
 const THEMES: { id: Theme; name: string; note: string }[] = [
-  { id: "dark", name: "Midnight", note: "Deep navy for long sessions and dim rooms." },
-  { id: "light", name: "Paper", note: "Bright, high-contrast ink for daylight and print." },
+  { id: "dark", name: "Dark", note: "True near-black neutrals for long sessions and dim rooms." },
+  { id: "light", name: "Light", note: "Soft white neutrals for daylight and print." },
 ];
 
 export function Settings() {
@@ -31,7 +31,11 @@ export function Settings() {
       />
 
       <section aria-labelledby="theme-heading">
-        <SectionHeader id="theme-heading" title="Theme" description="Both themes are held to the same contrast floors." />
+        <SectionHeader
+          id="theme-heading"
+          title="Appearance"
+          description="Dark and Light — two neutral themes, one gold accent, both held to the same contrast floors."
+        />
         <div role="radiogroup" aria-labelledby="theme-heading" className="grid gap-3 @tablet:grid-cols-2">
           {THEMES.map((t) => {
             const active = state.theme === t.id;
